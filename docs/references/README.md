@@ -13,9 +13,9 @@
 | **03. Video-Language Models & Grounded Reasoning** | [Read review](./03_video_language_models_grounding.md) | Vision-language architecture, long-video memory, temporal grounding, adaptation (LoRA/QLoRA/RL), hallucinations and evaluation | **Completed** |
 | **04. Hand–Object Perception & Interaction** | [Read review](./04_hand_object_perception.md) | Detection and grounding; hand contact and active objects; object state and identity; 3D hand/object studies; video masks and tracking | **Completed** |
 | **05. Protocol Reasoning, State Tracking & Mistake Detection** | [Read review](./05_procedural_reasoning_errors.md) | Procedure alignment, task graphs, step progress, execution-state tracking, normal-only and supervised mistakes, VLM explanations and recovery | **Completed** |
-| **06. Datasets, Evaluation & Generalization** | `06_datasets_evaluation_generalization.md` | FineBio/LSV/ProBio and other benchmarks, annotation ontologies, metrics, experimental splits, cross-domain transfer, confounding and reproducibility | Planned |
+| **06. Datasets, Evaluation & Generalization** | [Read review](./06_datasets_evaluation_generalization.md) | FineBio and external data sources; annotation validity; temporal, event and logging metrics; grouping/leakage, domain transfer and reproducibility | **Completed** |
 
-**Status:** Topic 06 is the remaining proposed review and does **not** yet have a document. Create or revise them one topic at a time; give each paper one main analytical home and cross-reference it in other topics without duplicating entire summaries.
+**Status:** All six consolidated topic reviews are now complete. Future updates should expand the relevant existing topic unless a genuinely distinct new research problem warrants another review; give each work one principal analytical home and cross-reference rather than duplicate summaries.
 
 ## Standard layout of each topic document
 
