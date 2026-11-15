@@ -84,3 +84,94 @@ This is the **table of contents**. Each title links to its paper summary, and th
 
 **SteMy assessment.** A strong reference for future *sample/tube identity continuity*: the red-capped tube handled at 00:30 should remain distinct from a different red-capped tube at 02:00, even if their detector labels match. If this matters for logs, tracking needs a verified instance-level evaluation; plain class AP is insufficient. [Paper](https://proceedings.neurips.cc/paper_files/paper/2022/file/590a7ebe0da1f262c80d0188f5c4c222-Paper_Datasets_and_Benchmarks.pdf); [official dataset](https://epic-kitchens.github.io/VISOR/).
 
+
+### Hand–Object Contact and State Learning (2024): Supervision for recognition
+
+**Research question.** Can an action classifier learn **what the hand touches** and **how the object changes** instead of relying on irrelevant scene appearances that correlate with the action label?
+
+**Method.** Shiota et al. propose two complementary training strategies. **Hand–Object Contact Learning (HOCL)** trains a normal video classifier collaboratively with a companion classifier trained on video emphasizing hands and interacting objects. Their paired supervision encourages the RGB model's features to attend to physical manipulation. **Object State Learning (OSL)** adds a framewise auxiliary prediction task about the contacted object's state (e.g., open versus closed). The action network is still trained to predict the **clip-level action class**; the extra losses influence its representation rather than automatically generating a contact graph or an event log.
+
+**Results.** WACV 2024 reports **up to 2.24 percentage-point** action accuracy improvement on EGTEA, **3.97 points** on MECCANO and **1.49 points** on EPIC-KITCHENS-100 using SlowFast or Video Swin test configurations. These are improvements against matched baselines on **those domains**, not predicted gains for FineBio. The contact/state training is jointly changed, so the result does not justify attributing every gain exclusively to hand segmentation quality or a specific detector architecture.
+
+**SteMy assessment.** This is particularly relevant to the question **whether explicit hand–object evidence genuinely improves action recognition**. It suggests useful *auxiliary supervision* without requiring a separate inference-time tracker: teach a shared model to recognize contact and before/after state, then test whether FineBio verb and object-role accuracy improves. We should first benchmark the raw-video VLM; any subsequent contact auxiliary objective needs **matched training, input frame budget, and role-specific accuracy measurements**. [WACV paper](https://openaccess.thecvf.com/content/WACV2024/papers/Shiota_Egocentric_Action_Recognition_by_Capturing_Hand-Object_Contact_and_Object_State_WACV_2024_paper.pdf).
+
+### Fine-Grained Hand–Object Dynamics (2025): Training a video encoder
+
+**Problem.** Large video representations are often trained with short narrations like "someone makes tea", which omit the small movements and object relations needed to distinguish *take, move, insert, dispense*.
+
+**Architecture and training.** Pei et al. (ICLR 2025) introduce a **Hand–Object Dynamics (HOD) data generation pipeline**. A hand–object detector supplies object/hand localization information; an LLM produces detailed descriptions of how hands and objects move or interact. The resulting *automatically generated* supervisory text teaches **EgoVideo**, a video model with a **lightweight motion adapter** that emphasizes hand–object dynamics, through joint training with broader egocentric supervision. This is **training a video representation**, not directly reconstructing an experiment protocol with observed intervals.
+
+**Evidence.** The authors report gains of **6.3% in EPIC-KITCHENS-100 multi-instance retrieval**, **5.7% in EPIC-KITCHENS-100 classification**, and **16.3% in EGTEA classification** in stated zero-shot settings relative to their compared models. These figures reflect their task-specific metric improvements and baseline choices; they are not FineBio temporal mAP or proof that each LLM-generated motion description corresponds to independently verified hand manipulation. Detector mistakes and generated-label hallucinations can propagate through the HOD data pipeline.
+
+**SteMy assessment.** This supports the hypothesis that specialized **motion/interaction supervision** can enhance otherwise semantic video features. The low-compute analogue would be to use **verified FineBio atomic-operation annotations** as training targets for a selected video VLM, not generate a second synthetic dataset without checks. Consider a motion adapter only if model errors concentrate on fine manipulation after increasing available frame density. [ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/6dd91fec726dbed8915a1fbadd91d1d2-Abstract-Conference.html).
+
+### SL-HOI (2026): Open-vocabulary human–object interaction detection
+
+**Question.** Can a model locate a human–object pair and recognize an **unseen interaction description** without training every verb–object combination as a separate class?
+
+**Method.** SL-HOI (CVPR 2026) uses **DINOv3** as a shared source of (a) visual backbone features useful for localization and (b) text-aligned visual representations useful for open-vocabulary interaction categories. The model introduces learnable **interaction queries** to represent candidate human–object pairs and feeds queries together with backbone visual features into the pretrained model's vision head, reducing the mismatch between separately trained detectors and text encoders. Most DINOv3 parameters remain frozen; the learnable overhead focuses on HOI-specific adaptation.
+
+**Evaluation.** The authors report improvements on **HICO-DET and SWiG-HOI** including held-out/unseen interaction categories. These are **single-image human–object interaction** benchmarks, typically returning boxes for a person and object plus an interaction label. They do not provide FineBio's time interval, **which hand**, 3D contact geometry or verified object-state transition.
+
+**SteMy assessment.** Useful conceptual evidence that a **shared visual representation** can localize objects and learn compositional interaction semantics without bolting a large standalone VLM onto a separate detector. But a standing person's relation to a bicycle in an image is not the same as distinguishing left-hand pipette plunger motion in video. Use it to motivate *future open-vocabulary atomic-operation transfer*, not to replace the currently planned timestamp-supervised VLM experiment. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Streamlined_Open-Vocabulary_Human-Object_Interaction_Detection_CVPR_2026_paper.html).
+
+### Ego4D Hands & Objects (2022): Object state-change keyframes
+
+**Task.** Recognize **when manipulation changes an object's state**, rather than only the identity of an action. The Ego4D benchmark defines three related tasks: **object state-change classification (OSCC)**, **point-of-no-return (PNR) keyframe localization**, and **state-change object detection (SCOD)**.
+
+**Annotations.** For an annotated state-change event, labelers identify a **PRE** frame showing the object before the transition, a **PNR** frame marking the onset of irreversible state change in the benchmark's operational definition, and a **POST** frame after it. Hand/tool/object boxes in these frames indicate which object changed. The videos contain many kinds of activity, such as cleaning, carpentry, baking and crafting. The dataset includes both changing and nonchanging clips for classification; not every ordinary contact or movement causes a labeled state change.
+
+**Method/evaluation.** The benchmark provides baseline models and tests **binary state-change classification accuracy**, **PNR frame distance/time localization**, and **object bounding-box localization**. These measures are complementary: one can locate the correct moving tube but miss whether its cap ended up closed. PNR is not necessarily identical to a FineBio atomic-operation onset, and its physical irreversibility concept is task-defined rather than a universal chemical notion.
+
+**SteMy assessment.** An evidence framework for logging **before/after physical state**: cap open→closed, tip absent→attached, tube absent→present in rack. This is more informative than recognizing that a hand approached the equipment. However, a visually changed state is still not proof of the correct sample contents or volume. It is a sensible later evaluation/auxiliary supervision source if SteMy's operation descriptions systematically overclaim completion. [Official task definitions and annotation schema](https://ego4d-data.org/docs/benchmarks/hands-and-objects/); [Ego4D paper](https://openaccess.thecvf.com/content/CVPR2022/html/Grauman_Ego4D_Around_the_World_in_3000_Hours_of_Egocentric_CVPR_2022_paper.html).
+
+### HOI4D (2022): Category-level 4D interactions
+
+**Research problem.** Recover an egocentric scene as objects and hands **move through 3D space**, including object orientation, per-frame hand pose, segmentation and actions. RGB video alone provides ambiguous 2D projections; paired depth and camera calibration can constrain physically plausible 3D configurations.
+
+**Dataset and tasks.** HOI4D contains **2.4 million RGB-D frames**, about **4,000 sequences**, **nine participants**, **800 different object instances** from **16 categories**, and scenes across **610 indoor rooms** (published CVPR 2022 version). It provides framewise action segmentation, 3D hand pose, object pose, 4D point-cloud/semantic annotations and object meshes. Its benchmark tasks include category-level object pose tracking, point-cloud semantic segmentation and action segmentation. The participant figure in an earlier arXiv draft differs; use the **published paper's nine**.
+
+**Interpretation.** A method that predicts a 3D object orientation with low angle error is not necessarily correctly naming the operation, and a low action segmentation error does not ensure a stable physical instance ID across occlusion. Ground truth is supported by **RGB-D input and 3D annotations**; training or running an RGB-only SteMy model cannot inherit all this sensor evidence.
+
+**SteMy assessment.** A valuable future **geometric reference**, especially if an overhead or headset camera configuration allows stronger pose inference. But engineering a full RGB-D 4D reconstructor for FineBio would substantially expand scope beyond the primary offline step/action/logging goal. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2022/html/Liu_HOI4D_A_4D_Egocentric_Dataset_for_Category-Level_Human-Object_Interaction_CVPR_2022_paper.html); [project](https://hoi4d.github.io/).
+
+### ARCTIC (2023): Two hands and articulated objects
+
+**Question.** How do **both hands** manipulate an articulated object whose configuration changes (e.g., scissors opening, a laptop lid rotating)?
+
+**Method and outputs.** ARCTIC records synchronized bimanual manipulation with accurate **3D hand meshes, object pose and articulation**, and dynamic contact information across roughly **2.1 million frames**. Its model benchmarks reconstruct hand/object geometry from images while encouraging **contact-aware and physically consistent** hand-object configurations. Hand meshes use parametric geometry and meshes rather than simple left/right image boxes. Articulation models degrees of freedom such as the opening angle of a hinged instrument.
+
+**Evaluation and limitations.** The published CVPR paper evaluates 3D reconstruction, contact consistency and object articulation under its captured objects/sensor configurations. Those measures do not prove semantic action classification, object content or procedure completion. Many disposable laboratory tools are small, transparent or deformable and may violate the dataset's object-model assumptions.
+
+**SteMy assessment.** Particularly relevant to future surgical scissors, hinged centrifuge lids or hand manipulations requiring object-state reasoning. For current FineBio atomic labels, full bimanual 3D mesh reconstruction is **not justified before testing 2D video-VLM recognition**. It could become useful if repeated errors depend on distinguishing contact configurations that 2D crops cannot resolve. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2023/html/Fan_ARCTIC_A_Dataset_for_Dexterous_Bimanual_Hand-Object_Manipulation_CVPR_2023_paper.html).
+
+### HaMeR (2024): Monocular three-dimensional hand mesh
+
+**Input and task.** HaMeR estimates a **3D parametric hand mesh** from an **RGB hand crop and a known/estimated left/right hand side**. The output includes joints and a MANO-style mesh; it does not inherently produce a pipette bounding box, contact relation or verb.
+
+**Architecture.** A large pretrained **vision transformer** encodes the hand image, and a regression head estimates the parameters of the articulated hand model. Training scales across multiple 2D/3D hand datasets, with annotations suited to occluded and in-the-wild images. The released project reports that independent per-frame inference often yields visually smooth sequences, but **temporal smoothness is not a learned guarantee of persistent hand identity**.
+
+**Results.** CVPR 2024 reports improvements over prior monocular 3D hand-pose baselines and includes an in-the-wild keypoint test set (HInt). The model's qualitative examples include gloves and occlusions. Nevertheless, glove appearance and tool occlusion can still degrade per-joint accuracy, and a 3D pose estimate is ambiguous in scale/depth under monocular perspective.
+
+**SteMy assessment.** Use only if a failure study establishes that **finger posture or plunger motion** is critical and not recoverable with ordinary video resolution or VLM crop inspection. A hand pose head could supply motion features to a temporal model, but a plausible 3D hand mesh is not equivalent to proving contact or reagent transfer. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Pavlakos_Reconstructing_Hands_in_3D_with_Transformers_CVPR_2024_paper.html); [model](https://geopavlakos.github.io/hamer/).
+
+### HOT3D (2025): Three-dimensional hand and rigid-object tracking
+
+**Research question.** Can vision models maintain physically consistent **3D trajectories of hands and manipulated objects** through an egocentric video rather than merely identifying which object class appears?
+
+**Dataset.** HOT3D contains over **833 minutes (about 13.9 hours)**, **3.7+ million multi-view images**, **19 participants**, and **33 rigid objects**. It provides synced Project Aria/Quest 3 streams, camera calibration, gaze/point-cloud signals, 3D hand/object poses and scanned object meshes. A marker-based motion-capture system supports ground-truth hand/object poses. The paper and benchmarks address both reconstruction/pose and persistent object tracking.
+
+**Evaluation.** This is a high-quality 3D physical tracking benchmark, but its output **3D coordinate or rotation error** cannot be compared with FineBio 2D object AP, step segmentation F1 or atomic-operation mAP. Its rigid-object assortment is not specifically scientific laboratory equipment; accurate 3D pose may be difficult to generalize to transparent tubes and consumables.
+
+**SteMy assessment.** A resource for eventual instance-level **sample container history** or camera-placement research. It does not justify buying additional sensors or training a full rigid-body pose pipeline before having an accurate offline laboratory procedure recognizer. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Banerjee_HOT3D_Hand_and_Object_Tracking_in_3D_from_Egocentric_Multi-View_CVPR_2025_paper.html); [project](https://facebookresearch.github.io/hot3d/).
+
+### HD-EPIC (2025): Long-term object movement and 3D grounding
+
+**Research problem.** Evaluate fine-grained activity and physical object history in **unscripted real environments**, not short staged clips. The benchmark specifically ties actions, physical movement, gaze, sounds and kitchen steps to a 3D scene representation.
+
+**Dataset and assessment.** HD-EPIC contains **41 hours**, around **59,000 fine-grained actions**, **19,900 object movements**, many hand/instance masks, and a **26,000-question** video-QA benchmark. It is recorded in **nine kitchens** with 3D digital-twin reconstructions. Movements have temporal intervals and beginning/end boxes, including put-down and pick-up events, offering a closer proxy to the physical-history requirements of laboratory sample tracking.
+
+**Results and limitation.** In CVPR 2025, the authors report **37.0% VQA accuracy** for a strong Gemini Pro long-context model in their setup, demonstrating difficulty even with large-scale video understanding. On its long-term VOS test, the paper reports **SAM 2 overall J&F 47.4** and **Cutie 48.6**, but hand masks are much easier (**SAM 2 J&F 89.1**) than object masks (**27.0**). Those percentages are **mask segmentation quality** on a different dataset, not object-detection AP and not FineBio operation recognition. The benchmark remains kitchen-based, so its data does not demonstrate zero-shot laboratory correctness.
+
+**SteMy assessment.** Among the best empirical reasons to treat **persistent object identity as a distinct hard problem**. SAM 2 can track hands reasonably while losing small/occluded objects under long horizons. If SteMy logs "the same tube was transferred twice", that statement requires instance tracking or other verifiable evidence, not merely a `micro_tube` category repeated in two frames. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Perrett_HD-EPIC_A_Highly-Detailed_Egocentric_Video_Dataset_CVPR_2025_paper.html); [dataset](https://hd-epic.github.io/).
+
