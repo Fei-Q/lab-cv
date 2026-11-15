@@ -79,3 +79,74 @@ This table is the **table of contents**. The studies are grouped conceptually: p
 
 **SteMy relevance.** Useful when comparing repeated recorded experiments to infer a common skeleton, optional actions and typical step duration variation. But a frequent pattern across normal trials does not prove a specific action occurred in an individual video. For the current model, keep FineBio's actual step/operation labels authoritative. [ECCV paper](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/1886_ECCV_2022_paper.php); [project](https://sid2697.github.io/egoprocel/).
 
+
+### Graph2Vid (2022): Aligning a partially ordered procedure with video
+
+**Problem.** A written procedure may list steps in a preferred order, but several orders can be valid. For example, a technician may label tubes before preparing the rack or afterward, while both must precede a later transfer. A method that forces **one exact transcript** can misidentify valid alternative executions.
+
+**Formal idea.** Graph2Vid represents the generic procedure as a **directed flow graph**. A path through the graph specifies a permissible sequence of step labels, and the edges encode a **partial order** rather than a single fixed sequence. The model computes an alignment score between visual features and each potential step label; **dynamic programming** then searches for a path and sequence of time assignments that maximize visual correspondence subject to the graph. It predicts **which path through the graph best fits the video** and **where those steps occurred**. The graph can come from manual instructions or parsing, and no video-specific step-order transcript need be supplied at test time.
+
+**Evaluation.** ECCV 2022 augments **CrossTask** with procedure flow graphs and compares step localization under weaker supervision with methods that require additional annotated sequence order. The authors report competitive localization and lower annotation requirements. The evaluation assumes a graph of legitimate steps exists, which means invalid/unmodeled actions can be forced into the closest valid node unless the alignment formulation explicitly provides skip/background/unmatched choices.
+
+**SteMy assessment.** This is the foundational argument **against equating protocol understanding with fixed-order matching**. Optional/reordered actions should be represented as possible paths. But our main task is **reconstructing the observed sequence**, not finding the graph's most plausible canonical path. We should keep a video-derived observation list distinct from the graph alignment and flag ambiguous matches, rather than silently filling expected actions. [ECCV paper](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/6132_ECCV_2022_paper.php); [official implementation](https://github.com/SamsungLabs/Graph2Vid).
+
+### P3IV (2022): Probabilistic planning with weak supervision
+
+**Question.** If we know the current and goal images but lack the intervening actions, can a model propose **several plausible plans** and represent their uncertainty?
+
+**Method.** P3IV uses a **transformer-based action sequence planner with memory** plus a **probabilistic generative module** that produces alternative intermediate action sequences. Its supervision comes partly from natural-language instructions, rather than dense temporal labels identifying every intervening visual step. Training encourages plans to be compatible with start/goal observations and procedural structure; at inference, sampled plan sequences provide alternatives instead of pretending there is a unique inevitable path.
+
+**Evidence.** CVPR 2022 evaluates planning success and sequence correctness on three instructional-video benchmarks and reports gains over compared fully supervised planning methods in the authors' setting. The task provides **a desired goal** and scores plausible action plans, not what an untrimmed video actually shows. Generation diversity is valuable for planning but should not be confused with calibrated posterior confidence over physical events.
+
+**SteMy assessment.** A clear rationale for maintaining multiple **possible next steps** and not flagging every deviation from the single most likely transition. It provides no direct evidence of better observed-action extraction from FineBio clips, so probabilistic planning is a *future* protocol aid, not a near-term learning objective. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2022/html/Zhao_P3IV_Probabilistic_Procedure_Planning_From_Instructional_Videos_With_Weak_Supervision_CVPR_2022_paper.html).
+
+### Video-Mined Task Graphs (2023): Empirical step-transition structure
+
+**Problem.** A hand-written linear instruction list can be too restrictive and may not describe how people perform a procedure in real recordings. Can valid sequence variability be **learned from demonstrations**?
+
+**Method.** Ashutosh et al. construct a **probabilistic task graph** from collections of how-to videos. The graph contains keystep nodes and directed edges reflecting likely transitions/ordering, estimated from recurring sequences rather than assuming every video follows the identical list. For a new video, an initial **zero-shot vision–text keystep score** measures correspondence between visual features and candidate step descriptions. The discovered graph then regularizes this sequence of local scores toward plausible global execution paths. The paper also uses graph-informed learning to improve representations.
+
+**Evidence.** NeurIPS 2023 reports gains in **zero-shot keystep localization** and video representation learning on multiple how-to datasets relative to models without its learned graph. Its learned graph reflects **frequency in the training data**, not a scientifically verified list of required step preconditions. A rare valid execution may receive low probability, and a consistently omitted step in training could incorrectly appear optional.
+
+**SteMy assessment.** A useful mechanism for learning which sequences *typically* occur, especially when the next recording uses a familiar protocol. But the model must not turn a high-probability edge `aspirate→dispense` into evidence that dispensing happened. Preserve confidence and raw visual event citations separately. [NeurIPS paper](https://papers.neurips.cc/paper_files/paper/2023/hash/d62e65cfdba247e0cd7cac5964f9fbd9-Abstract-Conference.html).
+
+### OPEL (2024): Aligning videos without fixed step timing
+
+**Research question.** Can common step sequences be discovered across recordings of the same activity when performers vary the timing, repeat activities or include background actions?
+
+**Method.** OPEL casts cross-video correspondence as an **optimal transport (OT)** problem. Frames from two recordings are represented as feature vectors; a **transport matrix** specifies how much mass from each frame in one video should match frames in the other. Standard optimal transport seeks low-cost pairings based on feature distance. OPEL adds (1) a regularizer favoring temporally and semantically plausible local correspondences, and (2) a **KL-divergence** penalty toward an exponentially decaying temporal prior. Unlike rigid monotonic dynamic time warping, this permits more flexible matches while still discouraging arbitrary temporally distant pairings.
+
+**Evidence.** NeurIPS 2024 reports average improvements over the authors' procedure-learning baselines, including **22.4% in IoU and 26.9% in F1 on EgoProceL**, and **46.2% in F1** averaged across the evaluated third-person ProCeL/CrossTask settings. These are **reported relative improvements**, not necessarily percentage-point increases. Comparisons depend on data split and metric definitions for automatically discovered keysteps.
+
+**SteMy assessment.** Potentially useful when studying *repeated experimental runs* and their common structure without full manual annotation. It does not inherently distinguish a legitimate extra step from an erroneous insertion and is not a direct supervised alternative to FineBio's dense labels. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/6e4b14e76d0d4f42a9dff031a7a8417b-Abstract-Conference.html).
+
+### ProTAS (2024): Causal action progress and task graphs
+
+**Task.** At each time `t` of a **live video**, predict the current procedural action using only frames/features **at or before t**; optionally estimate how far the current step has progressed. This differs from our current offline reconstruction, which may use later context.
+
+**Method.** ProTAS converts a temporal action segmentation architecture into a **causal** model, then adds an **action-progress prediction module** and a learned **task-transition graph**. Progress estimates help distinguish a step just beginning from one nearly finished and disambiguate uncertain transitions. Graph transitions regularize the predicted sequence to avoid implausible short labels and oversegmentation. Training uses labeled procedure videos; inference predicts from a prefix rather than the full recording.
+
+**Evidence.** CVPR 2024 evaluates on **GTEA, EgoProceL and EgoPER** and shows that naively running offline-trained segmentation models on streaming prefixes can substantially reduce accuracy, while progress and graph constraints improve causal segmentation on their benchmarks. A causal model is not inherently calibrated to *physical step completion*; progress targets are operational annotations/normalized segment position, not a sensor measurement of reagent transfer.
+
+**SteMy assessment.** This is an especially relevant **later streaming extension** and shows why we should not assume offline performance directly transfers to online intervention. Yet graph smoothing can also conceal optional or repeated valid actions. Our offline log should preserve observed step intervals and mark completion when supported, rather than force a graph path to be smooth. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Shen_Progress-Aware_Online_Action_Segmentation_for_Egocentric_Procedural_Task_Videos_CVPR_2024_paper.html); [code](https://github.com/Yuhan-Shen/ProTAS).
+
+### KEPP (2024): Graph-conditioned procedure planning
+
+**Research question.** Does a planning model benefit when it can consult structured **training-domain procedural knowledge** instead of predicting each step from only the start and goal images?
+
+**Method.** KEPP (*Knowledge-Enhanced Procedure Planning*) extracts a **directed weighted graph** from demonstrated task plans. Nodes correspond to steps/actions, while edges encode frequencies or probabilities of procedural transitions. A goal-conditioned planner combines image representations and this graph prior to produce a plausible **future sequence**. The graph behaves like a limited learned instruction manual: it restricts or favors sequences observed in training, without requiring the model to deduce all causal preconditions directly from images.
+
+**Evidence.** CVPR 2024 evaluates procedure planning on **three standard instructional-video datasets** under varying sequence lengths and supervision, reporting improvements over its compared planning baselines. Those are **plan-generation results** in a known task space, not frame-level step recognition or error detection. A frequent procedure is not necessarily the only permissible or scientifically correct procedure.
+
+**SteMy assessment.** Reinforces the potential utility of a structured protocol for *future suggestions*, but also the distinction between a goal-conditioned plan and a historical experiment log. Add graph priors to observation alignment only with an explicit option for unexpected/unknown actions. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Nagasinghe_Why_Not_Use_Your_Textbook_Knowledge-Enhanced_Procedure_Planning_of_Instructional_CVPR_2024_paper.html).
+
+### Task Graph MLE (2026): Learning partial-order constraints
+
+**Problem.** A graph showing only one path through a protocol cannot capture **independent steps, optional operations and several valid future steps**. Hand-authored graphs can be expensive and may not represent actual variation across users.
+
+**Method.** Seminara, Farinella and Furnari introduce a differentiable **maximum-likelihood estimation** approach for a task graph's **directed edge weights / adjacency matrix** using observed step sequences. Instead of inferring each prerequisite using an ad hoc pairwise counting heuristic, the model updates graph parameters to make training executions likely under a probabilistic graph model. They also consider generating a graph from **visual or textual step embeddings**, so it can serve new tasks. The result describes *allowed or likely procedural relations*, not proof of actual completion in any specific video.
+
+**Evidence.** TPAMI 2026 evaluates graph learning with additional graph annotations for **CaptainCook4D, EgoPER and EgoProceL**, reporting **+14.5%, +10.2%, +13.6% F1 improvements** over compared graph baselines for those datasets. Downstream evaluation includes **Ego-Exo4D questions** on previous, optional, missing and future steps; authors report relative gains ranging from about **0.10% to 15.16%** depending on the question type. The paper also reports improved online procedural mistake benchmarks. Graph-edge F1 and downstream QA should be distinguished from false-positive rates for an actual laboratory log.
+
+**SteMy assessment.** One of the strongest formal precedents for representing **multiple valid steps**. A graph can inform whether a currently observed sequence is *permissible* while still leaving uncertain whether a camera-hidden action happened. However, estimating a graph requires enough representative executions or an expert-verified protocol; a graph learned only from scripted FineBio trials may simply reproduce FineBio's narrow order regularities. It should be evaluated when SteMy begins comparing multiple protocols, **not required for the first raw-video VLM baseline**. [TPAMI article](https://doi.org/10.1109/TPAMI.2026.3689721); [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/42081426/).
+
