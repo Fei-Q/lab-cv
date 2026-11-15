@@ -451,7 +451,7 @@ The summaries above interpret these sources for SteMy; citations are to the orig
 - **[R12]** Shen et al. (2024), *Progress-Aware Online Action Segmentation for Egocentric Procedural Task Videos*, CVPR. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Shen_Progress-Aware_Online_Action_Segmentation_for_Egocentric_Procedural_Task_Videos_CVPR_2024_paper.html).
 - **[R13]** Flaborea et al. (2024), *PREGO: Online Mistake Detection in PRocedural EGOcentric Videos*, CVPR. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Flaborea_PREGO_Online_Mistake_Detection_in_PRocedural_EGOcentric_Videos_CVPR_2024_paper.html).
 - **[R14]** Huang et al. (2025), *Online Video Understanding: OVBench and VideoChat-Online*, CVPR. [Paper](https://openaccess.thecvf.com/content/CVPR2025/html/Huang_Online_Video_Understanding_OVBench_and_VideoChat-Online_CVPR_2025_paper.html).
-- **[R15]** *Distilling Offline Action Detection Models into Real-Time Streaming Models* (WACV 2026). [Search/paper landing](https://openaccess.thecvf.com/WACV2026). Citation and exact implementation must be verified before relying on reported efficiency.
+- **[R15]** Patel et al. (2026), *Distilling Offline Action Detection Models into Real-Time Streaming Models*, WACV. [Paper](https://openaccess.thecvf.com/content/WACV2026/papers/Patel_Distilling_Offline_Action_Detection_Models_into_Real-Time_Streaming_Models_WACV_2026_paper.pdf). Demonstrates one route from an offline transformer teacher to a causal student; its efficiency results do not establish performance on SteMy or generative VLMs.
 - **[R16]** Qwen, *Qwen2.5-VL-7B-Instruct* official base model card. [Model](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct).
 
 **Complementary data and potential follow-on benchmarks**
