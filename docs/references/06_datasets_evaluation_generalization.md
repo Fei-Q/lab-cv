@@ -198,3 +198,59 @@ The last task is explicitly a **pilot specification**; its card says full evalua
 **Native evaluation.** Methods predict **one step label at each temporal position** and are evaluated by **frame accuracy**, **segment edit score**, and **segmental F1@10/25/50**. Official splits commonly group subjects rather than randomly mixing adjacent frames. A model can achieve excellent edit score yet approximate boundaries poorly. These datasets do not normally represent **two simultaneous per-hand operations** through independent interval labels.
 
 **SteMy assessment.** Good to understand accepted metric definitions and temporal-model design, but not a prerequisite for our VLM training because FineBio already supplies task-specific intervals. We should not treat a breakfast-making step sequence as evidence that a model recognizes a lab tool or that a high classic TAS F1 predicts FineBio atomic-role mAP. [MS-TCN benchmark and datasets](https://openaccess.thecvf.com/content_CVPR_2019/html/Abu_Farha_MS-TCN_Multi-Stage_Temporal_Convolutional_Network_for_Action_Segmentation_CVPR_2019_paper.html); [dataset-specific folds in temporal-domain work](https://openaccess.thecvf.com/content/CVPR2020/html/Chen_Action_Segmentation_With_Joint_Self-Supervised_Temporal_Domain_Adaptation_CVPR_2020_paper.html).
+
+### OpenTAD (2025): Controlled comparisons of temporal detectors
+
+**Methodological question.** Published temporal action detectors may differ in **video features, feature sampling, training duration, detection architecture, NMS/postprocessing and evaluation code**. A claim that Model A outperforms Model B can therefore reflect differences in its **inputs or benchmark implementation**, not the proposed temporal module.
+
+**Approach.** OpenTAD provides a **unified codebase of 16 temporal action detection methods and nine datasets**, with modular feature-based and end-to-end pipelines. Researchers can standardize feature extractors, model heads, training schedules and detector evaluation to measure which architectural component actually helps. This is an **evaluation and reproducibility intervention**, not a new wet-lab dataset.
+
+**Evidence.** The CVPR 2025 Workshop study reports component-level comparisons and shows that controlled combinations of established building blocks can change detection rankings. It cannot certify a model's original published test performance if the unified reproduction uses different visual features or code settings. In particular, a 2048-D I3D feature file is not equivalent in inference cost or visual information to a raw-RGB VLM prompt.
+
+**SteMy assessment.** This motivates a rigorous comparison of **FineBio raw-video VLMs versus archived FACT/ActionFormer results**: report the **actual input representation**, label space, split and temporal metric; do not declare one superior by comparing validation and test or step F1 with atomic mAP. Archive configurations and model revisions. [CVPR Workshop paper](https://openaccess.thecvf.com/content/CVPR2025W/PVUW/html/Liu_OpenTAD_A_Unified_Framework_and_Comprehensive_Study_of_Temporal_Action_CVPRW_2025_paper.html); [toolbox](https://github.com/sming256/OpenTAD).
+
+### Random-walk supervision (2024): Annotation boundaries and uncertainty
+
+**Problem.** Dense manually marked start/end times are expensive, and **human raters may disagree about exactly when one action ends and another begins**. This creates measurement uncertainty even when the action label is unambiguous.
+
+**Method.** The WACV 2024 study treats temporal segmentation as a **graph segmentation problem**. Video positions are nodes connected according to feature similarity and temporal proximity, and **a few labeled timestamps** anchor the class identities. **Random-walk probabilities** spread class evidence over nearby nodes, producing pseudo-labels for unannotated positions. Ambiguous transition regions can receive less decisive predictions rather than pretending a single exact boundary is objectively known.
+
+**Results and caution.** Experiments on **GTEA, 50Salads and Breakfast** support timestamp supervision as a cheaper training alternative to exhaustive frame labels. The published segmentation scores depend on the point-label sampling scheme and evaluation masks. A one-timestamp-per-step annotation does **not** identify two simultaneous hand actions without adapting the graph or output representation.
+
+**SteMy assessment.** We currently have dense FineBio temporal annotations, so sparse labeling is not the first need. The study is useful for **boundary quality assurance**: when a VLM predicts a step transition 0.4 seconds later than one rater's mark, determine whether that difference reflects an observable error or genuine annotation ambiguity. For new laboratory videos, timestamp-only labeling could reduce annotation cost but would not automatically support subsecond atomic mAP. [WACV paper](https://openaccess.thecvf.com/content/WACV2024/html/Hirsch_Random_Walks_for_Temporal_Action_Segmentation_With_Timestamp_Supervision_WACV_2024_paper.html).
+
+### SSTDA (2020): Cross-performer and setting domain adaptation
+
+**Research question.** Action models trained on one set of people or environments may learn irrelevant appearance cues (backgrounds, kitchen layouts, actor identity) and perform poorly in a different setting. Can **unlabeled target-domain videos** improve transfer without labeling every new step?
+
+**Method.** Self-Supervised Temporal Domain Adaptation (SSTDA) aligns **local and global temporal feature representations** across source and target videos using auxiliary domain prediction tasks. A **binary domain discriminator** and a **sequential domain prediction** task encourage temporal representations to become less tied to source-versus-target identity while retaining step-relevant information. The method is evaluated within supervised temporal segmentation, where the class vocabulary and action meaning remain sufficiently aligned across domains.
+
+**Evidence.** CVPR 2020 reports F1@25 changes such as **59.6% → 69.1% on Breakfast**, **73.4% → 81.5% on 50Salads** and **83.6% → 89.1% on GTEA** in its specified transfer settings. It also reports comparable performance with **65% of labeled training data** under studied conditions. These are **not cross-biological-lab results**. Domain invariance cannot recover actions absent from source vocabulary, and it might remove genuinely important lab-specific material information if indiscriminately applied.
+
+**SteMy assessment.** A technical example of **generalization through unlabeled target videos**. Only relevant after we measure a particular shift, such as FineBio FPV to a real hood camera or one pipette brand to another. First report the zero-shot transfer drop with source and target held apart; then test whether adaptation reduces it without sacrificing original-domain performance. [CVPR paper](https://openaccess.thecvf.com/content_CVPR_2020/html/Chen_Action_Segmentation_With_Joint_Self-Supervised_Temporal_Domain_Adaptation_CVPR_2020_paper.html).
+
+### Video-MME (2025): Long-video evaluation and sampling confounds
+
+**Dataset/task.** Video-MME has **900 videos, 2,700 multiple-choice questions** across a range of lengths and domains, with settings that may use **video-only, video + subtitles or video + audio**. It evaluates understanding of specifically asked facts, not exhaustive video action timelines.
+
+**Key evaluation issue.** The released CVPR comparisons use **different frame budgets across models**. For example, reported settings include **384 input frames for one GPT-4o setup**, **eight for Video-LLaVA** and **32 for LLaVA-NeXT-Video**, while other services vary their duration-based frame choices. Consequently, a headline QA ranking measures the model **plus its input policy**, visual features and other available modalities. It does **not** isolate a hypothetical architectural advantage at fixed frames/resolution.
+
+**SteMy assessment.** Useful for choosing a broad video VLM and testing long-context limits, but FineBio event precision must be measured separately. We should run two clearly labeled comparisons: **controlled-input** (same actual frame timestamps, reasonable matched spatial detail) and **practical-policy** (each model's best feasible processor settings with cost/latency reported). An audio transcript or protocol description can improve QA while encouraging a model to answer from text rather than observed hand motion. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Fu_Video-MME_The_First-Ever_Comprehensive_Evaluation_Benchmark_of_Multi-modal_LLMs_in_CVPR_2025_paper.html); [official benchmark](https://video-mme.github.io/home_page.html).
+
+### TempCompass (2024): Time order and motion negative controls
+
+**Research problem.** A video QA model may answer from **static object co-occurrence** or typical action order, even when the current video actually shows a different temporal sequence.
+
+**Design.** TempCompass creates **paired/controlled video variants** whose static appearance is similar but whose **movement direction, speed, order or temporal conditions** differ. It asks video models whether the change occurred, using multiple-choice, yes/no and caption-type responses. Because the task alters **the temporal evidence itself**, a model that gives the same response to both variants can be exposed as relying on static image features or sequence priors.
+
+**Interpretation.** ACL Findings 2024 shows weaknesses among the evaluated video models on these temporal aspects. The scores measure the benchmark's questions and answer parsing, not dense biological event localization. In a lab setting, simply reversing a clip can also create physically impossible motion, so transformed diagnostic examples need clearly stated semantics.
+
+**SteMy assessment.** An excellent **negative-control design principle**: use verified near-matched clips showing `take` versus `put`, `insert` versus `withdraw`, or opposite action orders. Check whether the VLM's verb, hand and source interval predictions respond to the actual motion. A protocol-only baseline must not score as if it recognized visually distinct operations. [ACL paper](https://aclanthology.org/2024.findings-acl.517/).
+
+### VidHalluc (2025): Hallucinated actions and temporal sequences
+
+**Task.** VidHalluc evaluates whether multimodal models **assert actions that are absent or temporally contradictory**. Its **5,002 videos** include visually related examples across action, order/sequence and scene-transition hallucination dimensions, creating stricter tests than simply asking whether a video contains a pipette or person.
+
+**Evidence.** The CVPR 2025 authors evaluate several video-capable models and a spatial attention reweighting approach, **DINO-HEAL**, reporting improvements in the benchmark's hallucination measures. Their work shows that a plausible narration can ignore temporal evidence, but the reported benchmark improvement cannot be directly converted to the percentage of unsupported laboratory log statements prevented.
+
+**SteMy assessment.** This is directly relevant to **factual video-to-log evaluation**. A strong log should count each claimed event against source footage, not merely score its textual similarity to a protocol. Additional negative cases can be created by **protocol swaps, omitted/cropped action intervals, near-identical motion variants and occlusion labels**, but a deleted video segment represents missing evidence rather than a physically omitted step. Define false claims using the **ground-truth execution or verified visible content**, not the protocol's expectations. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.html); [project](https://people-robots.github.io/vidhalluc).
