@@ -226,3 +226,74 @@ This is the **table of contents**. Each title links to its paper summary, and th
 
 **SteMy results.** Our earlier FineBio YOLO26s run reported approximately **box mAP50 0.732**, **mAP50:95 0.532** on **183 validation images** for its **35 hand/equipment classes**. Those are **existing local experiment results in the active roadmap**, not newly reproduced here; they require checkpoint, data split and category breakdown verification before publication. High average object AP can conceal missed transparent pipette tips or similar vessels. The next experiment should ask **whether this spatial detector improves FineBio step/atomic action predictions**, not spend more GPU hours marginally improving box AP. [Official YOLO26 documentation and provenance](https://docs.ultralytics.com/models/yolo26); [technical report](https://arxiv.org/abs/2606.03748).
 
+
+### SAM 2 (2025): Prompted video mask propagation
+
+**Problem.** A user can identify a relevant object on one frame, but drawing an accurate mask on every subsequent frame of a long recording is impractical.
+
+**Architecture.** SAM 2 receives a **point, box or mask prompt** for a target object, extracts image features and predicts a pixelwise mask. In video mode it adds a **memory module** containing encoded information about the object from earlier prompted/predicted frames; subsequent frames attend to this memory to propagate the object's segmentation and identity. A scientist can correct a mask on a later frame, and the updated memory informs other frames. The model is **promptable**: unlike a class detector, it does not inherently identify and name every tool in a frame from natural-language categories.
+
+**Training and evaluation.** Initially released in 2024 and published at **ICLR 2025**, SAM 2 introduces a large video mask dataset and a human-in-the-loop annotation/data engine. The authors report stronger video segmentation while requiring **three times fewer human corrective interactions** than compared systems, and image segmentation with **sixfold faster inference** than the original SAM in their tested setup. The interaction comparisons depend on task and user protocol, and neither metric is FineBio action accuracy.
+
+**SteMy assessment.** Useful for **offline high-quality object annotations** or following a selected tube/pipette through a short sequence, especially when a VLM can identify the interval needing reinspection. It does not directly identify action verbs, distinguish physically identical object instances after long occlusion with certainty, or verify transferred liquid. Extra segmentation should be added only if it improves a diagnosed recognition/logging failure. [ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/45c1f6a8cbf2da59ebf2c802b4f742cd-Abstract-Conference.html); [code](https://github.com/facebookresearch/sam2).
+
+### SAM 3 (2026): Concept-prompted detection, segmentation and tracking
+
+**Question.** Can a single promptable system find **every instance of a specified visual concept** and follow them across video, instead of requiring a manual click on each object or separately linking a detector to a mask tracker?
+
+**Architecture.** SAM 3 extends the SAM family from *promptable visual segmentation* to **promptable concept segmentation (PCS)**. It accepts **short text phrases**, exemplar images, and spatial prompts, and predicts **all matching object instances**, their masks and identities over time. An image-level detector and a **memory-based video tracker** share a visual backbone. A **concept-presence head** explicitly estimates whether the described concept is present, reducing false positive matching when similar text phrases are offered. Its SA-Co dataset/benchmark includes extensive hard-negative concepts and videos.
+
+**Evidence.** The paper appeared at **ICLR 2026** after a late-2025 research release. The authors report about **2× accuracy relative to compared systems** on the new promptable concept segmentation benchmark, with code and checkpoints released. This comparison is on **SA-Co's task and category distribution**, not FineBio or a full procedural tracking system. Open-vocabulary noun segmentation does not imply grounding of action verbs, contact state or unseen laboratory *reagent identities*.
+
+**SteMy assessment.** SAM 3 is a more integrated **2026 alternative** to a hand-built Grounding DINO → SAM 2 → tracker stack for locating and following new tools. If object identity/evidence is the observed bottleneck, compare SAM 3 *directly* against such a pipeline, YOLOE and our existing YOLO26s on the same laboratory frames. Its broader vocabulary may help with novel equipment, but cannot resolve two physically identical tubes after a complete tracking interruption without further contextual evidence. This review does **not** recommend replacing the VLM-first action model with SAM 3. [ICLR 2026 paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e0982cbc81401df3430ee1ff780dc7a2-Abstract-Conference.html); [code](https://github.com/facebookresearch/sam3).
+
+### XMem (2022): Multi-timescale video mask memory
+
+**Research problem.** Video object segmentation may require following an object for many minutes, but a naive memory that stores features for every frame eventually exhausts memory or contains too many redundant exemplars.
+
+**Architecture.** XMem distinguishes **sensory memory** (immediate recent frames), **working memory** (selected reliable spatial details), and **long-term memory** (compressed historical features). A **memory potentiation** or consolidation process promotes informative examples into longer-term storage while discarding redundancy. Future frame masks are inferred by reading correspondences between the current frame and these stored object features. This makes memory growth more manageable than retaining all prior frames.
+
+**Evidence.** ECCV 2022 reports stronger long-video mask-tracking performance against contemporaneous VOS methods while maintaining short-video competitiveness. The masks are defined by an **earlier annotated/prompted object**, not automatically assigned a correct laboratory object category, chemical identity or procedure role.
+
+**SteMy assessment.** Relevant to **same-object continuity across long experiments**. However, memory drift is a known issue: if a mask wrongly switches from tube A to similar tube B, later masks may preserve the wrong association. A plausible track is not proof of physical identity. For offline logging, the system could retain the original footage and request human correction instead of silently carrying forward an uncertain ID. [ECCV paper](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/568_ECCV_2022_paper.php); [project](https://hkchengrex.github.io/XMem).
+
+### Cutie (2024): Object-level video mask memory
+
+**Problem.** Pixel-to-pixel mask propagation can mistake one object for a visually similar neighbor, particularly under occlusion and clutter. A model needs to remember **which object** it tracks rather than only which pixels look alike.
+
+**Method.** Cutie stores a small set of learned **object queries** as high-level identities and reads them into high-resolution pixel features through an **object transformer**. It retains local mask detail while adding object-level semantic consistency, and uses foreground/background masked attention to distinguish tracked objects from distractors. This is still **video object segmentation**, not proof of a specific hand contact or action.
+
+**Evidence.** The CVPR 2024 paper reports **+8.7 J&F on MOSE versus XMem**, with comparable running time, and **+4.2 J&F versus DeAOT**, while running approximately three times faster in the latter comparison. `J&F` averages region intersection-over-union and contour quality for propagated masks, not an object identity certification or action label correctness. Different VOS benchmarks (MOSE, DAVIS, HD-EPIC) differ greatly in occlusion and distractors; one published gain is not universal.
+
+**SteMy assessment.** One possible tracker if a key issue is linking a manipulated tube across brief occlusions; the **HD-EPIC** findings above show that even Cutie and SAM 2 can struggle with real long-term object tracks. Test on visually similar laboratory vessels, not only well-separated foreground objects. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Cheng_Putting_the_Object_Back_into_Video_Object_Segmentation_CVPR_2024_paper.html); [code](https://hkchengrex.com/Cutie/).
+
+### SAM2Long (2025): Long-horizon mask hypotheses
+
+**Problem.** In a greedy mask tracker, the **best-scoring mask in the current frame** becomes the memory input for later frames. A temporary mistake can therefore accumulate: after a hand occludes the tube, its mask may jump to a different tube and stay there.
+
+**Method.** SAM2Long adds a **training-free memory tree** to SAM 2 that preserves **multiple candidate histories** rather than committing immediately to one. It uses an **uncertainty-aware memory selection** mechanism to reduce the effect of unreliable frames, and favors globally plausible sequences across time. The underlying visual encoder does not need to be retrained for this method.
+
+**Evidence.** The ICCV 2025 paper reports improvements on challenging **long-term video segmentation** benchmarks relative to base SAM 2. It does not measure whether the learned temporal identity matches a sample barcode or correct laboratory experiment record. The extra candidate histories also incur inference/memory overhead compared with one greedy path.
+
+**SteMy assessment.** Useful *only if* our evidence ledger needs persistent physical object instances and we observe mask drift after occlusion. It motivates preserving **uncertainty over identity**, rather than converting a confident-looking VOS track into an absolute scientific claim. [ICCV paper](https://openaccess.thecvf.com/content/ICCV2025/papers/Ding_SAM2Long_Enhancing_SAM_2_for_Long_Video_Segmentation_with_a_ICCV_2025_paper.pdf).
+
+### ByteTrack (2022): Associating even low-confidence boxes
+
+**Task.** A standard detector yields independent boxes on each frame. Multi-object tracking must decide whether a new box represents **the same physical instance as one seen earlier**. This is an association problem and does not by itself infer how the object was manipulated.
+
+**Method.** ByteTrack forms short tracks from detector outputs and uses **two-stage association**: high-confidence boxes are associated first, then low-confidence boxes are considered to recover genuine detections partly hidden by occlusion. A track's motion/geometric consistency helps reject background detections. This counters the common failure of dropping all low-score boxes, which fragments a track when an object becomes less visible.
+
+**Evidence.** ECCV 2022 reports **MOTA 80.3, IDF1 77.3 and HOTA 63.1 on MOT17**, about **30 FPS on a V100** in the paper's implementation, plus results on other multi-person tracking datasets. The principal evaluation is **people tracking**, not many small, visually identical tubes. MOTA emphasizes false/missed detections and identity errors; IDF1 assesses identity consistency; HOTA balances detection/association. Those values cannot be transferred numerically to FineBio.
+
+**SteMy assessment.** If we retain YOLO26s or YOLOE, ByteTrack can assign provisional IDs to boxes across nearby frames with little additional model training. But identical tubes undergoing prolonged occlusion can still **swap IDs**. A persistent tracker ID is a hypothesis, not verified sample identity. In the initial offline protocol model, only introduce it if event-level conclusions depend on distinguishing *which* tube was handled. [ECCV paper](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/315_ECCV_2022_paper.php); [code](https://github.com/FoundationVision/ByteTrack).
+
+### CoTracker (2024): Joint point trajectories
+
+**Research question.** Can we track the same **image surface points** across video, including through partial occlusion, by reasoning about multiple points jointly rather than independently?
+
+**Architecture.** CoTracker uses a transformer-like architecture to update many **2D point trajectories and visibility predictions simultaneously**. Correspondences between points constrain one another; joint updates and virtual tracks improve matching, especially when motion is complex. The official ECCV 2024 implementation also supports an online approximation, and later CoTracker3 updates use improved pseudo-labeling, but these are not the same version as the original study.
+
+**Evidence.** The project compares **point tracking metrics** on TAP-Vid/DAVIS-type benchmarks, where a predicted location is correct only when close to an annotated trajectory and the visibility status matches. This is **not** object-category AP or operation accuracy. A tracked point on the hand and another on a tube can move together without establishing actual grasp, pressure or liquid transfer.
+
+**SteMy assessment.** Useful for microscopic motion cues (e.g., slight pipette plunger displacement) if visual inspection shows the VLM loses the temporal signal. A point tracker does not need a noun vocabulary but requires careful selection of object/hand points and may fail under reflections, transparency or camera motion. A dense point-flow system is a **possible specialist diagnostic**, not the default action model. [ECCV project/paper](https://co-tracker.github.io/); [implementation](https://github.com/facebookresearch/co-tracker).
+
