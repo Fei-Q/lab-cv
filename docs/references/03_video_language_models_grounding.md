@@ -217,3 +217,37 @@ Click a title for its detailed explanation; follow the source link for the origi
 **Evidence.** CVPR 2025 reports **54.9% overall on OVBench** for the authors' model in the cited ablation setup versus **30.9% MovieChat** and **31.2% Flash-VStream** under the supplementary comparison, with **8.71 GB** reported VRAM versus **16–17 GB** for those baselines. These values describe the paper's **OVBench multiple-choice/QA evaluation and tested configurations**, not SteMy event detection accuracy or a cross-hardware guarantee. The data is intentionally queried at live points, which imposes a causal information limit absent from offline reconstruction.
 
 **SteMy implication.** A well-supported architectural reference for a **future streaming assistant**. It is not necessary to impose this design on the current offline VLM. Later, we can compare an offline teacher against a causal prefix-only model to identify which earlier actions rely on later evidence, then decide whether memory distillation is warranted. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Huang_Online_Video_Understanding_OVBench_and_VideoChat-Online_CVPR_2025_paper.html).
+
+### LoRA (2022): Low-rank adaptation
+
+**Research problem.** Updating every parameter of a pretrained 7B+ VLM is expensive in memory, optimizer state and storage. Often a domain-specific task needs relatively limited changes to language-layer behavior, not a complete new multimodal model.
+
+**Mechanism.** For a pretrained weight matrix `W ∈ R^(d_out × d_in)`, **LoRA** freezes `W` and learns two thin matrices `A ∈ R^(r × d_in)` and `B ∈ R^(d_out × r)`, producing
+
+`W_adapted x = W x + (alpha/r) B A x`,
+
+where rank `r` is much smaller than either full dimension. The update trains `r(d_in + d_out)` parameters instead of `d_out d_in`. If applied to language attention projections, this can change the model's responses to laboratory video tokens without retraining all visual layers. LoRA reduces **trainable parameter/optimizer memory**, but **does not eliminate the memory for the frozen base weights, visual activations, video frames or long-sequence attention**.
+
+**Evidence.** ICLR 2022 evaluated LoRA on text models such as RoBERTa, GPT-2 and GPT-3, showing comparable task accuracy with far fewer trained weights than full fine-tuning in the tested setups. These results were **not obtained on FineBio video**. Whether low-rank adapters suffice for precise small-object recognition depends on whether the frozen visual representation already contains the decisive evidence.
+
+**SteMy implication.** Use LoRA as the **first practical SFT adaptation mechanism** after a pretrained VLM benchmark. Save adapter/base version, which modules are adapted, `r`, `alpha`, dropout, and frozen vision status. If FineBio SFT produces correct output syntax but poor small-operation recall, simply increasing language-adapter rank may not recover missing visual information. [ICLR paper](https://openreview.net/forum?id=nZeVKeeFYf9); [LoRA code](https://github.com/microsoft/LoRA).
+
+### QLoRA (2023): Quantized frozen model with adapters
+
+**Problem.** Even if the only trainable parameters are LoRA adapters, storing a 7B+ pretrained language model at 16-bit precision occupies substantial GPU memory, before video encoder features and optimizer activations.
+
+**Method.** **QLoRA** stores the frozen language-model weights in **4-bit NormalFloat (NF4)**, quantizes associated scaling constants (**double quantization**) and uses memory-management strategies (**paged optimizers**) for gradient/update spikes. During forward/backward passes, low-rank adapter matrices are still trained while the frozen quantized base contributes activations and gradients. The aim is to lower the base-weight memory footprint without directly updating the 4-bit weights.
+
+**Reported evidence.** NeurIPS 2023 shows that a **65B text LLM** could be fine-tuned on a **single 48-GB GPU** using the authors' setup, with competitive text instruction benchmark results. This does **not** imply a 65B video VLM with full high-resolution video context fits the same GPU: visual tower weights, video patches, KV activations and sequence length have additional costs. Quantization can also interact with specific multimodal model kernels and gradient checkpointing.
+
+**SteMy implication.** Consider QLoRA if normal 7B/8B LoRA does not fit the available Colab hardware. Verify Qwen-specific processor/model, bitsandbytes/CUDA support and whether the vision tower remains at its required precision. Measure **full GPU peak memory for the actual FineBio video windows**, not a text-only parameter calculation. Report whether any quantization causes an empirical drop in event recognition/temporal localization. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html).
+
+### Video-R1 (2025): Rewarded video reasoning
+
+**Research question.** When RL post-training rewards a final answer, will a video model genuinely use **temporal visual evidence**, or will it learn to answer from text/one frame shortcuts?
+
+**Method.** Video-R1 combines a **supervised reasoning warm start** (`Video-R1-CoT-165k`) with subsequent RL data (`Video-R1-260k`) containing image and video examples. The authors introduce **Temporal Group Relative Policy Optimization (T-GRPO)**: sample several candidate responses, compare rewards within the group, and incorporate temporal cues into reward/optimization so correct video-time reasoning is favored rather than generic answer plausibility. The method modifies the model's text generation policy; it is not a dedicated interval detection head.
+
+**Evidence.** The **NeurIPS 2025 conference version** reports **37.1% accuracy on VSI-Bench** for Video-R1-7B. Earlier arXiv versions report **35.8%**; we use the conference version when citing the accepted result. Other evaluations include MVBench and TempCompass. These are **video reasoning and spatial/video QA scores**, not FineBio event mAP or measured reductions in unsupported laboratory records.
+
+**SteMy implication.** A plausible *later* improvement if LoRA/SFT produces correct visual labels yet weak temporal reasoning. But reward design can itself reward protocol-conforming answers rather than visually correct actions. Prefer verifiable rewards defined against **observed step/operation intervals and entities**; avoid rewarding polished generated lab notes as if fluent wording established real execution. Unless SFT saturates and a reliable reward exists, RL is extra compute with unproven project yield. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8eb3976840e08b80dda9667562574246-Abstract-Conference.html); [code](https://github.com/tulerfeng/Video-R1).
