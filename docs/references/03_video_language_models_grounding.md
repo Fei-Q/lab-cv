@@ -127,3 +127,53 @@ Click a title for its detailed explanation; follow the source link for the origi
 **Release and evidence.** The official technical report (arXiv **2511.21631**, posted November 2025) documents long-context and multimodal benchmarks across dense/MoE variants, including **8B**. The official `Qwen/Qwen3-VL-8B-Instruct` model card lists **Apache-2.0**, relevant to potential SteMy reuse. Its benchmark tables mix perception, language, reasoning and long-context tests, often on different sampling/token budgets; we should avoid assuming that a model topping a broad QA benchmark also has the best small-object temporal grounding.
 
 **SteMy implication.** **Qwen3-VL-8B-Instruct** is a reasonable newer *general-purpose* comparator against base Qwen2.5-VL-7B and its laboratory LoRA. Unlike the matched base/adapter comparison, a Qwen3-vs-Qwen2.5 difference mixes model architecture, pretraining data, tokenization and training recipes. Test the same 30 FineBio validation recordings with **documented frames, timestamp mapping, prompt and evaluation** before attributing gains to time encoding. [Official report](https://arxiv.org/abs/2511.21631); [8B card](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct).
+
+### TimeChat (2024): Timestamp-aware long-video tokens
+
+**Problem.** Early video VLMs commonly compressed all sampled frames to a **fixed number of tokens**, irrespective of recording duration. A 15-second clip and a 15-minute video therefore might compete for a similar visual memory budget, and textual timestamps were not consistently connected to the visual features.
+
+**Architecture.** TimeChat encodes each selected frame together with **its timestamp** and uses a **sliding video Q-Former** (a learned query-based token resampler) on successive groups of frames. Each sliding group produces a compact set of video tokens; the number of such groups can grow with video duration. This is a way to retain some order/time locality without feeding all frame patches into the LLM. The language model is then instruction-tuned to answer questions about video moments and produce time-associated captions.
+
+**Training and evaluation.** The authors construct approximately **125,000 examples over six time-sensitive instruction types** and test dense video captioning, temporal grounding and highlight detection. Relative to the paper's compared video-LLM baselines, they report **+9.2 F1 on YouCook2**, **+5.8 HIT@1 on QVHighlights**, and **+27.5 Recall@1 at IoU 0.5 on Charades-STA**. These are **different tasks/metrics**: dense-caption F1, highlight ranking, and text-query moment retrieval, not a shared accuracy score for complete experiment reconstruction.
+
+**SteMy lesson.** Associating video features with timestamps during encoding is useful, but sampled frames may still omit short manipulations. TimeChat supports treating **temporal grounding as a specifically trained task**, not assuming a model trained only on generic QA can infer precise event intervals from language fluency. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Ren_TimeChat_A_Time-sensitive_Multimodal_Large_Language_Model_for_Long_Video_CVPR_2024_paper.html); [code](https://github.com/RenShuhuai-Andy/TimeChat).
+
+### VTimeLLM (2024): Learning start and end times
+
+**Problem.** A model may correctly answer "someone closes a cap" but assign the action to the wrong seconds. The output **content** and its **interval** must therefore be learned jointly rather than merely adding "include timestamps" to a general caption prompt.
+
+**Three training stages.** VTimeLLM uses (1) image–text data to align features with LLM language, (2) **videos containing multiple annotated events** to teach when one event begins and ends relative to others, and (3) video instruction examples that ask about specific moments. The video encoder and projector turn sampled frames into tokens; the trained language model emits answers with time boundaries. The key intervention is **boundary-aware supervision**, not a new object-tracking head. If a training answer contains a correct event description and an incorrect time span, ordinary text likelihood alone can still reward the description; accurate temporal targets and explicit temporal evaluation are necessary.
+
+**Evidence.** CVPR 2024 evaluates temporal sentence grounding, dense video captioning and video dialogue and reports gains over the authors' video-LLM baselines. Temporal grounding matches predicted start/end to reference moments via tIoU; QA/dialogue evaluation measures different competencies. The model is not trained to guarantee that an expected-but-absent protocol instruction receives **no interval**, a gap for SteMy.
+
+**SteMy lesson.** FineBio already provides two timing levels (steps and subsecond atomic operations). Turn these into **model targets with absolute recording seconds**, and compare a text-only operation-label prompt against an operation-plus-interval prompt. An increase in prose quality with no improvement in temporal matching is not a successful action-localization result. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Huang_VTimeLLM_Empower_LLM_to_Grasp_Video_Moments_CVPR_2024_paper.html); [implementation](https://github.com/huangb23/VTimeLLM).
+
+### Momentor (2024): Segment-level instruction supervision
+
+**Research question.** Can a video LLM learn to refer to **specific segments** at scale when manually timestamping millions of training clips is too expensive?
+
+**Method.** Momentor builds **Moment-10M**, an automatically generated collection of segment-level video instructions. The training data associates a sampled video and one or more relevant time spans with questions, descriptions or localization answers, teaching the LLM to use temporal concepts rather than only video-level semantics. Its approach is more data-centric than hand-designing a temporal detector. It still requires model representations of sampled video frames and language outputs conditioned on instructions.
+
+**Evaluation and caveats.** ICML 2024 reports strong zero-shot fine-grained temporal comprehension and localization relative to selected video-LLM baselines. The training labels are **automatically constructed**, so they can be plentiful but contain teacher-generated timing/description errors. A reported advantage on segment-level question answering does not prove exhaustive recognition of every simultaneous operation; the benchmark asks about particular moments rather than every observed hand-object event.
+
+**SteMy lesson.** Large-scale **timestamp-specific instruction data** may be more relevant than generic video captions for action interval accuracy. But with FineBio we already have human-annotated intervals for the primary task, so we should use those labels rather than replace them with auto-generated guesses. Future synthetic examples may improve generalization only after independent verification. [ICML paper](https://proceedings.mlr.press/v235/qian24a.html).
+
+### Grounded-VideoLLM (2025): Visual motion and discrete time tokens
+
+**Question.** Why do ordinary video LLMs perform acceptably on global descriptions yet fail to identify exact moments?
+
+**Architecture.** Grounded-VideoLLM separates **intra-frame appearance** (objects and scene details within a frame) from **inter-frame temporal relations** (how the scene changes). A **two-stream visual encoder** extracts these complementary signals, avoiding a pure mean-pooling representation that may erase motion. The output text includes **discrete temporal tokens**, representing position/interval information in a structured vocabulary. A staged training curriculum proceeds from easier video captioning to increasingly fine-grained grounding and grounded video QA, so the model gradually learns what time tokens mean.
+
+**Evidence.** Published in **Findings of EMNLP 2025**, it evaluates **temporal sentence grounding**, **dense video captioning** and **grounded VideoQA**, reporting improvements over compared video models. Gains mix architecture and training-data/curriculum changes, so the paper does not isolate whether its two-stream backbone alone explains every improvement.
+
+**SteMy lesson.** There are two separate potential bottlenecks: the visual tokens may lack motion, or the LLM may lack an accurate representation of event time. Diagnose by testing **whether the model names the correct verb but places it at the wrong time**, versus missing the action entirely. If grounding is the dominant failure, temporal-target SFT and discrete timestamp formatting are defensible first interventions before adding an independent action detector. [Peer-reviewed paper](https://aclanthology.org/2025.findings-emnlp.50/).
+
+### Time-R1 (2025): Rewarding correct temporal grounding
+
+**Problem.** A VLM trained through supervised fine-tuning on video–answer pairs can learn the format of timestamped responses yet generalize poorly to new event expressions or recordings. The authors study whether **reinforcement-learning post-training** improves temporal grounding.
+
+**Method.** Time-R1 starts with a video-language model already capable of responding to interval questions and applies **reasoning-guided RL with verifiable reward** for temporal grounding. For a text query and known reference span, an objective can reward matching predictions with the correct interval and penalize incorrect ones. The work also introduces **TimeRFT**, a task-specific training set/curriculum that progresses to harder samples, and **TVGBench**, a balanced evaluation subset assembled from existing grounding benchmarks. This differs from unverified human preference scores: the target interval provides a checkable supervisory signal.
+
+**Evidence and limits.** NeurIPS 2025 reports improved temporal video grounding across multiple benchmark settings using less training data than some prior video-language approaches. The training still requires trustworthy reference intervals, its reward reflects the *chosen metric*, and it may optimize localization on **given text queries** rather than discovering all events. Rewarding an interval's overlap does not necessarily verify a manipulated object's identity or whether a protocol-required operation was visually completed.
+
+**SteMy implication.** A follow-up option if FineBio **LoRA/SFT** produces good event labels but weak temporal spans. An RL stage adds GPU/time and reward-design complexity; it should only be introduced after straightforward event-interval supervision is evaluated, with the same held-out clips. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/7801b29c93b599b8d0c44138596bdeed-Abstract-Conference.html); [project](https://xuboshen.github.io/Time-R1/).
