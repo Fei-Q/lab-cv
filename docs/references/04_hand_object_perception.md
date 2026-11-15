@@ -175,3 +175,54 @@ This is the **table of contents**. Each title links to its paper summary, and th
 
 **SteMy assessment.** Among the best empirical reasons to treat **persistent object identity as a distinct hard problem**. SAM 2 can track hands reasonably while losing small/occluded objects under long horizons. If SteMy logs "the same tube was transferred twice", that statement requires instance tracking or other verifiable evidence, not merely a `micro_tube` category repeated in two frames. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Perrett_HD-EPIC_A_Highly-Detailed_Egocentric_Video_Dataset_CVPR_2025_paper.html); [dataset](https://hd-epic.github.io/).
 
+
+### OWL-ViT (2022): Detection from text and visual exemplars
+
+**Question.** How can a detector recognize object categories described by **arbitrary text phrases**, rather than only the 80 COCO categories it was trained to classify?
+
+**Architecture.** OWL-ViT starts from a **contrastively pretrained vision–text transformer**. Image patches produce spatial features, while text phrases such as "pipette" or "transparent tube" produce text embeddings. A lightweight detection head predicts object **boxes** and compares each object's representation against the requested text labels. A second usage mode can specify an object using a **reference image exemplar**. Training includes image–text pretraining and then box-supervised detection adaptation. Importantly, an "open" vocabulary still relies on the semantic and visual concepts represented in pretraining; it does not guarantee recognition of obscure lab devices.
+
+**Evaluation.** ECCV 2022 tests **zero-shot** text-conditioned and **one-shot** image-conditioned detection and analyzes scaling. Performance is measured as **box AP or recall on chosen datasets and noun categories**, not FineBio verb accuracy or temporal contact state. Larger models and broader pretraining can improve open-vocabulary coverage but increase resource cost.
+
+**SteMy assessment.** Relevant if the FineBio detector's **35 categories** are too restrictive and the VLM can name an unseen object but cannot locate it. A reference image of a specialized tool can sometimes be more discriminative than an ambiguous name. However, a text prompt "microcentrifuge tube containing reagent A" cannot visually verify invisible reagent identity simply by detecting the tube. [ECCV publication](https://research.google/pubs/simple-open-vocabulary-object-detection-with-vision-transformers/); [code](https://github.com/google-research/scenic/tree/main/scenic/projects/owl_vit).
+
+### Grounding DINO (2024): Text-guided grounded object boxes
+
+**Task.** Grounding DINO detects **bounding boxes corresponding to provided nouns or referring expressions**. Unlike an object detector with a fixed list of outputs, its categories may be expressed as natural language; unlike a general VLM that says "pipette", it returns a spatially localized candidate.
+
+**Architecture.** The model combines DINO-style transformer detection with **three image–text fusion stages**: a cross-modal **feature enhancer** (align image and words), **language-guided query selection** (choose candidate locations relevant to the phrase), and a cross-modal **decoder** that refines boxes and matches them with text tokens. Pretraining combines labeled boxes, referring-expression grounding and caption data. Inference requires a query or candidate label set; it does not autonomously decide which procedural event was performed.
+
+**Evaluation.** The ECCV 2024 paper reports **52.5 box AP on COCO under its zero-shot protocol** and **26.1 mean AP on the ODinW zero-shot evaluation**, explicitly defining zero-shot as not training on the test dataset's training split. These scores use general categories and image detection benchmarks; zero-shot within COCO is not proof of unseen equipment robustness in FineBio. In particular, thin pipette tips, reflective glass and overlapping hands are difficult cases for standard box localization.
+
+**SteMy assessment.** A useful tool for **evidence retrieval or weak annotation**: given a suspected operation, locate relevant tools in higher-resolution frames. Its value should be measured by whether grounding the image **improves VLM manipulated/affected object classification or reduces unsupported claims**, not by replacing a production model with a second detector by default. [ECCV paper](https://mlanthology.org/eccv/2024/liu2024eccv-grounding/); [code](https://github.com/IDEA-Research/GroundingDINO).
+
+### YOLO-World (2024): Efficient open-vocabulary detection
+
+**Research problem.** Large image–text detection transformers can recognize varied categories but may be computationally expensive for frequent camera-frame analysis. YOLO-World asks whether open-vocabulary classification can be combined with a fast YOLO-style detector.
+
+**Method.** The network uses a **reparameterizable vision–language feature pyramid (RepVL-PAN)** to combine image feature maps with text embeddings. **Region–text contrastive training** moves the representation of a region closer to its true category text and farther from competing descriptions. For a fixed chosen vocabulary, text features can be prepared/reparameterized for efficient inference, reducing repeated text-encoder overhead. The output is a collection of class scores and 2D boxes, not temporal identity or physical contact.
+
+**Results.** CVPR 2024 reports **35.4 AP on LVIS** at **52 FPS on one V100**, under the paper's stated model and inference environment. AP here measures open-vocabulary instance/object detection with text label choices; FPS excludes laboratory-video decoding and any downstream procedure analysis. Comparing this number directly to Grounding DINO's **COCO** AP is meaningless because datasets and categories differ.
+
+**SteMy assessment.** A plausible open-vocabulary alternative when detector portability matters, especially if we need efficient detection of new microscope or reagent-container categories. First compare against **a fixed FineBio held-out object set** and unseen-equipment clips with the *same labeling and AP metric*. Open vocabulary can still produce many false positives when prompts share nouns ("tube", "test tube", "microtube") or the visual differences are subtle. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Cheng_YOLO-World_Real-Time_Open-Vocabulary_Object_Detection_CVPR_2024_paper.html); [code](https://github.com/AILab-CVC/YOLO-World).
+
+### YOLOE (2025): Text, visual and prompt-free detection
+
+**Problem.** Open-vocabulary detection from text alone can fail on categories that are hard to describe precisely. An experimenter may instead provide **an exemplar crop**, or may not know in advance what object categories exist in a scene.
+
+**Architecture.** YOLOE (ICCV 2025) extends a YOLO family detector with three inference modes: **text prompts**, **visual exemplars**, and a **prompt-free** mode. A **reparameterizable region–text alignment (RepRTA)** module adjusts text embeddings during training yet keeps inference efficient. A visual prompt encoder matches image examples to regions, while a semantic branch supports prompt-free discovery/segmentation of objects. These mechanisms modify *category/region localization*, not recognition of which hand performed an atomic operation.
+
+**Evaluation.** The paper evaluates open-vocabulary detection and segmentation across standard visual object datasets, assessing both accuracy and inference efficiency under its selected prompt modes. The benchmarks cannot be treated as evidence of correct **manipulated/affected object roles** or temporal action intervals in FineBio. Performance must be compared under identical vocabulary/exemplar selections; querying ten very specific tool descriptions is not equivalent to prompting "all laboratory equipment."
+
+**SteMy assessment.** We already ran a preliminary **YOLOE open-vocabulary probe** in our earlier experiments; those exploratory results should be retained but **not treated as a full standardized comparison** unless their prompt lists, evaluation data and metrics are documented. YOLOE is most relevant for future **equipment category generalization** without retraining a closed-set detector for every lab. It is not necessary for the first offline VLM step/action benchmark. [ICCV paper](https://openaccess.thecvf.com/content/ICCV2025/html/Wang_YOLOE_Real-Time_Seeing_Anything_ICCV_2025_paper.html); [official usage documentation](https://docs.ultralytics.com/models/yoloe/).
+
+### YOLO26 (2026): Closed-vocabulary detection and deployment
+
+**What it actually does.** YOLO26 is a family of **image object detectors**, with additional variants for segmentation, classification and pose. Given one image, the closed-vocabulary detector predicts labeled boxes and scores. Its network comprises a **backbone** (spatial features), **feature fusion neck**, and **detection head** at several scales. It does **not** by itself connect an observed pipette to a person's right hand or infer a step timeline.
+
+**Training and inference.** The 2026 Ultralytics release introduces a lighter head, direct box regression without Distribution Focal Loss, and a training recipe including **small-target-aware assignment**. It offers both a traditional **one-to-many detection head** (default inference with non-maximum suppression, NMS) and an optional **one-to-one head** that can run without NMS using `nms=False`. A claim that YOLO26 is always NMS-free would therefore be inaccurate. The family also has **YOLOE-26** open-vocabulary versions, which are distinct from the ordinarily closed-set `yolo26s.pt` checkpoint.
+
+**Benchmark interpretation.** Ultralytics reports **YOLO26s box AP50:95 48.6 on COCO** and **~2.5 ms T4 TensorRT inference** at 640 px in its stated optimized environment. This is a **vendor-provided release benchmark**, not an independent biological detector experiment and not full video-system latency. Its implementation and some weights are **AGPL-3.0 or commercial enterprise licensed**, so future product integration needs a license review.
+
+**SteMy results.** Our earlier FineBio YOLO26s run reported approximately **box mAP50 0.732**, **mAP50:95 0.532** on **183 validation images** for its **35 hand/equipment classes**. Those are **existing local experiment results in the active roadmap**, not newly reproduced here; they require checkpoint, data split and category breakdown verification before publication. High average object AP can conceal missed transparent pipette tips or similar vessels. The next experiment should ask **whether this spatial detector improves FineBio step/atomic action predictions**, not spend more GPU hours marginally improving box AP. [Official YOLO26 documentation and provenance](https://docs.ultralytics.com/models/yolo26); [technical report](https://arxiv.org/abs/2606.03748).
+
