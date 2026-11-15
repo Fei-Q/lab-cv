@@ -8,7 +8,7 @@
 
 | Topic | File | Scope | Status |
 | --- | --- | --- | --- |
-| **01. Laboratory Procedure Understanding & Assistance** | [Read review](./01_laboratory_procedure_understanding.md) | Laboratory video-to-step/action recognition, lab VLM and agent systems, protocol video understanding, evidence-grounded experiment records and scientific assistant applications | **Completed** |
+| **01. Laboratory AI Systems, Protocol Understanding & Researcher Collaboration** | [Read review](./01_laboratory_procedure_understanding.md) | Vision-based protocol tracking and experiment logs; LabOS, IRIS and related physical lab agents; researcher-facing assistance, instrument tools and autonomous/co-scientist systems | **Completed, expanded** |
 | **02. Video Action Recognition & Temporal Modeling** | [Read review](./02_video_action_temporal_models.md) | Video feature encoders; step segmentation; overlapping temporal event detection; language grounding; later causal/efficient models | **Completed** |
 | **03. Video-Language Models & Grounded Reasoning** | [Read review](./03_video_language_models_grounding.md) | Vision-language architecture, long-video memory, temporal grounding, adaptation (LoRA/QLoRA/RL), hallucinations and evaluation | **Completed** |
 | **04. Hand–Object Perception & Interaction** | [Read review](./04_hand_object_perception.md) | Detection and grounding; hand contact and active objects; object state and identity; 3D hand/object studies; video masks and tracking | **Completed** |
