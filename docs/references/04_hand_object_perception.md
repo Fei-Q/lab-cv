@@ -297,3 +297,101 @@ This is the **table of contents**. Each title links to its paper summary, and th
 
 **SteMy assessment.** Useful for microscopic motion cues (e.g., slight pipette plunger displacement) if visual inspection shows the VLM loses the temporal signal. A point tracker does not need a noun vocabulary but requires careful selection of object/hand points and may fail under reflections, transparency or camera motion. A dense point-flow system is a **possible specialist diagnostic**, not the default action model. [ECCV project/paper](https://co-tracker.github.io/); [implementation](https://github.com/facebookresearch/co-tracker).
 
+
+## 3. Overall comparison and evaluation
+
+### 3.1 What the methods actually solve, how they differ, and where they fail
+
+The reviewed approaches are best compared as **different levels of evidence**, not competing versions of a universal "hand–object understanding" model.
+
+| Problem | Input → output | Representative methods | Valid native evaluation | What it does **not** establish |
+| --- | --- | --- | --- | --- |
+| **Closed-set object detection** | Frame → boxes + known classes | YOLO26 | Per-class box AP, AP50, AP50:95, small-object recall | Contact, temporal identity, action or sample contents |
+| **Open-vocabulary grounding** | Frame + noun/text or exemplar → boxes | OWL-ViT, Grounding DINO, YOLO-World, YOLOE | Open-vocab box AP, zero-shot/novel-class AP | Unknown text phrase correctly describes the object, correct use or condition |
+| **Promptable masks/segmentation** | Image/video + object prompt → pixels and identities | SAM 2, SAM 3, XMem, Cutie, SAM2Long | Mask Jaccard IoU (`J`), boundary `F`, `J&F` | Chemical identity, contact force, verb class |
+| **Instance and point tracking** | Sequence of boxes/masks/points → trajectories and identities | ByteTrack, CoTracker, HOT3D | IDF1/HOTA, mask `J&F`, point accuracy, 3D pose error | A persistent ID is necessarily the same physical sample after full occlusion |
+| **Contact/interaction detection** | Frame(s) + hand/object features → interacting pair/hand side/contact | 100DOH, EgoHOS, VISOR, SL-HOI | Hand/contact AP, pair/HOI mAP, interaction mask IoU | Pipette action, sequence of operations or outcome |
+| **Object-state recognition** | Before/after/transition frames → state-change presence/type and PNR | Ego4D FHO, contact+state learning, HOI4D | Binary state-change accuracy, PNR deviation, state/category accuracy | Precise reagent volume or scientifically successful assay |
+| **3D hand–object geometry** | RGB or RGB-D + hand/object priors → pose/articulation | HaMeR, ARCTIC, HOT3D, HOI4D | Joint error, 3D translation/rotation error, physical contact fit | Object semantics, procedure text and real-world outcome |
+| **Representation learning for actions** | RGB + contact/HOI supervision → action features/predictions | Shiota et al., EgoVideo/HOD | Trimmed action accuracy, retrieval scores and ablations | Full-video FineBio step or atomic event recall |
+
+**A concrete laboratory example:** At 42 s a right hand moves toward two microtubes, grips one, inserts a pipette tip and presses the plunger.
+
+- **Box detection:** "right hand", "pipette", "microtube", "microtube" at positions. It does not tell which microtube was acted upon.
+- **Instance/mask tracking:** one object is `tube_17`; the track can help connect handling across adjacent frames but could switch identity during occlusion.
+- **Contact model:** right hand contacts pipette; pipette may touch `tube_17` (subject to resolution). It does **not** know whether the plunger moved.
+- **Motion/action model or VLM:** candidate `right, dispense, pipette, tube_17, [42.1,42.8]`. It still needs temporal evidence for the press.
+- **Experiment log:** "pipette operated above tube_17" can be visually grounded if visible; "20 µL of buffer A dispensed successfully" is **not supported** unless additional camera/instrument/user evidence establishes amount, chemical identity and successful delivery.
+
+This example captures the core SteMy principle: every component can **reduce ambiguity at a particular layer**, but later scientific claims require additional observations, not merely more model certainty.
+
+**A. Why detection AP is insufficient for action recognition.** Box AP measures whether boxes of the *right class* overlap reference boxes at thresholds. The correct detections `right hand, pipette, tube` could remain identical for *take*, *hold*, *insert*, *withdraw* or *press*. A detector cannot distinguish those solely from its static predictions. Existing FineBio YOLO26s validation results are useful but do not demonstrate actual event localization or experiment logging.
+
+**B. Why tracking is different from repeated detections.** Detection provides `(frame, category, box)`; tracking attempts `(track_id, frame, box/mask)` across time. Tracking identical containers may require geometry, appearance and motion history; brief occlusion or removal can invalidate confidence in identity continuity. On HD-EPIC, tracked **hands** yield substantially better mask scores than **objects**; this is direct evidence that easy hand masks do not imply reliable sample histories. Contact and physical object identity should have separate evaluation.
+
+**C. What an open vocabulary does and does not buy.** OWL-ViT, Grounding DINO, YOLO-World, YOLOE and SAM 3 expand the set of noun phrases or exemplars usable for localization. Their ability to detect new nouns depends on pretraining, prompt wording and actual visual discriminability. **Open vocabulary does not mean unseen *physical states*, *interaction verbs* or *laboratory sample identities***. For example, detecting `transparent tube` cannot distinguish which unlabeled tube contains which clear solution. Nor does a natural-language query "tube with serum" make the serum visually observable.
+
+**D. Why contact is useful but insufficient.** 100DOH, EgoHOS and VISOR train a relation between a hand and an object. This can resolve the difference between *near* and *actively held*, but "contact" is a state or relation, not an action sequence. Some operations are indirect (a pipette contacts a tube while a hand touches only the pipette). Some visually similar operations differ in the timing/direction of motion. Distinguishing `manipulated_object` from `affected_object` may require **relations across two object levels**, not just hand→nearest object.
+
+**E. Does interaction supervision improve actions?** Shiota et al. and EgoVideo/HOD provide **positive evidence on egocentric recognition benchmarks** that emphasizing contact, object-state changes or motion improves action classification/representation. They do not establish that adding YOLO/SAM/hand meshes to a Qwen VLM improves the FineBio *atomic triplet*, or that a larger modular pipeline is cheaper than VLM fine-tuning. The central research question is therefore **whether specific spatial evidence provides a measurable incremental gain in SteMy's event-level outputs**.
+
+**F. How much 3D geometry do we need?** HOI4D, ARCTIC, HOT3D and HaMeR offer precise mechanisms for reconstruction, including multi-view/depth sensors or object meshes. This is justified for manipulation/pose/robotics tasks. For a product initially answering which laboratory step occurred from one ordinary RGB camera, requiring 3D poses for every hand and object adds a sensor and labeling dependency that has not been shown necessary. Consider 3D only when observed errors depend on contact depth, articulation or stable 3D sample history.
+
+**G. A 2026 architectural alternative: one specialist rather than three.** A traditional open-vocab tracking chain is `Grounding DINO → SAM 2 → VOS/ByteTrack`, with separate visual representations and error propagation. SAM 3 provides **concept-prompted image detection + video tracking/segmentation with a shared backbone**. This may simplify a future object-evidence stage, but it still has an object-centric output rather than a verified laboratory action ledger. Its 2× benchmark gain applies to **SA-Co promptable concept segmentation**, not a guarantee about new tubes or small tools.
+
+**Comparison hygiene:** The headline **52.5 AP** of Grounding DINO is on **COCO** under the paper's zero-shot definition; **35.4 AP** for YOLO-World is on **LVIS** at a specified V100 speed; **48.6 AP50:95** for YOLO26s is a *vendor COCO* result; **0.532** for our YOLO26s is *FineBio image AP50:95*; **47.4 J&F** for SAM 2 is *HD-EPIC VOS*; **80.3 MOTA** for ByteTrack is *MOT17 pedestrian tracking*. None are directly rankable without a common dataset, annotation type and evaluation pipeline.
+
+### 3.2 Evidence limitations, research opportunities and SteMy implications
+
+**Evidence quality and dataset limitations**
+
+| Evidence source | What it uniquely provides | Limitation for our actual question |
+| --- | --- | --- |
+| FineBio (Topic 01) | Laboratory step and hand-specific atomic intervals; sparse object boxes and manipulated/affected categories | Box subset does **not** provide continuous ground-truth instance tracks/contact states; mock setup and restricted equipment |
+| 100DOH / EgoHOS / VISOR | Hand sides, contacted/in-hand objects, contact boundaries, masks and active-object relations | Internet/kitchen domains; per-frame or selected-frame labels not necessarily aligned with FineBio verbs |
+| Ego4D FHO / HD-EPIC | Object state transitions, before/after frames, object movement periods and long identity histories | Nonlaboratory tasks and distinct outcome definitions |
+| HOI4D / ARCTIC / HOT3D | Calibrated 3D hand/object poses and geometry | Depth/mocap/object-mesh assumptions absent in ordinary RGB lab uploads |
+| Open-vocabulary image detectors | Noun-level or exemplar-level object localization across broad categories | Text/caption priors, rare equipment and prompt selection create unverified category shifts |
+| SAM 2 / SAM 3 / VOS methods | Pixel masks, selected object continuity and possible interactive correction | Strong masks do not certify actions or invisible sample content |
+
+**Reproducibility and rights:** Check each original release and model card before training or redistribution. VISOR's data repository lists **CC BY-NC 4.0**; HOI4D and CoTracker releases also have noncommercial restrictions in their stated terms. Ultralytics YOLO26 is offered under **AGPL-3.0 or an enterprise agreement**. SAM-family model weights/checkpoints have their own distribution and access terms. A permissively licensed research paper does **not** establish commercial rights to the original videos, model checkpoint or derived annotation files. Preserve participant/trial-disjoint splits, especially if one physical action appears in synchronized egocentric and third-person videos.
+
+**Metrics and interpretation for a controlled SteMy comparison**
+
+| Question we need answered | Evidence needed | Appropriate metric / counterfactual |
+| --- | --- | --- |
+| Are small laboratory objects detected? | Held-out equipment image boxes, per-class size labels | AP50:95, small-object AP and false positives by category; not only pooled mAP |
+| Which hand touches/handles what? | Annotated left/right-hand→object pairs | Contact-state precision/recall; correct pair AP, not just separate hand/object boxes |
+| Which objects are manipulated and affected? | FineBio atomic intervals with hand, verb and role labels | Per-role precision/recall or mAP and complete operation correctness; include overlapping two-hand events |
+| Can object identity survive occlusion? | Manually verified per-instance video tracks, independent identity labels | IDF1/HOTA or video mask J&F; identity-switch rate; explicit track-uncertain status |
+| Did an object change visible state? | Before/after reference images with agreed state labels | State transition classification/PNR localization; distinguish expected from observed state |
+| Does spatial evidence improve step/action models? | **Same FineBio clips**, same temporal task/labels, same VLM base and split | Difference in atomic mAP / role accuracy, with cost and uncertainty; no unpaired model comparisons |
+| Can the model generalize to unseen equipment? | Separate genuine new categories/brands/viewpoints and verified labels | Novel-class AP/recall plus downstream event correctness, prompt-sensitivity ablation |
+| Are logged experiment quantities correct? | Independent instrument, barcode, user or physically measurable evidence | Factual error rate; abstention when unavailable. **Object AP alone is irrelevant.** |
+
+**Why the obvious next experiment is not another full object detector training run.** We already have a FineBio YOLO26s checkpoint and exploratory YOLOE outputs. The current untested capability is **using original RGB video to recognize timed steps and atomic operations**, reconstruct a faithful observed history, and generate evidence-backed notes. Better detector mAP on selected sparse frames may not improve this output. Consequently, the **smallest valid next experiment** remains the active roadmap's base Qwen2.5-VL / LabOS 7B / Qwen3-VL comparison, then one FineBio VLM SFT run.
+
+**If failures emerge, choose interventions by mechanism:**
+
+| Observed error in primary VLM | First cheap intervention | Additional specialist to test **only if needed** | Why it might help / risk |
+| --- | --- | --- | --- |
+| Detects broad step but misses short plunger press | More sampled frames around action; high-res hand crop | HaMeR / CoTracker / hand-motion adapter | Retains fine movement; extra models can overfit camera/view |
+| Correctly sees pipette but confuses adjacent tubes | Targeted object crop and explicit visual evidence query | Grounding DINO / YOLOE / SAM 3 | Better active-instance localization; detection ≠ successful transfer |
+| Labels manipulated and affected objects incorrectly | Explicitly ask hand→tool→recipient relation, with unknown option | 100DOH/EgoHOS relation head or interaction SFT | Spatial relations may reduce role swaps; requires pair labels |
+| Claims a tube contains a specific reagent unsupported by pixels | Mark identity unverified; use explicit barcodes/metadata when available | OCR / instrument integration, **not** merely object segmentation | Physical content may be unobservable |
+| Forgets whether the same tube appeared earlier | Review timestamp-linked clips and event history | SAM 3, Cutie, ByteTrack, SAM2Long | Maintains provisional identity; identical samples can still swap |
+| Novel equipment not named by closed set | VLM open-text recognition and exemplar images | OWL-ViT, YOLOE, SAM 3 | Expand noun localization, no guarantee for new operations |
+| Needs physical before/after state | Show aligned before/after images | State-change head using Ego4D-style supervision | Tests visible state evidence instead of inferring completion from protocol |
+| Long online continuous intervention later | Preserve raw video and event schema; measure causal-prefix performance | Efficient detector/tracker, cached memory, 3D when justified | Extra design constraint belongs to a later phase |
+
+**A fair downstream ablation rather than isolated AP contests.** If one specific error is frequent, freeze the *same* fine-tuned VLM and compare **(A) RGB only; (B) RGB + ground-truth object boxes on available annotated frames (oracle); (C) RGB + predicted YOLO26s boxes; (D) RGB + object/relation descriptions from a new specialist**. Match video windows, training labels and evaluation. The **oracle** estimates the maximum value of this kind of spatial evidence under the selected prompt/interface; it is not a deployable system and must not include ground-truth action/step labels masquerading as object observations. If oracle boxes add no benefit, a better box detector alone is unlikely to help through that interface. If oracle helps but predicted detections hurt, focus on spatial error and confidence handling. If only relations help, collecting correct hand→object pairs may matter more than another round of generic detection training.
+
+**Potential research contributions, with clear novelty caveat**
+
+1. **Which spatial signals causally help laboratory event recognition?** Test boxes, contact pairs, object identities and visible state before/after under controlled intervention. Similar hand/contact supervision is **already studied** (Shiota, HOD, EgoHOS); novelty would require a new laboratory question, reliable quantitative finding or method improvement.
+2. **Faithful instance-aware experiment histories.** When does object tracking provide evidence that two events concern the *same sample vessel*, and when must the logger abstain? VISOR, HD-EPIC and SAM 3 study object continuity; an experimentally grounded laboratory log is a distinct downstream application but the tracking mechanism itself is not new.
+3. **Open equipment transfer without inventing actions.** Evaluate category-generalized grounding across FineBio and new lab tools, then measure whether it improves the *observed operation* rather than merely retrieving the correct noun. Open-vocab detection alone is not new, and protocol-consistent guesses must be penalized when visually unsupported.
+
+**Overall recommendation.** Treat hand/object/contact models as a **conditional evidence layer** for SteMy, not as the primary architecture. The literature supports their capability to improve localized recognition in selected contexts, but it does **not** prove that an extensive modular chain improves FineBio-to-log accuracy over a strong directly fine-tuned video VLM. The immediate goal remains **observed step and atomic-operation reconstruction from raw laboratory video**, followed by protocol understanding and accurate logging. Save the completed YOLO baseline, investigate specialist perception **only when the VLM's specific measured failures justify it**, and reserve continuous tracking and procedural mistake intervention for later project phases.
+
+**Source provenance and limitations:** All main claims are drawn from the primary publications, official model documentation or named data releases linked above, with author-reported metrics attributed to their benchmark settings. We have not rerun the full set of released models. Device speed measurements and licenses are release-dependent; check again before deployment. Cross-domain scores from kitchens, offices, pedestrian MOT or open-vocabulary general datasets are **not** predictions of molecular laboratory performance.
