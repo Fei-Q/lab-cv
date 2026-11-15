@@ -12,10 +12,10 @@
 | **02. Video Action Recognition & Temporal Modeling** | [Read review](./02_video_action_temporal_models.md) | Video feature encoders; step segmentation; overlapping temporal event detection; language grounding; later causal/efficient models | **Completed** |
 | **03. Video-Language Models & Grounded Reasoning** | [Read review](./03_video_language_models_grounding.md) | Vision-language architecture, long-video memory, temporal grounding, adaptation (LoRA/QLoRA/RL), hallucinations and evaluation | **Completed** |
 | **04. Hand–Object Perception & Interaction** | [Read review](./04_hand_object_perception.md) | Detection and grounding; hand contact and active objects; object state and identity; 3D hand/object studies; video masks and tracking | **Completed** |
-| **05. Protocol Reasoning, State Tracking & Mistake Detection** | `05_procedural_reasoning_errors.md` | Protocol structure, progress/step alignment, execution-state memory, deviations, anomaly/mistake detection, explanation and later interventions | Planned |
+| **05. Protocol Reasoning, State Tracking & Mistake Detection** | [Read review](./05_procedural_reasoning_errors.md) | Procedure alignment, task graphs, step progress, execution-state tracking, normal-only and supervised mistakes, VLM explanations and recovery | **Completed** |
 | **06. Datasets, Evaluation & Generalization** | `06_datasets_evaluation_generalization.md` | FineBio/LSV/ProBio and other benchmarks, annotation ontologies, metrics, experimental splits, cross-domain transfer, confounding and reproducibility | Planned |
 
-**Status:** Topics 05–06 are proposed titles, **not files that already exist**. Create or revise them one topic at a time; give each paper one main analytical home and cross-reference it in other topics without duplicating entire summaries.
+**Status:** Topic 06 is the remaining proposed review and does **not** yet have a document. Create or revise them one topic at a time; give each paper one main analytical home and cross-reference it in other topics without duplicating entire summaries.
 
 ## Standard layout of each topic document
 
