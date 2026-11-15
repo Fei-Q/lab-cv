@@ -213,3 +213,74 @@ This table is the **table of contents**. The studies are grouped conceptually: p
 
 **SteMy assessment.** A plausible *future* specialist if subtle manual technique is our dominant unmet need. For offline logging now, a frame/time-grounded VLM should first learn what the operator **did**, not whether every hand movement met a skill standard. If later testing an execution classifier, compare RGB-only against RGB+hand pose on the *same* clips and report whether pose adds value after controlling for the vision backbone. [ICCV paper](https://openaccess.thecvf.com/content/ICCV2025/html/Patsch_MistSense_Versatile_Online_Detection_of_Procedural_and_Execution_Mistakes_ICCV_2025_paper.html).
 
+
+### TI-PREGO (2026): Anticipation prompts and evaluation imbalance
+
+**Relationship to PREGO.** TI-PREGO extends the CVPR 2024 **dual-branch** approach rather than proposing an unrelated perception model. The recognition branch estimates executed action tokens from a **causal video prefix**, while an LLM anticipation branch predicts likely upcoming actions from previous recognized tokens. A mismatch between the observed and predicted tokens becomes an error signal.
+
+**Changes studied.** The CVIU journal version evaluates **different language models** as anticipators and tests few-shot prompting, automatically generated **chain-of-thought (Auto-CoT)** instructions, LoRA adaptation and temporal aggregation of action predictions. Its emphasis is on how the LLM models sequences and how the signal is smoothed, rather than solving object-level correctness inside a correctly named step.
+
+**Evaluation.** The paper appears in **Computer Vision and Image Understanding, volume 264, February 2026** (DOI **10.1016/j.cviu.2025.104613**). It evaluates **Assembly101-O and EPIC-Tent-O** and discusses *balanced precision* to address the extreme normal/error class imbalance. Balanced precision is a specially reweighted operating-point measure and should **not** be substituted for ordinary error-alert precision when describing what a user experiences. Performance at one error prevalence may change when deployed in mostly correct laboratories.
+
+**SteMy assessment.** A useful later test of LLM-based next-step anticipation, but its dependency on **recognized action tokens** means early visual errors can corrupt the remaining sequence model. Also, a chain-of-thought prediction of a typical next step is not an observation. Future live alerts need permissible-alternative handling, transparent thresholds and measured false alerts/hour on naturally executed correct tasks. [Journal article](https://doi.org/10.1016/j.cviu.2025.104613); [official PREGO/TI-PREGO implementation](https://github.com/aleflabo/PREGO).
+
+### AXG-Reasoner (2026): Fine subactions and evidence-focused VLM reasoning
+
+**Problem.** A video may contain a long, mostly correct step with one **brief anomalous action**: a person uses a knife instead of a spoon or drops a teabag mid-transfer. A video VLM prompted with the whole step may answer based on the general intention and miss the decisive few frames.
+
+**Architecture.** AXG-Reasoner uses a conventional **temporal action segmentation (TAS) model** to identify coarse steps, then constructs an **Action eXecution Graph (AXG)** describing alternative orders of **subactions within each step**. It generates candidate subaction descriptions from normal training videos using a VLM, clusters their text/temporal embeddings and forms a graph of frequently supported subaction sequences. At inference, **graph-to-video alignment** partitions a test step into fine subaction segments; a small number of representative frames is selected per subaction. A **frozen VLM** receives these frames plus a precise subaction name, and reports an error score and verbal explanation. The graph is generated without manual subaction labeling, but the overall pipeline still needs a trained or provided TAS backbone and normal training videos. It is **not a single VLM prompting trick** and its automatically generated subactions may be noisy.
+
+**Evaluation and interpretation.** CVPR 2026 reports evaluations on **EgoPER and CaptainCook4D**, including both error detection (segmental F1 with temporal overlap) and **error explanation** (LLM-assessed semantic alignment to annotated descriptions). The paper demonstrates large improvement in its explanation metric on some Qwen2.5-VL-32B comparisons, while performance depends on backbone, dataset and error type. An explanation-similarity score is **not** a calibrated probability that the physical mistake was correctly diagnosed; its use of a language-model evaluator and prompt templates can affect rankings. The method may also make false-positive alerts because requiring all constituent subactions to be correct is a stringent aggregation rule.
+
+**SteMy assessment.** One of the strongest *future* justifications for targeted high-resolution reinspection: **attend to the short subaction whose evidence matters**, not the entire video uniformly. Importantly, the approach has already explored graph-based decomposition and VLM error explanation, so simply copying it would not be novel. We should first determine whether our offline VLM fails to recognize **ordinary short atomic operations**. If so, extra sampling/crops and event-focused prompts can be tested without constructing AXGs; the graph should enter only when its incremental value is shown. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/html/Lee_AXG-Reasoner_Error_Detection_and_Explanation_in_Long_Task_Videos_with_CVPR_2026_paper.html); [official code](https://github.com/robert80203/AXG-Reasoner).
+
+### MD-VQA (2026): Video mistake post-training for unseen procedures
+
+**Question.** Do models learn a **general concept of a discrepancy between an instruction and a video**, or merely memorize the names and normal sequences of their training procedures?
+
+**Benchmark.** Spurio et al. introduce **Mistake Detection Video Question Answering (MD-VQA)**: given a **video clip and a description of the step that should have been executed**, the model judges whether the clip matches the instruction. Evaluation distinguishes **seen versus unseen action/procedure categories**, addressing a weakness of models trained only on a closed set of normal steps.
+
+**Method.** The authors propose a VLM **post-training algorithm** with a task-specific reward that favors correctly recognizing contradictions between the provided instruction and visual content. The training objective targets **comparative factual discrimination**, rather than only predicting the next canonical step from past labels. It uses an explicit clip-and-instruction question, not end-to-end reconstruction of every step in a long video.
+
+**Evidence and status.** The paper is an **August 28, 2026 arXiv preprint**, not a verified peer-reviewed conference publication in this review. On **EP-VQA**, its best reported unseen-procedure improvement is **up to 11.6% over the strongest compared baseline** in the authors' specified evaluation. Whether this is an absolute or relative margin should be checked from the exact results table before quoting it as percentage points. Results are task-specific and do not establish how often a model would produce false alerts during hours of normal work or whether it can find *all* errors without being told which step to inspect.
+
+**SteMy assessment.** This is relevant when we later add **unseen-protocol mistake checks**; its step-level paired input is easier to train and evaluate than whole-video free-form compliance. The first SteMy research target remains recovering **observed actions**. An error classifier trained on the output of an inaccurate observer can become confident about false deviations. [Preprint](https://arxiv.org/abs/2608.28406); [code/benchmark](https://github.com/FedeSpu/mstk).
+
+### EgoIntent (2026): What, why, and next before the outcome
+
+**Research question.** Can a video model infer the operator's **current intention**, broader purpose and likely next action **before the action's outcome becomes visible**? This explicitly distinguishes anticipation from hindsight.
+
+**Benchmark construction.** EgoIntent is a **March 2026 preprint** built around **3,014 annotated steps from 15 scenarios**, with three questions for each step: **What** is being done, **Why** (purpose in the task), and **Next** (anticipated continuation). To avoid leakage, each queried clip is **truncated immediately before the decisive outcome** and contains no future steps. The labels are step-level intentions, not exhaustive atomic hand-event intervals.
+
+**Evidence.** The authors evaluate **15 multimodal models** and report **33.31 average** across the dimensions for the top model in their task-specific scoring. This is not a universal model accuracy for all procedural activities; the metric combines the benchmark's defined question types, and the preprint's domain is everyday egocentric activity rather than a laboratory procedure.
+
+**SteMy assessment.** Useful as a **later causal evaluation control**. An offline system may identify an action retrospectively from a later visible result. A live assistant should be scored only on frames available before intervention. Keeping both offline and prefix-only evaluations will clarify the information gap without constraining today's research. [Preprint](https://arxiv.org/abs/2603.12147).
+
+### EgoProceVQA (2026): Key-step-centric procedural questions
+
+**Problem.** A model might recognize a clip's general activity but still fail to identify **which prerequisite steps occurred**, which steps are optional, whether a task is complete, or what could logically occur next.
+
+**Data and method.** The **July 2026 preprint** introduces **3,600 procedural questions** across **31 everyday tasks and four scenarios**, organized into **six step-centric question types**. An automatic data generation system, **EgoProceGen**, creates test questions from procedure annotations and processing rules. The authors also develop **EgoProceAgent**, which uses a library of external subskills/tools and explores combinations of those skills for different question types, rather than relying only on one-shot video prompting.
+
+**Evidence and caveats.** The authors compare multiple video-language models and agent configurations, reporting that common VLMs struggle on several kinds of step-level procedural understanding and that tool orchestration can improve the tested QA scores. Its test questions are not the same as a **verified full action history**: the question prompt may already name the procedure or constrain possible steps, and automatically generated/LLM-judged questions may carry biases. The preprint references an ACM Multimedia 2026 venue, but this review treats its accessible arXiv version as the evidence source unless a final proceedings link is verified.
+
+**SteMy assessment.** A useful future **reasoning diagnostic** after a model produces step/action events. Test previous/missing/optional/future-step questions against a manually confirmed execution history, and separately against an **oracle history** derived from ground-truth events. If the model succeeds on oracle events but fails on its own predictions, the bottleneck is video recognition rather than procedural reasoning. [Preprint](https://arxiv.org/abs/2607.13792); [project](https://z1oong.github.io/EgoProceVQA/).
+
+### PIE-V (2026): Mistake and recovery data construction
+
+**Problem.** Naturally occurring procedural errors are relatively uncommon and inconsistently annotated, particularly **corrections following an error**. Researchers sometimes create synthetic mistakes, but a generated video may inadvertently introduce artificial or physically inconsistent cues.
+
+**Method.** PIE-V (*Psychologically Inspired Error injection for Videos*) proposes a structured pipeline: an **error planner** chooses plausible mistakes conditional on task phase and cognitive-load assumptions; a **correction planner** models possible recovery; an **LLM rewrite stage** adjusts the procedural description consistently; and generated video clips are spliced into the original episode. An LLM-based judge checks some temporal/procedural consistency. This is a **data generation/evaluation proposal**, not evidence that an error detector can automatically recognize newly induced mistakes.
+
+**Evidence.** Published at a **CVPR 2026 Workshop**, PIE-V reports experiments across **17 tasks and 50 Ego-Exo4D scenarios**, generating **102 synthetic errors** and **27 corrections**. A human rubric covers nine quality criteria, including visual grounding and state-transition coherence. Even when judged plausible, generated clips can contain camera transitions, texture artifacts or inconsistent object identity that a classifier might exploit instead of learning actual mistakes.
+
+**SteMy assessment.** A **future** controlled-data option with strict artifact auditing. For current FineBio step/action recognition, do not create synthetic "omissions" merely by deleting footage: that produces **missing evidence**, not necessarily a physically skipped step. Real error evaluation should annotate whether the action truly did not happen, whether it happened off-camera, and whether the operator corrected it later. [CVPR Workshop paper](https://openaccess.thecvf.com/content/CVPR2026W/EgoVis/html/Loginova_How_to_Correctly_Make_Mistakes_A_Framework_for_Constructing_and_CVPRW_2026_paper.html).
+
+### Execution-Centric Survey (2026): Task taxonomy and evidence limits
+
+**Role and status.** Ding et al.'s **2026 preprint survey**, *Procedural Activity Understanding in Videos: An Execution-Centric View*, organizes the large field around the distinction **procedure specification versus actual execution**. It is a **secondary synthesis** and does not supply a new model comparison under one controlled benchmark.
+
+**Conceptual taxonomy.** The survey groups video procedural questions around: (i) **what is happening?** (recognition, segmentation and localization), (ii) **what comes next?** (anticipation and planning), (iii) **how is it going?** (progress, error and quality assessment), and (iv) **what should be conveyed?** (summaries, assistance and explanations). Its discussion highlights that foundation-model progress on knowledge-centric tasks often exceeds reliable fine-grained perception of executed events.
+
+**SteMy assessment.** Provides a useful independent check that our scope is **not unusual**: faithful execution reconstruction is a distinct research problem from normative planning. The survey should guide literature coverage, not serve as a substitute for reading the primary methods above. Its own preprint status and the fact that it cites much of the same literature must be clear when using it to support claims. [Survey and curated resources](https://www.comp.nus.edu.sg/~dinggd/projects/pau/pau.html).
+
