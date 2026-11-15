@@ -10,12 +10,12 @@
 | --- | --- | --- | --- |
 | **01. Laboratory Procedure Understanding & Assistance** | [Read review](./01_laboratory_procedure_understanding.md) | Laboratory video-to-step/action recognition, lab VLM and agent systems, protocol video understanding, evidence-grounded experiment records and scientific assistant applications | **Completed** |
 | **02. Video Action Recognition & Temporal Modeling** | [Read review](./02_video_action_temporal_models.md) | Video feature encoders; step segmentation; overlapping temporal event detection; language grounding; later causal/efficient models | **Completed** |
-| **03. Video-Language Models & Grounded Reasoning** | `03_video_language_models_grounding.md` | Video encoders within VLMs, long-video reasoning, evidence grounding, hallucinations, prompting, instruction tuning, LoRA/SFT, representation adaptation | Planned |
+| **03. Video-Language Models & Grounded Reasoning** | [Read review](./03_video_language_models_grounding.md) | Vision-language architecture, long-video memory, temporal grounding, adaptation (LoRA/QLoRA/RL), hallucinations and evaluation | **Completed** |
 | **04. Hand–Object Perception & Interaction** | `04_hand_object_perception.md` | Hand and object detection, spatial grounding, segmentation, open-vocabulary categories, tracking, contact, manipulation, object states | Planned |
 | **05. Protocol Reasoning, State Tracking & Mistake Detection** | `05_procedural_reasoning_errors.md` | Protocol structure, progress/step alignment, execution-state memory, deviations, anomaly/mistake detection, explanation and later interventions | Planned |
 | **06. Datasets, Evaluation & Generalization** | `06_datasets_evaluation_generalization.md` | FineBio/LSV/ProBio and other benchmarks, annotation ontologies, metrics, experimental splits, cross-domain transfer, confounding and reproducibility | Planned |
 
-**Status:** Topics 03–06 are proposed titles, **not files that already exist**. Create or revise them one topic at a time; give each paper one main analytical home and cross-reference it in other topics without duplicating entire summaries.
+**Status:** Topics 04–06 are proposed titles, **not files that already exist**. Create or revise them one topic at a time; give each paper one main analytical home and cross-reference it in other topics without duplicating entire summaries.
 
 ## Standard layout of each topic document
 
