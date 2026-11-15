@@ -313,3 +313,148 @@ where rank `r` is much smaller than either full dimension. The update trains `r(
 **Mitigation.** The authors introduce **DINO-HEAL**, a **training-free** method using DINOv2 spatial saliency information to reweight visual features and help the model attend to more diagnostic regions. They report an **average 3.02% improvement** across their hallucination tasks in the tested setup. This is a change in VidHalluc performance, **not** a 3.02-point validated reduction of false laboratory procedure entries, and the saliency model itself may overlook relevant tiny objects.
 
 **SteMy implication.** Design **negative controls**: same tool but opposite operation; expected step deliberately absent from footage; overlapping hands; events before/after a scene cut; altered reference protocol. Measure unsupported-event rate and temporal-order correctness against **what the frames actually show**. A system that always emits plausible FineBio steps may be less trustworthy for scientific documentation than one that abstains when evidence is absent. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.html); [benchmark](https://people-robots.github.io/vidhalluc).
+
+## 3. Overall comparison and evaluation
+
+### 3.1 What the architectures can establish, and the key tradeoffs
+
+The studies reveal several **separate technical problems**. An apparent state-of-the-art result on one does not answer the others.
+
+| Capability | Representative methods | What changes technically | Supported benefit | Limitation relative to SteMy |
+| --- | --- | --- | --- | --- |
+| **General visual-language alignment** | LLaVA, Video-LLaVA, LLaVA-Video | Learn projector and multimodal instruction responses; generate broad video QA data | Better recognition and flexible language output on their QA tasks | Does not guarantee brief hand-action recall or precise intervals |
+| **High-resolution / long-context token handling** | VideoLLaMA3, InternVideo2.5, Qwen2.5-VL, Qwen3-VL | Variable-resolution vision features, spatial token merging, temporal position encodings, richer visual layers | Can expose more detail or longer context within token limits | Actual short-event evidence may still be removed by sampling or compression |
+| **Temporal event grounding** | TimeChat, VTimeLLM, Momentor, Grounded-VideoLLM, Time-R1 | Video timestamps, boundary-aware targets, discrete time tokens or verifiable time rewards | Improved queried moment localization or dense captioning on tested benchmarks | Queried-event recall is not exhaustive event inventory; named event might not occur |
+| **Long-video memory and retrieval** | MovieChat, Video-XL, Video-RAG, VideoChat-Online | Compressed visual history, summarization KV, auxiliary OCR/audio retrieval, streaming memory | Longer videos and improved long-horizon video QA at manageable context | Summaries can erase rare, visually small, important manipulations |
+| **Domain and output adaptation** | LoRA, QLoRA, Video-R1 | Update small adapter weights; optionally quantize base; optionally reward verifiable answers | Lower cost than full VLM training; improved certain reasoning/QA tasks | Cannot conjure video evidence absent from the frozen visual tower; reward can favor shortcuts |
+| **Factuality diagnostics** | TempCompass, MotionBench, VidHalluc | Counterfactual frame-order/motion/action videos and ground-truth questions | Exposes temporal and visual hallucinations hidden by generic QA | Evaluation questions do not automatically provide dense lab event labels |
+| **Long-context/general QA benchmarking** | EgoSchema, LongVideoBench, Video-MME | Human questions with long evidence dependencies and multiple modalities | Measures retrieval, general reasoning and effect of available frames/audio | Good multiple-choice score is not validated step logging or atomic mAP |
+
+**(1) Video tokens, frames and the information bottleneck**
+
+Let `f` be sampled frames per second, `D` the video duration in seconds, and `v` the average number of retained visual tokens per sampled frame. Ignoring special tokens, visual input length grows approximately as
+
+`N_visual ≈ D × f × v`.
+
+For an *illustrative* 60-second clip at 2 sampled FPS and 128 tokens/frame, this is **15,360 visual tokens** before the user prompt, protocol context and generated output. In a full 5-minute recording it would be **76,800 tokens** with the same policy. Real models use variable token counts and compression, so these figures illustrate scale, not a Qwen implementation contract.
+
+The model therefore has three linked options: reduce frame sampling, reduce spatial token density, or divide/summarize the video. Each can lose different evidence:
+
+- **Lower FPS:** misses short contacts, pipette presses or cap-release gestures.
+- **Lower spatial resolution:** loses distinguishing marks on small, similar instruments and transparent tubes.
+- **Aggressive memory summarization:** loses an earlier operation that becomes relevant only later in the procedure.
+
+A larger language context window does **not** automatically solve all three. Even a 256K-token model can only reason about information included in the encoded tokens.
+
+**(2) Language/temporal reasoning versus observed action grounding**
+
+A generative model learns `p(text_output | video_tokens, text_prompt)`. If the training distribution almost always follows a prescribed protocol, it may produce a plausible expected step from the text prompt and history even when **the recorded motion is absent**. This is not necessarily a language-model defect separate from training: common step transitions can be statistically predictive, especially when relevant frames are undersampled.
+
+ProBio and lab-specific studies in Topic 01 demonstrate that protocol context **can improve** activity recognition; VidHalluc and TempCompass show why temporal evidence must be independently checked. The right study is not to ban protocols permanently but to compare **video-only** versus **video + correct protocol** and a **changed-protocol control**, evaluated on what genuinely occurred.
+
+**(3) Timestamp formatting versus correct temporal localization**
+
+Qwen2.5-VL's time-aligned mRoPE and Qwen3-VL's textual timestamps help represent when visual features occurred. TimeChat, VTimeLLM, Grounded-VideoLLM and Time-R1 go further by **training against temporal event supervision**. The output string `start_s=12.4` is a *model claim*, not a measurement. For an action interval to be correct, it must align with annotated physical evidence.
+
+Video VLMs may:
+- **Recognize the verb correctly but choose an incorrect interval** (grounding error).
+- **Place an interval on the right frames but assign the wrong verb/object** (semantic/role error).
+- **Emit a step with no corresponding visible execution** (unsupported event claim).
+- **Omit real short operations entirely** (coverage/recall error).
+- **Correctly indicate that volume or reagent identity is not visually verifiable** (appropriate uncertainty).
+
+These require different interventions. A better temporal loss may help the first, finer spatial input the second, grounding/negative examples the third, denser frame sampling the fourth, and explicitly separated observed/inferred states the fifth. Do not train a new full architecture before diagnosing which dominates.
+
+**(4) Why VLM grounding and specialist action detection are not interchangeable**
+
+Temporal action detectors from Topic 02 (ActionFormer, TriDet) typically output a scored **set of `[start,end,closed-set-class]` intervals** over video features and are evaluated by **temporal mAP**. TimeChat, VTimeLLM, Grounded-VideoLLM and Time-R1 often perform **language-conditioned moment retrieval**, which asks for the interval corresponding to a **provided query**, and report **Recall@1** at a tIoU threshold. A user asking "when was the pipette inserted?" already supplies the concept. A full experiment log must **discover all actions**, including ones not expected by the protocol and simultaneous operations by different hands.
+
+If we convert a VLM into a FineBio interval predictor, it must be prompted or fine-tuned to **enumerate** step and operation events and provide `hand`, `verb`, `manipulated` and `affected` where observable. Evaluation needs a one-to-one matching policy that does not merge valid simultaneous operations or reward duplicate descriptions.
+
+**(5) Is fine-tuning the 7B/8B model likely to suffice?**
+
+LoRA/QLoRA make it feasible to test without redoing foundation-model pretraining. But **two different failures** must not be conflated:
+
+- If the vision tower represents the relevant motion, language-layer LoRA may learn FineBio vocabulary, output structure, protocol hierarchy and more accurate association between event evidence and text.
+- If selected frames omit the motion entirely or frozen visual features fail to distinguish small object contacts, language-layer LoRA cannot recover the missing observation; the model may learn stronger protocol priors and become **more fluent but less evidentially reliable**.
+
+The appropriate baseline is therefore *same input, same model with and without adapter*, plus carefully chosen changes to sampling and prompt context. Qwen2.5-VL-7B and its LabOS adapter offer a naturally controlled comparison; Qwen3-VL-8B is a newer independent architecture that may give higher absolute accuracy but confounds model family and pretraining.
+
+### 3.2 Evidence quality, fair evaluation and implications for SteMy
+
+**Do not rank methods using unrelated headline metrics.** Several examples from the reviewed literature show why:
+
+| Source and number | Actual evaluation | What this number does **not** establish |
+| --- | --- | --- |
+| Video-LLaVA gains **5.8–18.6 points** | QA performance on MSRVTT/MSVD/TGIF/ActivityNet in authors' tests | Better subsecond atomic operation temporal mAP |
+| TimeChat **+27.5 R@1 IoU=.5** | Charades-STA queried text-to-moment grounding over compared video LLMs | Complete event detection for every unseen laboratory action |
+| Qwen3-VL long-context report | Broad multimodal QA/reasoning and model-card benchmarks | Validity of FineBio observation ledger or physical transferred volume |
+| VideoChat-Online **54.9% OVBench** | Authors' online question answering with a particular memory setup | Real-time pipetting event accuracy or low intervention delay on SteMy |
+| Video-R1-7B **37.1% VSI-Bench** | Conference-version spatial-video reasoning QA | Automatically fewer ungrounded procedural statements |
+| Video-MME **75% / 71.9%** | Gemini 1.5 Pro vs GPT-4o multiple-choice accuracy in 2025 paper's frame/input policies | Model rankings for 2026, or compared at equal visual-token budget |
+| VidHalluc **+3.02%** DINO-HEAL | Average improvement in its hallucination benchmark tasks | 3.02-percentage-point reduction in SteMy false lab-log events |
+| Our ActionFormer **36.30%** | FineBio **validation** complete-operation temporal mAP (tIoU .3–.7) | Direct comparison with step F1 or author-reported **test** result |
+
+**Proposed evaluation contract (research recommendation, not an already implemented artifact):**
+
+**Data:** FineBio original FPV video + official participant-disjoint **161 training / 30 validation / 35 test** recordings; preserve all step and hand-specific atomic operation annotations. Keep the 35-video test untouched until prompts, model and thresholds are frozen. The released LabOS adapter was trained on FineBio and JoVE; treat any overlap with the official FineBio validation or test as **unverified** until checked. Its performance on FineBio should not be advertised as clean unseen-domain transfer by default.
+
+**Candidate comparisons:**
+1. **Qwen2.5-VL-7B-Instruct** base, video-only.
+2. **LabOS-VLM-7B adapter on that exact base**, video-only and protocol-conditioned.
+3. **Qwen3-VL-8B-Instruct**, same data/output task and video sampling where possible.
+4. **One** FineBio-LoRA/SFT candidate chosen using validation, not an exhaustive large-model search.
+
+A Qwen3-vs-Qwen2.5 comparison is useful for selection but does **not** isolate the effect of timestamp embedding or DeepStack; many factors differ. For the LabOS adapter, use matched model scale to isolate a narrower contrast, while acknowledging that its pretraining data may overlap evaluation footage.
+
+**Inputs and logging:** Always record `video_id`, `clip_start_s`, `clip_end_s`, actual sampled frames/timestamps, spatial resolution or image-token limit, whether protocol context was provided, processor/chat-template versions, model checkpoint/adapter, prompt, decoding settings, output text, parsed events, wall time and GPU use. Do not compare models after silently allowing one eight frames and another 256, unless reporting a clearly labeled **default-policy** comparison. Normalize timestamps from clip-relative predictions back to original recording time.
+
+**Outputs:** A canonical event list, at a minimum
+
+```json
+{
+  "event_type": "atomic_operation",
+  "start_s": 12.4,
+  "end_s": 13.8,
+  "verb": "insert",
+  "hand": "right",
+  "manipulated_object": "blue_pipette",
+  "affected_object": "micro_tube",
+  "evidence_start_s": 12.1,
+  "evidence_end_s": 14.0,
+  "observation_status": "observed"
+}
+```
+
+This is an **illustrative target schema**, not extracted FineBio ground truth. Support **overlapping left/right intervals**, multiple verbs within a step, partial events crossing chunk boundaries, background and unknown fields. Never silently force unmapped generated nouns into the nearest FineBio object class. Report schema-valid rates and vocabulary coverage separately from semantic accuracy.
+
+**Evaluation metrics:**
+- **Step identification/segmentation:** label accuracy, segmental F1@10/25/50/75, edit score, per-protocol metrics.
+- **Atomic operations:** temporal mAP at tIoU 0.3–0.7, plus per-verb/role/hand breakdown and complete event correctness; stratify events by duration and visibility.
+- **Grounding:** tIoU and timestamp boundary error for matched predicted/reference events, separately from label correctness.
+- **Factuality:** observed-event precision and recall, **unsupported event count/rate**, false statements about scientific outcomes, `unknown` handling and timestamp citation validity. A VLM's asserted confidence or self-critique is not a calibrated verification without independent evidence.
+- **Cost:** number of decoded frames and multimodal tokens, model-specific wall time, maximum GPU memory, total GPU-hours per video. Keep as a measured tradeoff, not an early latency constraint.
+
+**Controls to reveal inference shortcuts:**
+- **Protocol swap:** supply a plausible but incorrect procedure order while holding video fixed. Do claimed *observed actions* move to match expectations?
+- **Temporal direction/order:** test reversed or matched visual sequences (TempCompass-style), with verified labels appropriate to the transformation.
+- **Short-action sampling:** vary FPS at fixed spatial settings and inspect recall by operation length. A more detailed frame policy may be necessary for subsecond events.
+- **Vision versus text:** compare video-only, protocol-only (negative control), and combined input. If protocol-only already predicts most steps, aggregate step accuracy is not strong evidence of visual recognition.
+- **Controlled abstention:** use deliberately ambiguous or occluded clips where physical occurrence/identity cannot be confirmed. `not observed` does not equal `did not happen`.
+- **Human audit:** manually examine correct/incorrect predictions with source frames and original FineBio labels. Distinguish action misclassification, boundary errors, duplicate events, role swaps and fabrication.
+
+**When to add architectural complexity:**
+
+| Measured SteMy failure | Smallest credible first intervention | Evidence informing it | Reason not to adopt immediately |
+| --- | --- | --- | --- |
+| Correct verb but inaccurate start/end | More explicit temporal labels/format, event-focused SFT or time-aware decoding | TimeChat, VTimeLLM, Grounded-VideoLLM, Time-R1 | Additional architecture may be unnecessary if target formatting is the problem |
+| Misses short hand movements | Increase local video FPS or targeted frame reinspection | MotionBench; authors of LLaVA-Video on sparse frames | Raises input tokens and may require expensive visual re-encoding |
+| Cannot distinguish small tools | Higher-resolution crops or visual grounding supervision | Qwen dynamic spatial tokens, VideoLLaMA3, InternVideo2.5 | Object crops/tracking add annotation and integration costs |
+| Hallucinates expected or typical steps | Protocol-blind comparison, negative examples, evidence-linked output with allowed abstention | TempCompass, VidHalluc, lab agents in Topic 01 | A second VLM self-judge can share the same visual hallucination |
+| Forgets earlier step or tube identity | Hierarchical video chunks with source-linked event ledger; retrieve supporting frames | MovieChat, Video-XL, Video-RAG | Token compression may erase rare short actions |
+| New protocol or equipment vocabulary | Text-conditioned event templates, verified new-domain examples, targeted LoRA | Qwen family, few-shot/open-vocab studies in Topic 02 | FineBio vocabulary alone cannot support unrestricted generalization |
+| Need real-time output after offline accuracy | Causal prefix tests, streaming memory or distillation | VideoChat-Online, LSTR/ProTAS in Topic 02 | Offline model can use future frames; online equivalence cannot be assumed |
+
+**Overall assessment and priority.** The most defensible current research step is **offline VLM video-to-structured FineBio event recognition**, not building a new temporal model stack. The literature strongly supports testing (i) same-backbone domain adaptation, (ii) explicit time-interval supervision, and (iii) visual evidence/negative controls, but **does not establish in advance** which will contribute most. A good next experiment is a limited, reproducible diagnostic across the three open models above; expand to all 30 validation recordings and train one FineBio adapter only after verifying actual video/frame targets and event parser. Mistake identification and low-latency streaming are **later SteMy extensions**, not prerequisites for meaningful offline laboratory logging.
+
+**Source provenance.** The reviews above are based on primary conference/journal publications, original preprints clearly labeled as such, and released model/dataset cards. We have **not executed all described checkpoints** and do not assert benchmark reproducibility solely from reported numbers. Model cards and code versions may change after 2026-11-15; use pinned checkpoints and licensing checks when running experiments. Cross-topic details on real laboratory applications and protocol grounding are in Topic 01, temporal detection metrics in Topic 02, future spatial object grounding in Topic 04 and data/generalization protocols in Topic 06.
