@@ -76,3 +76,69 @@ This table is the document's **table of contents**. The "usable labels / evaluat
 
 **SteMy assessment.** Strong **external lab-domain diagnostic** for step semantics and next-step state, using its **native prompt tasks**. It is not the primary source for FineBio-style interval-SFT. Evaluate the 255 and 512 manifests separately; postpone 246 pipette-error items to the later mistake phase or use them as diagnostic only. [Official LSV card, evaluator, limitations and license](https://huggingface.co/datasets/cong-lab/lsv); [LabOS adapter](https://huggingface.co/cong-lab/labos-vlm-7b).
 
+
+### Xu and Hu (2026): Why context-only baselines matter
+
+**Study design.** Xu and Hu conduct a **group-aware evaluation** of frozen visual features on the public LSV source recordings. After file/metadata normalization, they retain **361 usable source videos**: **127 DJI**, **145 multiview-phone**, and **89 XM-glasses** recordings. Their fixed split contains **291 training / 36 validation / 34 test videos**, while group-aware cross-validation provides a broader estimate. Only **41 videos** have an issue label and **three positive examples** appear in the fixed test, making test-only binary-issue conclusions highly unstable.
+
+**Native outputs.** For the **six classes with at least ten videos**, they predict one operation class per recording; for the full vocabulary there are **68 normalized operation labels**, most rare. A separate task predicts **binary issue risk** from metadata or frozen ResNet50, R3D-18, VideoMAE or TimeSformer features. The issue target comes from an **"Issue (if any)" metadata field** and is **not a manually temporally localized sequence of definite mistakes**. The authors include a **source/operation-only** predictor as a negative control: it can exploit that certain operations or recording sources have a higher observed positive rate.
+
+**Results and interpretation.** On one grouped frequent-six-class protocol, pooled ResNet50 features achieve **0.9730 ± 0.0167 accuracy** and **0.9341 ± 0.0764 macro-F1**; performance on the full long-tailed label set is much weaker. For issue-risk group cross-validation, the R3D-based visual classifier yields **AP 0.2440 ± 0.1529**, while **metadata-only AP 0.2584 ± 0.1129**. Wide variation across folds prevents claiming that metadata is strictly better or that video contains *no* relevant information, but these values demonstrate that **contextual leakage is a serious alternative explanation** for apparently impressive issue scores. Frozen VideoMAE/TimeSformer improve AP in some settings but do not resolve the scarce-positive problem.
+
+**SteMy assessment.** This is a useful **evaluation-control study**, not a neural architecture to reproduce. For step recognition, compare video+protocol against protocol-only; for future error detection, compare visual evidence against protocol/source/group context and report the positive prevalence, precision and false-alert frequency. Do not treat high six-class clip accuracy as evidence of fine-grained atomic roles or skill assessment. [Peer-reviewed Discover Computing article](https://doi.org/10.1007/s10791-026-10512-3).
+
+### LabProc and Tacit (2026): Structural video benchmarks and label auditability
+
+**Dataset composition.** The official LabProc card describes **1,037 videos, 159.8 hours**, from organic purification, PCR and Western blot procedures across five upstream platforms and nine or more languages. It includes a manifest of source-video URLs, perceptual hashes, per-frame labels, controlled vocabularies, audit traces and separate evaluation harnesses. **Source videos are not redistributed** and remain subject to upstream platform/author terms; the **annotations and harnesses are CC BY 4.0**, which is not a license covering all original footage.
+
+**Tasks and their actual inputs/outputs.** LabProc's six task families are deliberately heterogeneous:
+
+| Task from official release | Items | Assessed capability | Distinction for SteMy |
+| --- | ---: | --- | --- |
+| **PSC**, physical state classification | 240 | Identify a static state from an image/context | Image-state semantics, no operation timeline |
+| **TED**, transition error detection | 244 | Select correct explanation of visual/textual deviation, four-choice | Multimodal candidate selection, not full recorded error discovery |
+| **CCR**, causal continuation reasoning | 288 pairs / 20 groups | Compare possible continuation and ordered states | Some answers can follow procedure priors |
+| **VSD**, visual state discrimination | ~97 | Distinguish states including motion-dependent conditions | Separate static-language from motion-only conditions |
+| **TED-Visual** | 46 hard / 33 strict hard | Compare candidate motion transitions with same nominal state | Useful for whether motion is truly perceived |
+| **Same-State CCR** | 46 groups, **v2 pilot** | Order frames within a nominally unchanged state | Not yet a complete released checkpoint benchmark |
+
+The last task is explicitly a **pilot specification**; its card says full evaluation of the Tacit adaptation and leading VLMs on that task is deferred and that adaptation reduced some within-state temporal structure held by the base V-JEPA-2.1. This is a **negative finding** about that adaptation, not a completed comprehensive transfer result.
+
+**Annotation provenance.** Frame labels cover **58 state**, **40 substance**, **25 action**, and **50 equipment** controlled values. Annotations were created by **one AI-assisted human annotator**, with released per-frame audit trails rather than independent multirater agreement. The authors acknowledge systematic model-specific label bias and prioritize multi-annotator validation in a future release. For task comparisons they emphasize structural ground truth where feasible, but a label audit remains necessary for any FineBio-style reuse.
+
+**Status and SteMy role.** As of this review, the public card still calls the associated paper a **NeurIPS 2026 Evaluations & Datasets submission**, even though its metadata includes a proposed proceedings citation; do not call it peer-reviewed acceptance without checking conference records. It is promising for testing **laboratory motion, physical states and protocol variation**, but it does not contain a verified equivalent of FineBio's complete hand-specific atomic interval annotations for all 159.8 hours. Its publication/rights/recording availability need explicit audit before a training mixture. [Official data card](https://huggingface.co/datasets/LabProc/labproc).
+
+### ExpVid (2026): Scientific-video question answering
+
+**Benchmark question.** Can video models recognize small apparatus and manipulations, follow an experiment's **procedure**, and reason about its published scientific conclusions? ExpVid uses videos associated with scientific publications and questions validated by domain experts. It introduces three levels: **fine-grained perception**, **procedural understanding**, and **scientific reasoning**.
+
+**Evaluation.** Its **ICLR 2026** conference paper evaluates **20 video-capable multimodal models** and reports that coarse recognition is generally easier than fine manipulation, object-state tracking and scientific interpretation. The benchmark is built from curated **published/edited scientific videos**, and its questions test answers to particular prompts. Whether the full experimental protocol was performed, and whether every moment was shown in the published video, are different questions. The model may also exploit domain knowledge embedded in a question or its pretrained language model.
+
+**SteMy relevance.** ExpVid is a suitable **external reasoning diagnostic** after the primary FineBio VLM has learned event recognition. It cannot report temporal mAP on untrimmed FineBio atomic operations without new labels. Carefully avoid claiming that correct scientific-outcome QA means the model **visually verified** that outcome. Use it to identify which questions need fine-grained perception and whether the model confuses *documented conclusions* with video evidence. [ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86833e97827ff52d297a9fbde5842a81-Abstract-Conference.html).
+
+### CREOLab (2026): Paired decoy interventions for procedure captions
+
+**Why it matters.** A VLM may interpret equipment from learned typical uses and produce a plausible procedure even when the person uses the tools unusually. CREOLab makes that failure testable by holding an unusual operation **approximately constant** while adding irrelevant **but contextually plausible equipment** to the scene.
+
+**Experimental design.** There are **13 scenarios × five decoy levels (0–4) = 65 videos**, with **three development scenarios (15 videos)** and **ten evaluation scenarios (50 videos)**. Human captions describe the visible operation sequence, and object labels/coordinates support manual-object and automatically detected-object conditions. A multi-stage captioning pipeline slices short videos, identifies tools, writes segment descriptions, integrates them into a procedure, then uses an evaluator checklist for **missing steps, wrong order, irrelevant additions, incomplete or incorrect object terms**. The official release includes the evaluation code and per-scenario split.
+
+**What scores mean.** Under the paper's GPT-5 manual-object condition, checklist score declines from **81.8 (zero decoys)** to **67.4 (four decoys)**. This is **not** the percentage of laboratory actions correctly detected; it reflects deductions from a bounded rubric and potential evaluator bias. The controlled decoy manipulation gives evidence of object-prior susceptibility under the tested model/pipeline, but the 13 scenarios cover short, deliberately creative tool uses rather than whole biomedical trials.
+
+**SteMy assessment.** Strong candidate for a **factuality negative-control evaluation**. Test false reported actions and changes in reported events under irrelevant object additions. Do not use the same ten scenarios to repeatedly select prompts *and* claim independent final performance. The authors' dataset/code are expressly for **noncommercial research**, and their precomputed generated logs have additional stated usage restrictions. [Peer-reviewed article](https://doi.org/10.1039/D5DD00542F); [official release](https://github.com/ToyotaCRDL/CREOLab).
+
+### EgoPER (2024): Observed steps with normal and incorrect executions
+
+**Data and tasks.** The EgoPER benchmark records approximately **386 egocentric videos, 28 hours** of ordinary procedural tasks with both normal and erroneous execution. Unlike FineBio, it deliberately labels mistake situations, including actions that have the **correct step name but abnormal physical execution**. Relevant annotations include steps, active-object boxes and error/normal intervals or frames, with a multimodal egocentric acquisition setup.
+
+**Methodological distinction.** The paired paper introduces **EgoPED**, a normal-only execution-error model that learns visual prototypes from normal actions and flags atypical step behavior. The benchmark's error detection metrics (such as EDA/AUC) evaluate **normal versus mistake**, not merely segmenting the step label. A correct classification of "cut vegetable" is compatible with a wrongly executed cut.
+
+**SteMy assessment.** A good *later* error-detection dataset, but its cooking and everyday activity distribution is not a surrogate for wet-lab pipetting mistakes. A model might learn that unfamiliar gloves or camera angles are abnormal even when work is correct. For independent generalization, split participants/sites/equipment where possible and report false-positive performance on unseen **normal** executions as well as recall on mistakes. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2024/html/Lee_Error_Detection_in_Egocentric_Procedural_Task_Videos_CVPR_2024_paper.html); [released implementation](https://github.com/robert80203/EgoPER_official).
+
+### CaptainCook4D (2024): Deliberately recorded procedural errors
+
+**Data and native tasks.** The NeurIPS 2024 Datasets & Benchmarks paper presents **384 egocentric recordings (94.5 hours)** of participants following or intentionally deviating from kitchen recipes. It includes about **5,300 annotated steps** and **10,000 atomic/fine action annotations**. Its official tasks include **supervised error recognition, zero-shot error recognition, multistep localization**, and learning the procedure. Example mistakes include wrong ingredient quantities, incorrect tool use, wrong order and improper technique.
+
+**Interpretation.** Unlike FineBio's largely correct mock trials, CaptainCook4D provides explicit negative executions. However, the **error** labels can come from the controlled task design and may not always be inferable from RGB frames alone: measuring a difference in ingredient amounts or identifying a wrong material can require the original instruction. Intentionally injected errors may be more salient than naturally occurring mistakes.
+
+**SteMy assessment.** Relevant to the **deferred** mistake phase, not the primary biological action vocabulary. A model trained only on these cooking errors would still need laboratory validation and realistic positive prevalence before providing alerts about pipette operations. Its public repository states an **Apache 2.0 dataset license** and consent/IRB documentation; verify media/derivative obligations at use time rather than extrapolating that license to every external video or third-party checkpoint. [NeurIPS paper](https://papers.nips.cc/paper_files/paper/2024/hash/f4a04396c2ed1342a5d8d05e94cb6101-Abstract-Datasets_and_Benchmarks_Track.html); [code/annotations and license](https://github.com/CaptainCook4D/CaptainCook4D).
+
