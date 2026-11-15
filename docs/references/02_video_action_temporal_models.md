@@ -69,3 +69,95 @@ This table is the **table of contents**, grouped by methodological problem rathe
 
 **Evaluation for SteMy.** This is a strong *future* reference for efficient raw-video features once an accurate offline pipeline is established. Streaming video encoding and live atomic-operation prediction are separate requirements: MoViNet's stream buffer by itself does not detect steps, identify tubes or maintain a protocol record. Retain it as a candidate distillation/student backbone, not a reason to impose current latency limits. [Paper](https://openaccess.thecvf.com/content/CVPR2021/html/Kondratyuk_MoViNets_Mobile_Video_Networks_for_Efficient_Video_Recognition_CVPR_2021_paper.html); [official implementation](https://github.com/google-research/movinet).
 
+
+### MS-TCN (2019): Dilated convolution and iterative refinement
+
+**Task and inputs/outputs.** MS-TCN addresses **fully supervised temporal action segmentation**. Its input is a sequence of pretrained per-frame or per-clip feature vectors `X=[x_1,...,x_T]`; its output is a categorical distribution at every temporal position, `p(y_t=c | X)`. Neighboring positions with the same predicted class are collapsed into steps or segments. This assumes a **single principal class per position**, so the ordinary model cannot natively represent a left-hand *take* and right-hand *put* that overlap.
+
+**Architecture and loss.** A 1D temporal convolution combines neighboring feature vectors. By spacing samples at increasing **dilation** factors (1, 2, 4, 8, ...), a fixed number of short filters can receive information from increasingly long time spans without a huge kernel. The first stage predicts initial class probabilities; each subsequent stage takes the previous probability sequence and refines it, aiming to suppress oscillating predictions such as `A,A,B,A,A` when the action should remain `A`. The loss combines framewise cross-entropy with **temporal smoothing** that penalizes abrupt changes in adjacent logits/probabilities. Smoothing discourages false short fragments, but if overemphasized it can also erase genuinely short actions.
+
+**Evidence.** CVPR 2019 evaluates 50Salads, GTEA and Breakfast, showing gains from multistage refinement and smoothing. These datasets annotate longer daily activities, not FineBio's overlapping subsecond atomic operations; the reported edit/F1 scores do not establish real-time lab recognition. The original architecture usually uses pre-extracted video features. Although a convolutional layer *can* be made causal, the evaluated offline network should not be assumed causal without checking its receptive field and padding.
+
+**SteMy implication.** This is a transparent baseline for **one step label over time**. It explains why our temporal CNN baseline's framewise output and segmental F1 differ. It is not a competitor to a VLM's semantic understanding of protocol text, and it would need a different output formulation (independent multi-label heads or interval detection) to support simultaneous hand-level actions. [Paper](https://openaccess.thecvf.com/content_CVPR_2019/html/Abu_Farha_MS-TCN_Multi-Stage_Temporal_Convolutional_Network_for_Action_Segmentation_CVPR_2019_paper.html).
+
+### MS-TCN++ (2020 / 2023): Improved receptive fields
+
+**Problem.** Early dilated CNN layers see only local context; large dilation later can leave gaps in observed patterns. The original multistage design also treats first-pass classification and later refinement too similarly.
+
+**Method.** MS-TCN++ introduces **dual dilated temporal convolutions** to combine shorter and wider receptive fields and separates a **prediction-generation stage** from later **refinement stages**. The first learns to interpret the raw sequence of visual features; later stages process noisy class probabilities to improve temporal consistency. Because there are distinct stages, training can attach a supervised objective to each stage, not only to the final output.
+
+**Evaluation.** The authors evaluate GTEA, 50Salads and Breakfast and show improvements over their MS-TCN predecessor. The journal version was first published online in **September 2020** and appeared in the **2023 TPAMI volume**; this is one research contribution, not separate 2020 and 2023 methods. The method's long-context improvement does not make the class vocabulary open or introduce distinct manipulated/affected objects.
+
+**SteMy implication.** The simplest reliable specialist alternative when a VLM struggles with coarse ordered **steps**, particularly if model budget is more constrained than semantic flexibility. But treating a raw VLM-generated step timeline as equivalent to a dense MS-TCN++ label stream requires a timestamp-to-grid mapping and the same evaluation mask/background policy. [TPAMI article](https://doi.org/10.1109/TPAMI.2020.3021756).
+
+### C2F-TCN (2023): Coarse-to-fine step prediction
+
+**Problem.** Many segmentation models refine predictions at one final temporal resolution, which may inadequately represent short local motions versus longer contiguous phases. Dense labels are also expensive.
+
+**Architecture.** C2F-TCN is an **encoder-decoder temporal CNN** that progressively compresses and then reconstructs temporal resolution. The decoder yields predictions at several scales; the method **ensembles coarse and fine outputs** instead of relying only on the finest level. Coarse predictions emphasize long-range consistency while fine predictions better preserve local boundaries. Its inexpensive **stochastic max-pooling segment augmentation** creates temporally varied training representations. The paper extends the feature hierarchy to representation learning and **semi-supervised** segmentation via an iterative contrastive/classify scheme, not only fully supervised classification.
+
+**Evidence.** TPAMI 2023 compares fully supervised and semi-supervised settings on standard TAS corpora. The abstract reports that with **40% labeled videos**, a semi-supervised variant performs similarly to fully supervised counterparts in the tested setup. This is **not** a claim that 40% of FineBio annotations suffices, and the supervised/semi-supervised results should be reported separately.
+
+**SteMy implication.** Useful if we eventually collect many *unlabeled* videos from other labs and want to reduce dense boundary annotation. It does not solve the present issue of whether an observed operation was a *correct* or *expected* step, nor directly generate a factual notebook. [Paper](https://doi.org/10.1109/TPAMI.2023.3284080).
+
+### ASFormer (2021): Locality-aware temporal transformer
+
+**Task.** ASFormer predicts a **dense sequence of action categories** from already extracted video features, typically over minutes-long recordings. Its output is analogous to MS-TCN's per-position labels, but its temporal mixing mechanism differs.
+
+**Architecture.** A full transformer attends from every position to every other position, scaling approximately as `O(T^2)` attention pairs for `T` features. ASFormer instead uses a **local connectivity prior**: it attends mainly to neighboring temporal positions and builds a **hierarchical/multiscale representation** to expand context efficiently. An encoder produces a first segmentation; decoder stages refine it using their attentional access to the input and the earlier predicted sequence. The local restriction adds a useful bias on small datasets because consecutive video frames are often highly related.
+
+**Evaluation.** BMVC 2021 validates the method on GTEA, 50Salads and Breakfast. The official implementation documents **an attention-window masking code issue**, with a suggested one-line fix; published checkpoints use the original code. Reproductions should record which version was used rather than silently assume old checkpoints correspond to a modified implementation. These experiments use a finite action vocabulary and generally pre-extracted features, not raw RGB-to-lab-report generation.
+
+**SteMy implication.** Particularly relevant because FineBio's step benchmarks include ASFormer as a temporal segmentation reference. Improved multiscale temporal context may help distinguish transitions between visually similar steps, but **exact action evidence and object roles** are not learned merely by adding attention. [Official paper](https://bmva-archive.org.uk/bmvc/2021/conference/papers/paper_0183.html); [code and reproduction warning](https://github.com/ChinaYi/ASFormer).
+
+### LTContext (2023): How much full-video context matters?
+
+**Question.** When does long-range context help dense action segmentation, and can we obtain it without quadratic full attention?
+
+**Architecture.** Bahrami and colleagues design a transformer that combines **local detailed context with sparsely sampled long-range video context**. Instead of asking every feature to attend densely to every other feature, the model selects a reduced set of temporally distant positions. Local interactions preserve details; the sparse global route connects widely separated portions of the recording. The task remains classifying the current action for every temporal position.
+
+**Evidence.** ICCV 2023 evaluates 50Salads, Breakfast and Assembly101. The authors find that accessing whole-video context can improve action segmentation relative to local-window-only modeling in their evaluated conditions. This is a genuine reason **not** to penalize offline models for using future frames: later events can disambiguate earlier ambiguous procedures. However, the experiments do not prove that all observed atomic events need the entire video or that additional context improves *factual precision* rather than only class plausibility.
+
+**SteMy implication.** Supports our decision to first establish a strong **offline** model with broad context, followed by controlled evaluation of context-window length. A claimed step at 20 seconds may benefit from frames at 60 seconds, but its evidence status must still indicate whether the action at 20 seconds was directly visible or retrospectively inferred. [ICCV paper](https://openaccess.thecvf.com/content/ICCV2023/html/Bahrami_How_Much_Temporal_Long-Term_Context_is_Needed_for_Action_Segmentation_ICCV_2023_paper.html).
+
+### DiffAct (2023): Diffusion-based action segmentation
+
+**Problem.** Ordinary segmenters generate a deterministic label sequence and revise it through a fixed number of refinement stages. DiffAct instead learns a **denoising process** over temporal action predictions.
+
+**Architecture.** A diffusion model is trained to recover clean label/score sequences from deliberately corrupted versions. During inference it begins with a noisy candidate sequence and repeatedly denoises it conditioned on video features. The denoiser can learn contextual priors about **action positions, ambiguous boundaries and relationships between action segments**. The paper includes a unified masking strategy for conditioning information to address these properties. Despite being generative, the output is still a sequence of predefined action class predictions, **not** a natural-language protocol explanation.
+
+**Evidence.** ICCV 2023 reports superior or competitive action segmentation on GTEA, 50Salads and Breakfast. It demonstrates an alternative mechanism for long-sequence refinement rather than showing an inherent advantage in zero-shot or open-vocabulary laboratory understanding. Multiple sampling/denoising passes can increase inference cost, and output variability requires a documented sampling protocol.
+
+**SteMy implication.** Diffusion refinement could be worth investigating if our VLM systematically returns fragmented or inconsistent step sequences, but a separate diffusion model adds complexity before it is proven necessary. It is not an appropriate default just because it produces 'generative' predictions. [ICCV paper](https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Diffusion_Action_Segmentation_ICCV_2023_paper.html).
+
+### FACT (2024): Parallel frame and action-token modeling
+
+**Why it was proposed.** Pure per-frame modeling preserves detail but often produces noisy segment boundaries. Modeling only a compressed action sequence can miss the local evidence needed to distinguish nearby segments. FACT explicitly learns **both granularities simultaneously**.
+
+**Mechanism.** FACT has two parallel branches: a **frame branch** uses temporal convolutions on `T` visual feature vectors; an **action branch** maintains a *fixed upper bound* `M` of learned segment tokens, even though the actual number of segments varies per recording. Transformer attention within the action tokens captures relationships among segments. **Bidirectional cross-attention** lets the frame features incorporate high-level action context and the action tokens incorporate detailed visual evidence. A **matching objective** assigns a subset of segment tokens to ground-truth action segments and the extra tokens to a **null class**. This enables a variable number of active segments without fixing one token per video frame. With transcript supervision, the architecture can also exploit a known ordered action-label sequence.
+
+**Outputs and training.** Supervised FACT still predicts **one categorical step/action label per time position**. Its segment tokens are internal structured representations, not open-ended operation captions, automatic evidence links, or stable object tracks. It normally trains using pre-extracted features and action segmentation labels. Its reported **~3× speed advantage** is against selected contemporaneous *temporal transformer baselines*, not proof that its total camera-to-decision pipeline is three times faster than VLM inference.
+
+**Evidence.** CVPR 2024 reports results on **GTEA, Breakfast, EgoProceL and EPIC-KITCHENS** (two egocentric, two third-person settings across the authors' comparison). The official code notes that some pretrained weights were later recreated after loss of original artifacts, with performance differences from the paper. Exact comparisons therefore require a model-checkpoint and code-version record.
+
+**SteMy relevance.** We already trained FACT on FineBio's **step I3D features**. Our best run reported approximately **92.15% validation F1@50** and **93.12% foreground accuracy**, provided the saved evaluation used the official 30-video split and expected label alignment. Those are **our step segmentation results**, not complete atomic-operation mAP. FACT is evidence that coarse step recognition is tractable with fixed features; a raw-RGB VLM should be judged against the same observed step labels while also being evaluated on its additional semantic/logging capabilities. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Lu_FACT_Frame-Action_Cross-Attention_Temporal_Modeling_for_Efficient_Action_Segmentation_CVPR_2024_paper.html); [code](https://github.com/ZijiaLewisLu/CVPR2024-FACT).
+
+### MMF-TAS (2025): Few-shot segmentation of new procedural tasks
+
+**Problem.** Closed-set segmentation models normally assume that test steps were represented during training. That is unrealistic for SteMy's future use across laboratories with different protocols.
+
+**Method.** Lu and Elhamifar formulate **multi-modal few-shot temporal action segmentation**. The model receives a *support set* of a few labeled demonstrations (and/or descriptions) for new tasks, plus a query video. Its **Prototype Graph Network (PGNet)** constructs prototypes for step categories from support videos and a graph encoding relationships among their actions. A graph transformer updates the prototypes based on related actions. A **matching component** compares each moment of the query video with visual and text prototypes, fusing their predictions to produce framewise labels. New tasks are recognized through supplied examples rather than modifying a fixed final-classifier vocabulary.
+
+**Evidence.** ICCV 2025 evaluates few-shot segmentation across **CrossTask and COIN**, and the authors release code for **3-way/5-way, 3-shot** settings. Reported gains over the chosen few-shot baselines do not imply that an unseen laboratory protocol can be segmented without any example descriptions/videos or that an arbitrary generated action label is correct. The support annotations, amount of test-time context and per-task separation are essential to reproduce.
+
+**SteMy implication.** A promising **later** alternative if FineBio-trained models fail on unseen protocols. It motivates keeping step names, video evidence, and protocol examples in an extensible representation instead of permanently committing to 32 FineBio step names. It does not displace our current offline VLM benchmark, which can accept text instructions directly. [Paper](https://openaccess.thecvf.com/content/ICCV2025/html/Lu_Multi-Modal_Few-Shot_Temporal_Action_Segmentation_ICCV_2025_paper.html); [code](https://github.com/ZijiaLewisLu/ICCV2025-MMF-TAS).
+
+### TQT (2026): Segmentation from sparse timestamp labels
+
+**Problem.** Fully labeling the start and end of every action segment in new recordings requires substantial annotation effort. What can be learned when the annotator labels only **one timestamp inside each segment**?
+
+**Method.** The Timestamp Query Transformer treats known timestamps as **class/action query tokens**. Cross-attention between queries and video features produces temporal masks and action assignments. Unlike methods that first generate full pseudo-labels through multiple separate iterations, TQT trains to infer segmentation masks more directly from sparse supervision. The input remains a visual feature sequence with a limited training-time set of annotated points; the output is a dense segmentation.
+
+**Evidence.** WACV 2026 evaluates this *timestamp-supervised* task on GTEA, 50Salads and Breakfast, reporting improvements up to **5.8 percentage points in accuracy** and **7.7 in F1@50** relative to the authors' compared approaches. These gains are task-specific and **not** measured relative to models trained with fully annotated boundaries.
+
+**SteMy implication.** Useful if we later collect new laboratory footage where scientists can mark a representative frame of each step but not annotate every transition. FineBio already supplies dense intervals, so weak supervision is not the immediate bottleneck. [WACV paper](https://openaccess.thecvf.com/content/WACV2026/html/Wang_Timestamp_Query_Transformer_for_Temporal_Action_Segmentation_WACV_2026_paper.html).
