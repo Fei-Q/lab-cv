@@ -284,3 +284,128 @@ This table is the **table of contents**. The studies are grouped conceptually: p
 
 **SteMy assessment.** Provides a useful independent check that our scope is **not unusual**: faithful execution reconstruction is a distinct research problem from normative planning. The survey should guide literature coverage, not serve as a substitute for reading the primary methods above. Its own preprint status and the fact that it cites much of the same literature must be clear when using it to support claims. [Survey and curated resources](https://www.comp.nus.edu.sg/~dinggd/projects/pau/pau.html).
 
+
+## 3. Overall comparison and evaluation
+
+### 3.1 What the methods establish, and when their assumptions matter
+
+**The literature separates into four technically different tasks.**
+
+| Task | Observations supplied | Model output | Representative research | What results can establish | What they cannot establish |
+| --- | --- | --- | --- | --- | --- |
+| **Procedure discovery / alignment** | Demonstrations, weak step labels or a protocol flow | Step order/interval assignments, transition graph | CrossTask, EgoProceL, Graph2Vid, Video-Mined Task Graphs, OPEL | How well video features and a graph align to common steps | That skipped or unexpected steps were correctly detected if matching was forced |
+| **Planning / anticipation** | Start/goal states or previously executed labels | One or several plausible **future** sequences | DDN, P3IV, KEPP, Task Graph MLE | Feasible or probable continuation on a tested task | Which steps were actually done or which future choice will happen |
+| **Progress / execution-state estimation** | Time-indexed observation/past context | Current step, progress, completion, optional/repeated status | ProTAS, graph-enhanced recognition, EgoProceVQA | Step identity and estimated progress under the defined reference | Real chemical completion when visual evidence or instruments are absent |
+| **Mistake detection / recognition / explanation** | Execution observations and expected sequence/step | Binary error, location, type or explanation | EgoPED, PREGO, CaptainCook4D, AMNAR, GTG2Vid, MistSense, AXG-Reasoner, MD-VQA | Identification of annotated deviations under a specified error distribution | Arbitrary unseen errors, causal diagnosis, or acceptable false-alert rate in a new laboratory |
+
+**A. Task graphs represent *permitted or likely order*, not necessarily physical causation.** Graph2Vid encodes **paths allowed by the graph**, Video-Mined Task Graphs estimates transitions from demonstrated procedures, and Task Graph MLE estimates weighted edges statistically. In a strict procedural sense, an edge `A→B` might mean `B` requires `A`, or merely that `A` was observed before `B` often. **Observational order does not prove a physical prerequisite**. For example, a technician may often clean the workbench before labeling tubes; this habit does not necessarily mean tube labeling *requires* cleaning. Expert protocol semantics and empirical frequency must be stored separately if correctness judgments depend on the distinction.
+
+**B. A common *path* need not be the actual *execution*.** A graph alignment might maximize
+
+`score(H) = sum over matched observed events of visual_match(event, step) + λ × log P_graph(H)`.
+
+This is an **illustrative objective**, not an exact equation asserted to be shared by the reviewed methods. With a large graph prior weight `λ`, a model may prefer the common sequence even when a brief action was skipped. Conversely, if observed video has an unexpected legitimate correction or repeated pipetting, a rigid graph may treat it as an error. The graph is useful as a hypothesis regularizer, **not an observation oracle**. GTG2Vid's frame/node dropping is a direct precedent for allowing unmatched visual evidence; AMNAR and probabilistic task graphs address multiple valid next actions.
+
+**C. Observation, state, completion and outcome are different levels.** Consider an expected step "transfer 20 µL reagent A into tube B." A camera can provide evidence of a *pipette approaching tube B*, a *plunger press*, perhaps a *visible liquid meniscus change*. It may not establish the **setting was 20 µL**, that the liquid truly was **reagent A**, or that transfer succeeded. A useful execution ledger records:
+
+```json
+{
+  "protocol_step": "transfer 20 uL reagent A into tube B",
+  "observed_actions": [
+    {"verb": "insert", "time_s": [12.1, 12.7], "evidence": "video"},
+    {"verb": "press", "time_s": [12.9, 13.3], "evidence": "video"}
+  ],
+  "step_status": "partially_observed",
+  "reagent_identity": "unverified",
+  "delivered_volume_uL": null,
+  "claim_of_completed_transfer": "not_verified"
+}
+```
+
+This is **illustrative**, not an annotation extracted from FineBio. Recording a movement is not equivalent to verifying a chemical state transition. A system may later incorporate validated instrument readings, user input or barcode histories, but must identify their provenance.
+
+**D. Mistakes fall into genuinely different classes.**
+
+| Error category | Example | Evidence required | Most relevant methods | Why one signal is insufficient |
+| --- | --- | --- | --- | --- |
+| **Order violation** | Dispense before attaching a tip | Reliable action order and protocol dependencies | PREGO, Graph2Vid/Task Graph MLE, GTG2Vid | Unusual order may be optional/allowed |
+| **Omission** | No tip ejection before next operation | Full enough recording and explicit visibility/completion rule | PREGO, GTG2Vid, CaptainCook4D | `not observed` may mean off-camera, not skipped |
+| **Unwanted addition/repetition** | Extra unplanned pipetting | Event timeline + allowed repeat conditions | GTG2Vid, learned task graphs | An extra operation can be a legitimate correction |
+| **Wrong object/material** | Transfer to a different microtube | Hand/object instance and identity evidence | EgoPED, MistSense, AXG-Reasoner | Identical tubes may be visually indistinguishable |
+| **Execution/technique defect** | Spill liquid during mixing | Fine spatial motion, contact/visible state transition | EgoPED, AMNAR, AXG, MistSense | Correct **step label** can coexist with incorrect execution |
+| **Quantity/state/outcome failure** | Wrong volume or unsuccessful reaction | Calibrated visual measurement or external evidence | CaptainCook4D controlled labels; future sensor data | The physical state may be invisible to RGB |
+
+The models differ in the *object of prediction* and what supervision they possess. PREGO's mismatch criterion primarily targets **sequence-level unexpected steps**, whereas EgoPED's normal prototypes target **abnormal execution features**. GTG2Vid explicitly combines alignment, unmatched-frame detection and error type recognition. AXG-Reasoner adds explanation and short-interval evidence review. Reporting all of them as "mistake accuracy" would obscure these fundamental differences.
+
+**E. Normal-only versus mistake-labeled versus instruction-conditioned learning.** These three paradigms answer different research questions.
+
+- **Normal-only (one-class)**: Learn step sequences or feature prototypes from correct demonstrations and flag deviations. PREGO/EgoPED/AMNAR/GTG2Vid use variants of this principle. It avoids enumerating all possible mistakes, but assumes adequate coverage of valid alternatives and may penalize unseen *correct* behavior.
+- **Supervised errors**: Train on recorded incorrect executions with error labels (CaptainCook4D supports this). It can learn specific error appearances but risks overfitting to injected errors, camera setups or recipe labels.
+- **Text/video discrepancy generalization**: Given a step description and a clip, judge whether observation contradicts text (MD-VQA). This supports unfamiliar actions in principle, but is an **individual described-step task**, not an end-to-end long-video error monitor or comprehensive detector of every anomaly.
+
+**F. Error explanation is not proof of error causality.** MistSense or AXG-Reasoner can produce a verbal explanation about a flagged discrepancy. The model may correctly name a visually unusual tool yet still misunderstand the protocol's allowed exceptions. AXG-Reasoner's explanation evaluator can reward similarity to reference words without establishing calibrated correctness of the *underlying error*. An explanation should cite source seconds and visible facts. When certainty is limited, `possible mismatch` is preferable to inventing a mechanism.
+
+**G. The same method can be valuable offline while not directly usable online.** ProTAS and PREGO require causal prefixes, while graph alignment often exploits a full future video. An offline retrospective correction can use frames recorded after an ambiguous action, but live feedback cannot. EgoIntent specifically constructs question clips without the outcome, highlighting the information asymmetry. For SteMy, strong offline experimental logging is a **first-class product outcome** even if online accuracy later declines.
+
+### 3.2 Evidence quality, appropriate comparisons and implications for SteMy
+
+**Do not form a leaderboard from incompatible published numbers.**
+
+| Source/result | Underlying evaluation | Narrow supported interpretation |
+| --- | --- | --- |
+| EgoProceL/CnC **+5.2% / +6.3%** | Procedure-learning F1 improvements on ProCeL/CrossTask | Better cross-video step discovery under specified supervision |
+| Task Graph MLE **+14.5 / +10.2 / +13.6%** | Graph edge F1 against added graph annotations | Better learned partial-order graphs, not validated lab outcomes |
+| PREGO **41.8% F1**, **27.8% precision**, **84.1% recall** | One Assembly101-O prompt ablation | High error recall with many alarms that are not true errors |
+| AMNAR **64.4 EDA / 68.5 AUC** | Hybrid training condition in its controlled ablation | Different operating-point and ranking measures respond differently to training |
+| CaptainCook4D **384 recordings / 94.5 h** | Dataset size with normal and intentional errors | Data availability; no claim that every error is visibly recoverable |
+| AXG-Reasoner VLM explanation improvements | LLM-judged explanation similarity and segment F1 | Better task-specific error reasoning in experiments, not guaranteed causal explanations |
+| MD-VQA reported **up to 11.6%** unseen-procedure gain | Video + **given step description** classification, preprint | Better transfer on its specific benchmark than tested baselines |
+| EgoIntent top model **33.31** | Composite what/why/next prefix QA, preprint | Anticipatory reasoning remains challenging in its evaluated conditions |
+
+**To measure procedure state rather than model fluency, use an evidence-aware evaluation hierarchy.**
+
+1. **Observed-action recognition (present phase).** Ground truth: FineBio's actual step and atomic-operation intervals. Evaluate step segment F1/edit/accuracy, atomic temporal mAP, verb, hand, manipulated/affected roles, and missing/extra events. This is the foundation; a graph cannot repair an action that the video model never saw without relying on a prior.
+2. **Execution-history reconstruction (present phase).** Combine model-observed events into a timestamped hierarchy; score whether the reported execution order and membership match annotated events. Separate `observed` from `inferred` and `unknown`. **Never define the target by simply copying the protocol text.**
+3. **Protocol alignment (present phase, simple first).** Provide manually validated protocol step definitions and compare model-observed events to their requirements, without forcing a one-to-one step sequence. Report *matched observed steps*, *unmatched observed events*, *protocol steps not observed*, and *ambiguous matches*. These do not require a learned graph to exist.
+4. **State/progress (after observations are reliable).** Track `not_started`, `in_progress`, `observed_complete`, `uncertain` and, where warranted, `repeated`. A prediction that a step should have finished at a time is not the same as evidence that it did.
+5. **Mistake identification (later).** Only with actual **correctness annotations**, use explicit error type, occurrence time and counterfactual correct requirement. Report per-type precision/recall, PR-AUC or AP under realistic class prevalence, and **false alerts per normal video-hour**; use causal-prefix detection delay only when evaluating live assistance.
+
+**Why split the evaluation into visual versus reasoning stages?** We can create two controlled conditions for step-state reconstruction:
+
+- **Oracle observed events:** feed an alignment/state method the actual annotated step/action intervals. This tests whether its *procedural reasoning* can produce the correct timeline/status when visual recognition is not the bottleneck.
+- **Predicted observed events:** feed it the VLM's output on the same recordings. The drop relative to oracle estimates how recognition errors propagate into state and documentation.
+- A **protocol-only** diagnostic supplies expectations but no video observations. If it produces a convincing "complete execution", it reveals how prior-driven reconstruction can appear accurate despite absent evidence. Any comparison must report whether this diagnostic is allowed to know the task/step labels from the benchmark itself.
+
+These are **research proposals**, not experiments already run. They follow from the tension between sequence priors (Graph2Vid/Task Graph MLE) and evidence-sensitive error models (GTG2Vid/AXG-Reasoner).
+
+**The most important data limitation for SteMy:** FineBio's released protocol trials are predominantly **correct mock executions** under standardized settings. Its step/operation labels are appropriate for learning observed temporal behavior but **do not supply a comprehensive independent truth set for omissions, wrong materials, technique errors or physically verified reagent transfer**. A model with high FineBio segmentation scores may simply know that a typical step follows another. Later use LSV's step monitoring and pipette-error items, CaptainCook4D/EgoPER for different deviation labels, and independently recorded laboratory trials for genuine domain transfer, with split and annotation audits. Do not treat cooking error rates as expected wet-lab error rates.
+
+**Several legitimate execution ambiguities should be reflected explicitly in protocol state:**
+
+| Footage / context | Defensible record | Incorrect overinterpretation |
+| --- | --- | --- |
+| Pipette briefly leaves camera view before next step | `tip_ejection: not_observed` | `tip_ejection: omitted` |
+| Operator redoes a transfer after hesitation | Two observed transfer attempts, correction status uncertain | "repeated transfer is an error" |
+| Protocol permits either order for tube labeling and rack preparation | Both observed with recorded order | "wrong order" based on a single canonical sequence |
+| Same blue tube disappears under hand, another appears later | Tube identity unresolved after occlusion | "same physical sample moved" |
+| Model anticipates next action based on common procedure | `expected_next: X` as a prediction | `completed: X` in scientific log |
+| Video shows pump actuation but not a liquid meniscus | Observed pump movement, delivered quantity unknown | "the correct 20 µL was transferred" |
+
+**Should SteMy implement a procedural task graph now?** The literature makes **task graphs a plausible tool**, but not the present critical path:
+
+- **When a simple representation is enough:** fine-grained step descriptions, allowed ordering constraints, optional steps and an observation ledger can be stored as plain structured metadata. The first meaningful result is **video recognition accuracy and faithful logging**, not the complexity of the graph inference algorithm.
+- **When a graph could help:** actual execution data show repeated/optional/branching steps that the VLM confuses; a step-sequence model hallucinates expected transitions; or clinical/lab protocols require explicit dependency checks.
+- **What must be compared first:** VLM-only video event timeline versus VLM + protocol text versus VLM + a simple deterministic alignment. Only if errors remain should we compare learned graph-prior alignment, frame/node dropping or more advanced dynamic programming **on the same annotated videos**.
+- **What an improved graph score alone cannot prove:** that a reagent was physically present, that a specific tool was used, or that a particular experiment step truly occurred. The graph controls *admissibility and likelihood*, not the visual truth.
+
+**Future mistake-specific research opportunities (hypotheses, not established novelty):**
+
+- Does a **video-first evidence ledger** reduce the number of hallucinated omissions compared with a protocol-first error checker, without missing genuine errors? GTG2Vid and AXG-Reasoner are relevant competing precedents.
+- Can the system separate **valid alternative procedures** from real violations using an explicit graph learned from multiple laboratory runs? Task Graph MLE and AMNAR demonstrate related methods; a contribution requires new evidence or a technically different approach.
+- Are short **execution errors** primarily missed because of low frame sampling/poor object localization rather than inadequate procedural rules? Compare higher-resolution action inspection, temporal grounding and conditional subaction review on actual erroneous lab video.
+- Can a post-trained VLM judge a **previously unseen laboratory step** correctly from a reference description without assuming all unseen equipment behaviors are failures? MD-VQA is a contemporary baseline, not an unstudied idea.
+- How do operators' **self-corrections** affect the final execution record and the decision to alert? PIE-V and the literature on error recovery show the need for specific annotation; do not label all corrections as irrecoverable failures.
+
+**Overall research conclusion.** The strongest evidence supports **first learning what actually occurred from video, then reconstructing a time-aligned procedure history**. Graph priors, progress estimation and discrepancy detectors become more useful once observed actions are reliable and the protocol permits multiple legitimate paths. A separate error detector is **not a prerequisite** for SteMy to deliver valuable offline step tracking and experiment notes. Online warnings and high-precision mistake diagnosis must be evaluated independently when those capabilities become development priorities.
+
+**Source provenance.** This review uses primary CVPR/ECCV/ICCV/NeurIPS publications, the 2026 TPAMI journal article, official data releases, clearly marked 2026 preprints, and a 2026 secondary survey. It **does not claim to reproduce** reported model runs. Task definitions, dataset releases, exact evaluation denominators, license restrictions and preprint status may change; confirm these before training, reporting results or integrating a system into real-world laboratories.
