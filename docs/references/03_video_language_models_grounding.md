@@ -251,3 +251,65 @@ where rank `r` is much smaller than either full dimension. The update trains `r(
 **Evidence.** The **NeurIPS 2025 conference version** reports **37.1% accuracy on VSI-Bench** for Video-R1-7B. Earlier arXiv versions report **35.8%**; we use the conference version when citing the accepted result. Other evaluations include MVBench and TempCompass. These are **video reasoning and spatial/video QA scores**, not FineBio event mAP or measured reductions in unsupported laboratory records.
 
 **SteMy implication.** A plausible *later* improvement if LoRA/SFT produces correct visual labels yet weak temporal reasoning. But reward design can itself reward protocol-conforming answers rather than visually correct actions. Prefer verifiable rewards defined against **observed step/operation intervals and entities**; avoid rewarding polished generated lab notes as if fluent wording established real execution. Unless SFT saturates and a reliable reward exists, RL is extra compute with unproven project yield. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8eb3976840e08b80dda9667562574246-Abstract-Conference.html); [code](https://github.com/tulerfeng/Video-R1).
+
+### EgoSchema (2023): Long-horizon egocentric QA
+
+**Question.** Can a model connect distant events in an egocentric recording rather than answer from a few salient frames?
+
+**Dataset and evaluation.** EgoSchema derives **more than 5,000 human-curated five-choice questions** from Ego4D, totaling over **250 hours** of roughly **three-minute** clips. The authors introduce **temporal certificate length**: the shortest approximate span of video needed to determine the answer. A long physical clip is not necessarily a difficult temporal task if a single frame already answers the question; a high certificate length means dispersed evidence is necessary. The paper compares human and video-language answers using multiple-choice **accuracy**, where chance is **20%** for five options.
+
+**Findings.** In the **NeurIPS 2023 evaluated systems**, even billion-parameter models achieved **under 33% QA accuracy**, while human performance was about **76%**. This does not describe 2026 models' current performance and should not be reused as proof that today's leading VLMs remain below 33%. It does demonstrate a crucial benchmark-design principle: **question dependency** matters more than the recorded video's length alone.
+
+**SteMy implication.** FineBio step sequences may require context across several minutes (which tube was previously placed into a rack), while a short press requires high local temporal resolution. We should test both questions: (a) can the model locate the local action? and (b) can it connect that action to a preceding step? EgoSchema is a useful *diagnostic analogy*, not dense laboratory event ground truth. [NeurIPS paper](https://papers.neurips.cc/paper_files/paper/2023/hash/90ce332aff156b910b002ce4e6880dec-Abstract-Datasets_and_Benchmarks.html).
+
+### TempCompass (2024): Controlled temporal perception
+
+**Problem.** Many video QA examples can be solved using a **single informative frame** or background knowledge, so a model can appear good at video understanding without learning time-dependent changes.
+
+**Benchmark construction.** TempCompass creates **conflicting videos** that share comparable static visual content but differ in **motion direction, speed, temporal order or other temporal properties**. It asks about the change using multiple answer formats, including yes/no, multiple-choice and open-ended captioning. By holding objects and scene appearance approximately fixed, the evaluation isolates whether the model actually responds to the changed **temporal evidence** rather than its static appearance.
+
+**Evidence.** ACL Findings 2024 evaluates **nine video LLMs and three image LLMs** in the published abstract and reports substantial weaknesses across temporal aspects. Different response formats yield different apparent difficulty, and the benchmark's LLM-based evaluation of open responses is not equivalent to expert-annotated action intervals. The paired-video design supports more specific conclusions than a simple average across unpaired clips.
+
+**SteMy implication.** Test near-identical FineBio clips where the crucial difference is **take vs place, insert vs withdraw, or left vs right hand**. If a candidate VLM outputs the same operation regardless of the reversed temporal sequence, its action understanding is probably being driven by object appearance or protocol expectations. Use human/event label verification rather than self-grading. [ACL paper](https://aclanthology.org/2024.findings-acl.517/).
+
+### LongVideoBench (2024): Referring reasoning across time
+
+**Research question.** Does a long video-language model retain enough specific earlier detail to answer a later question that refers back to a particular person, object or event?
+
+**Dataset and method.** NeurIPS 2024 introduces **3,763 videos** with **6,678 human-labeled multiple-choice questions** across **17 categories**, including subtitles and varied clips up to around **one hour**. The core task, **referring reasoning**, explicitly points the model to one earlier context and asks about details that must be connected to another moment. This differs from generic video summarization: an answer may require a specific visual attribute that appeared only briefly long before the question.
+
+**Evidence.** Published evaluations find that even advanced 2024 multimodal models struggle on some long-range referred reasoning, and accuracy can improve when models process more frames. The extent of improvement depends on model context limit, sampling rate and modality availability. **Increasing number of frames** in a benchmark evaluation is not the same as improving the model's underlying temporal reasoning independently of extra evidence.
+
+**SteMy implication.** Relevant when a tube's later action depends on its earlier identity or placement. A hierarchical **event ledger with timestamped references** may help retrieve such context without keeping every visual token in the prompt, but whether it improves correctness should be tested. LongVideoBench is an external general QA diagnostic, not an evaluation of whether an automatically written lab record includes all events. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/329ad516cf7a6ac306f29882e9c77558-Abstract-Datasets_and_Benchmarks_Track.html).
+
+### Video-MME (2025): Broad video QA and input policy
+
+**Purpose.** Provide a broad video-language QA benchmark across content types and durations, with explicit audio/subtitle conditions and human-authored answers.
+
+**Dataset.** Video-MME contains **900 videos** spanning about **254 total hours** and **2,700 multiple-choice questions** across six broad video domains. Videos range from **11 seconds to approximately an hour**. Evaluation can use frames alone, frames+subtitles or frames+audio. The dataset thus tests multimodal comprehension and long context more broadly than a short action recognition corpus.
+
+**Important experimental detail.** The published CVPR supplementary evaluation does **not force identical frame input budgets for every tested model**. For instance, in the documented settings GPT-4o receives **384 frames**, Video-LLaVA **8**, and LLaVA-NeXT-Video **32**, while Gemini uses a duration-dependent sampling policy. The authors compare **real model inference setups** rather than isolating architecture at a shared frame budget. Published broad accuracy therefore reflects both model capabilities **and accessible visual input**. The paper also finds that subtitles and audio improve some question categories.
+
+**Result interpretation.** The CVPR paper reports Gemini 1.5 Pro at around **75% overall** in its published settings, versus **71.9% GPT-4o**. These scores date to the specified benchmark/model versions and **must not be presented as 2026 model rankings**. They are multiple-choice answer accuracies, not precise temporal grounding, event-level recall or faithful protocol logging.
+
+**SteMy implication.** When comparing Qwen2.5-VL, LabOS adapter and Qwen3-VL, use **matched frame budgets and exact video sampling timestamps** to assess model changes. Also report a practical default-policy comparison separately: a new model may need more frames to capture brief actions even if it achieves the same general QA score at fewer tokens. Protocol narration or an audio channel may offer context but can also mask poor visual perception. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Fu_Video-MME_The_First-Ever_Comprehensive_Evaluation_Benchmark_of_Multi-modal_LLMs_in_CVPR_2025_paper.html); [official benchmark](https://video-mme.github.io/home_page.html).
+
+### MotionBench (2025): Short and fine motion
+
+**Motivation.** Generic video QA often tests who/what appears or the gist of a scene rather than **which precise movement** occurred. For SteMy, the difference between pushing versus releasing a pipette plunger may last well under a second.
+
+**Benchmark and method.** MotionBench constructs questions in **six fine-motion categories**, drawing from real and controlled/synthetic video sources. Its evaluation emphasizes transitions and motion relationships that cannot be resolved from a single static view. The paper experiments with more video frames per clip and **Through-Encoder (TE) Fusion**, which preserves/combines information across encoding stages to retain motion detail under a limited LLM token budget. Higher sampling rates can help, but may also increase redundant visual tokens and compute.
+
+**Evidence.** CVPR 2025 reports poor fine-grained motion comprehension for many contemporary VLMs, and improvement from increased frame input and TE Fusion. This is evidence about **motion-oriented questions**, not exact FineBio hand-role labeling or temporal mAP. Results depend on synthetic/real video composition and how sampling is standardized.
+
+**SteMy implication.** One of the strongest reasons to analyze **recall by event duration** and sample short clips more densely. If a 0.25-second action is fully visible only during that interval and frames are sampled exactly once per second at an independent, random phase, the chance of capturing at least one frame is approximately `min(1, 0.25×1)=25%`. This is a simple geometric illustration under explicit assumptions, **not an empirical FineBio statistic**. Video preprocessing choices can make an otherwise powerful VLM blind to a microaction. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf); [dataset](https://motion-bench.github.io/).
+
+### VidHalluc (2025): Temporal hallucination and counterfactual pairs
+
+**Research question.** Does a video VLM actually distinguish **which action occurred**, **in what order**, and **when scenes changed**, or does it infer a plausible story from familiar objects and typical activity sequences?
+
+**Benchmark.** VidHalluc uses **5,002 videos** designed or paired to expose visually different but semantically similar inputs, evaluated along **action**, **temporal sequence**, and **scene transition** hallucination dimensions. For example, an instruction may describe a motion that never occurs or claim two actions happened in an order contradicted by video. Unlike generic QA, these checks deliberately seek **unsupported event assertions**.
+
+**Mitigation.** The authors introduce **DINO-HEAL**, a **training-free** method using DINOv2 spatial saliency information to reweight visual features and help the model attend to more diagnostic regions. They report an **average 3.02% improvement** across their hallucination tasks in the tested setup. This is a change in VidHalluc performance, **not** a 3.02-point validated reduction of false laboratory procedure entries, and the saliency model itself may overlook relevant tiny objects.
+
+**SteMy implication.** Design **negative controls**: same tool but opposite operation; expected step deliberately absent from footage; overlapping hands; events before/after a scene cut; altered reference protocol. Measure unsupported-event rate and temporal-order correctness against **what the frames actually show**. A system that always emits plausible FineBio steps may be less trustworthy for scientific documentation than one that abstains when evidence is absent. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.html); [benchmark](https://people-robots.github.io/vidhalluc).
