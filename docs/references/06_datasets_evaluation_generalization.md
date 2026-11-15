@@ -254,3 +254,163 @@ The last task is explicitly a **pilot specification**; its card says full evalua
 **Evidence.** The CVPR 2025 authors evaluate several video-capable models and a spatial attention reweighting approach, **DINO-HEAL**, reporting improvements in the benchmark's hallucination measures. Their work shows that a plausible narration can ignore temporal evidence, but the reported benchmark improvement cannot be directly converted to the percentage of unsupported laboratory log statements prevented.
 
 **SteMy assessment.** This is directly relevant to **factual video-to-log evaluation**. A strong log should count each claimed event against source footage, not merely score its textual similarity to a protocol. Additional negative cases can be created by **protocol swaps, omitted/cropped action intervals, near-identical motion variants and occlusion labels**, but a deleted video segment represents missing evidence rather than a physically omitted step. Define false claims using the **ground-truth execution or verified visible content**, not the protocol's expectations. [CVPR paper](https://openaccess.thecvf.com/content/CVPR2025/html/Li_VidHalluc_Evaluating_Temporal_Hallucinations_in_Multimodal_Large_Language_Models_for_CVPR_2025_paper.html); [project](https://people-robots.github.io/vidhalluc).
+
+## 3. Overall comparison and evaluation
+
+### 3.1 What the datasets can substantiate, and why rankings often mislead
+
+**A. First match the question to the available ground truth.** The principal conclusion of this review is that **no single currently reviewed benchmark covers all of SteMy's desired capabilities with independently verified ground truth**. In particular, laboratory video corpora vary along at least five axes: *scripted versus unscripted behavior*, *ordinary versus erroneous performance*, *video-level versus interval-level labels*, *physical identity/quantity observability*, and *held-out persons/equipment/protocols*. Dataset size, alone, is a poor substitute for these distinctions.
+
+| SteMy capability or claim | Closest existing evidence | What can be evaluated now | What remains unsupported without new labels |
+| --- | --- | --- | --- |
+| **Recognize broad observed lab steps** | FineBio dense steps; LSV step windows | Frame/segment step correctness and LSV window classification | Unseen real lab protocols or completion of camera-hidden steps |
+| **Recognize overlapping hand-level atomic operations** | FineBio verb/hand/manipulated/affected intervals | Event coverage, temporal localization and role correctness | New instrument/verb ontology beyond annotated operations |
+| **Use protocols to disambiguate activity** | ProBio; LSV protocol-state prompts | Controlled video-only versus video+protocol changes | Whether text-supported but unobserved facts actually occurred |
+| **Reconstruct what happened over a full session** | FineBio intervals, BioVL alignments, new human-audited SteMy video logs | Observed event order/coverage and evidence timestamps | Complete scientifically verified experiment history without visibility/instrument data |
+| **Know which physical tube/sample persists** | VISOR, HD-EPIC and selected new lab annotations | Object identity/track continuity where instance labels exist | Chemical identity or same-container continuity after unobservable swap |
+| **Distinguish real procedural mistakes** | LSV PMD, EgoPER, CaptainCook4D | Native binary/type recognition on their labeled clips | General wet-lab compliance or skill, low false-alert rate across real normal sessions |
+| **Understand scientific mechanisms and outcomes** | ExpVid, LabProc | Expert-validated QA/state/transition questions | Verified reaction success or quantities not observable in footage |
+| **Avoid hallucinated operations** | CREOLab, TempCompass, VidHalluc, manual claim audit | Fabricated claims under controlled video and prompt changes | Universal absence of hallucination on novel real experiments |
+| **Generalize across cameras/people/labs** | FineBio participants/views; ProBio, LSV, Ego-Exo4D | Specific held-out group or cross-dataset evaluations | New protocol/action recognition unless target ontology and coverage permit scoring |
+
+**B. Annotation *unit* determines what is identifiable.** Consider four records involving the same 10-second pipette clip:
+
+- `clip_label = "pipetting"` establishes only a coarse video class.
+- `step = transfer_buffer, [0,10]` locates a long procedural phase.
+- `atomic = (press, right, pipette, tube), [4.2,4.7]` locates a particular hand-tool relation and its time.
+- `volume = 20 μL` requires a volume reading, instrument metadata, direct measurement or verified protocol-linked state, **not** merely the press.
+
+Each record supports a different evaluation. No conversion can automatically create verified subsecond boundaries, new objects, chemical identities or mistake labels from the first two. A VLM can generate candidate annotations, but **automatically generated labels are hypotheses until their factuality is checked**.
+
+**C. The number of independent experiments is not the number of extracted examples.** A single FineBio trial can yield dozens of overlapping clips and hundreds of frame/atomic labels. LSV presents hundreds of *prompt examples*, potentially referencing the same source recording. LabProc publishes multiple sampled windows from common source videos, and CREOLab repeats the same operation with different distractors. Adjacent frames share tools, participants, lighting and sequence, so randomizing **windows or frames** between train/test leaks the same physical execution into both sides.
+
+Use the **underlying experimental unit**, generally participant or trial (and all synchronized views), to group splitting and uncertainty. For CREOLab, group all five decoy variants of one scenario. For LabProc or public video corpora, use source URLs/video identifiers and perceptual hashes to find reuploads, near duplicates or excerpts. A different file name, crop, camera or resolution does **not** establish an independent test sample.
+
+**D. Dataset/source overlap complicates VLM benchmarking.** General VLMs may have encountered footage or derived captions in broad multimodal pretraining that is not fully documented. The released LabOS 7B adapter **explicitly trained on FineBio and JoVE**, creating identifiable overlap risk with a FineBio or JoVE-based test. These are *different* forms of contamination:
+
+1. **Known supervised overlap:** the same labeled recording or trial appears in adaptation and evaluation. Detect by exact IDs/hashes and exclude, or label results as seen-domain.
+2. **Possible pretraining exposure:** a foundation-model corpus may contain the video or captions; the exact overlap is unknown. Do not claim clean zero-shot transfer without provenance, but also do not declare a leak proven from model competence alone.
+3. **Selection/evaluation contamination:** repeatedly testing prompts on the final 35-video FineBio test set effectively trains the decision process on that set even if no model gradients are updated.
+4. **Contextual shortcut:** protocol name, source camera or clip label predicts the answer without requiring relevant video evidence, as shown concretely by the LSV context audit.
+
+**E. Cross-domain transfer has multiple meanings.** A participant-disjoint FineBio test shows performance on **new performers under similar protocol/equipment conditions**. It does **not** show generalization to new equipment, new camera sites, different experimental materials or truly unseen protocols. Distinguish:
+
+| Generalization claim | Required holdout unit | Valid question | Why it is different |
+| --- | --- | --- | --- |
+| New recording/window | A different trial, all crops grouped | Does this model work on a new take? | The same person/equipment/protocol can persist |
+| New participant | Participant (FineBio official split) | Does recognition transfer to unseen hands/performance styles? | Protocol and lab appearance largely unchanged |
+| New physical viewpoint | All views of a held-out trial; optionally unseen camera positions | Does a model trained FPV work on TPV or vice versa? | View shift, not necessarily task-domain shift |
+| New site/equipment | Distinct site/bench/instrument family | Does equipment appearance disrupt recognition? | FineBio's standardized equipment underrepresents this |
+| New protocol | **Protocol**, with all videos withheld and a testable output ontology | Can it follow previously unseen procedural instructions? | Closed-set step IDs may be undefined for unseen protocols |
+| New laboratory domain | Independent recording source, dataset and procedures | Does learned action/event semantics transfer? | Label definitions and video capture conditions may change |
+| Unseen mistake type | Error category and its training examples withheld | Can a checker detect a new deviation? | Cannot be inferred from normal step recognition alone |
+
+A **leave-one-protocol-out** test is meaningful for an **open-text VLM** or text-conditioned label formulation, but a detector with 32 learned step categories may literally lack the classes it must predict. Such a comparison must specify whether target step descriptions are provided at inference, whether the class vocabulary overlaps, and whether the task is **closed-set recognition** or **open-vocabulary generalization**. Reporting a lower closed-set score without these facts would be scientifically uninterpretable.
+
+**F. Benchmark quality also depends on annotator evidence.** FineBio supplies expert/structured hierarchical labels but has intentionally sampled image boxes and discrete boundary decisions; ProBio adds protocol-conditioned annotations; LabProc supplies AI-assisted single-annotator labels; CREOLab uses human procedure captions and an LLM-based checklist; ExpVid uses expert-validated questions. A label can be systematically wrong if the annotator knows the *expected protocol* and fills in unseen actions. For a small independent lab evaluation, collect **at least two independent event annotations for a diagnostic subset**, adjudicate disagreements and explicitly distinguish:
+- an event not present in the footage,
+- a physically plausible action whose evidence is obscured,
+- an event partially observed,
+- a visible action whose precise semantic role is unresolved.
+
+Do not turn **lack of an annotation** into a confidently labeled negative if the source only annotated selected steps or frames.
+
+### 3.2 Evaluation contract, confidence and next research priorities for SteMy
+
+**The following is a proposed reproducible evaluation design, not a completed SteMy experiment.** It retains the active roadmap's staged approach: **FineBio first; external laboratory evaluation next; mistake-specific benchmarks later**.
+
+**I. Establish one immutable data and label contract.** Use original FineBio FPV videos for the initial video-VLM comparisons, preserving participant-disjoint **161 training / 30 validation / 35 final test recordings** and the official step/operation ontologies. For each recording retain:
+- original source file ID, participant, protocol, view, trial ID and source checksum;
+- video duration, decoded timestamp map, native FPS/resolution and selected input-frame times;
+- each **step interval** `(start_s,end_s,step_id)`;
+- each **atomic interval** `(start_s,end_s,verb,hand,manipulated,affected)`, preserving overlaps;
+- whether a field is missing, visually uncertain or **unannotated due to dataset coverage**;
+- original annotation revision, mapping version and split manifest hash.
+
+**Do not** create a single one-label-per-frame ground truth for atomic operations: the left/right-hand actions may overlap. For step segmentation, create a frame-grid label stream only as a **derived evaluation view**, with a documented background convention and a mapping from seconds to the actual decoded frames.
+
+Illustrative machine-readable prediction, **not a FineBio observation**:
+
+```json
+{
+  "video_id": "illustrative_trial",
+  "split": "val",
+  "event_type": "atomic_operation",
+  "start_s": 12.2,
+  "end_s": 12.7,
+  "hand": "right",
+  "verb": "press",
+  "manipulated_object": "pipette",
+  "affected_object": "tube",
+  "evidence": {
+    "video_id": "illustrative_trial",
+    "start_s": 12.1,
+    "end_s": 12.9
+  },
+  "observation_status": "observed",
+  "confidence": null
+}
+```
+
+A `null` confidence explicitly means no calibrated rank score was supplied. A downstream benchmark must **not invent arbitrary AP ranking scores** and call them comparable to a detector's confidence-ranked mAP.
+
+**II. Match each output to its metric.**
+
+| Output | Primary evaluation | What the measure actually counts | Critical guardrail |
+| --- | --- | --- | --- |
+| **One step label per time point** | Frame/feature accuracy; segmentation edit | Time spent in correct categories; sequence order after collapsing runs | Specify frame grid and background inclusion |
+| **Step intervals** | Segmental precision/recall/F1 at tIoU .10/.25/.50/.75 | One-to-one matched segments with sufficient overlap | Correct names but shifted boundaries fail stricter F1 |
+| **Atomic operation intervals** | AP/mAP over tIoU .30–.70, when scored confidence exists; fixed operating-point event P/R/F1 | Correct verb and required object/hand roles **and** overlap | Handle simultaneous actions, duplicates and class mapping |
+| **Role predictions** | Verb/hand/manipulated/affected precision/recall; complete-triplet accuracy | Which attribute is wrong on a matched event | Report unscorable or unknown classes separately |
+| **Step-to-operation hierarchy** | Event-to-step association, order consistency, coverage | Which observed operations belong to the correct observed steps | Protocol text cannot be used as the target execution |
+| **Laboratory note facts** | Human-audited claim precision/recall, contradiction/unsupported claim rate and timestamp validity | Whether each asserted fact is visibly or independently supported | Do not use fluent prose or model self-grading as ground truth |
+| **Mistake alarms (later)** | Precision, recall, PR-AUC/AP, error-type confusion; alarms/hour | Whether a visible, annotated deviation was detected with tolerable false positives | Report positive prevalence and whether real error type is visible |
+| **Real-time intervention (later)** | Causal-prefix event score, recognition delay, missed events, false alarms/hour | What could be known **before** the action completes | Never compare directly to an offline hindsight model as equal information |
+
+**Metric mechanisms, with concrete examples.**
+
+- **Temporal intersection over union (tIoU):** for predicted event interval `[12,18]` and reference `[10,20]`, overlap = **6 s**, union = **10 s**, hence **tIoU = 0.60**. A correctly named step can match at F1@50 but not F1@75. For atomic operations, matching also requires the relevant class/role label.
+- **Segmental precision and recall:** after a one-to-one interval matching at the threshold, `precision = TP/(TP+FP)`, `recall = TP/(TP+FN)`, and `F1 = 2PR/(P+R)`. A repeated duplicate event yields an extra **false positive**, not two true positives for one reference.
+- **Temporal mAP:** for each class, sort predictions by a **defined confidence/ranking score**, count threshold-matched true and false positives and integrate the precision–recall curve to obtain AP; average AP across the specified supported classes and IoU thresholds. With **no rankable confidence** from a generative VLM, fixed-threshold event precision/recall can still be valid, but a nominal mAP computed from arbitrary order is misleading. Report any confidence extraction/calibration rule explicitly.
+- **Edit score:** collapse consecutive identical step labels into a sequence and compare edit operations. A model may achieve good edit even when all boundaries are imprecise. It cannot alone measure whether an unobserved reagent transfer was faithfully omitted from a note.
+- **Mistake precision and prevalence:** 70% recall can be clinically or operationally insufficient when almost all true experiments are correct. At low prevalence, even a modest false-positive rate can generate many false alarms. For SteMy, report **precision and false alerts per normal experiment-hour** rather than accuracy alone.
+
+**III. Evaluate factual experiment notes as *claims*, not prose style.** An automatic report may look detailed but contain incorrect facts. Split each note into an auditable set of typed assertions:
+- **Action claim:** who performed which verb, at which interval, using what visible object?
+- **State claim:** what visible change occurred (cap closed, tube placed into rack)?
+- **Identity/quantity claim:** is the sample ID or transferred amount backed by a visible label, instrument record or scientist correction?
+- **Protocol comparison:** was a listed step **visibly supported**, **not observed**, **ambiguous**, or shown to contradict a verified requirement?
+
+For each claim store `source_video`, `start/end`, **evidence type** (`video`, `audio`, `instrument`, `user_confirmed`, `protocol_prior`) and uncertainty. Count **unsupported positive assertions** separately from true errors and unresolved claims. An annotation derived from the protocol alone should never become independent video ground truth. For inter-rater reliability, report disagreement by class/boundary/visibility rather than treating a single reference narrative as infallible.
+
+**IV. Keep experimental choices off the held-out test.** The initial FineBio test has **35 videos from only five held-out participants**, so treating hundreds of sampled frames as independent statistical replicates would produce unjustifiably narrow uncertainty intervals. Select prompts, frame rates, windows, class mapping, model checkpoint and threshold from **training/validation only**. For variability:
+- report **per-participant, per-protocol, per-video** results and the aggregate;
+- use **cluster bootstrap** or a similar resampling procedure at the **participant/trial level**, not individual frames, for paired confidence intervals; with only five final participants, interpret intervals cautiously;
+- report micro and macro scores where class imbalance is strong, including counts of **rare operations** and per-class support;
+- maintain **identical evaluation examples and frame policies** for controlled comparisons (or clearly label default-policy comparison);
+- include **protocol-only and source-only negative controls** to detect contextual prediction shortcuts.
+
+Use confidence intervals to describe the repeatability of scores under the stated evaluation population, not as a guarantee of transfer to new laboratory equipment or unseen procedures.
+
+**V. Make generalization a sequence of explicit claims.**
+
+1. **Internal FineBio performance:** participant-disjoint steps and atomic operations, no claim of novel protocols.
+2. **Same-domain external:** LSV step/advancement on its own native labels, checking LabOS/FineBio/JoVE overlap before describing anything as independent.
+3. **Different laboratory settings:** ProBio, independently authorized footage or LabProc tasks with verified video availability, ontology and consent; do not pool incompatible metrics.
+4. **Visual prior/factuality controls:** CREOLab paired decoys, TempCompass temporal pairs, manually audited SteMy deviations in a small diagnostic set.
+5. **Unseen laboratory protocol/equipment:** explicitly recruit or collect authorized recordings with new protocols and **human-verified event intervals**, or construct a carefully separated ontology-compatible holdout. Preserve *source* domain and test policy.
+6. **Mistake-specific evaluation (later):** LSV PMD, CaptainCook4D/EgoPER, and new laboratory mistakes with known occurrence, visibility and allowed protocol variations. Correct normal videos remain essential for precision assessment.
+
+**Prioritized next actions, conditional on the active roadmap (not a new architecture proposal):**
+
+- **Now:** Verify all FineBio video paths, participant-disjoint splits, labels, timestamp mapping and the corrected object-annotation revision. Build **one** annotated-video-to-structured-event converter, including test fixtures for concurrent hands and clipped windows.
+- **Then:** Compare pretrained Qwen2.5-VL, its LabOS adapter and a feasible stronger general VLM on a **predeclared validation subset**, with video-only and optional protocol context. Record raw output, parsed events, sample times and compute.
+- **Then:** Fine-tune **one selected VLM** on the entire **161-video FineBio training partition** (using windows without reassigning trials across splits); evaluate on 30 validation videos before final 35-video held-out testing.
+- **Then:** Construct full-session execution timelines and evidence-linked notes, including explicit unknown/non-observed statuses. Audit fabricated/missed action claims in real footage.
+- **After actual failures are measured:** Introduce a new dataset, higher sampling resolution, targeted object grounding, supplementary supervision or a protocol graph only when it addresses a particular deficit with a task-consistent comparison.
+
+**Dataset rights and auditability are engineering constraints, not footnotes.** FineBio's data-use agreement is limited to noncommercial research/development (its **MIT code license does not cover the videos**); ProBio is **CC BY-NC-SA**; LSV is **CC BY-NC**; LabProc's **CC BY** annotation license does not license upstream source videos; CREOLab restricts use to noncommercial research; other corpora have their own access/consent obligations. Record provenance for each training clip and do not commit restricted video, unpublished lab work, potentially identifiable participants, licensed checkpoints or proprietary protocol content to a public repository. Before a product deployment or paper release, recheck the **current** exact release files and license terms rather than assuming a copied citation is sufficient.
+
+**Overall assessment.** The reviewed evidence supports using **FineBio's full hierarchically annotated collection as the immediate primary supervised dataset**, because it matches SteMy's observed step/action task. **LSV and related laboratory datasets are essential external checks**, but they test different outputs and cannot be combined into one inflated accuracy number. Generalization must be described with its actual holdout unit, and high scores must survive controls for protocol/source context, clip duplication, model-pretraining overlap and annotation uncertainty. The core scientific test remains **whether the model reconstructs what occurred in the video and records only supportable facts**, not whether it writes a plausible version of the protocol.
+
+**Source and reproducibility statement.** References above link to primary publications or official dataset/evaluation resources. Numbers are attributed to their releases, which can change through versioned revisions; this review has not reproduced all published experiments, inspected all restricted media, or established that any model/dataset pair is training-independent. Benchmark tasks with generated or AI-assisted labels require independent annotation checks before they are used as high-confidence ground truth.
