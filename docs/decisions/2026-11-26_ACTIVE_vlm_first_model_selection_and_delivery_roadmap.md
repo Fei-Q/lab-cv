@@ -1,6 +1,7 @@
 # [ACTIVE] SteMy Lab-CV: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery
 
 **Decision date:** 2026-11-26  
+**Updated:** 2026-11-26, five-recording validation design and FineBio-not-exclusive scope  
 **Status:** **ACTIVE and authoritative for next actions**  
 **Scope:** COMS 4991-10 course deliverable and reusable SteMy research implementation  
 **Supersedes:** [2026-11-15 offline VLM roadmap](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), which is preserved as a historical record despite its old path name.  
@@ -15,15 +16,16 @@
 1. **VLM-first pivot is firm.** The current critical path is fine-tuning video-language models for SteMy. Prior YOLO26s, FACT, ActionFormer, I3D, temporal CNN, and other conventional CV work was **exploratory**. These models are **not required components**, nonnegotiable benchmarks, architecture constraints, or prerequisites. Preserve their results for historical context; do not spend time integrating them merely because they exist.
 2. **Shared-backbone specialist roles are the target, not an up-front dependency.** Inspired by VideoMind's Chain-of-LoRA, the eventual system may use independently trained LoRA adapters for atomic recognition, temporal grounding, and evidence verification, with a procedural-understanding role if warranted. **Start with one pretrained VLM and one action-recognition adapter.** Each adapter can be trained from the same chosen base checkpoint; do not assume sequentially training on top of the prior adapter is preferable.
 3. **First decision: Qwen3-VL-8B-Instruct versus Qwen3-VL-8B-Thinking.** Use the existing single-L4 (24-GB VRAM) GCP machine for a **frozen-model** study before paying for training or larger GPUs. Do not add 4B or older Qwen models to the primary selection grid unless 8B cannot run under a common input contract.
-4. **Condition A is the default and primary decision experiment.** Evaluate both 8B variants on 28 predeclared FineBio examples, three tasks, matched inputs, complete responses, quality metrics, generated-token counts, GPU seconds, and memory.
+4. **Condition A is the default and primary decision experiment.** Select **five official FineBio validation videos from five distinct participants**, preferably across different protocols. Use task-specific clips from these same recordings. Current configurable pilot defaults are **3 atomic + 1 grounding + 1 procedural excerpt per recording = 25 clips, 50 scored calls** across two 8B models, with matched inputs, quality, generated-token counts, GPU seconds, and memory. This clip budget is a practical default, **not an immutable scientific sample size**.
 5. **Condition B is conditional, not automatic.** **If Instruct performs better or similarly to Thinking for the primary atomic task and is no more expensive, skip B.** Also skip B if Condition A establishes a clear acceptable winner. Run B only when Thinking has a material task-quality advantage **but** its larger inference cost creates a real deployment/backbone-choice ambiguity; B tests budget-constrained operation on eight preselected cases.
 6. **Metrics are inexpensive to compute after inference.** Record raw model outputs and rich per-case structured results once on GCP, transfer compact predictions and manifests to local/CPU-only analysis, and compute all feasible metrics, diagnostic views, and confidence intervals without repeating GPU inference.
 7. **Stop model shopping.** Once Condition A (and B only if triggered) is scored and audited, choose one 8B backbone for an action-specific LoRA pilot. A small zero-shot benchmark is a **selection screen**, not a definitive architecture comparison or a guarantee of fine-tuning outcomes.
 8. **Working deliverable precedes architecture expansion.** Deliver recorded FineBio video -> windowed action predictions -> reconciled timeline -> structured, reviewable, source-linked experiment log. Coarse intervals and uncertainty are acceptable in v1 if clearly disclosed. Improve temporal grounding next.
 9. **Larger GPU funding and teacher-to-student distillation are conditional.** First profile a real training step and obtain a small, validated improvement. Prefer GCP L4 for setup/evaluation and a higher-memory GPU only when demonstrated memory/throughput requirements justify it. Distill from a validated larger teacher later, not from unchecked hallucinated outputs.
-10. **Preserve FineBio splits and licensing.** Official dataset: 161 training, 30 validation, 35 held-out test recordings (confirm the installed release). Never use test videos for model/prompt selection; do not commit restricted media or private data to public Git.
+10. **Preserve FineBio splits and licensing.** Official dataset: 161 training, 30 validation, 35 held-out test recordings (confirmed in the Columbia Drive inventory). Validation is for model/prompt selection, training uses train, and the test split remains untouched until final evaluation. Do not commit restricted media to Git.
+11. **FineBio is a primary data and annotation source, not the target specification.** SteMy's desired output includes video-grounded events, temporal evidence, step order, object roles, uncertainty, procedure reconstruction and potentially verified deviations. FineBio measures some of these, not all. Add separately adjudicated labels or suitable independent datasets/benchmarks to evaluate gaps, with explicit evidence provenance and split discipline; never treat unannotated activity automatically as nonexistent.
 
-**Out of initial scope:** mandatory CV detection/tracking/flow/segmentation modules, full multitask end-to-end training, multiple independent 7B/8B VLMs, commercial deployment claims, automatic error attribution, on-device/online processing, comprehensive cross-dataset transfer, guaranteed physical assay outcomes.
+**Out of initial scope:** mandatory CV detection/tracking/flow/segmentation modules, full multitask end-to-end training, multiple independent 7B/8B VLMs, commercial deployment claims, automatic error attribution, on-device/online processing, comprehensive cross-dataset transfer, guaranteed physical assay outcomes. **Out of scope does not mean irrelevant long-term**: the roadmap explicitly allows additional evidence sources when the needed behavior is not measurable with FineBio.
 
 ## 1. Product objectives and model hierarchy
 
@@ -56,6 +58,22 @@
 
 **Hypothesis, not fact:** FineBio-specific supervised adaptation plus later temporal/evidence specialization may improve reliable atomic recognition and procedural reconstruction beyond untuned generic VLMs.
 
+## 2.1 Evidence scope and supplementation policy
+
+**SteMy's target is the observed laboratory execution, not fidelity to FineBio's taxonomy.** The model should produce semantically correct operations and step relationships grounded in visible evidence, even where FineBio's dataset ontology omits a useful concept.
+
+| Capability | FineBio's initial contribution | Additional evidence when needed |
+| --- | --- | --- |
+| Atomic verbs, hands and object categories | Annotated atomic operation intervals and object-role labels | Human adjudication of visually supported actions, taxonomy aliases and uncertain/invisible movements |
+| Temporal grounding | Start/end times for annotated actions | Reviewed boundary labels and ambiguous-event intervals; dense detection beyond query-conditioned grounding |
+| Procedural steps and sequence | Hierarchical step labels and intervals | Event-to-step relations, protocol context, document-aligned descriptions and explanations verified against footage |
+| Evidence verification and deviations | Source video for manual visual inspection | Human-supported/unsupported claims, known protocol deviations, deliberate hard negatives and evidence citations |
+| Cross-lab generalization | FineBio's collection of protocols and participants | Additional independently sourced laboratory datasets or recordings with their own licensing, annotation and split policies |
+
+**No implicit equivalence:** an action that FineBio did not annotate is not necessarily false; conversely, a dataset label is not proof that the discriminative movement is visible in the supplied sampled frames. Use FineBio labels for scalable initial scoring, flag ambiguous or missing evidence, retain originals and make separately versioned, human-reviewed corrections rather than silently relabeling cases. Avoid using edited validation clips to train adapters. External datasets require their own dataset adapters and documented task/ontology mapping; do not pretend all labels are interchangeable.
+
+**Experiment priority:** do *not* block the initial two-model screen on a comprehensive new annotation project. Review the selected clips, score against official references as a first diagnostic and supplement only where justified. Create a separate benchmark for genuinely missing capabilities at a later stage.
+
 ## 3. GCP and experiment contract
 
 ### 3.1 Execution environment
@@ -71,10 +89,10 @@
 ### 3.2 Canonical source data and split policy
 
 - Use original FineBio first-person RGB video plus verified annotation files. Retain original FPS, event timestamps in seconds, step label mapping, object roles, and hand-specific overlaps.
-- Lock the **28 study examples** before inspecting either new model's output. Stratify within the official **30-video validation partition** where practical; select across at least three participants and multiple protocols, not solely the repeatedly studied P05_01_01 video.
+- Select **five recordings, one per researcher/participant**, from the existing **30-video FineBio validation split**. In the currently audited release there are exactly five validation participant IDs (P05, P09, P15, P24, P32); confirm the distinct IDs and protocol coverage in the frozen selection report. Prefer different procedures and exclude repeatedly diagnosed `P05_01_01` by default (configurable). Within these videos, generate task-specific windows using seeded, annotation-guided sampling with a small explicit per-video budget. Inspect the clips **before** seeing either model's predictions.
 - Keep the source video, crop/window timestamps, annotation offsets, selected frames, and video/decoded-frame hashes in a versioned manifest. Distinguish partial events at clip boundaries from complete events.
 - Record exactly which annotations exist. Absence of a label is not automatically proof that a visually ambiguous or unannotated physical event did not occur. Exclude annotation gaps from negative scoring.
-- The **35-video test split remains untouched** until model design, training procedures, and thresholds are frozen. The 28 validation examples form an initial selection subset, **not** an additional independent test set. Do not reuse those cases for training or repeatedly tune prompts to them.
+- The **35-video test split remains untouched** until model design, training procedures, and thresholds are frozen. The selected **five validation videos and their clips** are development evidence, **not** a newly defined independent test set. They remain excluded from training and should not become an endlessly optimized benchmark.
 - Avoid leakage from synchronized views, participant ID, filenames, or procedural answer keys. The model receives no annotation labels or correct action descriptions except for a localization query where the task explicitly requires the target action.
 
 ### 3.3 Input and output reproducibility
@@ -116,19 +134,25 @@ Keep raw output separate from parser interpretations. **Never turn 'no/uncertain
 
 Same source clips, frame images and their ordering, timestamp metadata, visual-token/resolution caps, ontology, task text, answer schema, and evaluator. Use each checkpoint's documented generation configuration, pin seed(s), and report settings: do not force an unnaturally tiny Thinking budget in A.
 
-### 4.1 Study manifest: exactly 28 examples
+### 4.1 Study sources and default task budget
 
-| Task | N | Composition | Question | Primary outcome |
-| --- | ---: | --- | --- | --- |
-| **A1 Atomic action recognition** | **18** | 6 clear positive clips; 6 short/overlapping/visually confusable clips; 6 verified background or hard-negative clips | Can the VLM enumerate all relevant hand-specific verbs and object roles **without receiving ground-truth event intervals as input**? | **One-to-one hand+verb event F1**, plus negative false-positive burden |
-| **A2 Query-guided temporal grounding** | **6** | 4 positive clips with a clearly defined target event; 2 truly absent-target clips; approximately 6–10 s | Given an action query, can it return the interval or explicitly say 'absent'? | Positive-target tIoU and absent-query FP rate |
-| **A3 Procedural-step understanding** | **4** | Short step-annotated sequences with actual transitions and differing procedures; input lengths chosen under shared resource cap | Which observed steps occurred and in what order? | Step-label set F1, exact sequence order, unsupported-step rate |
+**Choose five original FineBio validation videos from five different participants**, preferring different experimental protocols. Do not re-split the official dataset or choose examples by observed model performance. The seed and each chosen recording are recorded before inference.
+
+**Current small-screen default, configurable before freezing:** sample **three atomic windows, one query-conditioned grounding window and one multi-step procedural excerpt from each recording**. This yields 25 total clips across five source videos, or **50 Condition-A requests** for two models. The counts are operational choices, not fixed positive/negative quotas. For every selected recording, attempt different atomic difficulties (clear, fast/overlapping, and a verified no-operation window); where a category is unavailable, the selector can substitute another eligible category and reports the actual composition. Grounding includes both target-present and target-absent queries where available.
+
+| Task | Default N | Video/input format | Question and primary outcome |
+| --- | ---: | --- | --- |
+| **A1 Atomic recognition** | **15** | Three approximately 3-s clips per recording, initially 8 FPS | Enumerate observable hand/verb/object events without GT intervals; one-to-one hand+verb event F1, plus false-positive burden |
+| **A2 Query-guided temporal grounding** | **5** | One approximately 8-s clip per recording, initially 4 FPS, plus an action query | Locate query target or mark absent/uncertain; positive tIoU and absent-target false positives |
+| **A3 Procedural-step understanding** | **5** | One approximately 24-s multi-step excerpt per recording, initially 2 FPS | Predict observed ordered step labels; step F1/edit/unsupported claims |
+
+**The current selector is implemented in** [standalone experiment scripts](../../../experiments/qwen3vl_selection_20261126/README.md), separate from old code. Inspect selected video segments to verify reference labels and visible evidence. Five videos are a controlled initial *model-selection sample*, not a generalization or full-recording performance claim.
 
 **Atomic clips:** approximately 2–4 s; use frame density adequate for fast manipulations, initially target **8 FPS** if common L4 memory limits permit. Each clip may contain more than one labeled operation. Include left/right interactions and varied objects. Negative clips must have complete label coverage under the chosen target ontology; report other visible activity as context, not assumed false ground truth.
 
 **Grounding clips:** approximately 6–10 s, initially sample with a shared lower FPS if required for L4 memory. For each positive query, choose a unique, fully represented target occurrence or explicitly permit and score multiple occurrences. For negative queries, absence must be well-supported by annotations. The model is given a **target description**, so this is *query-conditioned localization*, not dense, unknown-event detection.
 
-**Procedure sequences:** choose short annotated multi-step excerpts that fit both models' shared input budget, initially with sparse but timestamped sampling. FineBio step annotations are the label source. Do not claim omission/error recognition from expected-protocol comparison unless the video and labels support it. These four examples are a directional probe, not a statistically reliable procedural benchmark.
+**Procedure sequences:** choose short annotated multi-step excerpts that fit both models' shared input budget, initially with sparse but timestamped sampling. FineBio step annotations are the label source. Do not claim omission/error recognition from expected-protocol comparison unless the video and labels support it. These five short excerpts are directional probes, not a statistically reliable full-procedure benchmark.
 
 **Sampling:** Predeclare exact frame timestamps or a deterministic schedule for each task; use identical decoded images across models. The quoted FPS are starting configurations, **not proven optimal**. If the L4 cannot handle them, revise once in preflight and freeze the reduced settings. Preserve temporal coverage and source timestamps.
 
@@ -148,7 +172,7 @@ Use actual GPU-time measurements as the primary self-hosted cost proxy; multiply
 
 ### 4.4 Condition A total work
 
-**28 examples × 2 checkpoints = 56 scored inference requests**, plus small unscored preflight and documented truncation retries.
+**Five source videos × (3 atomic + 1 grounding + 1 procedure) × 2 checkpoints = 50 scored Condition-A inference requests by default**, plus small unscored preflight and documented truncation retries. Counts are derived from the frozen manifest, not hard-coded into the GPU runner.
 
 Scoring/plots/bootstrap analyses occur **after export**, preferably on a local CPU or CPU-only Colab session.
 
@@ -187,13 +211,13 @@ Compute all metrics from saved raw predictions; doing so does not add inference 
 
 ## 6. Condition A decision gate and optional Condition B
 
-**Operational thresholds are predeclared heuristics, not statistical significance criteria.** This 28-example screen informs a training decision; it cannot prove one model's general superiority.
+**Operational thresholds are predeclared heuristics, not statistical significance criteria.** This five-recording, approximately 25-clip screen informs a training decision; it cannot prove one model's general superiority or establish accuracy on capabilities FineBio does not annotate.
 
 ### 6.1 Selection logic
 
 1. **First verify evaluability.** Both models processed the same inputs; at least 90% of scored responses are complete and scoreable, or failures and truncations are explicitly included as failures. Correct infrastructure/parser defects first without using outcomes to adjust prompts.
-2. **Assess atomic action recognition as the primary criterion.** A **10 percentage-point absolute advantage in hand+verb F1** is the initial *material benefit* threshold; inspect individual cases rather than infer precise significance from n=18.
-3. **Track false positives:** Thinking must not cause more than **one additional negative window** (of the six) to contain unsupported hand+verb predictions for a straightforward action-specialist selection.
+2. **Assess atomic action recognition as the primary criterion.** A **10 percentage-point absolute advantage in hand+verb F1** is the initial *material benefit* threshold; inspect individual cases rather than infer precise significance from approximately 15 atomic examples.
+3. **Track false positives:** Thinking should not add more than **one additional *reviewed* negative window** containing unsupported hand+verb predictions as a provisional selection heuristic. The number of available genuinely negative clips is not fixed; report the denominator and annotator certainty.
 4. **Cost guardrail:** **2× total GPU-seconds** is the provisional acceptable-cost threshold for a materially more accurate Thinking action specialist. This is a decision preference, not an established efficiency law.
 5. **If Instruct beats Thinking, or is within 10 pp on atomic F1 with comparable negative errors and lower/equal GPU time, select Instruct for the first action-LoRA pilot and SKIP B.** Note any stronger Thinking procedural/grounding results as candidates for *later* specialization, not reasons to expand initial model shopping.
 6. **If Thinking materially wins atomic F1 (>=10 pp), preserves hard-negative behavior, and costs <=2×, select Thinking and SKIP B.**
@@ -204,13 +228,13 @@ Do not obscure tradeoffs with an arbitrary all-task weighted score. Publish atom
 
 ### 6.2 Conditional Condition B specification (ONLY if gate 7 triggers)
 
-- **Exactly 8 examples** selected *in advance* from the 28: 4 atomic, 2 temporal, 2 procedural; 2 models = **16 additional requests**.
+- **Exactly 8 examples** preselected from the *frozen* model-selection manifest where available: 4 atomic, 2 temporal, 2 procedural; 2 models = **16 additional requests**. This is optional and never required if Condition A resolves the backbone choice.
 - Constrain each response to **512 generated tokens** using the same task prompts and model-recommended decoding. This is a **token-limited approximation** to constrained inference, not strictly equal wall-clock time or equal effective reasoning budget.
 - Measure completion, F1/grounding/procedure quality retained, wall time, reasoning/answer token counts, and truncations relative to those exact Condition A examples.
 - If Thinking's final answer is often truncated, report that budget failure instead of reinterpreting missing outputs as incorrect visual classification.
 - **Hard stop:** no further model variants or iterative budget tuning as part of this screen. If B does not resolve the decision, pick the more feasible backbone and proceed to supervised training.
 
-**Maximum planned scored calls:** 56 for A; 72 only if B is triggered. Stop after selection.
+**Default planned scored calls:** 50 for Condition A; 66 only if B is triggered. If the explicitly configured per-video clip budget changes before freezing, derive the totals from the actual manifest. Stop after backbone selection.
 
 ## 7. Model-selection deliverables and acceptance tests
 
@@ -235,7 +259,7 @@ runs/<run_id>/
 
 **On GCP:** Execute GPU inference and write resumable raw predictions.  
 **Export:** Copy compact manifests, raw text/JSON, logs and metric data to local disk/Drive or CPU-only Colab. Keep original restricted video out of public Git and unauthorized locations.  
-**On CPU:** Parse, validate, calculate all metrics and plots, and draft model decision with exemplar error cases.  
+**On CPU:** Parse, validate, calculate all metrics and plots, and draft model decision with exemplar error cases. Retain original FineBio reference labels and, if review establishes a mismatch, create a **separate versioned adjudicated-reference scorecard**; do not silently change labels or pick corrections based on which model wins.  
 **In Git:** Commit evaluation code, configuration templates, schema, *nonrestricted* aggregated results, and decision notes. Do not commit source FineBio frames/videos or unreviewed model checkpoints.
 
 **Gate completion:** (i) matched, valid data+frame hashes; (ii) 56 scored A calls or documented capacity/compute stop; (iii) correct scorecard and raw outputs preserved; (iv) predeclared select/skip-B decision recorded; (v) one backbone chosen for SFT or a concrete technical blocker documented.
@@ -280,9 +304,10 @@ runs/<run_id>/
 - Keep oracle-interval recognition distinct from discovery+localization; measure temporal mAP at tIoU 0.3-0.7 across full validation only once interfaces stabilize.
 - **Exit:** End-to-end timestamp quality improves measurably beyond coarse window starts/ends, with FP/FN and overlapping-event behavior reported.
 
-### P5. Procedural interpretation, conditional verifier, and multi-role LoRA
+### P5. Procedural interpretation, additional evidence benchmarks, conditional verifier, and multi-role LoRA
 
 - Build a procedure/step interpretation prompt using validated event history plus longer video context. Distinguish observed sequence from protocol template.
+- **Expand evaluation beyond FineBio where the desired output is not annotated.** Add modest reviewer-adjudicated evidence/visibility labels; create a small protocol-deviation and supported/unsupported-claim benchmark only where ground truth is established; then consider independently sourced laboratory video datasets with explicit licenses, annotations and participant/procedure-separated partitions. Keep source-specific ontologies and dataset mappings explicit.
 - If weak, train a dedicated **procedure LoRA** from the same base on step-labeled footage; report procedural order/edit and unsupported expected-step claims.
 - Add **verification LoRA** only if candidate overprediction is a measured bottleneck and verifiable supervision exists. A verifier should reexamine evidence or stricter contrastive examples, not simply repeat the first answer.
 - Use **VideoMind-inspired role switching**: independently trained adapters on one **identical base checkpoint**. Do not assume adapters from separate Instruct vs Thinking checkpoints are interchangeable.
@@ -315,8 +340,8 @@ Any adoption requires a dated decision explaining the error, measured benefit, a
 | Order | Near-term work | Stop/advance criterion |
 | --- | --- | --- |
 | **1** | Verify L4 and run frozen-model preflight for both 8B checkpoints | Same video policy runs without OOM or the same fallback is applied |
-| **2** | Freeze the 28-example manifest, prompts, schema and parser tests | No label leakage and no post-hoc cherry-picking |
-| **3** | Run **Condition A**, export JSONL | 56 scored runs or documented compute cap |
+| **2** | Select five researcher-distinct validation videos, freeze task clips, prompts, labels/provenance and parser tests | No label leakage, documented selection policy and visual review |
+| **3** | Run **Condition A**, export JSONL | Default 50 scored requests, or recorded compute cap |
 | **4** | Analyze on CPU; compare quality and measured cost | Select a base and **skip B** unless meaningful Thinking benefit creates an unresolved cost tradeoff |
 | **5, conditional** | 8-case, 512-token **Condition B** | Exactly 16 more calls, then stop |
 | **6** | Train one action LoRA with one short pilot before scale-up | Held-out action metrics and real training memory/time |
@@ -335,6 +360,8 @@ docs/
   decisions/
     README.md                                  # current and historical index
     2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md
+experiments/
+  qwen3vl_selection_20261126/        # implemented, standalone and CPU-tested, GPU preflight pending
 configs/
   selection_qwen3vl_8b.yaml
   finebio_sft_atomic.yaml
@@ -372,7 +399,7 @@ tests/
 | One model sees better frames or more relevant context | Hash identical decoded inputs, timestamp schedules, prompts and visual budgets |
 | Thinking response truncated by short output limit | Condition A permits sufficient completion; record and handle truncation separately |
 | Overcounted positives / ignored ambiguity | Strict parser, multi-event matching; never classify 'no/uncertain' as no |
-| Data/model selection leakage | Official participant-disjoint splits, frozen manifest and held-out 35-video test |
+| Data/model selection leakage | Official participant-disjoint splits; one validation video per researcher; frozen input manifest; reference labels in separate file; held-out test never used for selection |
 | Inflated significance from tiny selection sample | Descriptive paired analysis and qualitative error audit; no definitive broad statistical claims |
 | Missing/overlapping operations | Multi-event, hand-specific output; no one-class-per-frame enforcement |
 | Protocol expectations masquerade as observations | Keep observed, inferred, unobservable and expected-only distinct |
@@ -396,4 +423,4 @@ tests/
 - **[R9]** Qwen3-VL-8B-Thinking official model and usage settings. https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking
 - **[R10]** Qwen3-VL official implementation. https://github.com/QwenLM/Qwen3-VL
 
-**Interpretation boundary:** Published benchmark improvements motivate architectures; they do not establish FineBio gains until our own controlled held-out experiments. All selection thresholds and sample counts in this document are project operational choices, not externally validated scientific cutoffs.
+**Interpretation boundary:** Published benchmark improvements motivate architectures; they do not establish FineBio gains until our own controlled validation and eventual test experiments. **FineBio scores are proxy evidence for selected annotated tasks, not the objective function for all of SteMy.** All selection thresholds and clip budgets in this document are operational choices, not externally validated scientific cutoffs.
