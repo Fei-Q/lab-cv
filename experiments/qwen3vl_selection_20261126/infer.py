@@ -31,8 +31,9 @@ def prompt(row, vocab):
                 "Use null for unidentifiable hand/object roles, but never guess a verb. "
                 "No event timestamps are requested. Allowed verbs: " + json.dumps(vocab["verbs"]) +
                 ". Allowed objects: " + json.dumps(vocab["objects"]) +
-                '. Return exactly {"operations": [{"verb": "...", "hand": "left/right/null", '
-                '"manipulated": null, "affected": null}]} with JSON nulls rather than strings. '
+                '. Example JSON: {"operations": [{"verb": "take", "hand": "right", '
+                '"manipulated": "micro_tube", "affected": null}]}. '
+                '"hand" must be "left", "right", or JSON null, not the string "null". '
                 'If no atomic operations are visible, return {"operations": []}.')
     if row["task"] == "grounding":
         return (introduction + "Find whether this SPECIFIED operation occurs and locate it. "
