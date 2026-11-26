@@ -1,12 +1,21 @@
-# [SUPERSEDED] Lab-CV: Project Scope and Research Roadmap
+# SteMy Lab-CV: Current Project Scope and Research Roadmap
 
-**Status:** SUPERSEDED by the decision of **2026-11-15**.  
-**Original creation date:** 2026-11-13; last substantive revision: 2026-11-14.
+**Status:** Compatibility pointer to the **ACTIVE November 26, 2026 roadmap**. Earlier detailed plans are preserved as historical decisions.
 
-> This original location is retained as a compatibility pointer. The full historical document (including its original detailed modular architecture and experiments) is preserved in the decisions archive. **Do not use the former training priorities as the current project roadmap.**
+## Current source of truth
 
-- **[ACTIVE]** [SteMy Lab-CV: Offline Video-to-VLM Protocol Recognition, Understanding, and Evidence-Grounded Logging](./decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
-- **[SUPERSEDED]** [Historical modular temporal/object-grounded roadmap, created 2026-11-13](./decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md)
-- [Dated decision index](./decisions/README.md)
+**[ACTIVE: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery (2026-11-26)](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)**
 
-The current priority is offline raw-video step and atomic-operation recognition, hierarchical protocol reconstruction, and evidence-linked experiment logging. Mistake detection, online/causal inference, and low-latency deployment are later extensions.
+**Current priority:** Select between Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking using a fixed FineBio video experiment (Condition A first; Condition B only if a meaningful accuracy/cost ambiguity remains); analyze all saved results locally/with CPU; fine-tune one atomic-action LoRA; and deliver offline recorded-video -> evidence-linked execution log.
+
+**Architecture policy:** VLM-first; no mandatory conventional-CV modules. Prior YOLO/FACT/ActionFormer/temporal models were exploratory and are **not structural prerequisites**. Additional temporal, object, or motion tools can be considered later from measured failures. A Chain-of-LoRA-style shared backbone with independently trained task adapters is a possible later expansion, not a first-deliverable requirement.
+
+**Dataset and evidence:** Preserve FineBio's official participant-disjoint 161/30/35 train/validation/test partitions; keep the 35-video test split untouched until final assessment. Do not mistake expected protocol actions for video observations or suppress unknown/unobservable outputs.
+
+## Historical decisions
+
+- [SUPERSEDED 2026-11-15: Offline Video-to-VLM Protocol Roadmap](./decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), kept at its original filename for stable references.
+- [SUPERSEDED 2026-11-13: Modular Temporal and Object-Grounded Roadmap](./decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).
+- [Dated decisions index](./decisions/README.md).
+
+Future substantive roadmap changes should update the active record, this compatibility pointer, and the dated decision index. Prior experiment artifacts and scripts remain the evidence for their own reported results.
