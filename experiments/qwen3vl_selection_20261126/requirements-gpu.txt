@@ -1,0 +1,8 @@
+# Install a CUDA-enabled torch build separately for your GCP driver's CUDA runtime.
+# After a successful GPU preflight, capture exact versions with `pip freeze`.
+transformers>=4.57.0,<6
+accelerate
+bitsandbytes
+qwen-vl-utils
+huggingface-hub
+pillow
