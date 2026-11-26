@@ -10,6 +10,7 @@ from common import (load_annotations, clip_events, extract_final_json, normalize
                     tiou, f1, sha256_file, write_jsonl)
 from prepare import build_candidates, choose_recordings, select, DEFAULT_PER_VIDEO
 from score import matched_atomic, edit_distance, evaluate_case, summarize
+from infer import video_message
 
 VOCAB = {"verbs": ["take", "put", "press", "release"], "objects": ["blue_pipette", "micro_tube"],
          "steps": ["pipetting", "spindown"]}
@@ -29,12 +30,25 @@ class TestContracts(unittest.TestCase):
             self.assertTrue(rel[1]["partial"])
             self.assertEqual(rel[0]["start"], .2)
 
+    def test_video_frame_list_uses_sample_fps(self):
+        msg = video_message(["file:///tmp/0.jpg", "file:///tmp/1.jpg"], 8, "describe")
+        payload = msg[0]["content"][0]
+        self.assertEqual(payload["sample_fps"], 8.)
+        self.assertNotIn("fps", payload)
+        self.assertEqual(len(payload["video"]), 2)
+
     def test_thinking_final_json(self):
         raw = '<think>maybe {"operations":[{"verb":"put"}]}</think>\n{"operations": []}'
         self.assertEqual(extract_final_json(raw), {"operations": []})
         self.assertEqual(normalize_prediction(raw, "atomic", 3, VOCAB), {"operations": []})
         with self.assertRaises(ValueError):
             normalize_prediction('<think>test</think>no event', "atomic", 3, VOCAB)
+        with self.assertRaises(ValueError):
+            normalize_prediction('<think>{"operations":[]}', "atomic", 3, VOCAB)
+        self.assertEqual(
+            normalize_prediction('<think>{"operations":[]}</think>\n{"operations": []}<|im_end|>',
+                                 "atomic", 3, VOCAB),
+            {"operations": []})
         with self.assertRaises(ValueError):
             normalize_prediction('{"operations":[{"verb":"press","hand":"unknown"}]}', "atomic", 3, VOCAB)
 
@@ -122,6 +136,83 @@ class TestContracts(unittest.TestCase):
             write_jsonl(root/"eval_manifest.jsonl",cases)
             with self.assertRaises(ValueError):
                 validate(root,require_frames=False)
+
+    def test_per_verb_metrics_do_not_match_across_clips(self):
+        rows = [
+            {"task":"atomic", "valid":True, "status":"ok", "wall_seconds":1.,
+             "generated_tokens":10, "gt_verbs":["press"], "pred_verbs":[],
+             "tp":0,"fp":0,"fn":1,"matches":0,"no_action_window":False,
+             "false_positive_negative_window":False,"object_manipulated_correct":0,"object_affected_correct":0},
+            {"task":"atomic", "valid":True, "status":"ok", "wall_seconds":1.,
+             "generated_tokens":10, "gt_verbs":[], "pred_verbs":["press"],
+             "tp":0,"fp":1,"fn":0,"matches":0,"no_action_window":True,
+             "false_positive_negative_window":True,"object_manipulated_correct":0,"object_affected_correct":0}
+        ]
+        summary = summarize(rows, [])
+        self.assertEqual(summary["atomic"]["verb_multiset_f1"]["press"]["f1"], 0.0)
+        self.assertEqual(summary["atomic"]["micro_hand_verb"]["f1"], 0.0)
+
+    def test_scoring_rejects_wrong_manifest_and_prompt(self):
+        from score import score
+        from infer import MODELS, prompt
+        from common import sha256_file, sha256_obj
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            package = root / "package"
+            package.mkdir()
+            manifest = []
+            labels = []
+            for i in range(5):
+                vid = f"P{i+1:02d}_01_01"
+                for task, pre in (("atomic", "A"), ("grounding", "B"), ("procedure", "C")):
+                    case_id = f"{pre}_{i+1:03d}"
+                    row = {"case_id": case_id, "task": task, "video_id": vid,
+                           "participant": vid[:3], "protocol": "01", "start_s": 0.,
+                           "end_s": 3., "fps": 2., "frames": [],
+                           "query": "right hand takes a micro_tube" if task == "grounding" else None}
+                    manifest.append(row)
+                    gt = ({"operations": []} if task == "atomic" else
+                          {"target_present": False, "intervals": []} if task == "grounding" else
+                          {"steps": []})
+                    labels.append({"case_id": case_id, "task": task, "kind": "test",
+                                   "reference_source": "finebio_official_unreviewed", "ground_truth": gt})
+            write_jsonl(package / "eval_manifest.jsonl", manifest)
+            write_jsonl(package / "eval_labels.jsonl", labels)
+            (package / "vocabulary.json").write_text(json.dumps(VOCAB))
+            (package / "selection_policy.json").write_text(json.dumps({"recordings": 5,
+                "per_video": {"atomic": 1, "grounding": 1, "procedure": 1}}))
+            manifest_hash = sha256_file(package / "eval_manifest.jsonl")
+            paths = {}
+            for variant in ("instruct", "thinking"):
+                out = root / "runs" / "A" / variant
+                out.mkdir(parents=True)
+                model = MODELS[variant]
+                (out / "run_config.json").write_text(json.dumps({"variant": variant,
+                    "model": model, "run_condition": "A", "manifest_sha256": manifest_hash,
+                    "revision": "test_sha"}))
+                answer = {"atomic": {"operations": []},
+                          "grounding": {"status": "absent", "intervals": []},
+                          "procedure": {"steps": []}}
+                write_jsonl(out / "predictions_raw.jsonl", [{"case_id": row["case_id"],
+                    "model": model, "revision": "test_sha", "status": "ok",
+                    "raw_output": json.dumps(answer[row["task"]]),
+                    "prompt_sha256": sha256_obj(prompt(row, VOCAB)),
+                    "wall_seconds": 1., "generated_tokens": 10} for row in manifest])
+                paths[variant] = out / "predictions_raw.jsonl"
+            outcome = score(package, paths, root / "scores")
+            self.assertEqual(outcome["instruct"]["complete_valid"], 15)
+            self.assertTrue(outcome["thinking"]["coverage"]["complete"])
+            # Tampering with one prompt is a hard error, not an ignored mismatch.
+            records = [json.loads(t) for t in paths["thinking"].read_text().splitlines()]
+            records[0]["prompt_sha256"] = "wrong"
+            write_jsonl(paths["thinking"], records)
+            with self.assertRaisesRegex(ValueError, "Mismatched prompt"):
+                score(package, paths, root / "bad_scores")
+            # A different frozen manifest can never be compared against old outputs.
+            manifest[0]["start_s"] = 0.1
+            write_jsonl(package / "eval_manifest.jsonl", manifest)
+            with self.assertRaisesRegex(ValueError, "Mismatched model, condition or manifest"):
+                score(package, paths, root / "bad_manifest_scores")
 
     def test_inference_archive_has_no_answers(self):
         import tarfile

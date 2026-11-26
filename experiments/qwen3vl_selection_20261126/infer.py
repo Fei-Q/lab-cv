@@ -51,6 +51,19 @@ def prompt(row, vocab):
     raise ValueError(row["task"])
 
 
+def video_message(frame_uris, sample_fps, text_prompt):
+    """Build the exact Qwen3-VL video-list contract (no implicit re-sampling).
+
+    For a list of pre-extracted images, qwen-vl-utils uses `sample_fps` to
+    construct video timestamps; `fps` applies to decoding source video files.
+    """
+    if not frame_uris or sample_fps <= 0:
+        raise ValueError("Missing video frames or invalid sample FPS")
+    return [{"role": "user", "content": [
+        {"type": "video", "video": list(frame_uris), "sample_fps": float(sample_fps)},
+        {"type": "text", "text": text_prompt}]}]
+
+
 def append_result(path, item):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
@@ -73,7 +86,9 @@ def run(args):
     allowed = {s.strip() for s in args.case_ids.split(",") if s.strip()} if args.case_ids else None
     if allowed and allowed - {r["case_id"] for r in manifest}:
         raise ValueError("Unknown --case-ids")
-    if args.max_cases:
+    if args.max_cases is not None:
+        if args.max_cases <= 0:
+            raise ValueError("--max-cases must be positive")
         manifest = manifest[:args.max_cases]
     if allowed:
         manifest = [r for r in manifest if r["case_id"] in allowed]
@@ -81,8 +96,15 @@ def run(args):
     snapshot_sha = model_info(model_id).sha
     seed = args.seed
     if args.condition == "B":
-        if not args.case_ids or len([x for x in args.case_ids.split(",") if x.strip()]) != 8:
-            raise ValueError("Condition B is opt-in and requires exactly 8 predeclared --case-ids")
+        chosen = [x.strip() for x in args.case_ids.split(",") if x.strip()] if args.case_ids else []
+        if len(chosen) != 8 or len(set(chosen)) != 8:
+            raise ValueError("Condition B is opt-in and requires exactly 8 UNIQUE predeclared --case-ids")
+        selected_tasks = {"atomic": 0, "grounding": 0, "procedure": 0}
+        for row in manifest:
+            if row["case_id"] in chosen:
+                selected_tasks[row["task"]] += 1
+        if selected_tasks != {"atomic": 4, "grounding": 2, "procedure": 2}:
+            raise ValueError("Condition B needs 4 atomic, 2 grounding, 2 procedure cases")
         if args.max_new_tokens not in (0, 512):
             raise ValueError("Condition B must use the fixed 512-token generation budget")
     max_new = 512 if args.condition == "B" else (args.max_new_tokens or DEFAULT_MAX_TOKENS[args.variant])
@@ -120,7 +142,13 @@ def run(args):
     model = Qwen3VLForConditionalGeneration.from_pretrained(model_id, **kwargs)
     processor = AutoProcessor.from_pretrained(model_id, revision=snapshot_sha)
     model.eval()
-    print(f"Loaded {args.variant} in {time.perf_counter()-load_start:.1f}s. Pending: {len(pending)}")
+    load_seconds = round(time.perf_counter() - load_start, 3)
+    atomic_json(out / "model_load_metrics.json", {
+        "model": model_id, "revision": snapshot_sha,
+        "load_seconds": load_seconds,
+        "peak_allocated_gpu_gib_after_load": round(torch.cuda.memory_allocated() / 2**30, 3),
+        "note": "One-time checkpoint startup cost; per-case wall_seconds excludes this cost."})
+    print(f"Loaded {args.variant} in {load_seconds:.1f}s. Pending: {len(pending)}")
     for row in pending:
         cid = row["case_id"]
         frame_uris = [(input_root / f["file"]).resolve().as_uri() for f in row["frames"]]
@@ -135,8 +163,7 @@ def run(args):
                   "model": model_id, "revision": snapshot_sha, "prompt_sha256": sha256_obj(query),
                   "frame_count": len(frame_uris), "input_fps": row["fps"]}
         try:
-            messages = [{"role": "user", "content": [{"type": "video", "video": frame_uris,
-                         "fps": float(row["fps"])}, {"type": "text", "text": query}]}]
+            messages = video_message(frame_uris, row["fps"], query)
             text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
             imgs, videos, video_kwargs = process_vision_info(
                 messages, image_patch_size=16, return_video_kwargs=True, return_video_metadata=True)
@@ -158,7 +185,9 @@ def run(args):
             torch.cuda.synchronize()
             infer_seconds = time.perf_counter() - infer_start
             new = result[0][input_tokens:]
-            raw = processor.decode(new, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+            # Preserve <think>/</think> delimiters for reliable final-answer
+            # extraction; stripping special tokens can erase this boundary.
+            raw = processor.decode(new, skip_special_tokens=False, clean_up_tokenization_spaces=False)
             try:
                 parsed = normalize_prediction(raw, row["task"], row["end_s"] - row["start_s"], vocab)
                 status, parse_error = "ok", None

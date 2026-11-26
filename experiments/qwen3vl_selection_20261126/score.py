@@ -7,7 +7,7 @@ import json
 import math
 import statistics
 from pathlib import Path
-from common import read_jsonl, atomic_json, normalize_prediction, f1, tiou
+from common import read_jsonl, atomic_json, normalize_prediction, f1, tiou, sha256_file, sha256_obj
 
 
 def matched_atomic(truth, pred):
@@ -113,7 +113,8 @@ def evaluate_case(row, label, prediction, vocab):
 
 def summarize(rows, raw):
     out = {"count": len(rows), "complete_valid": sum(r["valid"] for r in rows),
-           "invalid_or_missing": sum(not r["valid"] for r in rows)}
+           "invalid_or_missing": sum(not r["valid"] for r in rows),
+           "by_status": dict(collections.Counter(r["status"] for r in rows))}
     rt = [r["wall_seconds"] for r in rows if isinstance(r.get("wall_seconds"), (int, float))]
     tokens = [r["generated_tokens"] for r in rows if isinstance(r.get("generated_tokens"), (int, float))]
     out.update({"total_wall_seconds": sum(rt), "median_wall_seconds": statistics.median(rt) if rt else None,
@@ -130,12 +131,20 @@ def summarize(rows, raw):
             "manipulated_accuracy_on_matched": sum(r["object_manipulated_correct"] for r in atomic) / matched if matched else None,
             "affected_accuracy_on_matched": sum(r["object_affected_correct"] for r in atomic) / matched if matched else None,
             "gpu_wall_seconds_per_correct_event": sum(r["wall_seconds"] or 0 for r in atomic) / matched if matched else None}
-        # Per-verb presence and multiplicity diagnostics, not a substitute for hand+verb matching.
-        g = collections.Counter(v for r in atomic for v in r["gt_verbs"])
-        p = collections.Counter(v for r in atomic for v in r["pred_verbs"])
-        out["atomic"]["verb_multiset_f1"] = {v: f1(min(g[v], p[v]), max(0, p[v]-g[v]), max(0,g[v]-p[v]))
-                                              for v in sorted(set(g)|set(p))}
-        out["atomic"]["verb_macro_f1"] = statistics.mean(x["f1"] for x in out["atomic"]["verb_multiset_f1"].values()) if g or p else None
+        # Sum event counts WITHIN the same clip. Pooling verbs globally can
+        # falsely credit a label predicted in a different video window.
+        verb_counts = collections.defaultdict(lambda: [0, 0, 0])
+        for row in atomic:
+            g = collections.Counter(row["gt_verbs"])
+            p = collections.Counter(row["pred_verbs"])
+            for v in g.keys() | p.keys():
+                tp = min(g[v], p[v])
+                verb_counts[v][0] += tp
+                verb_counts[v][1] += max(0, p[v] - g[v])
+                verb_counts[v][2] += max(0, g[v] - p[v])
+        out["atomic"]["verb_multiset_f1"] = {v: f1(*c) for v, c in sorted(verb_counts.items())}
+        out["atomic"]["verb_macro_f1"] = (statistics.mean(x["f1"] for x in out["atomic"]["verb_multiset_f1"].values())
+                                             if verb_counts else None)
     temporal = [r for r in rows if r["task"] == "grounding"]
     if temporal:
         pos = [r for r in temporal if r["target_present"]]
@@ -180,13 +189,43 @@ def score(package, runs, out, labels_path=None):
         raise ValueError("Reference labels must exactly cover the frozen evaluation manifest")
     vocab = json.loads((package / "vocabulary.json").read_text())
     result = {}
+    manifest_hash = sha256_file(package / "eval_manifest.jsonl")
+    valid_ids = {x["case_id"] for x in manifest}
     for name, path in runs.items():
+        path = Path(path)
+        run_cfg = path.parent / "run_config.json"
+        if not run_cfg.is_file():
+            raise ValueError(f"Missing run_config.json beside predictions: {path}")
+        cfg = json.loads(run_cfg.read_text())
+        expected_model = {"instruct": "Qwen/Qwen3-VL-8B-Instruct", "thinking": "Qwen/Qwen3-VL-8B-Thinking"}[name]
+        if (cfg.get("variant") != name or cfg.get("model") != expected_model or
+                cfg.get("run_condition") != "A" or cfg.get("manifest_sha256") != manifest_hash):
+            raise ValueError(f"Mismatched model, condition or manifest in {run_cfg}")
         raw = read_jsonl(path)
+        if any(x["case_id"] not in valid_ids or x.get("model") != expected_model or
+               x.get("revision") != cfg["revision"] for x in raw):
+            raise ValueError(f"Unexpected case/model/revision in {path}")
+        # Verify identical prompt contract rather than silently comparing a
+        # stale version of one model's run against a different task prompt.
+        from infer import prompt as inference_prompt
+        expected_prompts = {row["case_id"]: sha256_obj(inference_prompt(row, vocab))
+                            for row in manifest}
+        if any(x.get("prompt_sha256") != expected_prompts[x["case_id"]] for x in raw):
+            raise ValueError(f"Mismatched prompt version in {path}")
         by_id = {x["case_id"]: x for x in raw}  # last attempt wins; retain all attempts as audit trail
         if len(by_id) < len(raw):
             print(f"NOTE: {len(raw)-len(by_id)} retries in {name}; scoring last attempt per case")
         rows = [evaluate_case(r, labels[r["case_id"]], by_id.get(r["case_id"]), vocab) for r in manifest]
         result[name] = summarize(rows, list(by_id.values()))
+        result[name]["coverage"] = {"completed_case_rows": len(by_id),
+                                    "expected_cases": len(manifest),
+                                    "complete": len(by_id) == len(manifest) and
+                                               all(r["valid"] for r in rows)}
+        if not result[name]["coverage"]["complete"]:
+            print(f"WARNING: {name} results incomplete/invalid. Do not select a winner from this partial scorecard.")
+        load_metrics = path.parent / "model_load_metrics.json"
+        result[name]["model_load_metrics"] = json.loads(load_metrics.read_text()) if load_metrics.exists() else None
+        result[name]["run_config"] = cfg
         result[name]["reference_file"] = str(label_file)
         result[name]["reference_sources"] = dict(collections.Counter(
             r.get("reference_source", "unspecified") for r in label_rows))

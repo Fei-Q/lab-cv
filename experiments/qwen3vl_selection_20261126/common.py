@@ -97,6 +97,10 @@ def extract_final_json(raw):
     """
     if not isinstance(raw, str):
         raise ValueError("Nontext output")
+    # Reject unfinished reasoning rather than mistaking a JSON example in
+    # the model's scratchpad for its final answer.
+    if "<think>" in raw and "</think>" not in raw:
+        raise ValueError("Incomplete <think> block; no final answer")
     final = raw.rsplit("</think>", 1)[-1] if "</think>" in raw else raw
     final = re.sub(r"^\s*```(?:json)?\s*", "", final, flags=re.I)
     final = re.sub(r"\s*```\s*$", "", final)

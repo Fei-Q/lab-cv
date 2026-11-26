@@ -98,7 +98,30 @@ python infer.py --package ~/stemy_eval_input --output ~/runs/preflight \
   --variant thinking --condition A --four-bit --case-ids A_001,C_001 --abort-on-error
 ```
 
+The GCP runner uses Qwen3-VL's documented `sample_fps` for pre-extracted frame lists, preserves Thinking answer delimiters, records one-time model load cost, and saves resumable raw predictions. The scorer checks each run's frozen manifest hash, model/condition/revision, and prompt hashes before comparing scores. It will mark partial/invalid output coverage rather than declare a winner.
+
 The Qwen video-loader path is not yet verified on our L4. **Do not launch the full run until both preflights complete** with correct video tensors, memory use, timestamps, and full JSON outputs. If input FPS/resolution must change for memory, make the **same** documented policy change for both models and regenerate the frozen package. Do not silently switch to a text-only or image-sequence input.
+
+### Minimal VM setup (after inputs have been prepared and transferred)
+
+Use a Linux VM with an L4 24 GB GPU and a CUDA-compatible PyTorch installation. This code does not install a driver, create a GCP VM, or access private Drive directly. These commands assume the inference-only archive has been placed at `~/stemy_qwen3vl_inputs.tar.gz`:
+
+```bash
+nvidia-smi
+python3 -m venv ~/stemy-venv
+source ~/stemy-venv/bin/activate
+python -m pip install --upgrade pip
+# Check your CUDA driver/installed torch version first; install the matching CUDA-enabled PyTorch from https://pytorch.org/get-started/locally/
+python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
+git clone https://github.com/Fei-Q/lab-cv.git  # authenticate if private
+cd lab-cv/experiments/qwen3vl_selection_20261126
+python -m pip install -r requirements-gpu.txt
+mkdir -p ~/stemy_eval_input
+tar -xzf ~/stemy_qwen3vl_inputs.tar.gz -C ~/stemy_eval_input
+python check.py --package ~/stemy_eval_input --inference-only
+```
+
+**Important:** The exact PyTorch/CUDA and Transformers versions are not yet verified on the L4. Install them deliberately and record `pip freeze`, `nvidia-smi`, driver/CUDA, model revisions and Git commit after the successful preflight; do not substitute an unverified environment lock. Use `tmux` for unattended inference. Never combine preflight and scored outputs in the same run directory. Back up `run_config.json`, `model_load_metrics.json` and `predictions_raw.jsonl` before stopping the VM.
 
 ## 5. Condition A: compare untrained variants (not fine-tuned)
 
@@ -124,6 +147,8 @@ python score.py \
   --thinking /download/A/thinking/predictions_raw.jsonl \
   --output /path/to/PRIVATE/scorecard_official
 ```
+
+The scorer **rejects mismatched model IDs, model revisions, Condition A/B runs, input-manifest hashes, and task-prompt hashes**, instead of silently pooling incomparable runs. It flags incomplete/invalid results and reports model-load time separately from steady-state per-case inference time.
 
 The primary metric is atomic event-presence **hand+verb F1** with one-to-one matching. Diagnostics include object-role agreement (conditional on matched events), negative-window false positives, grounding tIoU and boundary errors, step-set F1 and sequence edit distance, invalid/truncated answers, inference time, VRAM and generated tokens. This **small selected sample does not justify generalization claims**.
 
