@@ -217,12 +217,22 @@ def score(package, runs, out, labels_path=None):
             print(f"NOTE: {len(raw)-len(by_id)} retries in {name}; scoring last attempt per case")
         rows = [evaluate_case(r, labels[r["case_id"]], by_id.get(r["case_id"]), vocab) for r in manifest]
         result[name] = summarize(rows, list(by_id.values()))
-        result[name]["coverage"] = {"completed_case_rows": len(by_id),
+        missing = len(manifest) - len(by_id)
+        runtime_failures = sum(r["status"] == "runtime_error" for r in rows)
+        truncations = sum(r["status"] == "truncated" for r in rows)
+        invalid_answers = sum(r["status"] == "invalid_output" for r in rows)
+        result[name]["coverage"] = {"recorded_case_rows": len(by_id),
                                     "expected_cases": len(manifest),
-                                    "complete": len(by_id) == len(manifest) and
-                                               all(r["valid"] for r in rows)}
-        if not result[name]["coverage"]["complete"]:
-            print(f"WARNING: {name} results incomplete/invalid. Do not select a winner from this partial scorecard.")
+                                    "complete": missing == 0,
+                                    "runtime_errors": runtime_failures,
+                                    "truncated_outputs": truncations,
+                                    "invalid_model_answers": invalid_answers}
+        if missing or runtime_failures or truncations:
+            print(f"WARNING: {name} has {missing} missing cases, {runtime_failures} runtime errors, "
+                  f"{truncations} truncations. Investigate or retry before selecting a winner.")
+        if invalid_answers:
+            print(f"NOTE: {name} produced {invalid_answers} invalid final answers. "
+                  "These are measured model-output failures, not missing inference cases.")
         load_metrics = path.parent / "model_load_metrics.json"
         result[name]["model_load_metrics"] = json.loads(load_metrics.read_text()) if load_metrics.exists() else None
         result[name]["run_config"] = cfg

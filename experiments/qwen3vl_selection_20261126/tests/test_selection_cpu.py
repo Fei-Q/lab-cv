@@ -202,6 +202,15 @@ class TestContracts(unittest.TestCase):
             outcome = score(package, paths, root / "scores")
             self.assertEqual(outcome["instruct"]["complete_valid"], 15)
             self.assertTrue(outcome["thinking"]["coverage"]["complete"])
+            # Bad JSON is an observed model failure, not an incomplete inference request.
+            records = [json.loads(t) for t in paths["thinking"].read_text().splitlines()]
+            records[0]["raw_output"] = "invalid JSON"
+            records[0]["status"] = "invalid_output"
+            write_jsonl(paths["thinking"], records)
+            outcome_bad_answer = score(package, paths, root / "bad_answer_scores")
+            self.assertTrue(outcome_bad_answer["thinking"]["coverage"]["complete"])
+            self.assertEqual(outcome_bad_answer["thinking"]["coverage"]["invalid_model_answers"], 1)
+            self.assertEqual(outcome_bad_answer["thinking"]["complete_valid"], 14)
             # Tampering with one prompt is a hard error, not an ignored mismatch.
             records = [json.loads(t) for t in paths["thinking"].read_text().splitlines()]
             records[0]["prompt_sha256"] = "wrong"

@@ -148,7 +148,7 @@ python score.py \
   --output /path/to/PRIVATE/scorecard_official
 ```
 
-The scorer **rejects mismatched model IDs, model revisions, Condition A/B runs, input-manifest hashes, and task-prompt hashes**, instead of silently pooling incomparable runs. It flags incomplete/invalid results and reports model-load time separately from steady-state per-case inference time.
+The scorer **rejects mismatched model IDs, model revisions, Condition A/B runs, input-manifest hashes, and task-prompt hashes**, instead of silently pooling incomparable runs. It distinguishes missing/runtime/truncated requests from completed but invalid model-generated answers and reports model-load time separately from steady-state per-case inference time.
 
 The primary metric is atomic event-presence **hand+verb F1** with one-to-one matching. Diagnostics include object-role agreement (conditional on matched events), negative-window false positives, grounding tIoU and boundary errors, step-set F1 and sequence edit distance, invalid/truncated answers, inference time, VRAM and generated tokens. This **small selected sample does not justify generalization claims**.
 
