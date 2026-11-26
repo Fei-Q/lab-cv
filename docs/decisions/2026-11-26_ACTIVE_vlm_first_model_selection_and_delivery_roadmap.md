@@ -391,7 +391,7 @@ tests/
 - **[R4]** *Qwen3-VL Technical Report* (2025, arXiv:2511.21631). https://arxiv.org/abs/2511.21631
 - **[R5]** *VideoMind: A Chain-of-LoRA Agent for Temporal-Grounded Video Reasoning* (ICLR 2026). https://arxiv.org/abs/2503.13444 and https://github.com/yeliudev/VideoMind
 - **[R6]** *LLaVAction* fine-grained action-understanding research and code (ICLR 2026). https://github.com/AdaptiveMotorControlLab/LLaVAction
-- **[R7]** *Grounded-VideoLLM* temporal grounding and progressive training (EMNLP 2025). https://arxiv.org/search/?query=Grounded-VideoLLM&searchtype=all
+- **[R7]** *Grounded-VideoLLM* temporal grounding and progressive training (EMNLP 2025). https://aclanthology.org/2025.findings-emnlp.50/
 - **[R8]** Qwen3-VL-8B-Instruct official model and usage settings. https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
 - **[R9]** Qwen3-VL-8B-Thinking official model and usage settings. https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking
 - **[R10]** Qwen3-VL official implementation. https://github.com/QwenLM/Qwen3-VL
