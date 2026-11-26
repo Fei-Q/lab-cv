@@ -6,11 +6,11 @@
 
 **[ACTIVE: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery (2026-11-26)](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)**
 
-**Current priority:** Select between Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking using a fixed FineBio video experiment (Condition A first; Condition B only if a meaningful accuracy/cost ambiguity remains); analyze all saved results locally/with CPU; fine-tune one atomic-action LoRA; and deliver offline recorded-video -> evidence-linked execution log.
+**Current priority:** Select between Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking using five researcher-distinct FineBio validation recordings and a small configurable task-specific clip set (Condition A first; Condition B only if a meaningful accuracy/cost ambiguity remains); analyze all saved results locally/with CPU; fine-tune one atomic-action LoRA; and deliver offline recorded-video -> evidence-linked execution log.
 
 **Architecture policy:** VLM-first; no mandatory conventional-CV modules. Prior YOLO/FACT/ActionFormer/temporal models were exploratory and are **not structural prerequisites**. Additional temporal, object, or motion tools can be considered later from measured failures. A Chain-of-LoRA-style shared backbone with independently trained task adapters is a possible later expansion, not a first-deliverable requirement.
 
-**Dataset and evidence:** Preserve FineBio's official participant-disjoint 161/30/35 train/validation/test partitions; keep the 35-video test split untouched until final assessment. Do not mistake expected protocol actions for video observations or suppress unknown/unobservable outputs.
+**Dataset and evidence:** Preserve FineBio's original participant-disjoint 161/30/35 train/validation/test partitions; select five recordings from its validation set, never train on their clips, and leave its 35-video test split untouched until final assessment. FineBio supplies the initial annotations **but does not define SteMy's entire success criterion**. Add independently adjudicated evidence labels, procedure relationships, protocol-deviation cases or other laboratory video datasets when FineBio lacks the needed ground truth. Never equate unannotated with absent. Do not mistake expected protocol actions for video observations or suppress unknown/unobservable outputs.
 
 ## Historical decisions
 
