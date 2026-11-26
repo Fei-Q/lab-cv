@@ -1,149 +1,145 @@
-# Standalone Qwen3-VL FineBio model-selection screen (2026-11-26)
+# SteMy: standalone Qwen3-VL Instruct versus Thinking selection (2026-11-26)
 
-**Purpose:** Compare `Qwen/Qwen3-VL-8B-Instruct` and `Qwen/Qwen3-VL-8B-Thinking` using the frozen **Condition A** design from the [active project roadmap](../../docs/decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md).
+**Status: preparation and CPU contract tests implemented; no real-video or GPU model-selection results yet.** The purpose is to choose one VLM backbone, then start fine-tuning. This experiment is a **screen**, not the final SteMy benchmark.
 
-**Independent implementation.** This folder does not import `scripts/finebio_vlm_data_eval.py`, prior notebooks, or their generated manifests. It reads **original FineBio** annotation `.txt` files and the original FPV MP4s. Nothing from previous CV checkpoints is required.
+This directory is independent of the old FineBio VLM notebook, earlier CV models, and `scripts/finebio_vlm_data_eval.py`. It uses standard FineBio source MP4/annotation files, its own parser and selector, reproducible JSONL schemas, and CPU scoring.
 
-**Status:** CPU unit tests and deterministic selection logic tested; **actual video extraction and Qwen GPU inference have not yet been run**. Run the visual-review and GPU preflight gates before using this as a scored evaluation. The automatic selection is a *proposal*, not yet an approved frozen benchmark.
+## 1. Explicit design choices (adjust before inference, not after seeing model outputs)
 
-## What each file does
-
-| File | Role | GPU? |
+| Choice | Current implementation | Reason and limitation |
 | --- | --- | --- |
-| `common.py` | Independent FineBio annotation reader, JSON I/O, schemas and matching utilities | No |
-| `prepare.py` | Deterministic stratified case selection, training-only vocabulary, optional frame extraction | No |
-| `check.py` | Validate 28-case quotas, participant coverage, label separation and frame hashes | No |
-| `stage.py` | Export **inference-only** `.tar.gz` (frames + manifest + vocabulary, **no labels**) | No |
-| `infer.py` | One Qwen3-VL-8B checkpoint at a time, native Qwen video input, 4-bit loading, raw outputs, timing and VRAM | **Yes** |
-| `score.py` | Local/CPU-only per-case and aggregate action, temporal, procedure and runtime scoring | No |
-| `tests/` | Synthetic CPU contract tests | No |
+| Data split | FineBio **validation** only; original 161 train / 30 validation / 35 test kept unchanged | We are selecting a model. Validation footage must **never** be used for fine-tuning. The untouched official test set is for final assessment. |
+| Source recordings | **Five videos from five distinct validation participants/researchers**, automatically chosen with seed `20261126` and a preference for different protocols | Simpler, cheaper source-data staging than creating dozens of unrelated video dependencies; five recordings do **not** establish broad generalization. |
+| Previously examined `P05_01_01` | Excluded by default via `--exclude-video P05_01_01`; use `--exclude-video ''` to override | Avoid selection of repeatedly diagnosed footage. This exclusion is a transparent *choice*, not a dataset requirement. |
+| Task budget | **3 atomic + 1 temporal grounding + 1 procedural excerpt per video** by default, **25 cases**, **50 Condition-A model calls** | Small initial cost; all three counts are CLI options, not universal evaluation standards or hard-coded positive/negative quotas. |
+| Selection | Seeded annotation-guided selection *within those five recordings*, preferring atomic `hard`, `clear`, `negative` examples when available; alternating present/absent grounding queries | Provides varied diagnostic difficulties without handpicking on model responses. Actual case kinds and counts are saved in the private labels and selection report. |
+| Video frame policy | Atomic 3s @ 8 FPS; grounding 8s @ 4 FPS; procedure 24s @ 2 FPS, each 448px tall | Cheap starting inputs. **Not** established as sufficient for sub-0.25s actions or full long-horizon procedural understanding. Must be visually reviewed and adjusted **for both models before scoring** if needed. |
+| Reference | FineBio annotated step/verb/hand/object labels are the **primary available reference**, not a complete truth standard | Unannotated actions, visual ambiguity, procedural dependencies, omissions, evidence validity and external-lab generalization may require manual adjudication and/or separate datasets. |
+| Condition B | **Not automatic.** Eight predeclared cases × 2 models only when Condition A shows a meaningful Thinking advantage with unresolved inference-cost tradeoff | If Instruct is similar or better and cheaper, skip it. If Condition A otherwise yields a clear winner, also skip B. |
 
-## 0. Confirm source dataset structure
+**Important:** The five videos are reused **across tasks** but each task receives its own extracted clips and output format. Procedural evaluation is on a 24s excerpt, *not* a whole-video protocol reconstruction. The same experimental recordings must not enter supervised training after being selected for validation.
 
-The full FineBio inventory was already audited (161/30/35 train/validation/test videos, 226 annotation files). **Do not repeat all expensive historical experiments.** The only new checks are selected-case annotation suitability, verified negatives, frame integrity and timestamp consistency.
+## 2. Files
 
-~~~text
-FINEBIO_ROOT/
-  videos_fpv/
-    videos_fpv_train/*.mp4  (161)
-    videos_fpv_valid/*.mp4  (30)
-    videos_fpv_test/*.mp4   (35; never opened here)
-  annotations/action_annotations/<video_id>.txt
-~~~
+| File | CPU/GPU | Function |
+| --- | --- | --- |
+| `common.py` | CPU | Source annotation CSV reader, JSONL, exact-label normalization and event matching |
+| `prepare.py` | CPU | Find official validation videos; choose five distinct participants; sample task-specific windows; create private reference labels; optionally extract frames |
+| `check.py` | CPU | Verify selection policy, five-video/participant separation, no answer leakage, file hashes, reference consistency |
+| `stage.py` | CPU | Write inference-only TAR archive: frames, manifest, train-only vocabulary and selection policy; **no reference labels** |
+| `infer.py` | L4 GPU | Independently run Qwen3-VL-8B-Instruct and Thinking, save outputs, tokens, timing and memory; resumable |
+| `score.py` | CPU | Report per-case and overall metrics on downloaded predictions. Optional reviewed-label input via `--labels`. |
+| `tests/` | CPU | Unit tests including selection, case integrity, ambiguous parsing and metric behavior |
 
-The source is in the Columbia Drive `lab-cv/FineBio_data` directory. Use a CPU-only Colab session with that account's Drive mounted, or download the needed source videos to local disk. **Do not rename/move the source dataset.** `ffmpeg` and `ffprobe` must be installed.
+## 3. Data root and selection on CPU-only Colab or Mac
 
-## 1. Prepare on CPU, with GPU turned off
+Use the existing Columbia Drive `lab-cv/FineBio_data` folder. It must contain:
 
-~~~bash
+```text
+FineBio_data/
+  videos_fpv/videos_fpv_train/*.mp4
+  videos_fpv/videos_fpv_valid/*.mp4
+  videos_fpv/videos_fpv_test/*.mp4        # NEVER opened by this experiment
+  annotations/action_annotations/*.txt
+```
+
+The **full historical audit is already complete**. Preparation only checks source files relevant to this new selection (and reads the training annotations to derive legal vocabulary). Source videos are not altered. `ffmpeg`/`ffprobe` are required.
+
+```bash
 cd experiments/qwen3vl_selection_20261126
 python -m unittest discover -s tests -v
 
 python prepare.py \
   --dataset-root /path/to/FineBio_data \
-  --output /path/to/PRIVATE/selection_20261126 \
+  --output /path/to/PRIVATE/selection_five_videos \
+  --recordings 5 \
+  --atomic-per-video 3 \
+  --grounding-per-video 1 \
+  --procedure-per-video 1 \
   --extract
 
-python check.py --package /path/to/PRIVATE/selection_20261126
-~~~
+python check.py --package /path/to/PRIVATE/selection_five_videos
+```
 
-Selection is seeded (`20261126`) and annotation-stratified, **not pure random**: 6 clear atomic, 6 difficult/overlapping atomic, 6 windows with no annotated atomic operations, 4 present and 2 absent target-grounding cases, and 4 multi-step cases. The greedy sampler prioritizes distinct participants/protocols but limits each recording to at most three clips to reduce source-video transfers. It excludes repeatedly diagnosed `P05_01_01` by default. Labels are never used by the inference runner.
+A fixed `seed` and ordered source listing make the selection reproducible. The original official splits stay unchanged. The `selection_report.json` records the five chosen video IDs, participants, protocols and case-type mix. **Inspect the selected frames/videos before accepting the selection:** annotation alignment, real absence of actions in selected negatives, observable short motions and recognizable step transitions. If clips are unsuitable, change/explain the selection **before** viewing either Qwen output, and generate a new versioned output folder.
 
-**Must manually inspect before freezing:** (i) all six negative clips really lack a relevant observable atomic operation, (ii) the four procedural clips have discernible step transitions, (iii) target-positive grounding intervals are unambiguous, and (iv) video frame timestamps correspond to FineBio annotation times. Annotation silence is **not proof of physical inactivity**. If any candidate is unsuitable, revise selection logic or predeclared exclusions **before** evaluating either model. Do not replace cases based on model errors.
+`--resume --extract` recreates frames for the **same** saved selection. Changed selection settings require a fresh output directory; the script refuses mismatched resume configurations.
 
-### Output format by task
+### Stored artifacts (local/private)
 
-**All tasks use the same RGB frame/JPEG media**, in a native video message with fixed FPS and an identical frame sequence for each model. Only the **question, output schema, and evaluation target** differ:
+```text
+selection_five_videos/
+  eval_manifest.jsonl         # video ID, participant, protocol, task, clip bounds, frames/hashes, query; NO truth or 'negative' tag
+  eval_labels.jsonl           # evaluation reference, case ID, selection stratum, provenance, GT annotations; private
+  vocabulary.json             # only derived from the 161 FineBio TRAIN recordings
+  selection_policy.json       # seed, number of videos, task budget, intended use, limitations
+  selection_report.json       # selected video IDs, stratum counts, provenance
+  frames/<case_id>/frame_0001.jpg ...
+```
 
-- **Atomic:** short ~3 s clip, model predicts all `{verb, hand, manipulated, affected}` operations; no timestamps are required in its answer. Multiple simultaneous/repeated operations are allowed.
-- **Grounding:** ~8 s clip **plus specified action query**, model predicts `present/absent/uncertain` and interval(s) relative to clip start.
-- **Procedure:** ~24 s clip, model predicts ordered FineBio step labels. We do **not** infer absent protocol steps from task priors.
+**Input/output for each task:** Atomic clips are ~3s and the model outputs all observed `{verb,hand,manipulated,affected}` events, **without timestamps** so the recognition score is separate from localization. Grounding clips are ~8s plus an action query; output `present`/`absent`/`uncertain` and intervals relative to clip start. Procedural clips are ~24s, output ordered observed step labels. Each model receives **identical frames and timestamps** for the same case.
 
-Preprocessor defaults are 8 FPS/448 px atomic; 4 FPS/448 px temporal; 2 FPS/448 px procedure, subject to an **identical** adjustment for both models after L4 preflight. These are experimental choices, not optimal frame rates. In particular, sub-0.25-s actions may be missed even at 8 FPS.
+FineBio's official labels are evaluation references, **not always a sufficient answer key**. Use visual review to flag annotation omissions/ambiguity. If necessary create an independently reviewed `eval_labels_reviewed.jsonl` with the **same case IDs and schema**, using `reference_source: finebio_manual_adjudicated` and a separate provenance/annotation log. Keep the original `eval_labels.jsonl` unchanged; independently report scores against both references. Do not revise labels based on which model is favored. Additional datasets will need separate dataset adapters and scoring contracts in a later phase.
 
-Selection files:
+## 4. Stage inference-only inputs and run GPU preflight
 
-~~~text
-PRIVATE/selection_20261126/
-  eval_manifest.jsonl        # ID, provenance, query, timestamps, frame files/hashes; NO GT
-  eval_labels.jsonl          # GT only for local CPU scoring; NEVER upload to GPU
-  vocabulary.json            # labels extracted from 161 TRAIN annotations only
-  selection_report.json      # seed/stratum/source summary
-  frames/A_001/frame_0001.jpg ...
-  frames/B_001/...
-  frames/C_004/...
-~~~
+```bash
+python stage.py --package /path/to/PRIVATE/selection_five_videos \
+  --archive /path/to/stemy_qwen3vl_five_video_inputs.tar.gz
+```
 
-**Avoid leakage:** These cases belong to the official 30-recording validation split. Use them to select a baseline and later for carefully labeled diagnostic comparisons. **Do not train on them.** Fine-tuning examples must come from the 161 training recordings; the 35-video test partition stays untouched.
+Transfer only the archive to the GCP VM, outside the Git repository. It contains **no full source MP4s or answer labels**. On GCP, unpack it to `~/stemy_eval_input`, clone this repo, and install the pinned compatible GPU runtime. Check `nvidia-smi` and `torch.cuda.is_available()` first. Use an L4 with 4-bit loading if needed.
 
-## 2. Stage only the inference inputs
-
-~~~bash
-python stage.py --package /path/to/PRIVATE/selection_20261126 \
-  --archive /path/to/stemy_qwen3vl_inference_only.tar.gz
-~~~
-
-The archive contains **no ground-truth labels and no full MP4 recordings**. Transfer this archive to persistent GCP storage outside GitHub, unpack it on the VM, and verify:
-
-~~~bash
-mkdir -p ~/stemy_eval_input
-# transfer file here, then:
-tar -xzf stemy_qwen3vl_inference_only.tar.gz -C ~/stemy_eval_input
+```bash
 python check.py --package ~/stemy_eval_input --inference-only
-~~~
-
-## 3. On the existing GCP L4 GPU: short preflight first
-
-Install a CUDA-enabled PyTorch build compatible with the VM driver, confirm `nvidia-smi` and `torch.cuda.is_available()`, then install the other dependencies from `requirements-gpu.txt`. Record `pip freeze`, Python, CUDA, driver and Qwen checkpoint revisions. You may need extra disk space for two 8B model downloads even though only one is loaded at a time.
-
-Qwen3's official `qwen-vl-utils` API accepts a **list of extracted frame URIs as a native video item** and provides video metadata to the processor; this runner uses that path, not a text-only or image-sequence fallback. Sources: https://github.com/QwenLM/Qwen3-VL/blob/main/qwen-vl-utils/README.md and the official model cards.
-
-~~~bash
-# In the copy of this experiment folder on GCP:
 python infer.py --package ~/stemy_eval_input --output ~/runs/preflight \
-  --variant instruct --condition A --four-bit --case-ids A_001,C_004 --abort-on-error
+  --variant instruct --condition A --four-bit --case-ids A_001,C_001 --abort-on-error
 python infer.py --package ~/stemy_eval_input --output ~/runs/preflight \
-  --variant thinking --condition A --four-bit --case-ids A_001,C_004 --abort-on-error
-~~~
+  --variant thinking --condition A --four-bit --case-ids A_001,C_001 --abort-on-error
+```
 
-**Before full inference:** inspect model outputs for correct video tensor loading, complete responses (especially Thinking), 4-bit fit, time-to-first/total generation, and both short/long input memory. If either variant cannot run the frozen frame policy, change the *shared preparation policy*, regenerate the package **before the scored run**, and save the new run configuration. No unannounced per-model input reductions.
+The Qwen video-loader path is not yet verified on our L4. **Do not launch the full run until both preflights complete** with correct video tensors, memory use, timestamps, and full JSON outputs. If input FPS/resolution must change for memory, make the **same** documented policy change for both models and regenerate the frozen package. Do not silently switch to a text-only or image-sequence input.
 
-## 4. Run Condition A only
+## 5. Condition A: compare untrained variants (not fine-tuned)
 
-~~~bash
+```bash
 python infer.py --package ~/stemy_eval_input --output ~/runs/selection \
   --variant instruct --condition A --four-bit --abort-on-error
 python infer.py --package ~/stemy_eval_input --output ~/runs/selection \
   --variant thinking --condition A --four-bit --abort-on-error
-~~~
+```
 
-Each model produces one row per case in `~/runs/selection/A/{instruct,thinking}/predictions_raw.jsonl`, plus `run_config.json`. Runs are resumable and record raw responses, parsed answer status, generated tokens, elapsed time, model revision, and peak VRAM. `--retry-errors` is explicit and preserves attempt history; scoring uses the last attempt per case. Do not silently rerun poor-quality responses.
+The default **25 cases × 2 checkpoints = 50 inference calls**. Actual count comes from the manifest, not a hard-coded 28-case requirement. Record raw outputs, model revision, token counts, latency and GPU VRAM. Stop the GPU after preserving output files.
 
-**Condition B is not automatic.** If Condition A resolves the accuracy/cost decision, stop here. If B is warranted, use eight *predeclared* IDs and the runner enforces a 512-token limit. The current research plan favors skipping B when Instruct performs similarly or better at lower cost.
+**Condition B remains optional**; if Instruct matches/outperforms Thinking in primary atomic-action quality and costs no more, skip it. If Thinking is materially better but expensive, use eight explicitly chosen cases at `max_new_tokens=512` for a limited-output comparison, and stop after that.
 
-## 5. Export small outputs; score on Mac or CPU-only Colab
+## 6. Score and analyze locally / CPU-only Colab
 
-Download the two `predictions_raw.jsonl` files (and their `run_config.json` metadata) to the machine containing `selection_20261126`. No GPUs or model weights are needed for this analysis.
+Download both `predictions_raw.jsonl` and run configs. With the original selection folder on your CPU machine:
 
-~~~bash
+```bash
 python score.py \
-  --package /path/to/PRIVATE/selection_20261126 \
-  --instruct /path/to/download/instruct/predictions_raw.jsonl \
-  --thinking /path/to/download/thinking/predictions_raw.jsonl \
-  --output /path/to/PRIVATE/scorecard
-~~~
+  --package /path/to/PRIVATE/selection_five_videos \
+  --instruct /download/A/instruct/predictions_raw.jsonl \
+  --thinking /download/A/thinking/predictions_raw.jsonl \
+  --output /path/to/PRIVATE/scorecard_official
+```
 
-The CPU scorer reports hand+verb event F1, verb-only descriptive F1, object correctness on matched operations, negative false-positive windows, query-tIoU and endpoint errors, step-sequence F1/edit, parser failures, wall time and generated tokens. It also exports per-case CSV for further analysis. **The 28-case screen is small and not a final benchmark.** Model choice must consider specific errors, and final system quality requires broader held-out validation after SFT.
+The primary metric is atomic event-presence **hand+verb F1** with one-to-one matching. Diagnostics include object-role agreement (conditional on matched events), negative-window false positives, grounding tIoU and boundary errors, step-set F1 and sequence edit distance, invalid/truncated answers, inference time, VRAM and generated tokens. This **small selected sample does not justify generalization claims**.
 
-## Pre-GPU completion checklist
+If visual review establishes that FineBio annotations are inaccurate/incomplete, produce a versioned and independently documented corrected reference and run a **second, explicitly labeled** scorecard, not a silent replacement:
 
-- [ ] Data paths and annotation parsing succeed without legacy scripts.
-- [ ] Frozen manifest includes 18 atomic, 6 grounding, 4 procedure cases from >=3 participants.
-- [ ] Manually review selected negatives, target queries, procedures, and timestamp alignment.
-- [ ] Identical extracted frame files and hashes are prepared for both checkpoints.
-- [ ] All CPU unit tests and `check.py` pass.
-- [ ] Create the inference-only archive without ground-truth labels.
-- [ ] Code is committed, model/dependency revisions recorded, and output storage exists.
-- [ ] Run both model preflights on L4 before any 56-case scored job.
+```bash
+python score.py \
+  --package /path/to/PRIVATE/selection_five_videos \
+  --labels /path/to/eval_labels_reviewed.jsonl \
+  --instruct /download/A/instruct/predictions_raw.jsonl \
+  --thinking /download/A/thinking/predictions_raw.jsonl \
+  --output /path/to/PRIVATE/scorecard_reviewed
+```
 
-**Not yet established:** The complete 28 real clips have not been extracted/visually reviewed during script creation, and the CUDA/Qwen runtime path has not been executed. Do not claim model-selection results until both are done.
+## 7. Boundaries and next steps
+
+**This is a model-selection screen, not the SteMy system.** A good FineBio label score does not establish visual evidence quality, procedural error detection, external-lab generalization, physical assay success, or long-video performance. We will add human-reviewed evidence, procedure context/relations, other suitable datasets or annotations, and full-video review as needed. Select the backbone after Condition A (Condition B only when justified), then train a task-specific LoRA using **train split only** and build a first video-to-evidence-linked-log deliverable.
+
+No GPU results or visually approved real-data selections have been produced during script authoring. Do not claim model-selection success until the actual five videos have been processed and reviewed.

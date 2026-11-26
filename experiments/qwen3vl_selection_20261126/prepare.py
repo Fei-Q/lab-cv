@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Select and prepare an independent, fixed 28-case FineBio Qwen3-VL screen.
+"""Select five distinct validation researchers and extract task-specific Qwen3-VL clips.
 
-Requires the *original* FineBio videos/annotations, not any old derived manifest.
-CPU-only. Never touches held-out test video or annotations.
+Standalone CPU-only preparation from original FineBio files, with no dependency on
+old benchmark helpers. Uses validation videos and train-only label vocabulary;
+never opens test videos. The selected cases are a *development screen*, not a
+comprehensive definition of SteMy correctness.
 """
 import argparse
 import collections
@@ -15,8 +17,8 @@ from common import (load_annotations, clip_events, atomic_json, write_jsonl,
                     read_jsonl, sha256_file, sha256_obj)
 
 SEED = 20261126
-COUNTS = {"clear": 6, "hard": 6, "negative": 6,
-          "temporal_positive": 4, "temporal_negative": 2, "procedure": 4}
+DEFAULT_RECORDINGS = 5
+DEFAULT_PER_VIDEO = {"atomic": 3, "grounding": 1, "procedure": 1}
 CONFIG = {"clear": (3., 8., 448), "hard": (3., 8., 448),
           "negative": (2., 8., 448), "temporal_positive": (8., 4., 448),
           "temporal_negative": (8., 4., 448), "procedure": (24., 2., 448)}
@@ -153,50 +155,98 @@ def build_candidates(sources):
     return pools
 
 
-def select(pools, seed=SEED, counts=None):
-    counts = counts or COUNTS
+def choose_recordings(sources, pools, seed=SEED, n=DEFAULT_RECORDINGS):
+    """Seeded sampling of one validation recording per participant.
+
+    Prefer different *protocols* after ensuring the candidate tasks are available.
+    Each choice is metadata-driven, not based on either model's predictions.
+    """
+    if n < 1:
+        raise ValueError("--recordings must be positive")
+    available = collections.defaultdict(set)
+    for kind, rows in pools.items():
+        for x in rows:
+            available[x["video_id"]].add(kind)
+    required = {"procedure", "temporal_positive"}
+    candidates = [r for r in sources
+                  if required.issubset(available[r["video_id"]]) and
+                  any(k in available[r["video_id"]] for k in ("clear", "hard", "negative"))]
+    distinct = {r["participant"] for r in candidates}
+    if len(distinct) < n:
+        raise RuntimeError(f"Need {n} participants with usable validation footage, found {len(distinct)}")
     rng = random.Random(seed)
-    selected = []
-    # Interleave tasks, preventing early strata from consuming all sources.
-    remaining = dict(counts)
-    shuffled = {}
-    for kind, candidates in pools.items():
-        shuffled[kind] = list(candidates)
-        rng.shuffle(shuffled[kind])
-    while any(remaining.values()):
-        for kind in counts:
-            if not remaining[kind]:
-                continue
-            a = [x for x in shuffled[kind] if all(not (x["video_id"] == y["video_id"]
-                    and x["start_s"] < y["end_s"] + 1 and y["start_s"] < x["end_s"] + 1)
-                    for y in selected)]
-            vcount = collections.Counter(x["video_id"] for x in selected)
-            pcount = collections.Counter(x["participant"] for x in selected)
-            tcount = collections.Counter(x["protocol"] for x in selected)
-            a = [x for x in a if vcount[x["video_id"]] < 3 and pcount[x["participant"]] < 9]
-            if not a:
-                raise RuntimeError(f"Could not select {kind} examples under diversity constraints. "
-                                   f"Existing: {len(selected)}; eligible candidates: {len(pools[kind])}. "
-                                   "Inspect annotations or revise the predeclared design before inference.")
-            # Establish diversity, then reuse the SAME source recordings when possible.
-            # This minimizes source-video staging and the CPU extraction footprint.
-            have_p = {x["participant"] for x in selected}
-            have_t = {x["protocol"] for x in selected}
-            a.sort(key=lambda x: (
-                0 if len(have_p) < 5 and x["participant"] not in have_p else 1,
-                0 if len(have_t) < 5 and x["protocol"] not in have_t else 1,
-                0 if vcount[x["video_id"]] > 0 else 1,
-                pcount[x["participant"]], -vcount[x["video_id"]]))
-            selected.append(a[0])
-            remaining[kind] -= 1
-    assert len(selected) == sum(counts.values())
-    # Stable simple IDs, deterministic across machine locations.
+    rng.shuffle(candidates)
+    chosen = []
+    while len(chosen) < n:
+        taken = {r["participant"] for r in chosen}
+        protocols = {r["protocol"] for r in chosen}
+        remaining = [r for r in candidates if r["participant"] not in taken]
+        if not remaining:
+            raise RuntimeError("Insufficient different validation participants")
+        # Diverse procedures first; tie-break on availability of difficult/negative
+        # examples, with RNG-shuffled ordering as the final reproducible tie-break.
+        remaining.sort(key=lambda r: (
+            r["protocol"] not in protocols,
+            "hard" in available[r["video_id"]],
+            "negative" in available[r["video_id"]]), reverse=True)
+        chosen.append(remaining[0])
+    return chosen
+
+
+def select(pools, recordings, seed=SEED, per_video=None):
+    """Choose short/long task windows *within* the five selected videos.
+
+    Default: 3 atomic + 1 query-grounding + 1 step-sequence per recording,
+    not fixed positive/negative quotas. A case is only selected if its
+    underlying annotations support the specified diagnostic task.
+    """
+    per_video = dict(per_video or DEFAULT_PER_VIDEO)
+    if set(per_video) != {"atomic", "grounding", "procedure"} or any(v < 0 for v in per_video.values()):
+        raise ValueError(f"Invalid per-video task counts: {per_video}")
+    rng = random.Random(seed)
+    groups = collections.defaultdict(lambda: collections.defaultdict(list))
+    for kind, cases in pools.items():
+        for c in cases:
+            groups[c["video_id"]][kind].append(c)
+    chosen = []
+    for vi, rec in enumerate(recordings):
+        vid = rec["video_id"]
+        pool = {k: list(rows) for k, rows in groups[vid].items()}
+        for rows in pool.values():
+            rng.shuffle(rows)
+        already = []
+
+        def draw(kinds):
+            for kind in kinds:
+                for x in pool.get(kind, []):
+                    if any(x["start_s"] < y["end_s"] + 0.5 and
+                           y["start_s"] < x["end_s"] + 0.5 for y in already):
+                        continue
+                    already.append(x)
+                    chosen.append(dict(x))
+                    return
+            raise RuntimeError(f"No suitable non-overlapping {kinds} window in {vid}. "
+                               "Choose different recordings or lower --*-per-video counts.")
+
+        # Allocate long windows first, then short windows around them.
+        for _ in range(per_video["procedure"]):
+            draw(["procedure"])
+        for j in range(per_video["grounding"]):
+            preferred = "temporal_positive" if (vi + j) % 2 == 0 else "temporal_negative"
+            fallback = "temporal_negative" if preferred == "temporal_positive" else "temporal_positive"
+            draw([preferred, fallback])
+        # Encourage three distinct atomic scenarios without requiring fixed
+        # proportions. If a kind cannot be sampled safely, use another kind.
+        atomic_order = ["hard", "clear", "negative"]
+        for j in range(per_video["atomic"]):
+            preference = atomic_order[j % len(atomic_order)]
+            draw([preference] + [kind for kind in atomic_order if kind != preference])
     task_i = collections.Counter()
-    for case in selected:
+    for case in chosen:
         prefix = {"atomic": "A", "grounding": "B", "procedure": "C"}[case["task"]]
         task_i[prefix] += 1
         case["case_id"] = f"{prefix}_{task_i[prefix]:03d}"
-    return sorted(selected, key=lambda c: c["case_id"])
+    return sorted(chosen, key=lambda c: c["case_id"])
 
 
 def extract_frames(video, case, dst):
@@ -220,37 +270,52 @@ def extract_frames(video, case, dst):
     return result
 
 
-def prepare(root, out, extract=False, resume=False, seed=SEED, exclude_video="P05_01_01"):
+def prepare(root, out, extract=False, resume=False, seed=SEED,
+            exclude_video="P05_01_01", recordings=DEFAULT_RECORDINGS, per_video=None):
     root, out = Path(root), Path(out)
+    per_video = dict(per_video or DEFAULT_PER_VIDEO)
     public_path = out / "eval_manifest.jsonl"
     gt_path = out / "eval_labels.jsonl"
     if public_path.exists() != gt_path.exists():
         raise RuntimeError("Manifest and labels must both exist or neither exist")
     if public_path.exists():
         if not resume:
-            raise RuntimeError("Frozen selection exists. Pass --resume to extract frames without reselecting.")
+            raise RuntimeError("Selection already exists. Use --resume to extract the existing cases, "
+                               "or a fresh --output for a changed selection policy.")
         manifest, labels = read_jsonl(public_path), read_jsonl(gt_path)
+        policy = json.loads((out / "selection_policy.json").read_text())
+        if policy["seed"] != seed or policy["recordings"] != recordings or policy["per_video"] != per_video or policy["excluded_video"] != exclude_video:
+            raise RuntimeError("--resume settings differ from frozen selection_policy.json")
     else:
         src = [r for r in find_source_records(root) if r["video_id"] != exclude_video]
         vocab = train_vocab(root)
-        cases = select(build_candidates(src), seed)
-        assert collections.Counter(c["task"] for c in cases) == {"atomic": 18, "grounding": 6, "procedure": 4}
+        pools = build_candidates(src)
+        videos = choose_recordings(src, pools, seed=seed, n=recordings)
+        cases = select(pools, videos, seed=seed, per_video=per_video)
         out.mkdir(parents=True, exist_ok=True)
         atomic_json(out / "vocabulary.json", vocab)
         manifest, labels = [], []
         for case in cases:
-            manifest.append({k: v for k, v in case.items() if k != "gt"})
+            # 'kind' is deliberately excluded: clear/hard/negative or
+            # present/absent is an answer-linked selection stratum.
+            manifest.append({k: v for k, v in case.items() if k not in ("gt", "kind")})
             labels.append({"case_id": case["case_id"], "task": case["task"],
-                           "kind": case["kind"], "ground_truth": case["gt"]})
+                           "kind": case["kind"], "reference_source": "finebio_official_unreviewed",
+                           "ground_truth": case["gt"]})
+        policy = {"seed": seed, "recordings": recordings, "per_video": per_video,
+                  "excluded_video": exclude_video, "source_split": "FineBio validation",
+                  "status": "candidate_requires_visual_review",
+                  "purpose": "frozen pretrained-VLM selection screen; never train on these videos",
+                  "reference_limitation": "FineBio annotations are a primary reference, not an exhaustive definition of SteMy correctness"}
+        atomic_json(out / "selection_policy.json", policy)
         write_jsonl(public_path, manifest)
         write_jsonl(gt_path, labels)
-        atomic_json(out / "selection_report.json", {"seed": seed, "case_count": len(manifest),
-            "strata": dict(collections.Counter(x["kind"] for x in manifest)),
+        atomic_json(out / "selection_report.json", {"policy": policy,
+            "case_count": len(manifest), "kinds": dict(collections.Counter(x["kind"] for x in labels)),
             "participants": sorted({x["participant"] for x in manifest}),
             "protocols": sorted({x["protocol"] for x in manifest}),
             "videos": sorted({x["video_id"] for x in manifest}),
-            "excluded_previously_studied_video": exclude_video,
-            "note": "Annotation-stratified with seeded diversity balancing, not a uniform random sample."})
+            "selection_method": "seeded one-video-per-participant with protocol diversity; annotation-guided task clips"})
     if extract:
         updated = []
         for row in manifest:
@@ -262,7 +327,9 @@ def prepare(root, out, extract=False, resume=False, seed=SEED, exclude_video="P0
             updated.append({**row, "frames": frames})
         write_jsonl(public_path, updated)
         manifest = updated
-    print(json.dumps({"cases": len(manifest), "frames_prepared": sum(len(x.get("frames", [])) for x in manifest),
+    print(json.dumps({"cases": len(manifest), "videos": len({x['video_id'] for x in manifest}),
+                      "participants": sorted({x['participant'] for x in manifest}),
+                      "frames_prepared": sum(len(x.get("frames", [])) for x in manifest),
                       "manifest": str(public_path), "labels_eval_only": str(gt_path)}, indent=2))
 
 
@@ -271,15 +338,23 @@ def cli():
     ap.add_argument("--dataset-root", required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--extract", action="store_true")
-    ap.add_argument("--resume", action="store_true", help="Keep existing 28 cases, only materialize/recreate frames")
+    ap.add_argument("--resume", action="store_true", help="Retain selected videos/cases, only recreate frames")
     ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--recordings", type=int, default=DEFAULT_RECORDINGS,
+                    help="Number of official-validation videos; require distinct researchers (default 5)")
+    ap.add_argument("--atomic-per-video", type=int, default=3)
+    ap.add_argument("--grounding-per-video", type=int, default=1)
+    ap.add_argument("--procedure-per-video", type=int, default=1)
     ap.add_argument("--exclude-video", default="P05_01_01",
-                    help="Predeclared previously studied diagnostic video; empty string disables")
+                    help="Previously inspected diagnostic video excluded by default; empty string disables")
     a = ap.parse_args()
     for tool in ("ffprobe", "ffmpeg"):
         if not shutil.which(tool):
             raise RuntimeError(f"Missing {tool}")
-    prepare(a.dataset_root, a.output, a.extract, a.resume, a.seed, a.exclude_video)
+    per_video = {"atomic": a.atomic_per_video, "grounding": a.grounding_per_video,
+                 "procedure": a.procedure_per_video}
+    prepare(a.dataset_root, a.output, a.extract, a.resume, a.seed,
+            a.exclude_video, a.recordings, per_video)
 
 
 if __name__ == "__main__":

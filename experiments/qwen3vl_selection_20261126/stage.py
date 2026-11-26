@@ -12,7 +12,7 @@ def stage(package, archive):
     root, archive = Path(package), Path(archive)
     audit = validate(root)
     manifest = read_jsonl(root / "eval_manifest.jsonl")
-    paths = {"eval_manifest.jsonl", "vocabulary.json"}
+    paths = {"eval_manifest.jsonl", "vocabulary.json", "selection_policy.json"}
     paths.update(frame["file"] for example in manifest for frame in example["frames"])
     archive.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, "w:gz") as tf:

@@ -58,8 +58,9 @@ def evaluate_case(row, label, prediction, vocab):
                                           row["end_s"] - row["start_s"], vocab)
         except (ValueError, TypeError, KeyError):
             pass
-    record = {"case_id": row["case_id"], "task": task, "kind": row["kind"],
+    record = {"case_id": row["case_id"], "task": task, "kind": label.get("kind", "unspecified"),
               "participant": row["participant"], "protocol": row["protocol"],
+              "reference_source": label.get("reference_source", "unspecified"),
               "valid": answer is not None,
               "status": prediction.get("status", "missing") if prediction else "missing",
               "wall_seconds": prediction.get("wall_seconds") if prediction else None,
@@ -168,11 +169,15 @@ def write_csv(path, rows):
         writer.writerows({k: json.dumps(v) if isinstance(v, (dict, list)) else v for k,v in row.items()} for row in rows)
 
 
-def score(package, runs, out):
+def score(package, runs, out, labels_path=None):
     package, out = Path(package), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     manifest = read_jsonl(package / "eval_manifest.jsonl")
-    labels = {x["case_id"]: x for x in read_jsonl(package / "eval_labels.jsonl")}
+    label_file = Path(labels_path) if labels_path else package / "eval_labels.jsonl"
+    label_rows = read_jsonl(label_file)
+    labels = {x["case_id"]: x for x in label_rows}
+    if len(label_rows) != len(manifest) or set(labels) != {x["case_id"] for x in manifest}:
+        raise ValueError("Reference labels must exactly cover the frozen evaluation manifest")
     vocab = json.loads((package / "vocabulary.json").read_text())
     result = {}
     for name, path in runs.items():
@@ -182,6 +187,9 @@ def score(package, runs, out):
             print(f"NOTE: {len(raw)-len(by_id)} retries in {name}; scoring last attempt per case")
         rows = [evaluate_case(r, labels[r["case_id"]], by_id.get(r["case_id"]), vocab) for r in manifest]
         result[name] = summarize(rows, list(by_id.values()))
+        result[name]["reference_file"] = str(label_file)
+        result[name]["reference_sources"] = dict(collections.Counter(
+            r.get("reference_source", "unspecified") for r in label_rows))
         result[name]["retry_attempts"] = len(raw) - len(by_id)
         write_csv(out / f"per_case_{name}.csv", rows)
     atomic_json(out / "scorecard.json", result)
@@ -195,5 +203,7 @@ if __name__ == "__main__":
     ap.add_argument("--instruct", required=True, help=".../A/instruct/predictions_raw.jsonl")
     ap.add_argument("--thinking", required=True, help=".../A/thinking/predictions_raw.jsonl")
     ap.add_argument("--output", required=True)
+    ap.add_argument("--labels", help="Optional expert-reviewed replacement labels for these SAME case IDs. "
+                    "Save a separate scorecard; never overwrite original FineBio reference labels.")
     a = ap.parse_args()
-    score(a.package, {"instruct": a.instruct, "thinking": a.thinking}, a.output)
+    score(a.package, {"instruct": a.instruct, "thinking": a.thinking}, a.output, a.labels)
