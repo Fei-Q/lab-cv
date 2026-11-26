@@ -178,7 +178,9 @@ def write_csv(path, rows):
         writer.writerows({k: json.dumps(v) if isinstance(v, (dict, list)) else v for k,v in row.items()} for row in rows)
 
 
-def score(package, runs, out, labels_path=None):
+def score(package, runs, out, labels_path=None, condition="A"):
+    if condition not in ("A", "B"):
+        raise ValueError("Condition must be A or B")
     package, out = Path(package), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     manifest = read_jsonl(package / "eval_manifest.jsonl")
@@ -191,6 +193,22 @@ def score(package, runs, out, labels_path=None):
     result = {}
     manifest_hash = sha256_file(package / "eval_manifest.jsonl")
     valid_ids = {x["case_id"] for x in manifest}
+    # Condition B is optional. It must compare exactly the SAME eight cases
+    # across models, while the reference labels still cover the 25-case source.
+    b_ids = None
+    if condition == "B":
+        for name, path in runs.items():
+            ids = {r["case_id"] for r in read_jsonl(path)}
+            if len(ids) != 8 or not ids.issubset(valid_ids):
+                raise ValueError(f"Condition B {name} must contain exactly 8 valid case IDs")
+            if b_ids is None:
+                b_ids = ids
+            elif ids != b_ids:
+                raise ValueError("Condition B models must use the identical eight cases")
+        composition = collections.Counter(r["task"] for r in manifest if r["case_id"] in b_ids)
+        if composition != {"atomic": 4, "grounding": 2, "procedure": 2}:
+            raise ValueError(f"Condition B expected 4/2/2 atomic/grounding/procedure, got {composition}")
+    selected = [r for r in manifest if condition == "A" or r["case_id"] in b_ids]
     for name, path in runs.items():
         path = Path(path)
         run_cfg = path.parent / "run_config.json"
@@ -199,7 +217,7 @@ def score(package, runs, out, labels_path=None):
         cfg = json.loads(run_cfg.read_text())
         expected_model = {"instruct": "Qwen/Qwen3-VL-8B-Instruct", "thinking": "Qwen/Qwen3-VL-8B-Thinking"}[name]
         if (cfg.get("variant") != name or cfg.get("model") != expected_model or
-                cfg.get("run_condition") != "A" or cfg.get("manifest_sha256") != manifest_hash):
+                cfg.get("run_condition") != condition or cfg.get("manifest_sha256") != manifest_hash):
             raise ValueError(f"Mismatched model, condition or manifest in {run_cfg}")
         raw = read_jsonl(path)
         if any(x["case_id"] not in valid_ids or x.get("model") != expected_model or
@@ -215,14 +233,16 @@ def score(package, runs, out, labels_path=None):
         by_id = {x["case_id"]: x for x in raw}  # last attempt wins; retain all attempts as audit trail
         if len(by_id) < len(raw):
             print(f"NOTE: {len(raw)-len(by_id)} retries in {name}; scoring last attempt per case")
-        rows = [evaluate_case(r, labels[r["case_id"]], by_id.get(r["case_id"]), vocab) for r in manifest]
+        rows = [evaluate_case(r, labels[r["case_id"]], by_id.get(r["case_id"]), vocab) for r in selected]
         result[name] = summarize(rows, list(by_id.values()))
-        missing = len(manifest) - len(by_id)
+        result[name]["condition"] = condition
+        result[name]["case_ids"] = [r["case_id"] for r in selected]
+        missing = len(selected) - len(by_id)
         runtime_failures = sum(r["status"] == "runtime_error" for r in rows)
         truncations = sum(r["status"] == "truncated" for r in rows)
         invalid_answers = sum(r["status"] == "invalid_output" for r in rows)
         result[name]["coverage"] = {"recorded_case_rows": len(by_id),
-                                    "expected_cases": len(manifest),
+                                    "expected_cases": len(selected),
                                     "complete": missing == 0,
                                     "runtime_errors": runtime_failures,
                                     "truncated_outputs": truncations,
@@ -252,7 +272,8 @@ if __name__ == "__main__":
     ap.add_argument("--instruct", required=True, help=".../A/instruct/predictions_raw.jsonl")
     ap.add_argument("--thinking", required=True, help=".../A/thinking/predictions_raw.jsonl")
     ap.add_argument("--output", required=True)
+    ap.add_argument("--condition", choices=["A", "B"], default="A", help="B only when explicitly triggered")
     ap.add_argument("--labels", help="Optional expert-reviewed replacement labels for these SAME case IDs. "
                     "Save a separate scorecard; never overwrite original FineBio reference labels.")
     a = ap.parse_args()
-    score(a.package, {"instruct": a.instruct, "thinking": a.thinking}, a.output, a.labels)
+    score(a.package, {"instruct": a.instruct, "thinking": a.thinking}, a.output, a.labels, a.condition)

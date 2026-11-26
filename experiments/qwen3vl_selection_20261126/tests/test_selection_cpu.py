@@ -202,6 +202,24 @@ class TestContracts(unittest.TestCase):
             outcome = score(package, paths, root / "scores")
             self.assertEqual(outcome["instruct"]["complete_valid"], 15)
             self.assertTrue(outcome["thinking"]["coverage"]["complete"])
+            # Optional Condition B evaluates only 8 PRESELECTED cases, not all 15.
+            eight = set([f"A_{i:03d}" for i in range(1, 5)] +
+                        [f"B_{i:03d}" for i in range(1, 3)] +
+                        [f"C_{i:03d}" for i in range(1, 3)])
+            b_paths = {}
+            for variant in ("instruct", "thinking"):
+                b_root = root / "runs" / "B" / variant
+                b_root.mkdir(parents=True)
+                cfg = json.loads((paths[variant].parent / "run_config.json").read_text())
+                cfg["run_condition"] = "B"
+                (b_root / "run_config.json").write_text(json.dumps(cfg))
+                chosen = [json.loads(t) for t in paths[variant].read_text().splitlines()
+                          if json.loads(t)["case_id"] in eight]
+                write_jsonl(b_root / "predictions_raw.jsonl", chosen)
+                b_paths[variant] = b_root / "predictions_raw.jsonl"
+            result_b = score(package, b_paths, root / "b_scores", condition="B")
+            self.assertEqual(result_b["thinking"]["count"], 8)
+            self.assertTrue(result_b["thinking"]["coverage"]["complete"])
             # Bad JSON is an observed model failure, not an incomplete inference request.
             records = [json.loads(t) for t in paths["thinking"].read_text().splitlines()]
             records[0]["raw_output"] = "invalid JSON"

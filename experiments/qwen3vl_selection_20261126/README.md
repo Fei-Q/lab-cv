@@ -163,6 +163,10 @@ python score.py \
   --output /path/to/PRIVATE/scorecard_reviewed
 ```
 
+### If Condition B is justified later
+
+Condition B is **not** part of the default run. Only if Thinking has a meaningful accuracy benefit with unresolved cost, select **four atomic, two grounding and two procedure case IDs** from the frozen manifest, and run both variants with the identical `--case-ids` string and `--condition B` (512-token budget is enforced). Then score the two eight-case files with `score.py --condition B`. The scorer rejects different sets or incompatible configurations. Never use B to prolong model shopping once Condition A identifies a clear winner.
+
 ## 7. Boundaries and next steps
 
 **This is a model-selection screen, not the SteMy system.** A good FineBio label score does not establish visual evidence quality, procedural error detection, external-lab generalization, physical assay success, or long-video performance. We will add human-reviewed evidence, procedure context/relations, other suitable datasets or annotations, and full-video review as needed. Select the backbone after Condition A (Condition B only when justified), then train a task-specific LoRA using **train split only** and build a first video-to-evidence-linked-log deliverable.
