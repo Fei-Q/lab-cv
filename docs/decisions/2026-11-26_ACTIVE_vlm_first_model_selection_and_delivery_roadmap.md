@@ -112,7 +112,7 @@ Create one JSONL manifest with at least:
   "frame_timestamps_s": [],
   "frame_sha256": [],
   "annotation_version": "PINNED_RELEASE",
-  "selection_stratum": "hard_negative",
+  "reference_source": "FineBio validation (video provenance only)",
   "scorable": true
 }
 ~~~
@@ -262,7 +262,7 @@ runs/<run_id>/
 **On CPU:** Parse, validate, calculate all metrics and plots, and draft model decision with exemplar error cases. Retain original FineBio reference labels and, if review establishes a mismatch, create a **separate versioned adjudicated-reference scorecard**; do not silently change labels or pick corrections based on which model wins.  
 **In Git:** Commit evaluation code, configuration templates, schema, *nonrestricted* aggregated results, and decision notes. Do not commit source FineBio frames/videos or unreviewed model checkpoints.
 
-**Gate completion:** (i) matched, valid data+frame hashes; (ii) 56 scored A calls or documented capacity/compute stop; (iii) correct scorecard and raw outputs preserved; (iv) predeclared select/skip-B decision recorded; (v) one backbone chosen for SFT or a concrete technical blocker documented.
+**Gate completion:** (i) matched, valid data+frame hashes; (ii) default 50 scored A calls (or manifest-derived count) or documented capacity/compute stop; (iii) correct scorecard and raw outputs preserved; (iv) predeclared select/skip-B decision recorded; (v) one backbone chosen for SFT or a concrete technical blocker documented.
 
 ## 8. Broader VLM-first training and delivery roadmap
 
