@@ -1,13 +1,15 @@
-# [ACTIVE] SteMy Lab-CV: Offline Video-to-VLM Protocol Recognition, Understanding, and Evidence-Grounded Logging
+# [SUPERSEDED] SteMy Lab-CV: Offline Video-to-VLM Protocol Recognition, Understanding, and Evidence-Grounded Logging
 
 **Document type:** Architecture decision and research execution roadmap  
-**Status:** **ACTIVE** (supersedes the modular/object-grounded temporal-model-first roadmap)  
+**Status:** **SUPERSEDED on 2026-11-26** (historical November 15 decision, which superseded the November 13 modular roadmap)  
 **Decision date:** 2026-11-15  
 **Purpose:** Define the next computer-vision/inference experiments for the COMS 4991-10 project while producing reusable components for SteMy.  
 **Primary scope:** Recorded laboratory video -> recognized steps and atomic operations -> reconstructed procedural execution -> evidence-linked experiment log.  
 **Later scope:** Error/mistake identification, intervention, online/causal inference, low-latency deployment, and novel equipment/protocol generalization. These remain product objectives but **are not prerequisites for a working offline system**.  
 **Historical predecessor:** [[SUPERSEDED] 2026-11-13 modular temporal research roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
-**Source of truth:** This decision record governs *next-step priorities*; measured experiments, configs, and benchmark artifacts take precedence over aspirational metrics.
+**Source of truth:** Historical only; see the [current November 26 VLM-first model-selection and delivery plan](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). Versioned measured experiments remain authoritative for empirical claims.
+
+> **Archive notice (2026-11-26):** This file retains its historical filename for stable links, but is **no longer active**. The current model choice, evaluation gates, training plan and optional CV policy are defined in the [November 26 roadmap](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). The earlier CV checkpoints are exploratory, not architecture requirements.
 
 > **North star:** From footage of a laboratory experiment, recover **what actually occurred**, at what times, involving which hands/objects when observable, and with what evidential support. Align those observations with a protocol without silently inventing expected steps. Produce structured execution history and accurate, inspectable laboratory notes. Real-time assistance is an eventual extension, not the first acceptance criterion.
 
