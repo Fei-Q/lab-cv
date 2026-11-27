@@ -26,7 +26,7 @@ CASE_IDS="${CASE_IDS:-}"
 for name in common_contract.txt A0_direct.txt B0_description_first.txt; do
   [[ -f "$CONTRACT/prompts/$name" ]] || { echo "Missing $CONTRACT/prompts/$name" >&2; exit 1; }
 done
-[[ -f "$EXP/scripts/infer_ab_v2.py" ]] || { echo "Missing $EXP/scripts/infer.py" >&2; exit 1; }
+[[ -f "$EXP/scripts/infer_ab_v2.py" ]] || { echo "Missing $EXP/scripts/infer_ab_v2.py" >&2; exit 1; }
 
 # Print SHA256 of the exact composed prompts, matching scripts/pilot_common.py.
 python - "$CONTRACT" "$EXP" <<'PY'
