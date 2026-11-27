@@ -133,7 +133,7 @@ def main(argv=None):
     output = args.output_root / run_id
     unchanged_snapshot(SELECTION, output / "selected_cases_v1.json")
     unchanged_snapshot(CONTRACT / "prompts" / "common_contract.txt", output / "prompts_snapshot" / "common_contract.txt")
-    unchanged_snapshot(CONTRACT / "prompts" / "B0_direct.txt", output / "prompts_snapshot" / "B0_direct.txt")
+    unchanged_snapshot(CONTRACT / "prompts" / "B0_description_first.txt", output / "prompts_snapshot" / "B0_description_first.txt")
 
     cmd = [arg for arg in cmd]  # preserve common source contract
     cmd[cmd.index("--output") + 1] = str(output)
