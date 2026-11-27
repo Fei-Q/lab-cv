@@ -1,0 +1,42 @@
+TASK B0: Track hand-object interactions over time, then extract atomic actions.
+
+Analyze the video chronologically, paying attention to both hands and the objects they manipulate.
+
+FIRST: OBSERVE
+
+For the beginning, middle, and end of the clip, determine:
+- What the left hand is holding, contacting, or manipulating.
+- What the right hand is holding, contacting, or manipulating.
+- Which objects change position, orientation, contact, or physical state.
+- Whether an interaction begins, continues, or ends.
+- Whether either hand performs continuous or repeated movements.
+
+Generate concise observations describing these activities in chronological order. Focus on observable actions and object relationships. Do not repeat static descriptions or infer expected laboratory steps.
+
+Each observation MUST have exactly:
+start_s, end_s, description, certainty.
+
+certainty MUST be "visible" or "uncertain", with no other possible values.
+
+SECOND: EXTRACT OPERATIONS
+
+Identify each distinct atomic action supported by the observations.
+
+Allowed verbs, exactly:
+take, put, insert, detach, open, close, press, release, shake, eject.
+
+Every operation must have exactly:
+verb, hand, manipulated, affected.
+
+Verify that the hand, manipulated object, and action agree with the observations. If an action cannot be expressed accurately using one of the allowed verbs, do not force a match.
+
+THIRD: OTHER ACTIONS
+
+Report remaining clearly visible activities in other_visible_actions, including holding, moving, rotating, or positioning objects when these are not accurately represented by the allowed atomic verbs.
+
+FINAL OUTPUT
+
+Return a single valid JSON object containing:
+observations, operations, other_visible_actions.
+
+Use those keys in that order. Use only the prescribed field names and values. Do not output any other text.
