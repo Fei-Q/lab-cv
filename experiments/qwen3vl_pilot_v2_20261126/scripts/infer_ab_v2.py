@@ -9,7 +9,7 @@ from pilot_common import (read_jsonl,file_sha256,write_json,text_sha256,build_pr
                           parse_generated,CONDITIONS,no_truth_fields)
 from stage_inputs import check_package
 
-def extract_final_answer(full_text, model_id):
+def extract_final_answer(full_text, raw_text, model_id):
     """Return final answer, retaining full output separately for provenance.
 
     Qwen Thinking may emit a <think>...</think> preamble. Only the section
@@ -17,8 +17,15 @@ def extract_final_answer(full_text, model_id):
     present, leave the output unchanged, so an unfinished reasoning trace is
     still reported as invalid/truncated rather than silently discarded.
     """
-    if model_id.endswith('-Thinking') and '</think>' in full_text:
-        return full_text.rsplit('</think>', 1)[1].strip(), True
+    if model_id.endswith('-Thinking'):
+        if '</think>' in full_text:
+            return full_text.rsplit('</think>', 1)[1].strip(), True
+        if '</think>' in raw_text:
+            # Some tokenizer versions omit reasoning delimiters when
+            # skip_special_tokens=True. Fall back to the raw decoding.
+            import re
+            suffix=raw_text.rsplit('</think>', 1)[1]
+            return re.sub(r'<\|[^>]+\|>', '', suffix).strip(), True
     return full_text.strip(), False
 
 def gpu_run(args):
@@ -113,7 +120,7 @@ def gpu_run(args):
             ids=tokens[0][input_tokens:];n=len(ids)
             raw=processor.decode(ids,skip_special_tokens=False,clean_up_tokenization_spaces=False)
             cleaned=processor.decode(ids,skip_special_tokens=True,clean_up_tokenization_spaces=False)
-            final_text,thinking_split=extract_final_answer(cleaned,args.model_id)
+            final_text,thinking_split=extract_final_answer(cleaned,raw,args.model_id)
             parsed=parse_generated(final_text,args.condition)
             status='truncated' if n>=args.max_new_tokens else ('invalid_output' if (not parsed['strict_json'] or parsed['schema_errors']) else 'ok')
             record.update({'status':status,'raw_output':raw,'decoded_clean':cleaned,
