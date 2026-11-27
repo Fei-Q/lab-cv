@@ -1,31 +1,34 @@
 # Lab-CV architecture decisions and research roadmaps
 
-This folder contains dated architecture and research decisions. **The single document marked [ACTIVE] governs current pilot decisions; historical roadmaps remain for provenance and broader research context.** Old decisions and experiment outputs remain accessible for provenance, but do not impose design requirements on new work.
+**Current authoritative research direction (2026-11-27):** [**Streaming-compatible, evidence-grounded video understanding and offline execution logs**](./2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).
 
-| Status | Decision date | Document | Execution priority |
-| --- | --- | --- | --- |
-| **[ACTIVE]** | **2026-11-26 (expanded)** | **[Expanded Qwen3-VL pilot evaluation and evidence audit](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)** | Annotation-guided screening and visual review of ~40-50 atomic clips from 30 validation recordings / 5 participants; direct, description-first and graph-first; schema zero-shot then genuine one-shot; Instruct-first; full semantic/evidence analysis; inference behind sign-off gates |
-| **[SUPERSEDED FOR PILOT]** | 2026-11-26 (original) | [Original VLM-First Model Selection, Training, and Offline Video-to-Log roadmap](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md) | Original five-recording/25-case screen, now completed; historical empirical and broader-scope context, not the current pilot-execution contract |
-| **[SUPERSEDED]** | 2026-11-15 | [Offline Video-to-VLM Protocol Recognition, Understanding, and Evidence-Grounded Logging](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md) | Earlier VLM-first plan, preserved under its old filename for link compatibility; **not active** |
-| **[SUPERSEDED]** | 2026-11-13 (revised Nov 14) | [Modular Temporal and Object-Grounded Research Roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md) | Earlier YOLO/I3D/FACT/ActionFormer/TriDet/temporal-fusion plan; historical only |
+Major decisions are dated. Historical documents and raw outputs remain available for provenance; earlier wording about proposed experiments and whether inference had happened reflects the status **at that date**, not the current execution plan. This index identifies the single active decision.
 
-## Current research decision (expanded pilot, November 26, 2026)
+| Status | Date | Decision / evidence | How to use it |
+|---|---|---|---|
+| **[ACTIVE]** | **2026-11-27** | [Streaming-compatible, two-speed architecture and offline-first delivery](./2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) | **Current conceptual architecture**, research scope, service/latency and dataset principles, planned gates; no implementation or GPU costs authorized by documentation alone |
+| **[EXPERIMENTAL RESULTS]** | 2026-11-27 | [Frozen Qwen A0/B0, partial Thinking A0 and C0 findings](../../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) | Empirical baseline: strict annotation agreement, schema, repetition, cost, qualitative audit and limitations; not a comprehensive scene benchmark |
+| **[SUPERSEDED FOR EXECUTION]** | 2026-11-26 expanded | [Qwen3-VL expanded pilot and evidence-audit design](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md) | Preserves pilot history, the source of the 45-case plan and **still-applicable** evidence/evaluation principles; old A0/B0/C0/one-shot sequencing is no longer the next workstream |
+| **[HISTORICAL RESEARCH PLAN]** | 2026-11-22 | [VLM-first research execution and SteMy integration](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) | Broad task hierarchy, baseline/LoRA rationale, evidence-aware method selection, online/offline distinction, execution-log goal |
+| **[SUPERSEDED FOR PILOT]** | 2026-11-26 original | [Initial VLM-first model selection and offline-to-log roadmap](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md) | Original 25-case Qwen Instruct/Thinking work and historical assumptions |
+| **[SUPERSEDED]** | 2026-11-15 | [Offline VLM procedural understanding plan](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md) | Historical VLM-first pivot and annotation/split rationale |
+| **[SUPERSEDED]** | 2026-11-13 | [Modular temporal + traditional CV roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md) | Historical detector/temporal ideas; not mandatory architecture |
 
-**North star:** Understand laboratory video at scene, atomic, temporal, procedural and evidence-grounded execution levels. FineBio labels and strict JSON are only parts of that evaluation.
+## Current decision in brief
 
-The previous 25-case Instruct/Thinking screen was completed and found atomic hand+verb F1 about 26.1%/27.3%, with Thinking about six times slower. These results are exploratory, with closed labels, format and annotation/observability limitations; the old selection and Condition B are **not** the next experiment.
+The near-term deliverable is a **working offline video-to-evidence-grounded laboratory execution log**. Preserve future streaming/AR benchside guidance as an important objective and require causal-compatible inputs/interfaces. The system direction is a **two-speed pipeline**: continuous inexpensive visual/temporal monitoring, selective fast semantic inference, asynchronous detailed VLM analysis, shared revision-aware event/state ledger, and eventual on-device capture plus edge/cloud inference. FineBio remains a source of training and evaluation labels, not the sole ground truth for understanding or guidance.
 
-**Approved now:** Mine ~100-150 annotation-guided candidates from all 30 FineBio validation recordings (five participants), independently review original source videos and sampled frames, propose ~40-50 atomic cases with clear inclusion/exclusion/ambiguity reasons, and prepare task-specific demonstrations separately from the training split. The user reviews a narrowed shortlist.
+Qwen3-VL-8B-Instruct is the **frozen baseline and detailed-analysis candidate**, not a settled best real-time model. Smaller 2B/4B models and a hybrid CV temporal detector are options to assess under latency, error and budget constraints. VideoMind-inspired **independent role LoRAs** remain a possible offline/detailed specialization; several serial 8B calls on every video window are not the default fast path. First establish the interfaces and a bounded serving-feasibility design, then train one selected task adapter only with an approved data/metric/resource specification.
 
-**Planned next inference after explicit authorization:** Same-input Qwen3-VL-8B-Instruct zero-shot comparison of direct JSON (A0), description-first JSON (B0), and timestamped relation-graph-first JSON (C0). Preserve intermediate observations/graphs and raw outputs. Prepare one-shot A1/B1/C1 examples in parallel; run only after separate review. Thinking and two-shot are conditional. Use hierarchical/evidence metrics alongside strict F1 and schema validity. Broader scene, temporal and procedure studies remain within the project scope, though not replaced by this initial atomic pilot.
+**Training windows do not require an upstream trained event parser.** Sample natural windows deterministically, use *training* annotations for targets, and preserve causal trailing-window input at inference. Event-triggered processing may save compute but can miss actions, so background coverage checks and retrospective audit remain necessary.
 
-**Detailed conditions, gates, assumptions, deferred ideas and decision ledger:** [Expanded Qwen3-VL pilot](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). No GPU/model/training experiment is authorized by the documentation update alone.
+**No new inference, model training, code changes, hardware rental, paid calls or data changes are approved merely by this roadmap.** Obtain explicit approval for concrete tasks and resource limits.
 
-## Documentation pointers
+## Supporting references
 
-- [Top-level scope and current-plan pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
-- [Current authoritative pilot plan](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md).
-- [Historical VLM-first roadmap and original screen](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md).
-- Previous artifacts, configs, checkpoints and metrics remain the sources for claims about experiments already completed. Never reinterpret those outputs as results from newer models or more rigorous held-out tests.
+- [Repository research agent instructions](../../AGENTS.md), including mandatory source review, transparency, evidence/split safeguards, authorization and preserving the broad project scope.
+- [Project scope and current pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
+- [Qwen pilot directory and frozen prompt versions](../../experiments/qwen3vl_pilot_v2_20261126/README.md).
+- [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), used alongside source papers, not as proof that methods transfer to our task.
 
-To change the direction, create a new dated ACTIVE record, mark the current one superseded in its content, and update this index and the top-level pointer.
+**Decision maintenance:** For a material new direction, add a dated ACTIVE document, explicitly supersede the old active record in its body, and update this index plus the top-level project pointer. Preserve historical predictions, prompts, manifests, labels, configurations and old decision text rather than overwriting the basis for research conclusions.
