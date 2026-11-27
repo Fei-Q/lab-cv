@@ -1,0 +1,8 @@
+# GPU: install CUDA-compatible PyTorch/torchvision for the chosen VM first.
+# Freeze the exact resolved pip versions and model SHA in run_config.json at preflight.
+transformers>=4.57,<5
+accelerate>=1.1,<3
+bitsandbytes>=0.45,<1
+qwen-vl-utils>=0.0.14,<0.1
+huggingface_hub>=0.33,<2
+pillow>=10,<13
