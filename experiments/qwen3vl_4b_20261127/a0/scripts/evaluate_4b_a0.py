@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""CPU-only 4B B0 evaluation: observations, operations, 8B pairing, and video review.
+"""CPU-only 4B A0 evaluation: operations, paired 8B, official labels and visual audit.
 
 Runs WITHOUT reference labels on the GPU VM. Optional private FineBio references and
 independent video-adjudication CSVs are used only on a CPU/research machine.
 
 NO output is called a hallucination solely because it is absent from FineBio.
 NO semantic/object hierarchy is automatically inferred from string heuristics.
-Atomic operations in frozen B0 contain NO timestamps: do not report temporal IoU.
+Atomic operations in frozen A0 contain NO timestamps: do not report temporal IoU.
 """
 import argparse
 import collections
@@ -18,14 +18,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT.parent / "qwen3vl_pilot_v2_20261126"
+BASE = ROOT.parents[1] / "qwen3vl_pilot_v2_20261126"
 sys.path.insert(0, str(BASE / "scripts"))
 from pilot_common import read_jsonl, validate_model_json, write_json  # noqa: E402
-A0_EVAL_DIR = ROOT.parent / "qwen3vl_4b_a0_20261127" / "scripts"
-sys.path.insert(0, str(A0_EVAL_DIR))
-import evaluate_4b_a0 as a0_eval  # noqa: E402
 
-PROMPT_SHA = "5709d117012d76ece38c14e1743ca333b2a023bb6f6e284099a71f18a36fc9e1"
+PROMPT_SHA = "2da58b39bd9700e9f8e9ac7e175a28c481c340e9ea237a63c435905f617560bb"
 FOUR_B = "Qwen/Qwen3-VL-4B-Instruct"
 EIGHT_B = "Qwen/Qwen3-VL-8B-Instruct"
 CLAIM_FIELDS = [
@@ -65,8 +62,8 @@ def read_predictions(path, model, expected):
             raise ValueError(f"Unexpected case IDs in {path}")
         rows = [r for r in rows if r.get("case_id") in expected]
     for r in rows:
-        if r.get("condition") != "B0":
-            raise ValueError(f"Non-B0 prediction in {path}")
+        if r.get("condition") != "A0":
+            raise ValueError(f"Non-A0 prediction in {path}")
         if r.get("model") != (FOUR_B if model == "4B" else EIGHT_B):
             raise ValueError(f"Wrong model in {path}: {r.get('model')}")
         if r.get("prompt_sha256") != PROMPT_SHA:
@@ -80,7 +77,7 @@ def valid_operations(row):
     if row is None or row.get("status") != "ok" or row.get("strict_json") is not True:
         return None
     parsed = row.get("parsed")
-    if validate_model_json(parsed, "B0"):
+    if validate_model_json(parsed, "A0"):
         return None
     if row.get("schema_errors"):
         return None
@@ -93,35 +90,6 @@ def dupe_count(operations):
     return len(keys) - len(set(keys))
 
 
-
-def observation_coverage_seconds(observations, clip_duration=3.0):
-    """Union duration of reported B0 observation intervals, a structural metric ONLY."""
-    spans = []
-    for o in observations:
-        if not isinstance(o, dict):
-            continue
-        a, b = o.get("start_s"), o.get("end_s")
-        if (isinstance(a, (int, float)) and not isinstance(a, bool) and
-            isinstance(b, (int, float)) and not isinstance(b, bool) and
-            0 <= a <= b <= clip_duration + 1e-5):
-            spans.append((max(0.0, float(a)), min(clip_duration, float(b))))
-    spans.sort()
-    union = 0.0
-    end = 0.0
-    for a, b in spans:
-        if b > end:
-            union += b - max(a, end)
-            end = b
-    return round(union, 6)
-
-
-def observation_order_inversions(observations):
-    """Consecutive decreases of observation start times; overlapping intervals are allowed."""
-    starts = [o["start_s"] for o in observations if isinstance(o, dict) and
-              isinstance(o.get("start_s"), (int, float)) and
-              not isinstance(o["start_s"], bool)]
-    return sum(a > b for a, b in zip(starts, starts[1:]))
-
 def describe(model_rows, ids):
     cases = []
     claim_rows = []
@@ -133,23 +101,14 @@ def describe(model_rows, ids):
         parsed = valid_operations(row)
         ops = parsed["operations"] if parsed is not None else []
         other = parsed["other_visible_actions"] if parsed is not None else []
-        observations = parsed["observations"] if parsed is not None else []
         raw_parsed = row.get("parsed") if row and isinstance(row.get("parsed"), dict) else None
         review_ops = [x for x in raw_parsed.get("operations", []) if isinstance(x, dict)] if (
             raw_parsed and isinstance(raw_parsed.get("operations"), list)) else []
         review_other = [x for x in raw_parsed.get("other_visible_actions", []) if isinstance(x, dict)] if (
             raw_parsed and isinstance(raw_parsed.get("other_visible_actions"), list)) else []
-        review_observations = [x for x in raw_parsed.get("observations", []) if isinstance(x, dict)] if (
-            raw_parsed and isinstance(raw_parsed.get("observations"), list)) else []
         case = {
             "case_id": cid, "status": status, "schema_valid": parsed is not None,
             "operation_count": len(ops), "other_visible_count": len(other),
-            "observation_count": len(observations),
-            "observation_visible_count": sum(x.get("certainty") == "visible" for x in observations),
-            "observation_uncertain_count": sum(x.get("certainty") == "uncertain" for x in observations),
-            "observation_coverage_seconds": observation_coverage_seconds(observations),
-            "observation_order_inversions": observation_order_inversions(observations),
-            "parseable_observations_all_statuses": len(review_observations),
             "parseable_operations_all_statuses": len(review_ops),
             "parseable_other_actions_all_statuses": len(review_other),
             "identical_duplicate_ops": dupe_count(ops),
@@ -162,8 +121,7 @@ def describe(model_rows, ids):
         # Semantic review includes parseable claims even in schema-invalid outputs.
         # E.g., 8B's visible "hold" and "write" are out of the ten-verb contract,
         # but cannot be dismissed as visually wrong solely for failing that schema.
-        for kind, entries in (("observation", review_observations),
-                              ("operation", review_ops), ("other_visible_action", review_other)):
+        for kind, entries in (("operation", review_ops), ("other_visible_action", review_other)):
             for index, entry in enumerate(entries):
                 claim_rows.append({
                     "case_id": cid, "record_type": kind, "record_index": index,
@@ -180,14 +138,6 @@ def describe(model_rows, ids):
         "strict_schema_valid": sum(c["schema_valid"] for c in cases),
         "operations_valid_rows": sum(c["operation_count"] for c in cases),
         "other_visible_actions_valid_rows": sum(c["other_visible_count"] for c in cases),
-        "observations_valid_rows": sum(c["observation_count"] for c in cases),
-        "observations_visible_valid_rows": sum(c["observation_visible_count"] for c in cases),
-        "observations_uncertain_valid_rows": sum(c["observation_uncertain_count"] for c in cases),
-        "total_observation_order_inversions": sum(c["observation_order_inversions"] for c in cases),
-        "median_observation_temporal_coverage_seconds": (
-            statistics.median(c["observation_coverage_seconds"] for c in cases if c["schema_valid"])
-            if any(c["schema_valid"] for c in cases) else None),
-        "parseable_observations_all_statuses": sum(c["parseable_observations_all_statuses"] for c in cases),
         "parseable_operations_all_statuses": sum(c["parseable_operations_all_statuses"] for c in cases),
         "parseable_other_actions_all_statuses": sum(c["parseable_other_actions_all_statuses"] for c in cases),
         "identical_duplicate_ops_diagnostic": sum(c["identical_duplicate_ops"] for c in cases),
@@ -196,7 +146,7 @@ def describe(model_rows, ids):
         "median_inference_seconds": statistics.median(secs) if secs else None,
         "mean_inference_seconds": statistics.mean(secs) if secs else None,
         "max_reported_peak_gpu_gib": max(number("peak_gpu_gib"), default=None),
-        "scope_caution": "Only valid final B0 operations/observations counted for automatic metrics; review retains parseable invalid claims. Duplicates may be genuine repeats. Missing/invalid outputs are not silently dropped.",
+        "scope_caution": "Only valid final A0 operations counted. Duplicates could be genuine repeats. Missing/invalid outputs are not silently dropped.",
     }
     return report, cases, claim_rows
 
@@ -296,11 +246,6 @@ def visual_metrics(claims, expected_claims, ids, event_file=None, case_file=None
         relevant = [c for c in by_id.values() if c["model"] == model]
         status = collections.Counter(c["visual_support"] for c in relevant)
         graded = [c for c in relevant if c["visual_support"] == "supported"]
-        by_record_type = {}
-        for record_type in ("observation", "operation", "other_visible_action"):
-            sub = [c for c in relevant if c["record_type"] == record_type]
-            by_record_type[record_type] = dict(collections.Counter(
-                c["visual_support"] for c in sub))
         semantic = {}
         for field in ("action_tier", "hand_tier", "manipulated_tier", "affected_tier"):
             semantic[field] = dict(collections.Counter(c[field] for c in graded))
@@ -310,7 +255,6 @@ def visual_metrics(claims, expected_claims, ids, event_file=None, case_file=None
             "claims_with_any_visual_decision": sum(status[s] for s in (
                 "supported", "contradicted", "insufficient_evidence")),
             "visual_support_counts": dict(status),
-            "visual_support_by_record_type": by_record_type,
             "supported_fraction_of_resolvable_reviewed_claims": (
                 status["supported"] / judgeable if judgeable else None),
             "semantic_tiers_among_supported_claims": semantic,
@@ -320,8 +264,7 @@ def visual_metrics(claims, expected_claims, ids, event_file=None, case_file=None
             eligible = {key for key, e in events.items()
                         if e["observable"] == "visible" and key[0] in complete}
             matched = {(c["case_id"], c["matched_event_id"]) for c in relevant
-                       if c["record_type"] in ("operation", "other_visible_action")
-                       and c["visual_support"] == "supported" and c["matched_event_id"]
+                       if c["visual_support"] == "supported" and c["matched_event_id"]
                        and (c["case_id"], c["matched_event_id"]) in eligible}
             out["visually_reviewed_complete_case_count"] = len(complete)
             out["visually_confirmed_events_in_complete_cases"] = len(eligible)
@@ -352,16 +295,15 @@ def official_metrics(model_rows, refs, ids):
         },
         "per_case": report["per_case"],
         "official_review_queue_count": len(review_queue),
-        "interpretation": "Unadjudicated FineBio label agreement only. The existing scorer's coarse object_family mapping is NOT a reviewed semantic taxonomy. Atomic B0 has no event timestamps: temporal IoU is unmeasured.",
+        "interpretation": "Unadjudicated FineBio label agreement only. The existing scorer's coarse object_family mapping is NOT a reviewed semantic taxonomy. Atomic A0 has no event timestamps: temporal IoU is unmeasured.",
     }
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--predictions", type=Path, required=True)
-    ap.add_argument("--baseline-8b", type=Path, help="Archived frozen 8B Instruct B0 predictions_raw.jsonl; optional")
-    ap.add_argument("--baseline-4b-a0", type=Path, help="Current frozen 4B A0 predictions_raw.jsonl; optional, for matched A0/B0 diagnostics")
-    ap.add_argument("--selection", type=Path, default=ROOT.parent / "qwen3vl_4b_a0_20261127" / "config" / "selected_cases_v1.json")
+    ap.add_argument("--baseline-8b", type=Path, help="Archived frozen 8B Instruct A0 predictions_raw.jsonl; optional")
+    ap.add_argument("--selection", type=Path, default=ROOT / "config" / "selected_cases_v1.json")
     ap.add_argument("--reference", type=Path, help="PRIVATE official_reference_45.jsonl. CPU-only, never upload to GPU VM.")
     ap.add_argument("--reviewed-claims", type=Path, help="Completed, versioned claim_review_template.csv copy")
     ap.add_argument("--reviewed-events", type=Path, help="Independently reviewed visible event inventory CSV")
@@ -372,13 +314,10 @@ def main(argv=None):
     ids = selection(args.selection)
     four = read_predictions(args.predictions, "4B", ids)
     baseline = read_predictions(args.baseline_8b, "8B", ids) if args.baseline_8b else {}
-    four_a0 = (a0_eval.read_predictions(args.baseline_4b_a0, "4B", ids)
-               if args.baseline_4b_a0 else {})
-    if baseline or four_a0:
-        hashes = {r.get("source_manifest_sha256") for r in (
-            list(four.values()) + list(baseline.values()) + list(four_a0.values()))}
+    if baseline:
+        hashes = {r.get("source_manifest_sha256") for r in list(four.values()) + list(baseline.values())}
         if len(hashes) != 1:
-            raise ValueError("Input manifest hashes differ between compared runs. Cannot claim paired input comparison.")
+            raise ValueError("4B and 8B source manifests differ. Cannot claim paired input comparison.")
 
     models = {"4B": four}
     if args.baseline_8b:
@@ -403,33 +342,29 @@ def main(argv=None):
     ])
     write_csv(out / "reviewed_events_template.csv", EVENT_FIELDS, [])
     write_csv(out / "per_case_operational.csv", ["model", "case_id", "status",
-        "schema_valid", "operation_count", "other_visible_count", "observation_count",
-        "observation_visible_count", "observation_uncertain_count",
-        "observation_coverage_seconds", "observation_order_inversions",
-        "identical_duplicate_ops", "parseable_observations_all_statuses",
-        "parseable_operations_all_statuses", "parseable_other_actions_all_statuses",
-        "generated_tokens", "input_tokens", "inference_seconds", "peak_gpu_gib"], all_cases)
+        "schema_valid", "operation_count", "other_visible_count",
+        "identical_duplicate_ops", "parseable_operations_all_statuses",
+        "parseable_other_actions_all_statuses", "generated_tokens", "input_tokens",
+        "inference_seconds", "peak_gpu_gib"], all_cases)
 
     final = {
-        "experiment": "Qwen3-VL-4B B0 diagnostic 2026-11-27",
+        "experiment": "Qwen3-VL-4B A0 diagnostic 2026-11-27",
         "selected_case_ids": ids,
         "frozen_prompt_sha256": PROMPT_SHA,
         "models": metrics,
         "paired": {
             "has_8b_baseline": bool(args.baseline_8b),
-            "has_4b_a0_baseline": bool(args.baseline_4b_a0),
             "complete_4b_run": metrics["4B"]["complete_case_set"],
             "complete_8b_reference": metrics.get("8B", {}).get("complete_case_set", False),
             "paired_interpretation": (
-                "Targeted, nonrandom diagnostic. 8B baseline only valid with identical input source manifest and frozen B0 prompt."
+                "Targeted, nonrandom diagnostic. 8B baseline only valid with identical input source manifest and frozen A0 prompt."
             ),
         },
         "semantic_review_status": "not_adjudicated",
         "atomic_temporal_iou": None,
-        "atomic_temporal_iou_reason": "Frozen B0 atomic operations do not include event timestamps. Observation intervals cannot be assumed to be atomic event boundaries.",
+        "atomic_temporal_iou_reason": "Frozen A0 operations do not include event timestamps.",
         "review_notes": [
             "Original FineBio references are neither exhaustive nor always visibly recoverable.",
-            "B0 observation intervals measure generated description structure, not externally verified atomic event localization.",
             "Annotation-empty cases are not verified no-action negatives.",
             "Visual factuality, parent/subtype correctness and omissions require independent reviewed evidence.",
             "Case selection enriches known 8B errors; do not infer population model superiority.",
@@ -437,42 +372,9 @@ def main(argv=None):
         ],
     }
 
-    if args.baseline_4b_a0:
-        a0_metrics, a0_cases, _ = a0_eval.describe(four_a0, ids)
-        b0_cases = {c["case_id"]: c for c in describe(four, ids)[1]}
-        final["within_4b_a0_b0"] = {
-            "a0": a0_metrics, "b0": metrics["4B"],
-            "per_case": [
-                {
-                    "case_id": cid,
-                    "a0_status": a["status"], "b0_status": b0_cases[cid]["status"],
-                    "a0_valid_operations": a["operation_count"],
-                    "b0_valid_operations": b0_cases[cid]["operation_count"],
-                    "a0_inference_seconds": a["inference_seconds"],
-                    "b0_inference_seconds": b0_cases[cid]["inference_seconds"],
-                    "a0_generated_tokens": a["generated_tokens"],
-                    "b0_generated_tokens": b0_cases[cid]["generated_tokens"],
-                } for a in a0_cases for cid in [a["case_id"]]
-            ],
-            "interpretation": (
-                "Same 4B backbone and selected source clips, different frozen A0/B0 prompts. "
-                "Counts and seconds are descriptive, not proof of semantic improvement; "
-                "B0 observations are extra text in a single generation."
-            ),
-        }
     if args.reference:
         refs = list(read_jsonl(args.reference))
         final["official"] = {m: official_metrics(rows, refs, ids) for m, rows in models.items()}
-        if args.baseline_4b_a0:
-            a0_official = official_metrics(four_a0, refs, ids)
-            final["within_4b_a0_b0"]["a0_official_annotation_agreement"] = a0_official
-            if (metrics["4B"]["complete_case_set"] and
-                    final["within_4b_a0_b0"]["a0"]["complete_case_set"]):
-                a = final["official"]["4B"]["official_annotation_agreement"]["official_strict_complete_positive"]
-                b = a0_official["official_annotation_agreement"]["official_strict_complete_positive"]
-                final["within_4b_a0_b0"]["official_hand_verb_f1_delta_b0_minus_a0"] = (
-                    a["hand_verb"]["f1"] - b["hand_verb"]["f1"]
-                    if a["hand_verb"]["f1"] is not None and b["hand_verb"]["f1"] is not None else None)
         if "8B" in final["official"] and all(metrics[m]["complete_case_set"] for m in ("4B", "8B")):
             a = final["official"]["4B"]["official_annotation_agreement"]["official_strict_complete_positive"]
             b = final["official"]["8B"]["official_annotation_agreement"]["official_strict_complete_positive"]

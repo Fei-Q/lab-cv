@@ -1,20 +1,20 @@
 # Qwen3-VL-4B-Instruct A0: ten-case paired diagnostic (2026-11-27)
 
-**Status:** New inference runner, CPU evaluator and synthetic tests prepared; **no GPU inference launched**. User requested **A0 only**, no B0, LoRA training, 45-case replay or unrelated model comparisons.
+**Final status (2026-11-27):** The A0 one-case smoke and ten-case full run completed on Vast.ai. All ten were schema-valid, but no atomic operations were generated; nine cases returned entirely empty arrays. Further 4B A0 experiments were stopped. See the [consolidated findings and decision](../docs/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). The commands and pre-run protocol below are preserved for reproducibility, not a new execution authorization.
 
 **Scientific question:** Using exactly the existing Qwen3-VL-8B A0 frame inputs and frozen A0 prompt, does 4B-Instruct retain enough object, hand and atomic-action understanding to be a useful, lower-cost **offline** backbone? How do its quality, output reliability and resource costs compare with archived 8B A0?
 
 **Not established by this test:** A general model-size ranking, full scene comprehension, natural-window event discovery, event-boundary accuracy, procedural reasoning, or a complete offline execution log. It is a deliberately small, nonrandom development diagnostic.
 
-Related decisions: [November 27 architecture](../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [frozen 8B pilot findings](../qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md). The user subsequently prioritized **offline only** for the next implementation phase; online streaming and AR assistance are deferred.
+Related decisions: [November 27 architecture](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [frozen 8B pilot findings](../../qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md). The user subsequently prioritized **offline only** for the next implementation phase; online streaming and AR assistance are deferred.
 
 ## 1. Experimental design
 
 Reused, unchanged:
-- [Original Qwen3-VL pilot inference implementation](../qwen3vl_pilot_v2_20261126/scripts/infer_ab_v2.py), including verified video tensors, raw generation logging, model-load and runtime metrics, and atomic JSON schema.
-- [Frozen A0 prompt](../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md) composed from the common contract and A0 V3. Exact composed prompt SHA256: **2da58b39bd9700e9f8e9ac7e175a28c481c340e9ea237a63c435905f617560bb**.
+- [Original Qwen3-VL pilot inference implementation](../../qwen3vl_pilot_v2_20261126/scripts/infer_ab_v2.py), including verified video tensors, raw generation logging, model-load and runtime metrics, and atomic JSON schema.
+- [Frozen A0 prompt](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md) composed from the common contract and A0 V3. Exact composed prompt SHA256: **2da58b39bd9700e9f8e9ac7e175a28c481c340e9ea237a63c435905f617560bb**.
 - Original staged **3-second, 24-frame, 8-FPS, 448-pixel** validation video inputs, with frame SHA256 checks and unchanged original event references.
-- Existing [strict FineBio scorer](../qwen3vl_pilot_v2_20261126/scripts/score.py), preserved for comparison rather than silently modified. The existing 8B A0 predictions are reused, not rerun.
+- Existing [strict FineBio scorer](../../qwen3vl_pilot_v2_20261126/scripts/score.py), preserved for comparison rather than silently modified. The existing 8B A0 predictions are reused, not rerun.
 
 New:
 - [Frozen diagnostic selection](config/selected_cases_v1.json).
@@ -51,16 +51,16 @@ cd /workspace/lab-cv
 git pull --ff-only
 
 # CPU-only synthetic tests (no GPU model download/inference).
-python -m unittest discover -s experiments/qwen3vl_4b_a0_20261127/tests -v
+python -m unittest discover -s experiments/qwen3vl_4b_20261127/a0/tests -v
 
 # CPU-only staged-frame hash and experiment validation.
-python experiments/qwen3vl_4b_a0_20261127/scripts/run_4b_a0.py --action plan
+python experiments/qwen3vl_4b_20261127/a0/scripts/run_4b_a0.py --action plan
 
 # Explicit GPU one-case test on VC_003.
-python experiments/qwen3vl_4b_a0_20261127/scripts/run_4b_a0.py --action smoke
+python experiments/qwen3vl_4b_20261127/a0/scripts/run_4b_a0.py --action smoke
 
 # If smoke is sound: explicit GPU 10-case A0 diagnostic (ONLY A0).
-python experiments/qwen3vl_4b_a0_20261127/scripts/run_4b_a0.py --action run
+python experiments/qwen3vl_4b_20261127/a0/scripts/run_4b_a0.py --action run
 ~~~
 
 The **plan** action validates input/frame hashes and the prompt, but never resolves/downloads the HF checkpoint or loads a GPU model. The **smoke** and **run** actions resolve the model reference to an immutable SHA before execution, and snapshot the prompt and case-selection file. The runner uses the original inference script's preflight flag solely to allow a selected subset smaller than 45; predictions are still real and can be evaluated.
@@ -117,7 +117,7 @@ The raw model output contains actual format mistakes, even if its claimed activi
 On a CPU environment with both raw prediction files:
 
 ~~~bash
-python experiments/qwen3vl_4b_a0_20261127/scripts/evaluate_4b_a0.py \
+python experiments/qwen3vl_4b_20261127/a0/scripts/evaluate_4b_a0.py \
   --predictions /path/to/4b_run/predictions_raw.jsonl \
   --baseline-8b /path/to/8b_full_A0/predictions_raw.jsonl \
   --output-dir /path/to/evaluation_cpu_paired
@@ -131,7 +131,7 @@ The evaluator filters 8B's 45 rows to the ten frozen case IDs; checks both model
 
 ~~~bash
 python -m pip install -r experiments/qwen3vl_pilot_v2_20261126/requirements_cpu.txt
-python experiments/qwen3vl_4b_a0_20261127/scripts/evaluate_4b_a0.py \
+python experiments/qwen3vl_4b_20261127/a0/scripts/evaluate_4b_a0.py \
   --predictions /path/to/4b_run/predictions_raw.jsonl \
   --baseline-8b /path/to/8b_full_A0/predictions_raw.jsonl \
   --reference /private/path/official_reference_45.jsonl \
@@ -165,7 +165,7 @@ For clips marked completely reviewed, report **visible event proposal coverage**
 When finished, copy reviewed templates to independently versioned files. Rerun in **another output directory**:
 
 ~~~bash
-python experiments/qwen3vl_4b_a0_20261127/scripts/evaluate_4b_a0.py \
+python experiments/qwen3vl_4b_20261127/a0/scripts/evaluate_4b_a0.py \
   --predictions /path/to/4b_run/predictions_raw.jsonl \
   --baseline-8b /path/to/8b_full_A0/predictions_raw.jsonl \
   --reference /private/path/official_reference_45.jsonl \
