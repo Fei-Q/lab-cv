@@ -1,0 +1,40 @@
+# Lab-CV: Pilot A0/B0/C0 evaluation specification
+
+**Status:** CPU evaluator implemented and unit-tested against synthetic outputs; source reference visual adjudication, 45-clip package check, and GPU preflight are **pending**. This is a diagnostic development validation study, not a final benchmark or model-finetuning authorization.
+
+## Research question and identified effects
+Hold Qwen3-VL-8B-Instruct, frames, preprocessing, output event vocabulary, quantization and greedy decoding fixed. Vary only the representation instruction: direct operations (A0); visible natural-language observations then operations (B0); temporal entity-relation graph then operations (C0). Ask whether intermediate representation improves event recognition and evidence fidelity enough to justify its latency/verbosity cost. B0 and C0 are **one-call** outputs: earlier fields precede final operations in autoregressive generation, but are not guaranteed to be faithful causal explanations of model internals.
+
+A difference in accuracy cannot, on its own, establish that natural-language/graph reasoning caused the improvement. Prompt length, intermediate output burden, lexical hints, and token usage also change. Treat this as a *system/prompting comparison*, not a pure graph representation causal ablation. Token- or prompt-length-matched and multi-call experiments are deferred.
+
+## Cases and reference standards
+- Approved cases: 45 from 23 available FineBio validation recordings, five participants, all 10 FineBio atomic verbs. Selection was annotation-guided and coverage-enriched, not random or prevalence-weighted.
+- 41 annotation-positive cases, four annotation-empty diagnostics. There are 151 original annotated event mentions: 130 fully contained and 21 crossing one or both three-second boundaries; 18 clips contain one or more partial references.
+- **Official label file:** `private_reference/official_reference_45.jsonl`, derived from original source row IDs/timestamps and preserved unchanged. It is *not* an exhaustive, visually verified ground truth.
+- **Future reviewed layer:** independently versioned human/agent visual adjudication per event and per unannotated action, with status observed, uncertain, unrecoverable, omitted/unannotated, absent, and justification. Never overwrite official labels.
+- User-approved case selection does not imply reviewed reference labels. Review all relevant source-rate motions if exact action assessment requires them, especially near event boundaries.
+- The four annotation-empty cases are not verified no-action negatives. Three show little obvious motion in sampled frames; one includes visible writing, outside FineBio verbs. They are reported as a separate diagnostic group and **never included as confirmed negatives** in automatic precision denominators.
+
+## Scoring and matching
+Each output must be parseable as exactly one JSON object, with condition-specific intermediate fields and a common `operations` array of `{verb,hand,manipulated,affected}`. Operations are matched one-to-one (maximum bipartite assignment); do not collapse duplicate repeated instances automatically. Each matching level uses the same predictions independently.
+
+**Automated primary diagnostic:** Fully contained annotated operations from *positive clips without any boundary-partial reference*. There are 23 such positive clips; the other 4 complete-reference clips are annotation-empty diagnostics. Compute micro precision/recall/F1 for (i) exact verb+hand+manipulated+affected, (ii) verb+hand, (iii) verb alone. Report output validity, full scoring denominator and number of non-scoreable clips. An absent or malformed final JSON yields no valid predictions, not a true negative.
+
+**All annotated-positive sensitivity:** For all 41 positive cases, count fully contained events for recall. Partial references are not recall targets. Unmatched predictions that match partial references can be *shielded* from precision penalties as a sensitivity calculation, but the shielding result is not proof of visual correctness. Report both unshielded and shielded counts, plus the original 21 partial mentions and their distribution. Do not claim that an unmatched prediction is hallucinated until video review.
+
+**Object hierarchy:** Conditional on one-to-one verb+hand matches, report manipulated and affected object exact string agreement and coarse parent-family agreement separately. The preliminary normalization maps labels such as `yellow_pipette` to `pipette` or `micro_tube` to `tube`, but is not a calibrated numeric 0.5-credit metric. Parent-category mappings and synonyms should be reviewed and versioned before making this a principal model-selection criterion. `unknown` hand and null objects are distinct from incorrect specifics; report these as uncertainty/omission behavior, not automatically a confident error.
+
+**Intermediates:** B0 observations are reviewed for (1) observed entity/action correctness, (2) unsupported inference, (3) temporal ordering, (4) omitted salient evidence and (5) uncertainty handling. C0 graph review similarly covers existence/identity of nodes, source-target relationships, persistence/change, timing/order and unsupported causal/procedural assertions. No graph or narrative gold is inferred wholesale from FineBio action labels; scoring these against an automatically fabricated graph would be circular. Use blind human-reviewed notes where practical.
+
+**Other visible actions:** Score presence, grounding and unsupportedness through review rather than automatically marking them false positives for absence from FineBio. A writing action in an annotation-empty window should be understood as evidence that empty FineBio labels do not imply no visible scene activity.
+
+**Resource and format metrics:** Successful case count, strict JSON validity, schema validation, truncation at the generation ceiling, input/generated tokens, median/total inference seconds, model loading time and peak GPU memory. Count failures in the primary intention-to-evaluate summary; report performance on valid outputs as a sensitivity only, not the main comparison. Preserve `raw_output`, `decoded_clean`, parsed outputs, schema errors and exact checkpoint revision.
+
+## Grouping and comparisons
+Pair A0/B0/C0 on the **same case IDs**. Aggregate exact and component scores, per-verb and per-participant/recording breakdowns, and qualitative error taxonomy. Cluster/bootstrap by recording as an exploratory sensitivity because multiple clips share recording, but there are only five participants and no defensible population-level confidence interval. Emphasize case-level changes and affected protocols; do not use unpaired random clip intervals as independent evidence.
+
+## Pilot stopping and review gate
+After an approved preflight demonstrates video tensors, correct 24-frame inputs, valid recording of prompts/outputs, and acceptable VRAM/runtime, one frozen A0/B0/C0 Instruct run yields at most 135 scored calls. Preserve every prediction without patching or cherry-picking. If any condition has widespread formatting or runaway repetition, diagnose technically and record a **separate** versioned revised experiment, not an undisclosed in-place fix. Analyze visual and semantic cases before deciding on one-shot, Thinking, high-FPS or fine-tuning. A particular numerical F1 threshold has not been adopted as a success gate because this sample is small and annotations incomplete.
+
+## Software contract
+`stage_inputs.py` builds an inference-only 45-case package; `infer.py` runs one condition at a time; `score.py` generates automatic *official annotation agreement* reports and review queues; `compare_conditions.py` performs paired comparisons. CPU scripts are unit-tested. The actual Qwen GPU video execution and final inference-token limits remain unverified until a separately authorized preflight. Do not transfer `private_reference/` to the VM.
