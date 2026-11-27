@@ -18,6 +18,7 @@ from pilot_common import build_prompt, text_sha256  # noqa: E402
 
 MODEL = "Qwen/Qwen3-VL-4B-Instruct"
 PROMPT_SHA = "5709d117012d76ece38c14e1743ca333b2a023bb6f6e284099a71f18a36fc9e1"
+PROMPT_FILE = "B0_description_first.txt"
 SELECTION = ROOT.parent / "qwen3vl_4b_a0_20261127" / "config" / "selected_cases_v1.json"
 SOURCE_MANIFEST = BASE / "manifests" / "selected_45_label_free.jsonl"
 CONTRACT = BASE / "prompt_versions" / "test_v2"
@@ -133,7 +134,7 @@ def main(argv=None):
     output = args.output_root / run_id
     unchanged_snapshot(SELECTION, output / "selected_cases_v1.json")
     unchanged_snapshot(CONTRACT / "prompts" / "common_contract.txt", output / "prompts_snapshot" / "common_contract.txt")
-    unchanged_snapshot(CONTRACT / "prompts" / "B0_description_first.txt", output / "prompts_snapshot" / "B0_description_first.txt")
+    unchanged_snapshot(CONTRACT / "prompts" / PROMPT_FILE, output / "prompts_snapshot" / PROMPT_FILE)
 
     cmd = [arg for arg in cmd]  # preserve common source contract
     cmd[cmd.index("--output") + 1] = str(output)
