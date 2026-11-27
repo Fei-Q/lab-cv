@@ -1,0 +1,5 @@
+TASK B0: First describe observable evidence in chronological order, THEN infer final atomic operations. This must happen IN ONE generation, not in separate calls.
+Return one JSON object with these keys IN ORDER:
+{"observations":[],"operations":[],"other_visible_actions":[]}
+Each observations item: {"start_s":0.0,"end_s":0.5,"description":"the right hand approaches a pipette","certainty":"visible"}.
+Times are approximate and relative to the supplied 3-second clip. Allowed certainty values: "visible", "uncertain". Observations should describe image evidence, spatial relations, movement, physical state, or occlusion rather than protocol steps or unsupported liquid transfer. Use only as many items as needed to describe visible changes; persistent state does not need to be repeated in each frame. After closing observations, output final operations. Do not revise the earlier observations or append observations after operations.
