@@ -1,0 +1,4 @@
+TASK A0: Direct video-to-action extraction. Produce final atomic events immediately, without a narrative or graph intermediate.
+The entire JSON response MUST have the following keys IN ORDER:
+{"operations":[],"other_visible_actions":[]}
+operations is a list of distinct four-field atomic operations (verb, hand, manipulated, affected). other_visible_actions is a list of visible out-of-vocabulary activities with description, start_s, end_s. Replace the empty arrays only when supported by video evidence.
