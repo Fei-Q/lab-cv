@@ -1,13 +1,15 @@
-# [ACTIVE] SteMy Lab-CV: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery
+# [SUPERSEDED FOR CURRENT PILOT] SteMy Lab-CV: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery
 
 **Decision date:** 2026-11-26  
 **Updated:** 2026-11-26, five-recording validation design and FineBio-not-exclusive scope  
-**Status:** **ACTIVE and authoritative for next actions**  
+**Status:** **SUPERSEDED for immediate pilot design; retained as the historical five-recording roadmap and broader VLM-first reference**  
 **Scope:** COMS 4991-10 course deliverable and reusable SteMy research implementation  
 **Supersedes:** [2026-11-15 offline VLM roadmap](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), which is preserved as a historical record despite its old path name.  
 **Previous historical architecture:** [2026-11-13 modular temporal roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
 **Current source of truth:** This document for priorities and decisions; versioned data, runnable code, checkpoints, manifests, and evaluation results for empirical claims.  
 **Revision policy:** New substantive decisions require a dated superseding document and updates to [the decision index](./README.md) and [top-level pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
+
+> **Historical notice (2026-11-26):** The original five-recording, 25-case screen has been completed and evaluated. Its immediate model-selection directions are superseded by the [expanded pilot](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), which adds reviewed 40-50-case sampling, zero-shot/one-shot and intermediate-representation comparisons, broader evaluation and explicit authorization gates. The goals and historical assumptions below are retained for provenance, not as current instructions.
 
 > **North star:** Given recorded footage of a laboratory experiment, identify *observed* atomic operations and procedural steps, localize them in time, reconstruct what occurred, and produce an evidence-linked execution log. Never substitute expected protocol behavior for observations. Prefer the simplest working **VLM-first** implementation; add specialist models only after measured failure.
 
