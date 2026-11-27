@@ -1,6 +1,8 @@
 # SteMy: standalone Qwen3-VL Instruct versus Thinking selection (2026-11-26)
 
-**Status: preparation and CPU contract tests implemented; no real-video or GPU model-selection results yet.** The purpose is to choose one VLM backbone, then start fine-tuning. This experiment is a **screen**, not the final SteMy benchmark.
+**Historical experiment status (updated November 26, 2026): The 25-case-per-model FineBio GPU screen was completed and evaluated.** Atomic hand+verb F1 was approximately 26.1% for Instruct and 27.3% for Thinking; Thinking took approximately six times longer. The original scripts and outputs remain historical evidence. **The current expanded pilot is specified separately in [the active decision document](../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). Do not use this README as authorization to rerun the old selection or to launch a new GPU experiment.**
+
+**Authoring-time note (historical):** At the time this implementation was written, only preparation and CPU contract tests existed. The later real GPU run and evaluation were completed afterward. The purpose is to choose one VLM backbone, then start fine-tuning. This experiment is a **screen**, not the final SteMy benchmark.
 
 This directory is independent of the old FineBio VLM notebook, earlier CV models, and `scripts/finebio_vlm_data_eval.py`. It uses standard FineBio source MP4/annotation files, its own parser and selector, reproducible JSONL schemas, and CPU scoring.
 
@@ -171,4 +173,4 @@ Condition B is **not** part of the default run. Only if Thinking has a meaningfu
 
 **This is a model-selection screen, not the SteMy system.** A good FineBio label score does not establish visual evidence quality, procedural error detection, external-lab generalization, physical assay success, or long-video performance. We will add human-reviewed evidence, procedure context/relations, other suitable datasets or annotations, and full-video review as needed. Select the backbone after Condition A (Condition B only when justified), then train a task-specific LoRA using **train split only** and build a first video-to-evidence-linked-log deliverable.
 
-No GPU results or visually approved real-data selections have been produced during script authoring. Do not claim model-selection success until the actual five videos have been processed and reviewed.
+**Historical authoring-time note:** No GPU results or visually approved real-data selections had been produced *during script authoring*. Subsequent real-video inference and CPU evaluation have been completed, but the small selected sample and method limitations prevent a definitive model-selection or general-understanding claim. See the active expanded pilot document.
