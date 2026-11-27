@@ -4,6 +4,8 @@
 
 > The material below describes the original 2026-11-26 three-condition plan and is kept for provenance. In particular, its C0 scope and statements about deferring Thinking are superseded by the current pilot decision.
 
+> **One-shot A1/B1 preparation (2026-11-27):** A genuine training-video demonstration bundle is available separately as `finebio_one_shot_TR010_v1.zip`. [Setup, file layout and review status](prompt_versions/one_shot_v1/README.md), [one-shot inference script](scripts/infer_one_shot_v1.py), [opt-in runner](scripts/run_one_shot_v1.sh). This does not change or launch the frozen zero-shot A0/B0 pilot. C0 remains excluded.
+
 **Status (historical):** Prepared and CPU-tested, **not GPU-preflight-validated and not authorized for scored inference**. This directory is independent of the superseded five-recording Qwen selection script. Source selection (45 cases) is approved; fine-grained action references are *original FineBio labels, not independently verified full visual truth*.
 
 ## Scientific question
