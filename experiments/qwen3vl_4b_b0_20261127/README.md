@@ -120,10 +120,11 @@ Run the following on a CPU machine that has 4B B0 outputs and that archived 8B f
 python experiments/qwen3vl_4b_b0_20261127/scripts/evaluate_4b_b0.py \
   --predictions /path/to/4B_B0/predictions_raw.jsonl \
   --baseline-8b /path/to/archived/Instruct_B0_0c351dd01ed8_4096tok/predictions_raw.jsonl \
+  --baseline-4b-a0 /path/to/4B_A0/predictions_raw.jsonl \
   --output-dir /path/to/4b_b0_evaluation_paired
 ~~~
 
-The evaluator checks condition, model identifier, frozen B0 prompt SHA and source-manifest hash before allowing paired comparison. It filters the full 45-case 8B B0 output to the selected ten cases. Results are a **selected nonrandom diagnostic, not a representative quality ranking**. Compare 4B B0 with 4B A0 by using the separate per-model/per-case reports and **matching case IDs**; do not blindly compare different eligibility denominators.
+The evaluator checks model, condition, the corresponding frozen A0/B0 prompt hashes and input-manifest hashes before paired comparison. It filters the full 45-case 8B B0 output to the selected ten cases. Optional `--baseline-4b-a0` adds **within-4B A0 versus B0** case-matched operation counts, tokens and inference-time diagnostics, and, when private FineBio references and both complete conditions are present, a B0-minus-A0 strict hand+verb F1 difference. These ten selected cases are **not prevalence-representative**. B0's longer observation output must not be mistaken for greater factual understanding.
 
 ### 4.3 FineBio annotation agreement, on a private CPU machine only
 
@@ -133,6 +134,7 @@ The B0 evaluator optionally calls the frozen [source FineBio scorer](../qwen3vl_
 python experiments/qwen3vl_4b_b0_20261127/scripts/evaluate_4b_b0.py \
   --predictions /path/to/4B_B0/predictions_raw.jsonl \
   --baseline-8b /path/to/8B_B0/predictions_raw.jsonl \
+  --baseline-4b-a0 /path/to/4B_A0/predictions_raw.jsonl \
   --reference /private/path/official_reference_45.jsonl \
   --output-dir /private/path/b0_official_comparison
 ~~~
