@@ -1,21 +1,29 @@
-# SteMy Lab-CV: Current Project Scope and Research Roadmap
+# SteMy Lab-CV: Current project scope and pilot roadmap
 
-**Status:** Compatibility pointer to the **ACTIVE November 26, 2026 roadmap**. Earlier detailed plans are preserved as historical decisions.
+**Status:** Compatibility pointer. Updated November 26, 2026 after completion of the initial Qwen3-VL screen and agreement on a broader follow-up pilot.
 
-## Current source of truth
+## Current authoritative pilot plan
 
-**[ACTIVE: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery (2026-11-26)](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)**
+**[ACTIVE: Expanded Qwen3-VL pilot evaluation and evidence audit (2026-11-26)](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)**
 
-**Current priority:** Select between Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking using five researcher-distinct FineBio validation recordings and a small configurable task-specific clip set (Condition A first; Condition B only if a meaningful accuracy/cost ambiguity remains); analyze all saved results locally/with CPU; fine-tune one atomic-action LoRA; and deliver offline recorded-video -> evidence-linked execution log.
+**Immediate authorized work:** Inventory the 30 FineBio validation recordings (five participants), mine roughly 100-150 candidate atomic windows, visually inspect sampled inputs and source video, and propose about 40-50 reviewed clips from diverse recordings/protocols. Keep evidence, selection and exclusion rationales, independently versioned reviewed labels, a user-auditable shortlist, and separate training-split demonstration candidates. **No new GPU run is yet authorized.**
 
-**Architecture policy:** VLM-first; no mandatory conventional-CV modules. Prior YOLO/FACT/ActionFormer/temporal models were exploratory and are **not structural prerequisites**. Additional temporal, object, or motion tools can be considered later from measured failures. A Chain-of-LoRA-style shared backbone with independently trained task adapters is a possible later expansion, not a first-deliverable requirement.
+**Next planned pilot after sign-off:** Single-call Instruct-only schema-guided zero-shot comparison across direct action extraction (A0), observable description -> action extraction (B0), and timestamped relation graph -> action extraction (C0), with common final structured events and expanded semantic/evidence evaluation. Prepare genuine one-shot A1/B1/C1 examples during zero-shot work, but authorize the inference stage separately. Two-shot and Thinking are conditional. Use exploratory task-specific sampling as an initial controlled input, not a validated optimal configuration. Freeze prompts, graph conventions, case selection, generation limits, resource budget and scoring before inference.
 
-**Dataset and evidence:** Preserve FineBio's original participant-disjoint 161/30/35 train/validation/test partitions; select five recordings from its validation set, never train on their clips, and leave its 35-video test split untouched until final assessment. FineBio supplies the initial annotations **but does not define SteMy's entire success criterion**. Add independently adjudicated evidence labels, procedure relationships, protocol-deviation cases or other laboratory video datasets when FineBio lacks the needed ground truth. Never equate unannotated with absent. Do not mistake expected protocol actions for video observations or suppress unknown/unobservable outputs.
+**Historical findings:** Completed 25-case-per-model FineBio screen: atomic hand+verb F1 Instruct ~26.1%, Thinking ~27.3%, Thinking ~6x slower. Interpretation is limited by small sample, missing genuine examples, narrowly closed vocabulary, ambiguous/partially observable labels, fixed frame sampling and output validity; not an assessment of all video understanding capabilities.
 
-## Historical decisions
+## Project north star
 
-- [SUPERSEDED 2026-11-15: Offline Video-to-VLM Protocol Roadmap](./decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), kept at its original filename for stable references.
-- [SUPERSEDED 2026-11-13: Modular Temporal and Object-Grounded Roadmap](./decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).
-- [Dated decisions index](./decisions/README.md).
+From laboratory footage, understand scene, hands/objects, actions, relationships, temporal events and procedural steps, then reconstruct what actually happened in an evidence-linked, uncertain-aware execution log. Extend to protocol verification, deviations and cross-lab generalization. The near-term deliverable remains an offline video-to-log pipeline evaluated defensibly.
 
-Future substantive roadmap changes should update the active record, this compatibility pointer, and the dated decision index. Prior experiment artifacts and scripts remain the evidence for their own reported results.
+**Research architecture:** VLM-first (Qwen3-VL-8B initial), potentially independent task-specific LoRAs on a shared backbone; optional conventional CV only when motivated by evidence. Preserve FineBio's official 161/30/35 train/validation/test split; use train examples for demonstrations, validation for development, untouched test for final evaluation. FineBio is a starting dataset, not the sole definition of correctness. Evaluate general free-form scene comprehension, fine-grained event/object grounding, procedural/temporal reasoning, uncertainty/hallucinations, partial semantic credit, output validity, and inference cost.
+
+## Historical decisions and source code
+
+- [Original 2026-11-26 five-recording selection roadmap (superseded for the pilot)](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md): retains larger project rationale and records assumptions of the completed 25-case study.
+- [2026-11-15 VLM roadmap (superseded)](./decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
+- [2026-11-13 modular temporal roadmap (superseded)](./decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).
+- [Dated decision index](./decisions/README.md).
+- [Original Qwen3-VL screening implementation](../experiments/qwen3vl_selection_20261126/README.md): historical implementation, not the new pilot's final scripts or run instructions.
+
+Consequential experiments, architecture changes, scoring policies and resource allocations require prior user agreement. Preserve all original predictions, configurations, raw annotations and decision history.
