@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT.parent / "qwen3vl_pilot_v2_20261126"
 sys.path.insert(0, str(BASE / "scripts"))
 from pilot_common import read_jsonl, validate_model_json, write_json  # noqa: E402
+A0_EVAL_DIR = ROOT.parent / "qwen3vl_4b_a0_20261127" / "scripts"
+sys.path.insert(0, str(A0_EVAL_DIR))
+import evaluate_4b_a0 as a0_eval  # noqa: E402
 
 PROMPT_SHA = "5709d117012d76ece38c14e1743ca333b2a023bb6f6e284099a71f18a36fc9e1"
 FOUR_B = "Qwen/Qwen3-VL-4B-Instruct"
@@ -357,6 +360,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--predictions", type=Path, required=True)
     ap.add_argument("--baseline-8b", type=Path, help="Archived frozen 8B Instruct B0 predictions_raw.jsonl; optional")
+    ap.add_argument("--baseline-4b-a0", type=Path, help="Current frozen 4B A0 predictions_raw.jsonl; optional, for matched A0/B0 diagnostics")
     ap.add_argument("--selection", type=Path, default=ROOT.parent / "qwen3vl_4b_a0_20261127" / "config" / "selected_cases_v1.json")
     ap.add_argument("--reference", type=Path, help="PRIVATE official_reference_45.jsonl. CPU-only, never upload to GPU VM.")
     ap.add_argument("--reviewed-claims", type=Path, help="Completed, versioned claim_review_template.csv copy")
@@ -368,10 +372,13 @@ def main(argv=None):
     ids = selection(args.selection)
     four = read_predictions(args.predictions, "4B", ids)
     baseline = read_predictions(args.baseline_8b, "8B", ids) if args.baseline_8b else {}
-    if baseline:
-        hashes = {r.get("source_manifest_sha256") for r in list(four.values()) + list(baseline.values())}
+    four_a0 = (a0_eval.read_predictions(args.baseline_4b_a0, "4B", ids)
+               if args.baseline_4b_a0 else {})
+    if baseline or four_a0:
+        hashes = {r.get("source_manifest_sha256") for r in (
+            list(four.values()) + list(baseline.values()) + list(four_a0.values()))}
         if len(hashes) != 1:
-            raise ValueError("4B and 8B source manifests differ. Cannot claim paired input comparison.")
+            raise ValueError("Input manifest hashes differ between compared runs. Cannot claim paired input comparison.")
 
     models = {"4B": four}
     if args.baseline_8b:
@@ -410,6 +417,7 @@ def main(argv=None):
         "models": metrics,
         "paired": {
             "has_8b_baseline": bool(args.baseline_8b),
+            "has_4b_a0_baseline": bool(args.baseline_4b_a0),
             "complete_4b_run": metrics["4B"]["complete_case_set"],
             "complete_8b_reference": metrics.get("8B", {}).get("complete_case_set", False),
             "paired_interpretation": (
@@ -429,9 +437,42 @@ def main(argv=None):
         ],
     }
 
+    if args.baseline_4b_a0:
+        a0_metrics, a0_cases, _ = a0_eval.describe(four_a0, ids)
+        b0_cases = {c["case_id"]: c for c in describe(four, ids)[1]}
+        final["within_4b_a0_b0"] = {
+            "a0": a0_metrics, "b0": metrics["4B"],
+            "per_case": [
+                {
+                    "case_id": cid,
+                    "a0_status": a["status"], "b0_status": b0_cases[cid]["status"],
+                    "a0_valid_operations": a["operation_count"],
+                    "b0_valid_operations": b0_cases[cid]["operation_count"],
+                    "a0_inference_seconds": a["inference_seconds"],
+                    "b0_inference_seconds": b0_cases[cid]["inference_seconds"],
+                    "a0_generated_tokens": a["generated_tokens"],
+                    "b0_generated_tokens": b0_cases[cid]["generated_tokens"],
+                } for a in a0_cases for cid in [a["case_id"]]
+            ],
+            "interpretation": (
+                "Same 4B backbone and selected source clips, different frozen A0/B0 prompts. "
+                "Counts and seconds are descriptive, not proof of semantic improvement; "
+                "B0 observations are extra text in a single generation."
+            ),
+        }
     if args.reference:
         refs = list(read_jsonl(args.reference))
         final["official"] = {m: official_metrics(rows, refs, ids) for m, rows in models.items()}
+        if args.baseline_4b_a0:
+            a0_official = official_metrics(four_a0, refs, ids)
+            final["within_4b_a0_b0"]["a0_official_annotation_agreement"] = a0_official
+            if (metrics["4B"]["complete_case_set"] and
+                    final["within_4b_a0_b0"]["a0"]["complete_case_set"]):
+                a = final["official"]["4B"]["official_annotation_agreement"]["official_strict_complete_positive"]
+                b = a0_official["official_annotation_agreement"]["official_strict_complete_positive"]
+                final["within_4b_a0_b0"]["official_hand_verb_f1_delta_b0_minus_a0"] = (
+                    a["hand_verb"]["f1"] - b["hand_verb"]["f1"]
+                    if a["hand_verb"]["f1"] is not None and b["hand_verb"]["f1"] is not None else None)
         if "8B" in final["official"] and all(metrics[m]["complete_case_set"] for m in ("4B", "8B")):
             a = final["official"]["4B"]["official_annotation_agreement"]["official_strict_complete_positive"]
             b = final["official"]["8B"]["official_annotation_agreement"]["official_strict_complete_positive"]
