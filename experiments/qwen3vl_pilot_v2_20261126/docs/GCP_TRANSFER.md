@@ -88,3 +88,40 @@ Keep raw generated text, parse failures and every condition's immutable config. 
 ## Known unresolved handoffs
 
 The previous assistant-generated pilot v1 and 45-clip review ZIPs were not present in the working filesystem of this session and were not found in the connected Columbia Drive folder. The 45-case **annotation** selection and preferred demonstration timestamps were deterministically reconstructed from the original FineBio files and matched the prior aggregate counts, but the short **video** ZIP must be supplied from the earlier download or reconstructed from original MP4s before staging. The new v2 scripts and references must be treated as versioned revisions, not a byte-identical copy of unverified v1 assets.
+
+## Full-run and export templates (future authorized execution only)
+
+After completing the preflight for all three conditions and recording exact Python/model versions, the **planned** scored commands are:
+
+```bash
+source ~/venv/bin/activate
+cd ~/cv_project/experiments/qwen3vl_pilot_v2_20261126
+python -m pip freeze > ~/cv_runs/pilot_v2/requirements_resolved.txt
+nvidia-smi > ~/cv_runs/pilot_v2/gpu_environment.txt
+# Do not run until separately authorized:
+# python scripts/infer.py --package ~/cv_data/pilot_v2 --output ~/cv_runs/pilot_v2/A0 --condition A0 --quantization nf4_4bit --abort-on-error
+# python scripts/infer.py --package ~/cv_data/pilot_v2 --output ~/cv_runs/pilot_v2/B0 --condition B0 --quantization nf4_4bit --abort-on-error
+# python scripts/infer.py --package ~/cv_data/pilot_v2 --output ~/cv_runs/pilot_v2/C0 --condition C0 --quantization nf4_4bit --abort-on-error
+```
+
+Use three separate output directories. Stopping/restarting a condition with identical parameters resumes incomplete cases. Changing token limits, the prompt, checkpoint revision or input manifest requires a new versioned run folder, **not** overwriting previous results. Do not run concurrent GPU jobs on the L4.
+
+When finished, compress **results only**, not Hugging Face checkpoint caches, frames, or answer keys:
+
+```bash
+cd ~/cv_runs
+# Include every folder containing raw predictions, configuration and model-load metrics.
+tar -czf ~/pilot_results_v2.tar.gz pilot_v2/
+sha256sum ~/pilot_results_v2.tar.gz > ~/pilot_results_v2.tar.gz.sha256
+```
+
+Use the SSH-in-browser **DOWNLOAD FILE** button with these absolute paths:
+
+```text
+/home/yq2469/pilot_results_v2.tar.gz
+/home/yq2469/pilot_results_v2.tar.gz.sha256
+```
+
+The login name above comes from the user's verified original VM shell. If using a different VM or username, verify `echo "$HOME"` and substitute that path. Upload the ZIP/tar results into the private Columbia Drive pilot folder and verify the SHA256 file after download **before** stopping the VM. Run the CPU scorer against the separate private reference ZIP; it must never be placed alongside GCP inputs.
+
+**Important:** The short review ZIP is not automatically available on GCP, even though the same validation clips were used in older experiments. The new frozen input archive is distinct from the old 25-case archive. `pilot_input_45.tar.gz` must be produced once on a CPU machine and uploaded explicitly.
