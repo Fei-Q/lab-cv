@@ -27,7 +27,7 @@ FOUR_B = "Qwen/Qwen3-VL-4B-Instruct"
 EIGHT_B = "Qwen/Qwen3-VL-8B-Instruct"
 CLAIM_FIELDS = [
     "claim_id", "case_id", "model", "record_type", "record_index",
-    "claim_json", "visual_support", "action_tier", "hand_tier",
+    "claim_json", "source_model_status", "visual_support", "action_tier", "hand_tier",
     "manipulated_tier", "affected_tier", "matched_event_id",
     "source_rate_checked", "reviewer", "notes",
 ]
@@ -101,9 +101,16 @@ def describe(model_rows, ids):
         parsed = valid_operations(row)
         ops = parsed["operations"] if parsed is not None else []
         other = parsed["other_visible_actions"] if parsed is not None else []
+        raw_parsed = row.get("parsed") if row and isinstance(row.get("parsed"), dict) else None
+        review_ops = [x for x in raw_parsed.get("operations", []) if isinstance(x, dict)] if (
+            raw_parsed and isinstance(raw_parsed.get("operations"), list)) else []
+        review_other = [x for x in raw_parsed.get("other_visible_actions", []) if isinstance(x, dict)] if (
+            raw_parsed and isinstance(raw_parsed.get("other_visible_actions"), list)) else []
         case = {
             "case_id": cid, "status": status, "schema_valid": parsed is not None,
             "operation_count": len(ops), "other_visible_count": len(other),
+            "parseable_operations_all_statuses": len(review_ops),
+            "parseable_other_actions_all_statuses": len(review_other),
             "identical_duplicate_ops": dupe_count(ops),
             "generated_tokens": row.get("generated_tokens") if row else None,
             "input_tokens": row.get("input_tokens") if row else None,
@@ -111,12 +118,14 @@ def describe(model_rows, ids):
             "peak_gpu_gib": row.get("peak_gpu_gib") if row else None,
         }
         cases.append(case)
-        if parsed is None:
-            continue
-        for kind, entries in (("operation", ops), ("other_visible_action", other)):
+        # Semantic review includes parseable claims even in schema-invalid outputs.
+        # E.g., 8B's visible "hold" and "write" are out of the ten-verb contract,
+        # but cannot be dismissed as visually wrong solely for failing that schema.
+        for kind, entries in (("operation", review_ops), ("other_visible_action", review_other)):
             for index, entry in enumerate(entries):
                 claim_rows.append({
                     "case_id": cid, "record_type": kind, "record_index": index,
+                    "source_model_status": status,
                     "claim_json": json.dumps(entry, ensure_ascii=False, sort_keys=True),
                 })
     def number(key):
@@ -129,6 +138,8 @@ def describe(model_rows, ids):
         "strict_schema_valid": sum(c["schema_valid"] for c in cases),
         "operations_valid_rows": sum(c["operation_count"] for c in cases),
         "other_visible_actions_valid_rows": sum(c["other_visible_count"] for c in cases),
+        "parseable_operations_all_statuses": sum(c["parseable_operations_all_statuses"] for c in cases),
+        "parseable_other_actions_all_statuses": sum(c["parseable_other_actions_all_statuses"] for c in cases),
         "identical_duplicate_ops_diagnostic": sum(c["identical_duplicate_ops"] for c in cases),
         "total_generation_tokens": sum(number("generated_tokens")),
         "total_measured_inference_seconds": sum(secs),
@@ -187,7 +198,7 @@ def visual_metrics(claims, expected_claims, ids, event_file=None, case_file=None
         if key not in expected_claims or key in by_id:
             raise ValueError(f"Unknown or duplicate claim ID {key}")
         original = expected_claims[key]
-        for field in ("model", "case_id", "record_type", "record_index", "claim_json"):
+        for field in ("model", "case_id", "record_type", "record_index", "claim_json", "source_model_status"):
             if c[field] != str(original[field]):
                 raise ValueError(f"Modified identifying field {field} for {key}")
         if c["visual_support"] not in SUPPORT:
@@ -332,7 +343,8 @@ def main(argv=None):
     write_csv(out / "reviewed_events_template.csv", EVENT_FIELDS, [])
     write_csv(out / "per_case_operational.csv", ["model", "case_id", "status",
         "schema_valid", "operation_count", "other_visible_count",
-        "identical_duplicate_ops", "generated_tokens", "input_tokens",
+        "identical_duplicate_ops", "parseable_operations_all_statuses",
+        "parseable_other_actions_all_statuses", "generated_tokens", "input_tokens",
         "inference_seconds", "peak_gpu_gib"], all_cases)
 
     final = {
