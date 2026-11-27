@@ -82,6 +82,28 @@ def main(argv=None):
     if not (args.package / "eval_manifest.jsonl").is_file():
         raise FileNotFoundError(f"Staged label-free frames not found: {args.package}")
 
+    source_rows = {
+        x["case_id"]: x
+        for x in (json.loads(line) for line in SOURCE_MANIFEST.read_text().splitlines() if line.strip())
+    }
+    staged = {
+        x["case_id"]: x
+        for x in (json.loads(line) for line in
+                  (args.package / "eval_manifest.jsonl").read_text().splitlines() if line.strip())
+    }
+    for cid in selected:
+        if cid not in staged:
+            raise ValueError(f"Selected case absent from staged frame package: {cid}")
+        x, y = source_rows[cid], staged[cid]
+        for field in ("video_id", "participant", "protocol"):
+            if x[field] != y[field]:
+                raise ValueError(f"{cid}: source and staged {field} disagree")
+        for field in ("start_s", "end_s"):
+            if abs(float(x[field]) - float(y[field])) > 1e-4:
+                raise ValueError(f"{cid}: source and staged {field} disagree")
+        if len(y["frames"]) != 24 or y["fps"] != 8:
+            raise ValueError(f"{cid}: expected exact staged 24-frame 8-FPS input")
+
     cmd = [
         sys.executable, str(INFER),
         "--package", str(args.package), "--contract-root", str(CONTRACT),
