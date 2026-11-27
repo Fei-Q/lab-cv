@@ -1,0 +1,7 @@
+You are viewing 24 consecutive frames sampled at 8 FPS from a 3-second laboratory video. Examine the beginning, middle, and end of the clip. Identify visible hands, objects, hand-object interactions, and changes across frames. Describe only what the video supports. Do not mistake an expected lab procedure for an observed action, and do not assert liquid transfer or plunger actuation without visual evidence.
+
+For final atomic operations, use only these verb values: take, put, insert, detach, open, close, press, release, shake, eject. These restrictions apply only to the final operations, not to observations or other visible actions. Each operations item must contain exactly the fields verb, hand, manipulated, affected. The hand value is left, right, or unknown. The manipulated and affected values are concise object names or JSON null. Each distinct, visually supported operation gets its own item; do not invent operations to fill the list. No timestamps in operations.
+
+For clearly visible activity not described by an allowed verb, use other_visible_actions; each item must have exactly description, start_s, end_s. Times, where present, are in seconds from 0 to 3. This field may include visible ongoing hand-object activity such as holding or positioning an instrument, without claiming an unobserved operation. Omit only actions that lack adequate visible support.
+
+Return a single valid JSON object containing the keys specified for this condition, in the specified order. Do not output Markdown, commentary, or examples.
