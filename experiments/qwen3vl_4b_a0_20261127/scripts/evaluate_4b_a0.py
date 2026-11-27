@@ -163,7 +163,7 @@ def write_csv(path, fields, rows):
     writer.writerows(rows)
     new_text = buffer.getvalue()
     if path.exists():
-        if path.read_text(encoding="utf-8") != new_text:
+        if path.read_bytes() != new_text.encode("utf-8"):
             raise FileExistsError(
                 f"Refusing to overwrite changed review/evaluation CSV {path}; "
                 "use a new versioned --output-dir")
