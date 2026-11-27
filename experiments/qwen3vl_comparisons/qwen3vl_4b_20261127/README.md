@@ -16,9 +16,9 @@ This report summarizes exact terminal-observed 4B metrics and separately audits 
 |---|---|---|
 | [a0/](a0) | **Completed:** one-case smoke + ten-case A0 | Frozen selected-case manifest; original direct-extraction prompt integration; runner, CPU evaluator, tests and condition README |
 | [b0/](b0) | **Partially executed:** one-case B0 smoke only | Original description-first B0 prompt integration; runner, expanded observation/evidence evaluator, tests and condition README |
-| [docs/](docs) | Reported | Research interpretation and follow-up decision |
+| [Centralized 4B findings](../findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md) | Reported | Evaluation, limitations, and the decision to pause 4B screening |
 
-Both scripts reuse the unchanged inference engine and frozen prompts from [the 8B pilot](../../qwen3vl_pilot_v2_20261126), rather than introducing new extraction logic or changing source video inputs.
+Both scripts reuse the unchanged inference engine and frozen prompts from [the 8B pilot](../qwen3vl_pilot_v2_20261126/README.md), rather than introducing new extraction logic or changing source video inputs.
 
 ## Frozen identification
 
