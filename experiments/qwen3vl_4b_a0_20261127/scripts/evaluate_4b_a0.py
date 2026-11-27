@@ -11,6 +11,7 @@ Atomic operations in frozen A0 contain NO timestamps: do not report temporal IoU
 import argparse
 import collections
 import csv
+import io
 import json
 import statistics
 import sys
@@ -154,11 +155,20 @@ def claims_template(all_claims):
 
 
 def write_csv(path, fields, rows):
+    """Never silently overwrite a review sheet or a different evaluation version."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    new_text = buffer.getvalue()
+    if path.exists():
+        if path.read_text(encoding="utf-8") != new_text:
+            raise FileExistsError(
+                f"Refusing to overwrite changed review/evaluation CSV {path}; "
+                "use a new versioned --output-dir")
+    else:
+        path.write_text(new_text, encoding="utf-8")
 
 
 def read_csv(path, required):
