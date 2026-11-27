@@ -100,6 +100,42 @@ class B0Test(unittest.TestCase):
             p.write_text("".join(json.dumps(r) + "\n" for r in rows))
             self.assertEqual(set(ev.read_predictions(p, "8B", self.ids)), set(self.ids))
 
+
+    def test_optional_paired_4b_a0_b0_without_gpu(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            a0_path, b0_path = folder / "a0.jsonl", folder / "b0.jsonl"
+            b0 = [predicted(cid) for cid in self.ids]
+            a0 = []
+            for cid in self.ids:
+                item = predicted(cid)
+                item["condition"] = "A0"
+                item["prompt_sha256"] = runner.text_sha256(
+                    runner.build_prompt(runner.CONTRACT, "A0"))
+                del item["parsed"]["observations"]
+                a0.append(item)
+            a0_path.write_text("".join(json.dumps(x) + "\n" for x in a0))
+            b0_path.write_text("".join(json.dumps(x) + "\n" for x in b0))
+            out = folder / "paired"
+            ev.main(["--predictions", str(b0_path),
+                     "--baseline-4b-a0", str(a0_path),
+                     "--output-dir", str(out)])
+            summary = json.loads((out / "summary.json").read_text())
+            self.assertTrue(summary["paired"]["has_4b_a0_baseline"])
+            self.assertEqual(summary["within_4b_a0_b0"]["a0"]["operations_valid_rows"], 10)
+            self.assertEqual(summary["within_4b_a0_b0"]["b0"]["observations_valid_rows"], 10)
+            self.assertEqual(len(summary["within_4b_a0_b0"]["per_case"]), 10)
+            self.assertNotIn("official_hand_verb_f1_delta_b0_minus_a0",
+                             summary["within_4b_a0_b0"])
+
+            bad = copy.deepcopy(a0)
+            bad[0]["source_manifest_sha256"] = "different"
+            a0_path.write_text("".join(json.dumps(x) + "\n" for x in bad))
+            with self.assertRaises(ValueError):
+                ev.main(["--predictions", str(b0_path),
+                         "--baseline-4b-a0", str(a0_path),
+                         "--output-dir", str(folder / "mismatch")])
+
     def test_end_to_end_operational_and_csv_review_templates(self):
         with tempfile.TemporaryDirectory() as temp:
             d = Path(temp)
