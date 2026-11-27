@@ -56,6 +56,21 @@ class MatchingTests(unittest.TestCase):
         report,q=evaluate(preds,refs)
         self.assertEqual(report['n_diagnostic_annotation_empty'],1)
         self.assertEqual(report['official_all_annotated_positive_with_partials_excluded_from_recall']['exact']['fp'],0)
+    def test_missing_output_counts_as_failed_case(self):
+        refs=[{'case_id':'VC_A','video_id':'P05_01_01','reference_class':'annotated_positive',
+               'events':[{'verb':'take','hand':'left','manipulated':'tube','affected':None,'partial':False}]},
+              {'case_id':'VC_B','video_id':'P05_01_02','reference_class':'annotated_positive',
+               'events':[{'verb':'put','hand':'right','manipulated':'pipette','affected':None,'partial':False}]}]
+        pred=[{'case_id':'VC_A','condition':'A0','status':'ok',
+               'parsed':{'operations':[{'verb':'take','hand':'left','manipulated':'tube','affected':None}],
+                         'other_visible_actions':[]}}]
+        report,_=evaluate(pred,refs)
+        self.assertEqual(report['cases_expected'],2)
+        self.assertEqual(report['cases_present'],1)
+        self.assertEqual(report['n_missing_outputs'],1)
+        self.assertEqual(report['official_strict_complete_positive']['exact']['fn'],1)
+        self.assertAlmostEqual(report['official_strict_complete_positive']['exact']['f1'],2/3)
+
     def test_partial_reference_not_in_recall(self):
         refs=[{'case_id':'VC_X','video_id':'P05_01_01','reference_class':'annotated_positive','events':[{'verb':'take','hand':'left','manipulated':'tube','affected':None,'partial':True}]}]
         preds=[{'case_id':'VC_X','condition':'A0','status':'ok','parsed':{'operations':[],'other_visible_actions':[]}}]
