@@ -44,6 +44,8 @@ class B0Test(unittest.TestCase):
             runner.text_sha256(runner.build_prompt(runner.CONTRACT, "B0")),
             ev.PROMPT_SHA
         )
+        self.assertEqual(runner.PROMPT_FILE, "B0_description_first.txt")
+        self.assertTrue((runner.CONTRACT / "prompts" / runner.PROMPT_FILE).is_file())
 
     def test_temporal_coverage_and_order_are_structural_only(self):
         o = [{"start_s": 0, "end_s": 1.3},
