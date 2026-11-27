@@ -1,6 +1,10 @@
 # Qwen3-VL expanded atomic-action pilot, contract v2 (2026-11-26)
 
-**Status:** Prepared and CPU-tested, **not GPU-preflight-validated and not authorized for scored inference**. This directory is independent of the superseded five-recording Qwen selection script. Source selection (45 cases) is approved; fine-grained action references are *original FineBio labels, not independently verified full visual truth*.
+> **Current pilot decision, 2026-11-27:** The initial vanilla-model comparison uses **A0 direct (V3)** and **B0 hand-state (V4)** only, across Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking. **C0 graph-first is dropped from this pilot** because its zero-shot task execution was unstable. Historical C0 prompts, scripts and outputs are preserved, but the current pilot runner cannot launch C0. See [test_v2 protocol](prompt_versions/test_v2/README.md), [smoke runner](scripts/run_prompt_test_v2.sh), and [explicit full-pilot launcher](scripts/run_pilot_ab_v2.sh).
+
+> The material below describes the original 2026-11-26 three-condition plan and is kept for provenance. In particular, its C0 scope and statements about deferring Thinking are superseded by the current pilot decision.
+
+**Status (historical):** Prepared and CPU-tested, **not GPU-preflight-validated and not authorized for scored inference**. This directory is independent of the superseded five-recording Qwen selection script. Source selection (45 cases) is approved; fine-grained action references are *original FineBio labels, not independently verified full visual truth*.
 
 ## Scientific question
 
