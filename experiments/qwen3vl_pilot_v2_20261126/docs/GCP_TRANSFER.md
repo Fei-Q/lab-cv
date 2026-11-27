@@ -47,10 +47,9 @@ Assumes the existing Columbia-managed VM, working Cloud NAT, CUDA/PyTorch and Py
 ```bash
 source ~/venv/bin/activate
 mkdir -p ~/cv_data/pilot_v2 ~/cv_runs/pilot_v2
-cd ~/cv_project
-# if the clone already exists, git pull; otherwise clone from the project GitHub
-# git pull
-cd experiments/qwen3vl_pilot_v2_20261126
+git clone https://github.com/Fei-Q/lab-cv.git ~/lab-cv  # only if ~/lab-cv does not exist
+# If already cloned: git -C ~/lab-cv pull --ff-only
+cd ~/lab-cv/experiments/qwen3vl_pilot_v2_20261126
 
 # The archive must be uploaded to the VM first, e.g. through SSH-in-browser Upload File.
 tar -xzf ~/pilot_input_45.tar.gz -C ~/cv_data/pilot_v2
@@ -95,7 +94,7 @@ After completing the preflight for all three conditions and recording exact Pyth
 
 ```bash
 source ~/venv/bin/activate
-cd ~/cv_project/experiments/qwen3vl_pilot_v2_20261126
+cd ~/lab-cv/experiments/qwen3vl_pilot_v2_20261126
 python -m pip freeze > ~/cv_runs/pilot_v2/requirements_resolved.txt
 nvidia-smi > ~/cv_runs/pilot_v2/gpu_environment.txt
 # Do not run until separately authorized:
