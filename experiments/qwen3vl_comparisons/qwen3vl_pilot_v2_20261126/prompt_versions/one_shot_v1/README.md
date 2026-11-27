@@ -40,7 +40,7 @@ The inference script reads only `demo_manifest.json`, the **24 JPEG frames**, an
 ```bash
 cd /workspace/lab-cv
 git pull --ff-only
-cd experiments/qwen3vl_pilot_v2_20261126
+cd experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 
 # Verify all demo/validation files, hashes, JSON, and planned inference inputs. NO GPU.
 bash scripts/run_one_shot_v1.sh

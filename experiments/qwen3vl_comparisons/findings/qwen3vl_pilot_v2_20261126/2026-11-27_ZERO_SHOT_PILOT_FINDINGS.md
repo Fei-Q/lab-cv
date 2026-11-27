@@ -1,8 +1,10 @@
 # Qwen3-VL laboratory-video pilot: prompt development, zero-shot results, and evidence audit
 
+> **File location update:** The original expanded-pilot findings were moved to the centralized findings directory. Source code and prompts remain in [qwen3vl_pilot_v2_20261126](../../qwen3vl_pilot_v2_20261126/README.md). Historical commands referring to `scripts/` are relative to that source experiment directory.
+
 **Report date:** 2026-11-27  
 **Study:** COMS 4991-10 Lab-CV / SteMy, expanded FineBio validation pilot  
-**Experiment directory:** experiments/qwen3vl_pilot_v2_20261126  
+**Experiment directory:** experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126  
 **Status:** Retrospective exploratory report; results preserved, semantic evaluation incomplete; Thinking A0 paused after 22 cases and no further Thinking inference planned for this pilot  
 **Scope:** Frozen Qwen3-VL-8B Instruct A0/B0, partial Thinking A0, historical C0 and prompt-development diagnostics. This report documents findings and limitations; it does not silently change the approved evaluation rubric or authorize further experiments.
 
@@ -28,9 +30,9 @@ This design can compare frozen **model-plus-prompt systems** under the given 3-s
 
 ### Reference plans and implementation
 
-- [Active expanded pilot/evaluation decision](../../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), particularly Section 7 (mandatory dimensions beyond F1).
-- [Experiment README](../README.md), [frozen November 27 A0/B0 contract](../prompt_versions/test_v2/README.md), and [evaluation protocol](EVALUATION_PROTOCOL.md).
-- [CPU scorer](../scripts/score.py), [paired comparator](../scripts/compare_conditions.py), [full-run launcher](../scripts/run_pilot_ab_v2.sh), [inference implementation](../scripts/infer_ab_v2.py), and [prompt-test launcher](../scripts/run_prompt_test_v2.sh).
+- [Active expanded pilot/evaluation decision](../../../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), particularly Section 7 (mandatory dimensions beyond F1).
+- [Experiment README](../../qwen3vl_pilot_v2_20261126/README.md), [frozen November 27 A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), and [evaluation protocol](../../qwen3vl_pilot_v2_20261126/docs/EVALUATION_PROTOCOL.md).
+- [CPU scorer](../../qwen3vl_pilot_v2_20261126/scripts/score.py), [paired comparator](../../qwen3vl_pilot_v2_20261126/scripts/compare_conditions.py), [full-run launcher](../../qwen3vl_pilot_v2_20261126/scripts/run_pilot_ab_v2.sh), [inference implementation](../../qwen3vl_pilot_v2_20261126/scripts/infer_ab_v2.py), and [prompt-test launcher](../../qwen3vl_pilot_v2_20261126/scripts/run_prompt_test_v2.sh).
 - The earlier [five-recording model screen](../../qwen3vl_selection_20261126/README.md) is historical and must not be conflated with this 45-case run.
 
 Some existing README/protocol text records *pre-execution* authorization and planned C0/Thinking stages. This retrospective report describes **actual observed run completion as of November 27**; those historical documents are retained for provenance.

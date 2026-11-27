@@ -1,6 +1,8 @@
 # SteMy: standalone Qwen3-VL Instruct versus Thinking selection (2026-11-26)
 
-**Historical experiment status (updated November 26, 2026): The 25-case-per-model FineBio GPU screen was completed and evaluated.** Atomic hand+verb F1 was approximately 26.1% for Instruct and 27.3% for Thinking; Thinking took approximately six times longer. The original scripts and outputs remain historical evidence. **The current expanded pilot is specified separately in [the active decision document](../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). Do not use this README as authorization to rerun the old selection or to launch a new GPU experiment.**
+> **Centralized findings:** [Initial selection findings](../findings/qwen3vl_selection_20261126/2026-11-26_INITIAL_SELECTION_FINDINGS.md) and [cross-run decision](../findings/SUMMARY_AND_DECISION.md). This directory contains the historical selection scripts and run instructions.
+
+**Historical experiment status (updated November 26, 2026): The 25-case-per-model FineBio GPU screen was completed and evaluated.** Atomic hand+verb F1 was approximately 26.1% for Instruct and 27.3% for Thinking; Thinking took approximately six times longer. The original scripts and outputs remain historical evidence. **The current expanded pilot is specified separately in [the active decision document](../../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). Do not use this README as authorization to rerun the old selection or to launch a new GPU experiment.**
 
 **Authoring-time note (historical):** At the time this implementation was written, only preparation and CPU contract tests existed. The later real GPU run and evaluation were completed afterward. The purpose is to choose one VLM backbone, then start fine-tuning. This experiment is a **screen**, not the final SteMy benchmark.
 
@@ -48,7 +50,7 @@ FineBio_data/
 The **full historical audit is already complete**. Preparation only checks source files relevant to this new selection (and reads the training annotations to derive legal vocabulary). Source videos are not altered. `ffmpeg`/`ffprobe` are required.
 
 ```bash
-cd experiments/qwen3vl_selection_20261126
+cd experiments/qwen3vl_comparisons/qwen3vl_selection_20261126
 python -m unittest discover -s tests -v
 
 python prepare.py \
@@ -116,7 +118,7 @@ python -m pip install --upgrade pip
 # Check your CUDA driver/installed torch version first; install the matching CUDA-enabled PyTorch from https://pytorch.org/get-started/locally/
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
 git clone https://github.com/Fei-Q/lab-cv.git  # authenticate if private
-cd lab-cv/experiments/qwen3vl_selection_20261126
+cd lab-cv/experiments/qwen3vl_comparisons/qwen3vl_selection_20261126
 python -m pip install -r requirements-gpu.txt
 mkdir -p ~/stemy_eval_input
 tar -xzf ~/stemy_qwen3vl_inputs.tar.gz -C ~/stemy_eval_input

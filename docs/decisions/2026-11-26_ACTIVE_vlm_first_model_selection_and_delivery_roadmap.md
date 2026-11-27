@@ -4,12 +4,12 @@
 **Updated:** 2026-11-26, five-recording validation design and FineBio-not-exclusive scope  
 **Status:** **SUPERSEDED for immediate pilot design; retained as the historical five-recording roadmap and broader VLM-first reference**  
 **Scope:** COMS 4991-10 course deliverable and reusable SteMy research implementation  
-**Supersedes:** [2026-11-15 offline VLM roadmap](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), which is preserved as a historical record despite its old path name.  
-**Previous historical architecture:** [2026-11-13 modular temporal roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
+**Supersedes:** [2026-11-15 offline VLM roadmap](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), which is preserved as a historical record despite its old path name.  
+**Previous historical architecture:** [2026-11-13 modular temporal roadmap](2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
 **Current source of truth:** This document for priorities and decisions; versioned data, runnable code, checkpoints, manifests, and evaluation results for empirical claims.  
-**Revision policy:** New substantive decisions require a dated superseding document and updates to [the decision index](./README.md) and [top-level pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
+**Revision policy:** New substantive decisions require a dated superseding document and updates to [the decision index](README.md) and [top-level pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
 
-> **Historical notice (2026-11-26):** The original five-recording, 25-case screen has been completed and evaluated. Its immediate model-selection directions are superseded by the [expanded pilot](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), which adds reviewed 40-50-case sampling, zero-shot/one-shot and intermediate-representation comparisons, broader evaluation and explicit authorization gates. The goals and historical assumptions below are retained for provenance, not as current instructions.
+> **Historical notice (2026-11-26):** The original five-recording, 25-case screen has been completed and evaluated. Its immediate model-selection directions are superseded by the [expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), which adds reviewed 40-50-case sampling, zero-shot/one-shot and intermediate-representation comparisons, broader evaluation and explicit authorization gates. The goals and historical assumptions below are retained for provenance, not as current instructions.
 
 > **North star:** Given recorded footage of a laboratory experiment, identify *observed* atomic operations and procedural steps, localize them in time, reconstruct what occurred, and produce an evidence-linked execution log. Never substitute expected protocol behavior for observations. Prefer the simplest working **VLM-first** implementation; add specialist models only after measured failure.
 
@@ -148,7 +148,7 @@ Same source clips, frame images and their ordering, timestamp metadata, visual-t
 | **A2 Query-guided temporal grounding** | **5** | One approximately 8-s clip per recording, initially 4 FPS, plus an action query | Locate query target or mark absent/uncertain; positive tIoU and absent-target false positives |
 | **A3 Procedural-step understanding** | **5** | One approximately 24-s multi-step excerpt per recording, initially 2 FPS | Predict observed ordered step labels; step F1/edit/unsupported claims |
 
-**The current selector is implemented in** [standalone experiment scripts](../../../experiments/qwen3vl_selection_20261126/README.md), separate from old code. Inspect selected video segments to verify reference labels and visible evidence. Five videos are a controlled initial *model-selection sample*, not a generalization or full-recording performance claim.
+**The current selector is implemented in** [standalone experiment scripts](../../experiments/qwen3vl_comparisons/qwen3vl_selection_20261126/README.md), separate from old code. Inspect selected video segments to verify reference labels and visible evidence. Five videos are a controlled initial *model-selection sample*, not a generalization or full-recording performance claim.
 
 **Atomic clips:** approximately 2–4 s; use frame density adequate for fast manipulations, initially target **8 FPS** if common L4 memory limits permit. Each clip may contain more than one labeled operation. Include left/right interactions and varied objects. Negative clips must have complete label coverage under the chosen target ontology; report other visible activity as context, not assumed false ground truth.
 

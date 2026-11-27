@@ -2,7 +2,7 @@
 
 **Current as of November 27, 2026.** This page is a concise compatibility pointer. The authoritative design, assumptions, stage gates and literature analysis are in:
 
-**[ACTIVE: Streaming-compatible, evidence-grounded video understanding and offline execution logs](./decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)**
+**[ACTIVE: Streaming-compatible, evidence-grounded video understanding and offline execution logs](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)**
 
 ## Project objective
 
@@ -23,7 +23,7 @@ Given laboratory video, reconstruct **what actually occurred**: scene and object
 
 FineBio is our initial supervised source with the official **161 train / 30 validation / 35 test recordings**; retain splits and original labels, and do not treat it as an exhaustive semantic truth source. A low strict FineBio label F1 does not by itself establish deficient scene comprehension. Evaluate independently: semantic accuracy, object/hand roles, event completeness and partial correctness, boundaries/order/steps, observed-vs-inferred evidence, schema reliability, temporal responsiveness, missed/stale alerts, sustained throughput and cost.
 
-The November 27 frozen 45-case prompt pilot completed Instruct A0/B0, stopped Thinking A0 at 22 cases, and documented historical C0 failures. It does **not** justify additional broad prompt tuning as the next project milestone. See [the empirical findings](../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
+The November 27 frozen 45-case prompt pilot completed Instruct A0/B0, stopped Thinking A0 at 22 cases, and documented historical C0 failures. It does **not** justify additional broad prompt tuning as the next project milestone. See [the empirical findings](../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
 
 ## Proposed next gates, not automatic work orders
 
@@ -38,14 +38,14 @@ The November 27 frozen 45-case prompt pilot completed Instruct A0/B0, stopped Th
 
 ## Historical context and navigation
 
-- [Full current design decision](./decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)
+- [Full current design decision](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)
 - [Research agent instructions](../AGENTS.md)
-- [Dated decisions and supersession index](./decisions/README.md)
-- [Broader November 22 research/method plan](./2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md)
-- [November 26 expanded pilot, superseded for current execution](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)
-- [Historical November 26 Qwen model-selection roadmap](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
-- [Earlier November 15 VLM-first roadmap](./decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
-- [Superseded November 13 temporal/CV architecture](./decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md)
+- [Dated decisions and supersession index](decisions/README.md)
+- [Broader November 22 research/method plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md)
+- [November 26 expanded pilot, superseded for current execution](decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)
+- [Historical November 26 Qwen model-selection roadmap](decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
+- [Earlier November 15 VLM-first roadmap](decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
+- [Superseded November 13 temporal/CV architecture](decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md)
 - [Literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0)
 
 Preserve every historical experiment's raw predictions, annotations, prompts, sampling manifests, logs and exact evaluation configurations. The current direction aims for a **working evidence-grounded system**, not benchmark-only prompt optimization.

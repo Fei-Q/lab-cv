@@ -1,5 +1,7 @@
 # Qwen3-VL expanded atomic-action pilot, contract v2 (2026-11-26)
 
+> **Centralized findings:** [Expanded zero-shot pilot findings](../findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) and [cross-run decision](../findings/SUMMARY_AND_DECISION.md). The linked report describes actual runs, while the original plan below is retained for historical reproducibility.
+
 > **Current pilot decision, 2026-11-27:** The initial vanilla-model comparison uses **A0 direct (V3)** and **B0 hand-state (V4)** only, across Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking. **C0 graph-first is dropped from this pilot** because its zero-shot task execution was unstable. Historical C0 prompts, scripts and outputs are preserved, but the current pilot runner cannot launch C0. See [test_v2 protocol](prompt_versions/test_v2/README.md), [smoke runner](scripts/run_prompt_test_v2.sh), and [explicit full-pilot launcher](scripts/run_pilot_ab_v2.sh).
 
 > The material below describes the original 2026-11-26 three-condition plan and is kept for provenance. In particular, its C0 scope and statements about deferring Thinking are superseded by the current pilot decision.
@@ -31,7 +33,7 @@ The reconstruction discovered 34 training candidates versus 32 previously report
 ## Layout
 
 ```text
-experiments/qwen3vl_pilot_v2_20261126/
+experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/
   prompts/                shared task and three condition-specific exact prompts
   schemas/                machine-checked output JSON schema
   config/                 intended runtime settings; record actual model revision
@@ -51,7 +53,7 @@ experiments/qwen3vl_pilot_v2_20261126/
 On a CPU computer or Colab, using the approved downloaded selection ZIP:
 
 ```bash
-cd experiments/qwen3vl_pilot_v2_20261126
+cd experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 python -m pip install -r requirements_cpu.txt
 python -m unittest discover -s tests -v
 python scripts/stage_inputs.py \
@@ -83,5 +85,5 @@ No scores justify a claim that VLMs cannot understand laboratory scenes generall
 - Keep originally annotated references immutable and version reviewed corrections separately.
 - Do not infer an absent operation from an annotation gap, or a liquid transfer from pipette presence.
 - Save **all** raw outputs including invalid/truncated, plus exact prompt, model SHA, resolved dependency versions, input frame hashes, and runtime configuration.
-- Do not run old Condition B in `experiments/qwen3vl_selection_20261126`; it means something different from B0 here.
+- Do not run old Condition B in `experiments/qwen3vl_comparisons/qwen3vl_selection_20261126`; it means something different from B0 here.
 - No script or documentation in this directory is permission to incur GCP charges. Request explicit authorization after checking code, prompt and source package on CPU.

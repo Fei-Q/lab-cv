@@ -1,5 +1,7 @@
 # Qwen3-VL-4B-Instruct zero-shot A0/B0: findings, evaluation, and research decision
 
+> **File location update:** The original 4B report was moved to centralized findings. Runnable source and selection remain in [qwen3vl_4b_20261127](../../qwen3vl_4b_20261127/README.md).
+
 **Experiment date:** 2026-11-27  
 **Decision status:** Closed for the immediate zero-shot screening. No additional 4B A0/B0 inference or training approved by this report.  
 **Study type:** Targeted, paired, development-set diagnostic, NOT a blinded benchmark or population-level comparison.  
@@ -171,10 +173,10 @@ The plausible failure taxonomy includes poor visual discrimination; inadequate a
 
 ### GitHub files after organization
 
-- Parent experiment index: ../README.md
-- Frozen A0 selection: ../a0/config/selected_cases_v1.json
-- A0 runner/evaluator/tests: ../a0/scripts/ and ../a0/tests/
-- B0 runner/evaluator/tests: ../b0/scripts/ and ../b0/tests/
+- Parent experiment index: ../../qwen3vl_4b_20261127/README.md
+- Frozen A0 selection: ../../qwen3vl_4b_20261127/a0/config/selected_cases_v1.json
+- A0 runner/evaluator/tests: ../../qwen3vl_4b_20261127/a0/scripts/ and ../../qwen3vl_4b_20261127/a0/tests/
+- B0 runner/evaluator/tests: ../../qwen3vl_4b_20261127/b0/scripts/ and ../../qwen3vl_4b_20261127/b0/tests/
 - Frozen common/A0/B0 prompts and original video inference code: ../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/ and ../../qwen3vl_pilot_v2_20261126/scripts/infer_ab_v2.py
 - Archived 8B pilot analytical memo: ../../qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md
 
@@ -190,11 +192,11 @@ Expected private export name, if completed according to the archiving instructio
 
 From the repository root, these commands require no GPU:
 
-    python -m unittest discover -s experiments/qwen3vl_4b_20261127/a0/tests -v
-    python -m unittest discover -s experiments/qwen3vl_4b_20261127/b0/tests -v
+    python -m unittest discover -s experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/a0/tests -v
+    python -m unittest discover -s experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/tests -v
 
-    python experiments/qwen3vl_4b_20261127/a0/scripts/run_4b_a0.py --action plan
-    python experiments/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action plan
+    python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/a0/scripts/run_4b_a0.py --action plan
+    python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action plan
 
 The plan commands require the staged frame package at /workspace/pilot_v2/frames (or --package) and check the frozen input. They do not infer. The exact past GPU outputs must not be overwritten or relabeled by this reorganization. **The migrated scripts have not yet been executed in this writing environment; unit tests should be run on the machine with the cloned repository.**
 
@@ -202,4 +204,4 @@ The plan commands require the staged frame package at /workspace/pilot_v2/frames
 
 The next deliverable remains a working offline video-to-time-ordered, evidence-linked execution log. Long-term objectives include general scene comprehension, object-grounded actions, atomic temporal localization, procedural inference, explicit uncertainty and protocol comparison. FineBio's ten-verb ontology, incomplete annotations, and heavily selected development clips do not define the complete target.
 
-For the active scientific principles, see [the November 27 architecture decision](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [the November 22 VLM-first research plan](../../../docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
+For the active scientific principles, see [the November 27 architecture decision](../../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [the November 22 VLM-first research plan](../../../../docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).

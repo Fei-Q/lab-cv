@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Fei-Q/lab-cv/experiments/qwen3vl_pilot_v2_20261126/schemas/prediction.schema.json",
+  "$id": "https://github.com/Fei-Q/lab-cv/blob/main/experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/schemas/prediction.schema.json",
   "title": "Lab-CV Qwen3-VL pilot A0/B0/C0 output",
   "oneOf": [
     {"$ref": "#/$defs/direct"},

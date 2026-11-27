@@ -1,11 +1,11 @@
 # Qwen3-VL-4B-Instruct B0 preparation: description-first, then operations
 
 **Prepared:** 2026-11-27.  
-**Final status (2026-11-27):** One B0 GPU smoke on VC_003 was completed after the A0 failure and produced zero observations, operations, or other visible actions. The proposed ten-case B0 run was **never run**, and further 4B experimentation is paused. See the [consolidated findings and decision](../docs/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). Historical opt-in commands below are documentation, not authorization to rerun.
+**Final status (2026-11-27):** One B0 GPU smoke on VC_003 was completed after the A0 failure and produced zero observations, operations, or other visible actions. The proposed ten-case B0 run was **never run**, and further 4B experimentation is paused. See the [consolidated findings and decision](../../findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). Historical opt-in commands below are documentation, not authorization to rerun.
 
 **Scientific question:** On exactly the same staged 3-second FineBio clips, does Qwen3-VL-4B-Instruct with frozen **B0 hand-state/chronological observation -> atomic operation extraction** retain more visually supported actions, better hand-object relationships or more useful intermediate evidence than its A0 direct extraction? Does it match existing archived 8B-Instruct B0 behavior at lower computational cost? The experiment measures *these output conditions*, not a model's intrinsic ceiling of scene understanding.
 
-**Related:** [4B A0 diagnostic](../a0/README.md), [frozen 8B A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), [novelty/scope roadmap](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Current user priority is **offline first**; streaming/AR guidance is deferred.
+**Related:** [4B A0 diagnostic](../a0/README.md), [frozen 8B A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), [novelty/scope roadmap](../../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Current user priority is **offline first**; streaming/AR guidance is deferred.
 
 ## 1. Frozen conditions and input compatibility
 
@@ -51,20 +51,20 @@ git pull --ff-only
 
 # CPU-only unit tests; should all pass before GPU inference
 python -m unittest discover \
-  -s experiments/qwen3vl_4b_20261127/b0/tests -v
+  -s experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/tests -v
 
 # CPU-only plan and input-frame validation; does not resolve/download model weights
-python experiments/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action plan
+python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action plan
 ~~~
 
 **Historical GPU command examples. Further 4B B0 inference is not authorized:**
 
 ~~~bash
 # One actual 4B B0 GPU generation, VC_003
-python experiments/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action smoke
+python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action smoke
 
 # Exactly ten B0 inference calls, with VC_003 repeated in separate smoke/run outputs
-python experiments/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action run
+python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/run_4b_b0.py --action run
 ~~~
 
 The smoke and main run are separate by design, not automatically deduplicated across directories. Total = 11 GPU invocations if smoke + full ten are both run. A0 and B0 must **not** run concurrently on the same GPU unless separately justified and profiled.
@@ -110,14 +110,14 @@ B0 keeps its own run metadata:
 
 ### 4.2 Pair with frozen 8B B0, without re-running it
 
-The original 8B B0 output is in the already-preserved [Instruct A0/B0 results archive](../../qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), under:
+The original 8B B0 output is in the already-preserved [Instruct A0/B0 results archive](../../findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), under:
 
     Instruct_B0_0c351dd01ed8_4096tok/predictions_raw.jsonl
 
 Run the following on a CPU machine that has 4B B0 outputs and that archived 8B file:
 
 ~~~bash
-python experiments/qwen3vl_4b_20261127/b0/scripts/evaluate_4b_b0.py \
+python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/evaluate_4b_b0.py \
   --predictions /path/to/4B_B0/predictions_raw.jsonl \
   --baseline-8b /path/to/archived/Instruct_B0_0c351dd01ed8_4096tok/predictions_raw.jsonl \
   --baseline-4b-a0 /path/to/4B_A0/predictions_raw.jsonl \
@@ -131,7 +131,7 @@ The evaluator checks model, condition, the corresponding frozen A0/B0 prompt has
 The B0 evaluator optionally calls the frozen [source FineBio scorer](../../qwen3vl_pilot_v2_20261126/scripts/score.py). Install [CPU requirements](../../qwen3vl_pilot_v2_20261126/requirements_cpu.txt) there, and supply the original private reference file. Do **not** copy it to the GPU inference directory.
 
 ~~~bash
-python experiments/qwen3vl_4b_20261127/b0/scripts/evaluate_4b_b0.py \
+python experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/scripts/evaluate_4b_b0.py \
   --predictions /path/to/4B_B0/predictions_raw.jsonl \
   --baseline-8b /path/to/8B_B0/predictions_raw.jsonl \
   --baseline-4b-a0 /path/to/4B_A0/predictions_raw.jsonl \

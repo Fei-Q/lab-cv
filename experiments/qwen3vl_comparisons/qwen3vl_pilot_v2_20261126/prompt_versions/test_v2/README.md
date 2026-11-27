@@ -36,7 +36,7 @@ Do not add timestamped A0 operations or make further prompt adjustments during t
 ```bash
 cd /workspace/lab-cv
 git pull --ff-only
-cd experiments/qwen3vl_pilot_v2_20261126
+cd experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 
 # Zero GPU calls: view frozen prompt hashes
 bash scripts/run_prompt_test_v2.sh

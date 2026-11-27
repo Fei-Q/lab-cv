@@ -13,7 +13,7 @@
 
 | Direction | File/folder | Why |
 |---|---|---|
-| GitHub -> Mac/Colab/GCP | `experiments/qwen3vl_pilot_v2_20261126/` source | Same implementation, configs, prompts |
+| GitHub -> Mac/Colab/GCP | `experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/` source | Same implementation, configs, prompts |
 | Drive -> Mac/Colab (CPU only) | `labcv_pilot_45_case_screening_review_lite.zip` (or full version) | Selected playable MP4s; for frame extraction and human review |
 | GitHub -> Mac/Colab | `manifests/selected_45_label_free.jsonl` | Approved 45 case IDs and clip paths, no answers |
 | Mac/Colab -> GCP | `pilot_input_45.tar.gz` from `stage_inputs.py` | **Only** 1,080 frozen JPEG frames, `eval_manifest.jsonl`, hashes and freeze metadata |
@@ -25,7 +25,7 @@
 
 ```bash
 # Mac/Colab, outside any GPU runtime; fetch the current scripts from GitHub.
-cd lab-cv/experiments/qwen3vl_pilot_v2_20261126
+cd lab-cv/experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 python -m unittest discover -s tests -v
 
 python scripts/stage_inputs.py \
@@ -49,7 +49,7 @@ source ~/venv/bin/activate
 mkdir -p ~/cv_data/pilot_v2 ~/cv_runs/pilot_v2
 git clone https://github.com/Fei-Q/lab-cv.git ~/lab-cv  # only if ~/lab-cv does not exist
 # If already cloned: git -C ~/lab-cv pull --ff-only
-cd ~/lab-cv/experiments/qwen3vl_pilot_v2_20261126
+cd ~/lab-cv/experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 
 # The archive must be uploaded to the VM first, e.g. through SSH-in-browser Upload File.
 tar -xzf ~/pilot_input_45.tar.gz -C ~/cv_data/pilot_v2
@@ -69,7 +69,7 @@ Repeat the technical preflight for B0 and C0 after CPU checks; inspect generatio
 ## Offline evaluation and archiving (CPU only)
 
 ```bash
-cd lab-cv/experiments/qwen3vl_pilot_v2_20261126
+cd lab-cv/experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 python scripts/score.py \
   --predictions /path/to/downloaded/A0/predictions_raw.jsonl \
   --reference /path/to/PRIVATE/official_reference_45.jsonl \
@@ -94,7 +94,7 @@ After completing the preflight for all three conditions and recording exact Pyth
 
 ```bash
 source ~/venv/bin/activate
-cd ~/lab-cv/experiments/qwen3vl_pilot_v2_20261126
+cd ~/lab-cv/experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126
 python -m pip freeze > ~/cv_runs/pilot_v2/requirements_resolved.txt
 nvidia-smi > ~/cv_runs/pilot_v2/gpu_environment.txt
 # Do not run until separately authorized:

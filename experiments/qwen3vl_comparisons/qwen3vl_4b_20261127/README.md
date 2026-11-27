@@ -1,10 +1,12 @@
 # Qwen3-VL-4B-Instruct: paired A0/B0 zero-shot diagnostic (2026-11-27)
 
+> **Centralized findings:** [4B A0/B0 evaluation and decision](../findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md) and [cross-run summary](../findings/SUMMARY_AND_DECISION.md).
+
 **Decision: pilot closed.** The full ten-case A0 run and one-case B0 smoke were executed on a Vast.ai GPU. Both returned almost entirely empty, although structurally valid JSON. No additional 4B screening is planned. Qwen3-VL-8B-Instruct is the **provisional** next offline-pipeline backbone, not a scientifically proven universally better model.
 
 ## Read this first
 
-**[Findings, evaluation, methodological caveats, and decision](docs/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md)**
+**[Findings, evaluation, methodological caveats, and decision](../findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md)**
 
 This report summarizes exact terminal-observed 4B metrics and separately audits the matching ten cases from archived 8B A0/B0 raw outputs, while distinguishing actual semantic evaluation from output-format compliance.
 
@@ -12,11 +14,11 @@ This report summarizes exact terminal-observed 4B metrics and separately audits 
 
 | Source | Status | What it contains |
 |---|---|---|
-| [a0/](a0/) | **Completed:** one-case smoke + ten-case A0 | Frozen selected-case manifest; original direct-extraction prompt integration; runner, CPU evaluator, tests and condition README |
-| [b0/](b0/) | **Partially executed:** one-case B0 smoke only | Original description-first B0 prompt integration; runner, expanded observation/evidence evaluator, tests and condition README |
-| [docs/](docs/) | Reported | Research interpretation and follow-up decision |
+| [a0/](a0) | **Completed:** one-case smoke + ten-case A0 | Frozen selected-case manifest; original direct-extraction prompt integration; runner, CPU evaluator, tests and condition README |
+| [b0/](b0) | **Partially executed:** one-case B0 smoke only | Original description-first B0 prompt integration; runner, expanded observation/evidence evaluator, tests and condition README |
+| [docs/](docs) | Reported | Research interpretation and follow-up decision |
 
-Both scripts reuse the unchanged inference engine and frozen prompts from [the 8B pilot](../qwen3vl_pilot_v2_20261126/), rather than introducing new extraction logic or changing source video inputs.
+Both scripts reuse the unchanged inference engine and frozen prompts from [the 8B pilot](../../qwen3vl_pilot_v2_20261126), rather than introducing new extraction logic or changing source video inputs.
 
 ## Frozen identification
 
@@ -50,11 +52,11 @@ To check the relocated scripts on a machine with the repository and dependencies
 
     cd /workspace/lab-cv
     git pull --ff-only
-    python -m unittest discover -s experiments/qwen3vl_4b_20261127/a0/tests -v
-    python -m unittest discover -s experiments/qwen3vl_4b_20261127/b0/tests -v
+    python -m unittest discover -s experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/a0/tests -v
+    python -m unittest discover -s experiments/qwen3vl_comparisons/qwen3vl_4b_20261127/b0/tests -v
 
 The original input/manifest must be available for further --action plan checks. **Do not launch a new GPU run merely to verify the repository reorganization.** The report records why this pilot was stopped and what would warrant reopening it.
 
 ## Broader project
 
-The next task, subject to separate agreement and authorization, is a working **offline continuous-laboratory-video to source-linked event/step execution log** pipeline using a provisional 8B backbone. See the [active architectural research plan](../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Streaming and AR remain longer-term objectives, not required components of this negative pilot.
+The next task, subject to separate agreement and authorization, is a working **offline continuous-laboratory-video to source-linked event/step execution log** pipeline using a provisional 8B backbone. See the [active architectural research plan](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Streaming and AR remain longer-term objectives, not required components of this negative pilot.

@@ -3,9 +3,9 @@
 **Decision date:** 2026-11-27  
 **Status:** APPROVED RESEARCH DIRECTION AND DESIGN PRINCIPLES. IMPLEMENTATION CONFIGURATIONS, NEW GPU RUNS, TRAINING, MODEL DEPLOYMENT, AND COSTS REQUIRE EXPLICIT TASK-SPECIFIC AUTHORIZATION.  
 **Owner:** COMS 4991-10 Computer Vision / SteMy laboratory video understanding  
-**Supersedes for immediate execution planning:** [2026-11-26 expanded Qwen3-VL pilot evaluation decision](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). This does **not** invalidate its research/evidence principles or erase its completed pilot; it changes the next practical workstream from frozen-model prompt comparisons to a streaming-compatible system.  
+**Supersedes for immediate execution planning:** [2026-11-26 expanded Qwen3-VL pilot evaluation decision](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). This does **not** invalidate its research/evidence principles or erase its completed pilot; it changes the next practical workstream from frozen-model prompt comparisons to a streaming-compatible system.  
 **Build orientation:** Offline-first deliverable, streaming-compatible data and interfaces, eventual selective real-time benchside guidance and AR-glasses integration.  
-**Primary background:** [November 22 VLM-first research execution plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [current Qwen pilot findings](../../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), and verified external primary sources in Section 15.
+**Primary background:** [November 22 VLM-first research execution plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [current Qwen pilot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), and verified external primary sources in Section 15.
 
 > **Read this first, including by future AI agents:** The user has approved the architectural direction and requested thorough documentation. The user has **not** authorized implementation, repository code edits, inference, training, rental GPU spending, dataset reannotation, model downloading, or changes to the empirical evaluation contract by this approval alone. Do not turn this architecture document into an autonomous execution order. Research validity, transparency about consequential assumptions, and delivery of a working offline system take precedence over optimizing a narrow FineBio F1. Preserve the full research scope.
 
@@ -70,7 +70,7 @@ All selected conditions used strict FineBio ten-verb final operations and target
 
 ### 2.3 Results that motivate the pivot
 
-Refer to the [full November 27 pilot report](../../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) for denominators, raw artifacts, visual-review qualifications and scores. Selected measurements:
+Refer to the [full November 27 pilot report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) for denominators, raw artifacts, visual-review qualifications and scores. Selected measurements:
 
 | Measurement | A0 Instruct | B0 Instruct | Interpretation |
 |---|---:|---:|---|
@@ -561,9 +561,9 @@ No private source/reference video or labels to public Git unless expressly clear
 **Internal project sources**
 
 - [Current literature matrix, 33 indexed primary studies](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0): paper-specific research areas, implementations, reported outcomes, limitations and project follow-ups. The relevant entries include VideoMind, LabOS, TAG, fine-grained hand/object studies, CoTT, OpenHOUSE, ProVideLLM, EgoPER, ProTAS and task-graph/error models. This decision synthesizes, rather than duplicates, every row.
-- [November 22 research execution / SteMy plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and [prior November 26 expanded pilot](./2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md).
-- [Frozen Qwen3-VL pilot findings](../../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
-- [One-shot preparation status](../../experiments/qwen3vl_pilot_v2_20261126/prompt_versions/one_shot_v1/README.md).
+- [November 22 research execution / SteMy plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and [prior November 26 expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md).
+- [Frozen Qwen3-VL pilot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
+- [One-shot preparation status](../../experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/prompt_versions/one_shot_v1/README.md).
 
 **Most directly relevant primary external sources**
 

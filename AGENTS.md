@@ -1,7 +1,7 @@
 # Lab-CV / SteMy research agent instructions
 
 **Active current plan (2026-11-27):** [Streaming-compatible, two-speed video understanding and offline execution logs](docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).  
-**Original research context:** [November 22 VLM-first plan](docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md); [November 26 expanded pilot](docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md); [November 27 measured zero-shot findings](experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md); [project literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0).
+**Original research context:** [November 22 VLM-first plan](docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md); [November 26 expanded pilot](docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md); [November 27 measured zero-shot findings](experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md); [project literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0).
 
 These instructions are for any agent or contributor working in this repository. They summarize user-approved scientific and workflow requirements, **not an authorization to perform experiments**. When user conversation instructions supersede these, explicitly reconcile the differences, do not silently reinterpret this file as a new decision.
 
