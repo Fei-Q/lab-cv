@@ -1,25 +1,25 @@
 # SteMy Lab-CV documentation
 
-**Current authoritative research and implementation roadmap (2026-11-26):**  
-[**VLM-First Model Selection, Training, and Offline Video-to-Log Delivery**](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
+## Current active pilot
 
-The current project is **VLM-first**, focused on selecting a Qwen3-VL-8B Instruct/Thinking backbone, training one action-recognition LoRA, and delivering an offline video-to-evidence-linked-log system. **FineBio is our primary initial source, not the whole evaluation objective**; independently reviewed annotations and additional datasets may be necessary for evidence validity, procedural relationships, deviations, and generalization. Previous conventional-CV models (YOLO/FACT/ActionFormer and others) are exploratory historical work, **not required building blocks**.
+**[Expanded Qwen3-VL pilot evaluation and evidence audit (November 26, 2026)](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)** is the current source of truth for the next evaluation and its authorization gates.
 
-## Quick navigation
+The first five-recording, 25-case-per-model Qwen3-VL-8B Instruct-versus-Thinking study is already complete. Atomic hand+verb F1 was about 26.1%/27.3%; Thinking was about six times slower. Its narrow closed-set schema, zero paired video demonstrations, annotation ambiguity and fixed sampling make it **exploratory, not comprehensive evidence of model capability**.
 
-- [**Current plan: complete experiment, metrics, selection gates, GCP execution, training and deliverable stages**](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
-- [Short project scope/current-plan pointer](./PROJECT_SCOPE_AND_ROADMAP.md)
-- [Architecture decisions: current and superseded](./decisions/README.md)
+**Approved immediate work:** Annotation-guided selection, automated/agent-assisted visual screening, and evidence review of ~40-50 atomic validation clips from the available 30 recordings / five participants; separately select and review training-split demonstration candidates. Report inclusion/exclusion reasons, ambiguities, coverage, originals versus reviewed labels and reproducibility metadata. User reviews shortlist.
 
-### Immediate experiment
+**Next pilot only after sign-off:** Instruct zero-shot A0/B0/C0 comparing direct output, natural-language observations and timestamped relation graphs as single-call intermediates; all share the final extraction schema. Prepare genuine one-shot A1/B1/C1 demonstrations in parallel. Compare exact and hierarchical semantic scores, factual visual evidence, hallucinations/omissions, schema compliance and inference cost. One-shot GPU runs, Thinking, two-shot, fine-tuning and expanded architecture are separately conditional. **No new GPU inference has been authorized by this documentation update.**
 
-- **Condition A (mandatory):** five researcher-distinct FineBio validation recordings with 25 task-specific clips by default (15 atomic, 5 query grounding, 5 procedural) evaluated by Qwen3-VL-8B-Instruct and Qwen3-VL-8B-Thinking, **50 inference requests total by default**, with accuracy, raw predictions, token counts, latency and VRAM preserved.
-- **Condition B (conditional):** Eight of those examples with limited generation, **16 requests**, only if Thinking shows a useful quality gain but its cost leaves the choice unresolved. **Skip B if Instruct wins/ties on the primary task at no higher cost, or A yields any other clear selection.**
-- **Analysis:** Export compact raw predictions and metadata from the GPU VM; score and inspect them on local or CPU-only compute.
-- **After selection:** Train one FineBio action-specialist LoRA, evaluate held-out performance, and implement video-to-timeline/log. Add temporal, verification, procedure, distillation or conventional CV modules only when measured results justify them.
+## Broader project objective
 
-Older roadmaps are archived for reproducibility. Follow the dated decision index rather than assuming a historically named [ACTIVE] filename is still active.
+An offline video-to-evidence-grounded laboratory execution log requires general scene understanding, objects/interactions, atomic and temporal recognition, procedural inference and uncertainty handling. FineBio is the primary initial reference, not the whole task specification. VLM-first remains the architectural direction; task LoRAs and optional specialist CV methods are evidence-dependent future options.
 
-## Standalone Qwen3-VL screening implementation
+## Navigation
 
-- [**Qwen3-VL-8B Instruct vs Thinking: independent FineBio selection scripts**](../experiments/qwen3vl_selection_20261126/README.md). New original-data parser, seeded five-recording/25-case default selection, label-free inference packaging, L4 evaluation runner, CPU scoring and tests. The actual video/frame extraction, visual approval and GPU preflight are still pending.
+- [**ACTIVE: Expanded pilot plan and complete decision ledger**](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)
+- [Short current scope and roadmap pointer](./PROJECT_SCOPE_AND_ROADMAP.md)
+- [Dated decision index](./decisions/README.md)
+- [Historical 2026-11-26 VLM-first selection roadmap](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
+- [Original five-recording Qwen3-VL screening scripts](../experiments/qwen3vl_selection_20261126/README.md)
+
+Historical decisions and original experiment artifacts are preserved. Do not rerun old "Condition A/B" instructions as though they described the new expanded pilot.
