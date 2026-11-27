@@ -1,25 +1,32 @@
 # SteMy Lab-CV documentation
 
-## Current active pilot
+## Current research direction, November 27, 2026
 
-**[Expanded Qwen3-VL pilot evaluation and evidence audit (November 26, 2026)](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)** is the current source of truth for the next evaluation and its authorization gates.
+**[ACTIVE: Streaming-compatible, two-speed evidence-grounded laboratory video understanding and offline execution logs](./decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)** is the authoritative current architecture and execution-planning document.
 
-The first five-recording, 25-case-per-model Qwen3-VL-8B Instruct-versus-Thinking study is already complete. Atomic hand+verb F1 was about 26.1%/27.3%; Thinking was about six times slower. Its narrow closed-set schema, zero paired video demonstrations, annotation ambiguity and fixed sampling make it **exploratory, not comprehensive evidence of model capability**.
+**North star:** Recover what actually happened in laboratory footage, including people/hands, objects, spatial relationships, atomic actions and overlapping events, temporal boundaries, procedural steps, uncertainty, evidentiary grounding and a reviewable experiment record. FineBio is a valuable initial training/evaluation dataset, not the complete specification of visible reality or benchside guidance.
 
-**Approved immediate work:** Annotation-guided selection, automated/agent-assisted visual screening, and evidence review of ~40-50 atomic validation clips from the available 30 recordings / five participants; separately select and review training-split demonstration candidates. Report inclusion/exclusion reasons, ambiguities, coverage, originals versus reviewed labels and reproducibility metadata. User reviews shortlist.
+**Near-term deliverable:** A working offline video-to-evidence-linked execution log. The input and orchestration architecture must remain compatible with future causal streaming monitoring and AR assistance, but no real-time performance claim is presently validated.
 
-**Next pilot only after sign-off:** Instruct zero-shot A0/B0/C0 comparing direct output, natural-language observations and timestamped relation graphs as single-call intermediates; all share the final extraction schema. Prepare genuine one-shot A1/B1/C1 demonstrations in parallel. Compare exact and hierarchical semantic scores, factual visual evidence, hallucinations/omissions, schema compliance and inference cost. One-shot GPU runs, Thinking, two-shot, fine-tuning and expanded architecture are separately conditional. **No new GPU inference has been authorized by this documentation update.**
+**Architecture:** A continuous inexpensive sensing/temporal perception path, selectable fast semantic inference, asynchronous detailed VLM/LoRA reasoning, shared source-linked event/state history and revisions. Qwen3-VL-8B-Instruct is the frozen baseline/detail candidate; 2B/4B and conventional-CV temporal proposals are deployment alternatives. VideoMind-inspired role LoRAs are conditional, independently trained on a common backbone, and **not** required to run serially for each incoming frame/window. Fixed natural windows require no upstream learned segmentation. Event triggers require coverage safeguards.
 
-## Broader project objective
+**Next proposed work (not automatically authorized):** Formalize S0 event/timestamp/latency interfaces, design S1 minimum streaming-compatible buffer/scheduler/ledger, define S2 bounded serving feasibility, then train one task-specific adapter if warranted and build the offline full-video deliverable. Each code/GPU/training step requires explicit user authorization and disclosed resource assumptions.
 
-An offline video-to-evidence-grounded laboratory execution log requires general scene understanding, objects/interactions, atomic and temporal recognition, procedural inference and uncertainty handling. FineBio is the primary initial reference, not the whole task specification. VLM-first remains the architectural direction; task LoRAs and optional specialist CV methods are evidence-dependent future options.
+## Historical Qwen3-VL pilot
 
-## Navigation
+The original 25-case-per-model Instruct/Thinking screen was exploratory. The subsequent frozen 45-case expanded FineBio validation pilot produced Instruct A0/B0 runs and partial Thinking A0 (22 cases), and retained historical graph-first prompt failures. Its exact FineBio-label F1, schema validity, repetition and latency data provide diagnostic baselines, **not a definitive ranking of general laboratory scene understanding**.
 
-- [**ACTIVE: Expanded pilot plan and complete decision ledger**](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)
-- [Short current scope and roadmap pointer](./PROJECT_SCOPE_AND_ROADMAP.md)
-- [Dated decision index](./decisions/README.md)
-- [Historical 2026-11-26 VLM-first selection roadmap](./decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
-- [Original five-recording Qwen3-VL screening scripts](../experiments/qwen3vl_selection_20261126/README.md)
+See [November 27 detailed empirical findings](../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) and [November 26 expanded-pilot decision (now superseded for active execution)](./decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). Original prompts, predictions and run configurations remain preserved.
 
-Historical decisions and original experiment artifacts are preserved. Do not rerun old "Condition A/B" instructions as though they described the new expanded pilot.
+## Documentation map
+
+- [Current active streaming-compatible architecture, literature and staged road map](./decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)
+- [Condensed scope and roadmap pointer](./PROJECT_SCOPE_AND_ROADMAP.md)
+- [Decision/status index](./decisions/README.md)
+- [Research-agent instructions and approval safeguards](../AGENTS.md)
+- [November 22 VLM-first research execution and SteMy integration](./2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md)
+- [Qwen3-VL November 27 zero-shot pilot results](../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md)
+- [Relevant literature reviews](./references/README.md)
+- [Lab-CV literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0)
+
+Historical documentation is kept for scientific provenance. Do not execute old "Condition A/B/C" instructions, infer unperformed runs, overwrite original annotations or assume newly proposed architecture stages are already implemented.
