@@ -1,8 +1,10 @@
-# [ACTIVE] Lab-CV: Expanded Qwen3-VL pilot evaluation and evidence audit
+# [SUPERSEDED FOR CURRENT EXECUTION] Lab-CV: Expanded Qwen3-VL pilot evaluation and evidence audit
 
 **Decision date:** 2026-11-26  
-**Status:** APPROVED FOR DATA SELECTION AND DEMONSTRATION PREPARATION; SCORED GPU INFERENCE NOT YET AUTHORIZED  
+**Status:** SUPERSEDED FOR CURRENT EXECUTION ON 2026-11-27. The original contemporaneous plan/status is preserved below for historical reproducibility.  
 **Owner:** COMS 4991-10 Lab-CV / SteMy project  
+> **2026-11-27 supersession notice:** This document governed the earlier expanded Qwen prompt/evaluation pilot, which was subsequently run/partially run and documented in the [November 27 pilot findings](../../experiments/qwen3vl_pilot_v2_20261126/docs/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md). The [new active streaming-compatible offline video-to-log decision](./2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) governs current development priorities. The evidence rules, annotation cautions, and broader scientific scope in this historical document remain valid. Statements below saying GPU inference had not occurred describe the original **pre-run** state and should not be read as current run status.
+
 **Supersedes for immediate pilot decisions:** [Earlier 2026-11-26 five-recording VLM selection roadmap](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). The earlier roadmap and completed run are historical evidence, not directions to repeat the 25-case screen. Broader VLM-first research goals below remain intact.  
 **Scope of this record:** Authoritative *next pilot* design and decision ledger. Implementation-specific parameters still marked pending require sign-off before scored inference.
 
