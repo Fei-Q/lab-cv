@@ -1,4 +1,8 @@
-# Lab-CV architecture decisions and research roadmaps
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This file is preserved as historical documentation/index material. Any earlier claims that it is the current or authoritative implementation plan are superseded. See **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Existing historical content below remains unmodified for provenance.
+
+---
+
+# [SUPERSEDED] Lab-CV architecture decisions and research roadmaps
 
 **Current authoritative research direction (2026-11-27):** [**Streaming-compatible, evidence-grounded video understanding and offline execution logs**](2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).
 
