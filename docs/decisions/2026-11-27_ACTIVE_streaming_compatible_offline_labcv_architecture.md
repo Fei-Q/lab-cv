@@ -787,3 +787,351 @@ For frozen J0/H0, zero-shot inference requires **no new training annotations**. 
 
 The next preimplementation decision is to freeze a *minimal* canonical mapping for the actual native FineBio equipment labels, without making global decisions about all scientific instruments. A parent category is useful for interpretation but is not an arbitrary substitute for the official evaluation label.
 
+
+## 21. Training: supervision availability, LoRA strategies and resource decisions
+
+### 21.1 Training is not necessary for J0/H0; training data can be prepared in parallel
+
+**Frozen J0/H0 first:** Both use the existing pretrained 8B-Instruct weights, with no gradient updates. FineBio native validation labels permit immediate *native-label* scoring once windows and output mappings are fixed. Semantic scene/activity correctness and unannotated visible events require an independently reviewed reference; until that exists, report structured predictions as unverified and keep semantic claims qualitative or limited to audited cases.
+
+**Initial native SFT afterward, if justified:** The released FineBio **161 training / 30 validation / 35 untouched test FPV trial** partition supplies step intervals and atomic hand/verb/object annotations, so no human relabeling of 161 training recordings is required to train a limited native-label LoRA. Prepare *natural windows*, not only hand-picked annotation-centered clips, and list all intersecting source annotations with boundary-partial flags. Preserve source-time intervals, hand identities, manipulated/affected object roles and labels. Target completeness is **completeness relative to the declared native annotation task**, not exhaustiveness of all visible wet-lab behavior.
+
+**Broader supervision later:** Fully open scene narration, contact/state descriptions, physical outcomes, personalized equipment recognition and independent visual verification are *not* densely supervised by the released native atomic labels. Train those capabilities only from suitable reviewed references or an explicitly qualified weak/pseudo-supervision experiment. Never present auto-generated captions or omitted native annotations as complete visually verified ground truth. The reference-development and native SFT-data-preparation workflows may proceed separately after their own approvals.
+
+### 21.2 Candidate training configurations and their inference consequences
+
+| Code | Objective and target format | Natural inference architecture | Why consider | Main tradeoff |
+| --- | --- | --- | --- | --- |
+| T1 atomic LoRA | Short-window exhaustive *native-labeled* atomic tuples/intervals, including simultaneous hands | One atomic generative call; steps may use frozen 8B or a later adapter | Direct FineBio supervision and diagnosed atomic weakness | Does not train broad scene narration/step accuracy; can learn narrow ontology |
+| T2 procedural-step LoRA | Longer-window coarse step/transition prediction | Step-specific calls; atomic interpretation remains independent | If H0-S step failures dominate | Dataset step names/protocol priors may be visually ambiguous |
+| T3a joint-output LoRA | One sequence with scene/event/step fields for aligned input | **One adapted joint generation** | Natural trained counterpart to J0; shared joint semantics | Needs complete aligned targets, long outputs, cross-task interference |
+| T3b task-conditioned multitask LoRA | Mixed examples with separate prompts for atomic, step, scene tasks | Same adapter can be invoked with separate prompts | Allows task-specific durations/labels and shared adaptation | Multiple calls may still be needed; one-call joint behavior not guaranteed |
+| T4 independent LoRAs | One atomic and one step (later optional verifier) adapter, each trained against its own targets | Shared base, selected adapter per call, optionally parallel task branches | Specialization and clear task attribution | Adapter loading/switching, extra generations, potential cross-role disagreement |
+| Specialist learned head | Fine-grained event/hand/time or object-state module over visual features | Direct predictions, VLM interprets or summarizes | If fine temporal localization is the bottleneck | Architecture/training engineering and semantic transfer costs |
+
+**No T1/T2/T3/T4 selection is approved as an actual training job.** The earlier T1 recommendation is now conditional: it was motivated by native atomic labels and exploratory failures, *not* a proven superior downstream architecture. If frozen H0 indicates steps are the dominant error source, T2 might be more appropriate. If both tasks need adaptation and aligned supervision exists, compare a bounded joint versus independent configuration. If scene perception itself fails, investigate visual input/vision adaptation or a specialist before training a text-only action mapper.
+
+**T3a versus T3b is consequential.** Joint-target SFT trains the decoder to generate all fields together; mixed task-conditioned SFT trains several tasks under different instructions, and may still use separate generations at inference. Neither requires a new neural task prediction head. T1 alone should not be misrepresented as a joint multitask fine-tune.
+
+Separate independently trained adapters should ordinarily be initialized against the same pinned pretrained base, not silently fine-tuned on top of an earlier task adapter. Later adapter merging, routing, teacher/student distillation or joint retraining are possible, but merging parameters does not guarantee preserved capabilities.
+
+### 21.3 Typical VLM components and trainable choices
+
+A Qwen3-VL-style model contains a **vision transformer** that encodes frames, a vision-language merger/integration mechanism, and a **language model decoder** that attends to visual features and generates tokens. Temporal information enters through the video representation and model processing. In a frozen-vision configuration, the vision encoder still processes input video, but its weights are excluded from parameter updates.
+
+**LoRA mechanics:** For a selected pretrained linear layer W, freeze W and learn a low-rank update proportional to B A, usually scaled by alpha/r. Adapters are inserted into chosen language-model and/or vision layers; LoRA does **not** create a new classification head by itself. Lower trainable parameter count reduces optimizer/adaptation cost, but does not remove the frozen backbone's forward compute or guarantee visual perception improvement.
+
+**QLoRA:** Store the frozen backbone in low-bit quantized form (often NF4 4-bit) while training low-rank updates through a compatible quantized training path. The preceding NF4 4B/8B *inference* runs were **not** QLoRA training. That inference VRAM footprint is not a valid bound for multimodal backward activations, optimizer states or gradient-checkpointed video training.
+
+| Tuning policy | Trainable parts | When useful | What it may fail to fix |
+| --- | --- | --- | --- |
+| LLM-side LoRA; frozen vision/merger | Selected text-decoder layer adapters | Visual features appear adequate but event semantics, labels or formatting are poor | Motion details not encoded or not sampled |
+| LLM LoRA + merger adaptation | Language adapters and selected multimodal interface weights | Visual-to-text feature alignment appears deficient | Missing source frames, irreducible occlusion |
+| Vision-side LoRA + LLM LoRA | Selected visual and text layers, possibly merger | Tool-part or fine-motion feature deficiencies with adequate examples | Input sampling misses and unobservable physical outcomes |
+| Full multimodal fine-tuning | All selected base parameters | High-data/resource comparison only if smaller adaptations fail | High memory/forgetting risk, not justified now |
+| Separate temporal head | Train event-localization component over visual/temporal features | Systematic boundary/actionness errors | Open-ended semantic/protocol interpretation still requires a reasoning component |
+
+Any tuning proposal needs a pinned model/processor version, adapter target modules/rank/scaling/dropout, freeze policy, optimizer, data sampling and label construction, loss masking, resolution/FPS/context, generation ceiling, random seeds, gradient accumulation, checkpoint storage, hardware and **maximum rental cost**. Do not promise that video QLoRA fits a 24 GB 4090 merely because quantized inference did. A tiny technical forward/backward/save-resume test should precede a full approved run.
+
+### 21.4 Training-target construction and bias controls
+
+A natural training window may contain no **native-annotated** operation but visible holding, positioning, writing or other out-of-vocabulary activity. Do **not** label that clip as globally 'no activity'. The training instruction must state the scope, e.g., 'extract annotated native atomic transitions', not 'describe all activity' when targets only enumerate native labels.
+
+For each train example, preserve all intersecting annotated actions; hand concurrency and repeated instances; partial spans at boundaries; uncertainty/ambiguous roles where provided; original native labels and canonical-mapping version. Support explicit empty-native-target windows but avoid unreviewed 'confirmed no visible action' claims. If native labels are incomplete, label scope cannot be silently broadened. Consider controlled background/transition sampling and rare-event oversampling **only in train**, never replicate those weights in evaluation.
+
+An optional joint atomic+step training target is permissible when source step/atomic references align and sampling includes both scales. General scene descriptions cannot be fabricated as independent visual truth from those labels. Teacher-generated pseudo-descriptions, if ever used, require their own provenance, verified samples, held-out checks, and a distinction between teacher imitation and actual visual correctness.
+
+Use validation to develop, then freeze data policy/metrics before the untouched final test. Preserve all source-recording and participant grouping, including synchronized camera views and training demonstration selection. Track train losses **alongside task-level event/step and evidence metrics**, not as a proxy for general understanding.
+
+### 21.5 Why alternative training sequences are deferred
+
+- **Train T1 immediately:** Fastest route to native action adaptation, but risks optimizing a narrow benchmark before determining continuous-video bottlenecks; deferred until initial J0/H0 error audit.
+- **Train T2 immediately:** May improve coarse step labels, but without step-input observability and protocol-bias assessment risks conflating semantic reasoning with expected scripts; deferred.
+- **Train one T3a joint LoRA immediately:** Fits a future single-call product, but we lack exhaustive aligned natural scene narratives and a validated joint loss/temporal-input policy; deferred.
+- **Train several T4 adapters simultaneously:** Unnecessary compute and operational complexity before any task has demonstrated benefit. VideoMind is precedent for shared-base specialization, not proof that four roles improve this project.
+- **Full visual fine-tuning or temporal specialist first:** Could target fine motion but should follow diagnosis of whether the issue is FPS/resolution/occlusion, visual features, action semantics or serialization.
+- **Smaller model as first trained student:** Potentially attractive later for streaming, but the 4B NF4 structured pilot was nearly empty and does not support using it as our current zero-shot teacher or action baseline. Reopen compact-model analysis only for a specific validated service/transfer question.
+
+## 22. [APPROVED] Three-track evaluation with explicit annotation/evidence standards
+
+The user **approved the three evaluation tracks** from the discussion. The exact scorer, tolerances, review budget, output schema and validation samples remain **to be proposed and frozen** before scored J0/H0 runs; this section specifies the intended measures and validity constraints.
+
+### 22.1 Track I: task-level video understanding
+
+| Dimension | Reference | Separate measurements | Essential interpretation |
+| --- | --- | --- | --- |
+| Scene semantics | Reviewed source-video facts and sampled-input visibility | Object category/attribute; actor; location/contact/containment; visible state; supported fact precision and omissions | Distinguish general visual correctness from native equipment-label exactness |
+| Atomic operations | Original FineBio + reviewed dense event subset | Verb; hand; manipulated/affected roles; complete joint tuple; repeated and simultaneous events; P/R/F1 | Reference coverage determines which FPs/FNs can be confidently scored |
+| Temporal localization | Source-interval annotations and evidence intervals | Event tIoU, boundary errors in seconds, duration strata, boundary-partial handling | Short actions penalized strongly by small shifts; input FPS affects observability |
+| Procedural steps | Native FineBio step intervals + reviewed interpretation | Step identity, frame accuracy, sequence edit, segment F1 at multiple IoUs, ordering and transition accuracy | Step names may encode protocol-specific context unavailable from short video |
+| Open activities/states | Independent reviewed descriptions and state intervals | Main verb/motion, hand, objects, relations, specificity, coverage, supported/contradicted claims | Correct out-of-FineBio writing/holding should not become automatic hallucination |
+| Evidence fidelity | Reviewer footage with known review completeness | Support, contradiction, insufficient evidence, unreviewed; evidence-span relevance; omission/unsupported density | A timestamp claimed by the model is not an automatically verified explanation |
+
+For native comparability, preserve **the official FineBio release, label definitions, benchmark scripts and thresholds**; original step measures include frame accuracy, edit score and segmental F1 at 10/25/50/75. Published atomic detection uses temporal mAP under specific tIoU and label rules; **do not call a hand-aware textual F1 'official FineBio mAP'**. Only report AP/mAP when there is a valid ranked confidence interface and a scorer faithful to the native benchmark. Some official detection evaluation collapses left/right hand instances, whereas SteMy explicitly requires bimanual attribution; score the hand-aware task **separately**.
+
+#### Event matching
+
+For recording-level event P/R/F1, use **one-to-one matching** between predicted and reference event instances with predeclared semantic/actor/time eligibility. One reference press cannot match ten identical predictions; legitimate separate presses at nearby times must remain distinguishable. Define whether matches use exact native labels, hierarchical parents, joint roles, interval overlap, or separately reported correctness dimensions. Use a one-to-one maximum-cardinality or documented optimal-assignment policy; do not tune matching rules after seeing preferred results.
+
+Illustrative temporal-overlap definition: tIoU = duration(prediction intersection reference) / duration(prediction union reference). Compare a predeclared series of tIoU thresholds and **absolute** start/end errors, including events under 0.25 seconds, 0.25-0.5, 0.5-1 and at least 1 second when counts permit. Boundary tolerances, zero-duration handling, partial interval representation and prediction-to-reference matching order are **unresolved**. Report source-recording-time performance after deduplication, not an artificially independent F1 for each overlapping window.
+
+#### Semantic hierarchy
+
+Provide **separate columns**, rather than one arbitrary 'half-credit' score, for exact native identity, correct general parent, correct parent with wrong asserted subtype, incorrect category, correct outside-native description and visually not adjudicable. A broad but correct 'pipette' should not be conflated with a wrong confident claim of 'blue pipette'; neither is equivalent to hallucinating a bottle. 'rotate' and 'shake' are not automatically equivalent; 'hold' is not a completed 'take'. Define aliases and parent mappings **from reviewed evidence and released taxonomy** before scoring.
+
+Open prose should be converted to explicit atomic factual claims/roles with human-audited semantic scoring when needed. Pure caption similarity or an unvalidated LLM judge should **not** serve as sole objective truth. If LLM-assisted screening is used, log prompts, errors and blinded human agreement. Preserve original text and any recovered semantic claims even when syntax is invalid.
+
+#### Disentangle error causes
+
+Record separately: (i) source video correctly contains the event; (ii) model's sampled frames contained visible evidence; (iii) model described the entity/action correctly; (iv) model generated a usable formal record; (v) timing and reconciliation were correct. When diagnosing, compare source-rate and sampled-frame reviews. Optional oracle-vs-predicted events/objects or denser-frame reinspection may attribute pipeline errors, but oracle conditions are **diagnostic only**, not deployable quality. Never infer all failures are due to backbone perception.
+
+### 22.2 Track II: full-recording execution reconstruction
+
+The final timeline is a **different unit of evaluation** from short-clip action scoring. Use untrimmed validation recordings with no oracle cut points. The reference needs reviewed chronology and visibility/completeness where possible.
+
+| Reconstruction property | Candidate metric or review | Failure it detects |
+| --- | --- | --- |
+| Event completeness | Matched reviewed events and omissions across entire recording, stratified by event duration/hand | A plausible but sparse event list |
+| Unsupported assertions | Unsupported or contradicted claim density per adjudicated/reviewed video minute, by claim level | Protocol-prior hallucinations and overinterpretation |
+| Event sequence and concurrency | Relative order, overlaps, repeated instances, duplicate rate | Deleting true repeated actions or inventing repeated ones |
+| Steps | Segmentation, completeness, wrong/missing/extra step occurrences and sequence agreement | Coarse procedural failures |
+| Cross-level alignment | Event-to-step assignment, source-time support, unknown/unresolved association rate | Correct events attached to incorrect steps |
+| Object continuity | Persistent entity identity accuracy when evidence supports identity, split/merge confusion | Treating two tubes as one or one tool as several |
+| Provenance | Fraction of reviewed claims with relevant source video references and revision history | Untraceable statements |
+| Lab note factuality | Audit each generated claim against ledger and source; unsupported added claims | Fluent but invented experiment account |
+| Human usability | Correction count, reviewer time, and error severity where measured | Log that is technically generated but expensive to repair |
+
+Report coverage and hallucination jointly. A model that abstains on everything has few hallucinations but terrible recall. A model that confidently writes the expected protocol may have a detailed log yet poor video grounding. No single combined scalar should hide this tradeoff at the initial stage.
+
+Step/procedure inference should preserve **observed execution** separately from **protocol expectation**, and **not observed** separately from **not performed**. FineBio normal trial labels do not establish protocol-deviation truth; later confirmed-error benchmarks are separate studies.
+
+### 22.3 Track III: output compliance, processing and resource costs
+
+| Subdimension | Measure | Why separate |
+| --- | --- | --- |
+| Syntax | Strict JSON parse success | Grammar failures need not imply incorrect scene perception |
+| Schema | Required fields, types, allowed optional fields, length/interval validity | A semantically correct 'write' in a closed FineBio verb field is contract-invalid, not automatically visually false |
+| Ontology mapping | Native label validity, open-activity handling, unknown values | Vocabulary limitations separate from model understanding |
+| Recovery | Claims recoverable from schema-invalid text, scored with a versioned human-audited policy | Prevent useful content from silently disappearing, without pretending it was compliant |
+| Generation pathology | Empty output, output truncation, repeated records, unbounded tokens | The 4B and 8B pilots showed these failure modes |
+| Input cost | Frames read versus selected, source coverage, pixels/tokens, processor transforms | Different FPS/crops can confound architecture comparison |
+| Inference cost | Per-call and per-recording time, VRAM peak, cold/warm costs, total token generation, compute rental and storage | More calls may improve quality without being efficient |
+| Streaming-only | Causal source availability, emitted time, queue delay, p50/p95, dropped windows, false alerts | Not interchangeable with offline final-answer correctness |
+
+Report **both** (a) strict output-contract usability and (b) semantic correctness on independently interpretable content. A valid empty JSON object can be incorrect by omission; a formatting-invalid response may still contain a correct visual fact. Preserve raw strings, parser diagnostics, recovered claims and adjudication status.
+
+### 22.4 Reference layers and what 'ground truth' means
+
+**R0: Immutable official FineBio** for native atomic and step evaluation. It is valuable but **not automatically exhaustive** for all visible states/activities and cannot verify reagent amounts/chemical outcomes.
+
+**R1: Independently reviewed visual events/facts** in bounded segments. Review original source video first without model predictions when feasible. Annotate all relevant visible actions in explicitly *exhaustively reviewed* regions, including actions not in FineBio. Retain whether an event is fully visible, partially visible, occluded, visually ambiguous, or not discernible.
+
+**R2: Reviewed continuous-recording execution reference** with steps, major activities, event chronology, step/event links, visible versus inferred claims, uncertainty, evidence anchors and omissions. This supports the actual output product, not just selected-clip classification.
+
+**Negative-reference policy:** Unannotated is not absent. Mark a region as confirmed negative for an event type only if the video was sufficiently reviewed for that declared type and visibility condition. An 'annotation-empty' FineBio window cannot by itself prove no action occurred. Annotated does not imply visually recoverable after downsampling. Distinguish missing, unreviewed, not visually recoverable, and verified absent **in labels and scorers**.
+
+### 22.5 Source versus sampled-input observability
+
+Reviewers should annotate two conditions: (1) original video at source-available frame rate/resolution, and (2) **the exact sampled/resized frames delivered to the VLM**, including frame timestamps, crops and occlusions.
+
+Candidate categories: clearly visible in both; visible in source but omitted/unresolvable in model input; partly visible/ambiguous; not source-recoverable; not yet reviewed. An event visible in the source but absent from sampled input counts against the **end-to-end pipeline coverage**, while failure attribution should flag sampling/observability rather than automatically concluding a model reasoning failure. Source-unrecoverable native labels should not be demanded as visually justified predictions.
+
+This is especially consequential for pipette tips, plungers, bimanual occlusion and under-0.25-second operations. When ambiguity persists, preserve reviewer disagreement rather than inventing physical certainty.
+
+### 22.6 J0/H0 validity controls and reporting denominators
+
+**Primary dataset:** FineBio **validation**, with original split and grouped recording/participant identity. Start with a small fixed set of continuous recordings, preferably less repeatedly inspected than the earlier 45 clips; preserve the 45 as a regression/development diagnostic, not a fresh blinded set. Use **all naturally scheduled windows**, not only positives or manually centered actions, and report negative/background time.
+
+**Main comparison:** J0 frozen short-window joint output versus H0-A short-window scene/atomic plus H0-S longer-window step outputs and H0-R deterministic reconciliation. Keep backbone, source recordings, references and native semantics fixed. State the cost difference and input-context confounds. Where necessary, an additional small matched-short-input atomic-only versus joint diagnostic isolates prompt interference; a separately controlled step input comparison isolates longer context. Do not run a large opportunistic grid.
+
+For all metrics report denominators: recordings, participants, windows, source minutes, matched events, reference-positive and verified-negative intervals, reviewed/ambiguous claims, invalid generations and actual compute. Use recording/participant-level grouping and uncertainty summaries where data permits; do not present many overlapping windows as independent observations for significance or confidence intervals. An unreviewed prediction must not be silently coded as false or supported.
+
+**Final test:** Keep official test untouched through development. Freeze category mapping, event matcher, review-rubric version, selected primary metrics and inference settings before accessing it. If an external dataset is later used, preserve its *native* task and split; ProBio protocol classification, LSV advancement and FineBio interval mAP are different measures. Audit licensing and any prior FineBio/JoVE exposure in released adapted checkpoints.
+
+### 22.7 Annotation burden and pragmatic review plan
+
+It is **not feasible or required** to manually reannotate all 161 FineBio training recordings for the first LoRA. Reuse source annotations for the declared native task, and annotate an incremental, independently reviewed **validation** sample for broader semantics/evidence. Preparing reviewed references and native-SFT data can occur in parallel after separate authorization, but do not make an unsupported broad-quality claim before the reference exists.
+
+**Candidate pilot scopes to negotiate, not a preapproved workload:**
+
+| Review tier | Illustrative scope | Annotation intensity | Purpose |
+| --- | --- | --- | --- |
+| Guidelines sanity check | Representative **training** examples and previously inspected development clips | FineBio definitions, object/hand ambiguity, source time alignment | Establish ontology, reviewer policy and annotation time per event |
+| Continuous-video broad review | Roughly **3-5** fixed validation recordings | Scene objects, major activities, steps, claims/evidence and observability | Test coherent execution-history reconstruction |
+| Dense event review | Roughly **8-12** intervals of **15-60 seconds** | All visible atomic actions, roles, times, states, out-of-ontology activity, verified-negative scope | Estimate event coverage/FPs on bounded regions |
+| Full dense pilot | **1-2** complete recordings if practical | Audit native labels plus extra source-visible events throughout | Exhaustive example of actual end-to-end event completeness |
+| Independent QA | Predeclared subset plus all substantive disagreements | Two independent reviewers then documented adjudication | Assess annotation ambiguity and guideline stability |
+
+These are **candidate effort sizes**, not an assertion of statistical adequacy, random representativeness or commitment to annotate. Calibrate reviewer minutes/event and inter-rater disagreements on a small trial first. Use both naturally selected intervals and predeclared difficult cases, with separate reporting rather than pooling challenge-enriched and prevalence-oriented samples.
+
+### 22.8 Human annotation procedure and schema governance
+
+1. Assign immutable source recording IDs, original PTS/frame references, window source spans and release/split IDs. Avoid copying private source media into public Git or unauthorized cloud hosts.
+2. Reviewer first inspects original video **without reading model output**, records scene facts and major procedural steps, and marks ambiguity.
+3. For designated dense intervals, annotate all qualifying visible events and states including outside-native writing/holding, hand, object role, temporal boundaries, supporting frames and review completeness. The annotation handbook must specify definitions for grasp/take/hold, release control vs release object, insert vs position, shake vs rotate, and functional outcomes such as aspirate/dispense.
+4. Review the exact VLM sampled input separately to mark source-vs-input observability. Record when short motions disappear under subsampling.
+5. Compare against original immutable FineBio labels in a **second reconciliation pass**. Record new labels, possible native reference omissions, not-source-recoverable events and unresolved cases in a versioned overlay; never silently overwrite R0.
+6. For a predeclared subset, obtain two reviewers, quantify event existence, class, hand, role and onset/offset disagreement, then adjudicate with preserved original decisions.
+7. Version event-definition guide, object hierarchy, canonical mapping, negative-reference scopes, matching rubric and revisions. Recheck any old labels affected by a changed definition.
+8. If VLM-generated candidate annotations are used to speed later review, retain source model and mark them **unverified until independently inspected**. Review both proposed positives and omissions; don't use a model's predictions as the only source of candidate events.
+
+**Tooling alternatives:** A video-timeline tool such as Label Studio may fit event intervals, notes, attributes and reviewer tasks; CVAT is attractive if bounding boxes, masks, object-instance tracking and interpolation become central. Neither tool defines our taxonomy or is approved for deployment by this document. A small structured sheet/JSON overlay and existing FineBio viewer may be adequate initially if it preserves timestamps, provenance and versioning. Avoid building a custom labeling application before verifying actual reviewer workload.
+
+### 22.9 Distinct later evaluation tasks
+
+- **Protocol context effect:** Video-only vs correct written protocol vs mismatched/swapped protocol, with independently verified performed events. Measure improvement and hallucinated expected steps.
+- **Mistakes and deviations:** Requires real or staged *verified* correct/error executions and timing of earliest observable cue. FineBio's normal mock demonstrations cannot prove safety-critical omission/error detection; LSV pipette-error items and EgoPER/CaptainCook4D can be used for their **native tasks**, subject to domain limitations.
+- **External transfer:** ProBio for protocol-conditioned activity and transparent-solution problems; LSV for monitoring and step questions; general per-hand caption datasets for concurrency; real authorized wet-lab recordings for cross-site equipment/operator generalization. Do not force all sources into FineBio F1.
+- **Causal streaming:** Evaluate only when there is a streaming implementation, using prefix information available at each time, emission/availability clocks, alert timing, dropped or stale events and sustained throughput. Do not infer live safety from offline reconstruction.
+
+## 23. User-configurable semi-open equipment vocabulary and adaptation (future deployment research)
+
+The user raised an optional lab-specific registry in which researchers upload **reference photos/videos** of equipment, assign custom names and metadata, and ask the system to identify the tools in subsequent recordings. This is technically plausible and valuable for portability beyond FineBio, but **not required before J0/H0 or initial native FineBio SFT**.
+
+### 23.1 Keep three different identification targets separate
+
+- **Category:** 'pipette', 'microcentrifuge tube', 'centrifuge'. A generic class recognizable across many labs.
+- **Subtype / metadata:** 'P200 micropipette', manufacturer/model, claimed capacity, ownership, protocol role. Some attributes may be user-provided or externally verified, not visually recoverable.
+- **Physical instance:** This exact pipette or specific tube, including when multiple visually identical objects are present. Requires reliable identification/tracking across occlusion, movement, disappearance and re-entry.
+
+Do not train on a custom name as proof of visual appearance, assume all similar pipettes are the enrolled instrument, or infer hidden liquid/sample contents from a container's label unless that evidence is explicitly available.
+
+### 23.2 Four technical implementation options
+
+| Option | Mechanism | Advantages | Limitations | Trigger for trying |
+| --- | --- | --- | --- | --- |
+| E1 multimodal in-context exemplars | Supply labeled reference images/video and custom name along with queried video to frozen Qwen3-VL | No weight updates; easiest controlled prototype | Visual-token cost, reference matching/scale changes, potential wrong-identity bias; not guaranteed localization | After native offline baseline if unfamiliar equipment category is a recurring blocker |
+| E2 image-/text-guided object detector | Open-vocabulary or exemplar-conditioned detector (e.g., OWL-ViT/OWLv2, YOLOE where legally suitable) detects candidate boxes; map outputs to registry IDs | Spatial grounding, can search many frames and provide crops | Look-alikes, transparent thin tools, distractors; object boxes do not provide action semantics | When VLM naming works but localization/instance search fails |
+| E3 user-initialized tracking/segmentation | A user marks target mask/box/frame, then a tracker or SAM 2 propagates identity | Specific physical instance continuity | Occlusion/re-entry, drift, appearance similarity, possible manual reinitialization | When sample/tool continuity is the bottleneck |
+| E4 curated few-shot adapter | Train specialized recognizer or LoRA on verified user equipment views and negatives | Potentially adapts to novel equipment/environment | Data, validation, forgetting, GPU and release management | When frozen/exemplar methods demonstrably fail on reviewed held-out views |
+
+These options are not synonyms: E1 conditions language generation; E2 recognizes/localizes a category or exemplar; E3 tracks an initialized instance; E4 changes learned weights. Some can be combined, but that is additional scope requiring controls.
+
+A prospective equipment registry should store user name, canonical parent, reference images/angles, metadata origin, model/spec values, optional object-instance ID, status/aliases, validated recognition examples and revision/permission history. Store provenance so visual predictions do not inherit unverified technical specifications. Uploading images can support immediate next-call inference without modifying weights.
+
+### 23.3 Equipment-enrollment evaluation, if implemented later
+
+Enroll a tool using one/few user-approved images, then test against different viewpoints, lighting, occlusions, sessions and similar distractors, including **no registered equipment present**. Score category correct, subtype, individual-instance identification, box/mask alignment where applicable, rejection/false-positive rate, and downstream hand-object/event correctness. Controls: text-only generic name, labeled exemplar in prompt, exemplar detector/tracker, then an adapted model when justified. Avoid leakage of the test video frames into the enrollment gallery or adapter examples.
+
+### 23.4 Model updating during deployment
+
+**Registry updates:** Change names, references and metadata without training. These are reversible and auditable, but do not inherently improve a neural representation.
+
+**Periodic human-reviewed adapter training:** Accumulate consented verified corrections, build a curated dataset, train an adapter candidate offline, compare new-equipment and old-task performance, record version and deploy only after validation. This can be laboratory-specific without mutating the base checkpoint. Retrain/merge carefully; adapter composition does not guarantee retained capabilities.
+
+**Continuous online fine-tuning:** Technically possible as a research direction but **not recommended for initial deployment**: unverified self-label feedback, catastrophic forgetting, data drift, annotation bias, GPU contention and poor reproducibility. If studied later, use chronological train/test evaluation, frozen audit checkpoints and delayed approved updates; record which model version generated each assertion. A system that updates weights mid-recording must preserve its complete prediction chronology.
+
+Deployment additionally requires secure storage, upload consent, lab IP/privacy policies, model/data licenses, export policies and protection against cross-user equipment leakage. Do not assert that a visual exemplar alone establishes the chemical contents, calibration or success of a tool operation.
+
+## 24. Staged execution plan, conditional branches and explicit gates
+
+This sequence refines the previous S0-S7 roadmap for a **near-term offline deliverable**. No milestone below is an autonomous instruction to run experiments; **all implementation, GPU spending, annotation and new data processing need task-specific authorization**.
+
+### Stage P0: narrow the minimum contract, **design only**
+
+Deliver a versioned *proposal* of canonical event/state/step/evidence types, minimal native FineBio category mapping, source and sampled timestamp conventions, null/review-completeness policy, step-to-event relation rules, raw prediction storage and acceptable unknowns. Define a common evaluator interface that never equates parser failure with semantic failure.
+
+Predeclare recordings/participants; source vs sampled observability review; exactly which semantic and native metrics will be primary/secondary; one-to-one event matcher; tIoU/absolute-time tolerances; human review rubric; model/hardware/prompt/sampling/output budgets; stop conditions. Retain old pilot cases as nonblind diagnostics.
+
+**Gate:** Every candidate claim can be traced to original video and native reference or a declared reviewed overlay; no evaluation metric requires unannotated facts to be treated as negatives.
+
+### Stage P1: frozen 8B continuous-video J0/H0, once separately approved
+
+Implement the simplest working offline decoder/window/extractor/ledger skeleton. Use fixed natural windows without native action boundaries. Record raw and parsed generations, provenance, invalid/truncated responses, window offsets and full recording IDs.
+
+Run **J0** one-call scene/atomic/tentative-step output and **H0** independent short-window scene/atomic plus longer-window steps, with identical frozen Qwen3-VL-8B-Instruct checkpoint. Reconcile into a source-linked execution history and reviewable draft log. Include a small fixed semantic/evidence review rather than scoring entirely from native labels.
+
+**Gate:** A complete recording yields an inspectable timeline with source evidence links. Report separate action/step/scene, timing, parser and cost metrics; no claim that all visible events are recovered without independent review.
+
+### Stage P2: diagnose failure source before training
+
+Classify omissions/false events by source sampling versus VLM perception, action-role semantics, temporal localization, joint-prompt interference, output/schema degeneration, procedural context and reference annotation uncertainty. Use a bounded matched-input task-prompt comparison and/or source-rate versus sampled-input review where it can isolate a specific hypothesis; do not reflexively run many near-identical prompts.
+
+**Gate:** Identify the principal targeted deficit and exactly what an additional model component or training objective can test.
+
+### Stage P3: first native-supervised LoRA only if justified
+
+Prepare train-only natural video windows with original FineBio operations/steps and optional canonical mappings. Select **one** T1/T2/T3a/T3b task according to observed deficits and supervision; compare the adapted model to the same frozen base and same input policy. Before expenditure, approve full model revisions, frozen/trainable parts, LoRA/QLoRA recipe, image/video processor, batch/activation settings, epoch/checkpoint strategy, rental budget and stop rules. First complete a technical backward/save-resume smoke.
+
+**Gate:** Measured improvement on task-relevant held-out validation and independently reviewed semantic/evidence cases, or a clearly documented negative result. Training loss and schema validity alone do not satisfy the gate.
+
+### Stage P4: expand the reviewed reference and model comparison
+
+Incrementally review complete validation recordings and dense intervals, with original annotation overlay and source/sampled visibility states. Report both native and reviewed-reference scores, uncertainty, error examples, correction burden and comparison at actual/matched resource costs where appropriate. Larger manual annotation effort depends on measured marginal value and staffing.
+
+**Gate:** Errors and metric sensitivity can be audited; benchmark claims are not determined solely by incomplete native annotations or a repeatedly inspected shortlist.
+
+### Stage P5: one targeted extension
+
+| Observed failure in P1-P4 | Prefer first controlled response | Additional method if needed |
+| --- | --- | --- |
+| Valid empty or truncated/repetitive generations | Inspect prompt/schema/token budget; matched task-specific generation | Constrained decoding or alternate output strategy, without hiding semantic omissions |
+| Atomic motion absent in sampled frames | Compare source frames/greater local FPS and crops | High-rate local sampling or dedicated temporal perception |
+| Objects visible but mislabeled | Parent-category and role audit; inspect visual input | Vision/merger LoRA, equipment exemplars, open-vocab detection |
+| Correct local actions but poor step context | Longer independently sampled step windows | T2 step adaptation or procedure-level memory |
+| Step identification relies on protocol expectations | Video-only, correct/swapped protocol controls | Evidence-aware neutral procedure verifier |
+| Event duplicates or conflicts across windows | Audit deterministic source-time reconciliation | Instance tracking or an explicit temporal graph if still unresolved |
+| Unsupported functional outcomes | Separate visual motion from inferred physical changes; audit evidence | Source reinspection, instrument/ELN facts, reviewed verifier training |
+| Poor end-to-end throughput | Account actual visual tokens, generation length, calls and GPU | Task-specific scheduling, smaller student, faster backend or conditional specialist |
+| Many action misses caused by coarse selector | Uniform fallback and selector recall measurement | More reliable temporal trigger or hybrid periodic/event scheduler |
+| Poor cross-lab transfer | Test unseen tools/operators and registry examples | Equipment-specific few-shot adaptation or broader authorized training data |
+
+**Gate:** A measured improvement in the intended failure mode relative to a simpler control; preserve unchanged baseline and all negative findings. Do not add four LoRAs, a TAG predictor, a detector cascade or continual learning merely to resemble current literature.
+
+### Stage P6: later causal streaming and broader contribution
+
+After offline correctness, develop the two-speed causal fast/detail paths, periodic coverage, delayed revisions, queue service targets and causal replay. Evaluate timely correct step state, event discovery under latency constraints, false alerts, missed triggers, model memory/cost, and optionally camera/AR interface. Advance to protocol deviations and custom equipment personalization only with relevant reviewed reference evidence.
+
+**Gate:** New claims must match task-specific independent references and actual service conditions; no real-time safety or cross-lab generalization claim from offline FineBio alone.
+
+## 25. Explicit unresolved decisions, research references, and governance
+
+### 25.1 Decisions required **before the next implementation/inference request**
+
+1. **Minimal event fields and semantic definitions:** Which observation/state/action/step kinds must J0/H0 emit, and what distinguishes unknown, not-applicable, unobserved and unreviewed? Version the native label hierarchy and object parent mapping.
+2. **Output format:** Exact prompt targets, field names, allowed free text, action/step temporal fields, uncertainty/evidence pointers, parser recovery policy and generation ceiling. Do not silently reuse restrictive ten-verb A0/B0 contract as a comprehensive scene representation.
+3. **Dataset sample:** Source recording IDs, grouping, selected untrimmed validation clips, video rights, fixed exploratory/challenge vs more natural subset; test partition embargo.
+4. **Sampling policy:** J0/H0 per-branch window span, stride, FPS, video resolution, source time and frame availability semantics, processor visual-token budgets, handling of source end and boundary-partial events.
+5. **Evaluation:** Primary/secondary exact native and reviewed metrics, one-to-one temporal matching thresholds and absolute tolerances, reference completeness and human annotation budget, unknown/unobservable policy, step and event matching rules, confidence/mAP conditions, semantic review rubric.
+6. **Fairness/cost:** Same base model/revision, prompt snapshots, processor/quantization, number of calls and frames, output limit, hardware, output schema compatibility, both real-cost and controlled diagnostic comparisons.
+7. **Implementation and spending authorization:** Explicitly approve any repository code change, selected data preparation or annotation, GPU model/download, Vast.ai rental ceiling, training run or inference execution. Documentation approval alone is insufficient.
+
+### 25.2 Deferred questions, deliberately **not** blocking J0/H0
+
+- Exhaustive new wet-lab verb set, final action family boundaries and complete equipment subtype ontology.
+- Which trainable Qwen modules and exact LoRA/QLoRA recipe, and whether to train T1/T2/T3/T4 at all.
+- Whether a learned temporal head, object detector, tracker, TAG or verifier actually outperforms a simpler VLM/algorithmic baseline.
+- Best adaptive/triggered temporal policy, fast-backend 2B/4B/8B shortlist, service p95 and wearable topology.
+- User-defined equipment registry, visual few-shot recognition, object-instance tracking, lab-specific periodic LoRA adaptation and real-time continual learning.
+- Full protocol/deviation and real experimental-outcome verification, which require sources beyond ordinary FineBio action intervals.
+- External benchmark mixture, formal cross-lab transfer and publication-level novelty claim.
+
+### 25.3 Reading and source-status guide
+
+The new decisions were formulated from the project's earlier literature reviews and ongoing J0/H0 discussions, not from a new completed experimental comparison. Cite and inspect the **original primary source and actual evaluator code** before transferring any benchmark number or claim.
+
+**Primary internal sources:**
+- [Consolidated model-selection synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md); [expanded frozen 8B report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md); [4B A0/B0 report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md).
+- [Dataset, annotation and transfer literature review](../references/06_datasets_evaluation_generalization.md); [hand-object and perception review](../references/04_hand_object_perception.md); [procedural error and evidence review](../references/05_procedural_reasoning_errors.md).
+- [Broader November 22 VLM-first plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and Sections 0-16 above.
+
+**External work by mechanism, for future verification (not equivalent benchmark evidence):**
+
+| Topic | Relevant source | Transferable insight and limitation |
+| --- | --- | --- |
+| Native lab hierarchy | [FineBio paper and official release](https://github.com/aistairc/FineBio) | Dense step/hand/object annotations, but constrained mock experiment and incomplete open scene truth |
+| Protocol context | [ProBio](https://probio-dataset.github.io/) | Protocol-driven activity interpretation and transparent-solution ambiguity; distinct native tasks |
+| Monitoring and errors | [LSV/LabOS](https://huggingface.co/datasets/cong-lab/lsv) | Step advancement and pipette-error prompts, not dense universal interval ground truth |
+| Dense per-hand free text | [EgoActionBench](https://arxiv.org/abs/2611.03646) | Open-language hand-specific manipulation and temporal semantics; different domain and annotation coverage |
+| Expanded lab action/state data | [LabProc](https://huggingface.co/datasets/LabProc/labproc) | Equipment/state/action vocabulary, but AI-assisted annotation and release/rights caveats |
+| Generated temporal events | [Vid2Seq](https://arxiv.org/abs/2302.14115) | Multiple interval-caption outputs in one sequence; not fine-grained lab hand grounding |
+| Hierarchical video summaries | [Video ReCap](https://arxiv.org/abs/2402.13250) | Multiscale descriptions with recursive context; not equivalent to one-call exhaustive action discovery |
+| Shared-base role adapters | [VideoMind](https://videomind.github.io/) | Independent LoRA task roles and grounding; question-conditioned rather than all-event video discovery |
+| Two-speed streaming | [OpenHOUSE](https://openaccess.thecvf.com/content/ICCV2025/html/Kang_Open-ended_Hierarchical_Streaming_Video_Understanding_with_Vision_Language_Models_ICCV_2025_paper.html) | Fast temporal monitoring and selective semantic descriptions; trigger errors remain |
+| Task-specific VLM components | [Qwen3-VL technical report](https://arxiv.org/abs/2511.21631) and [Qwen fine-tuning source](https://github.com/QwenLM/Qwen3-VL) | Architecture and supported fine-tuning methods must be checked against exact repository version |
+| Parameter-efficient tuning | [LoRA](https://arxiv.org/abs/2106.09685), [QLoRA](https://arxiv.org/abs/2305.14314), [PEFT documentation](https://huggingface.co/docs/peft/index) | Trainable low-rank updates, quantized training and adapter routing are distinct from new prediction heads |
+| Reference-image localization | [OWL-ViT](https://arxiv.org/abs/2205.06230), [YOLOE](https://arxiv.org/abs/2503.07465) | Text/exemplar-based object queries, with look-alike and licensing constraints |
+| Video instance tracking | [SAM 2](https://arxiv.org/abs/2408.00714) | Prompt-initialized segmentation/propagation, not action or physical-content recognition |
+
+**Research governance:** The user approved the **plan and evaluation framework** and explicitly authorized writing/updating this roadmap on GitHub. That is the only implementation-like action authorized in this conversation. Do not initiate model downloads, GPU spending, training, annotation or further repository code changes without a subsequent explicit request. Preserve the active experiment contracts and all original/invalid outputs. New research revisions should be dated, and the native-vs-reviewed source of every claimed score should be visible.
+
