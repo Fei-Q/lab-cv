@@ -1,4 +1,8 @@
-# 02. Video Action Recognition & Temporal Modeling
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] 02. Video Action Recognition & Temporal Modeling
 
 **Literature review | November 15, 2026**  
 **Purpose:** Explain what video action models predict, how they learn temporal representations and event boundaries, and which findings inform SteMy's offline reconstruction of *observed laboratory steps and atomic actions*.  
