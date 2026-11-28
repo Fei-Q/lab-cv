@@ -1,55 +1,23 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This file is preserved as historical documentation/index material. Any earlier claims that it is the current or authoritative implementation plan are superseded. See **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Existing historical content below remains unmodified for provenance.
+# Lab-CV project scope and current roadmap pointer
 
----
+**Status:** **[CURRENT PROJECT SCOPE POINTER]**, 2026-11-28  
+**Authoritative plan:** **[[ACTIVE v3] Four-Task FineBio Audit and CV-Qwen Integration](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**  
+**Prior implementation plan:** [[SUPERSEDED v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)
 
-# [SUPERSEDED] SteMy Lab-CV: Current project scope and roadmap
+## Purpose
 
-**Current as of November 27, 2026.** This page is a concise compatibility pointer. The authoritative design, assumptions, stage gates and literature analysis are in:
+Reconstruct **observed laboratory activity from video**, including scene and object comprehension, actor/hand relationships, temporally localized atomic actions, concurrent activities, procedural-step histories, state changes, uncertainty and timestamped source evidence. Preserve a distinction between visible actions, inferred laboratory intent, unseen outcomes and expected SOP behavior. FineBio labels do not exhaust scene understanding; protocol deviations and streaming/AR assistance remain long-term goals.
 
-**[ACTIVE: Streaming-compatible, evidence-grounded video understanding and offline execution logs](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)**
+## Near-term status and direction
 
-## Project objective
+**Completed:** Pretrained MS-TCN++ and ActionFormer inference on 30/30 official FineBio validation recordings, with raw model predictions, timing/feature checks and native metrics saved to Columbia Drive. These establish native baselines, **not** complete execution-log accuracy.
 
-Given laboratory video, reconstruct **what actually occurred**: scene and object comprehension, hand-object relations, fine-grained and concurrent atomic actions, temporal events, procedure steps and their ordering, uncertainty, supporting video evidence, and a researcher-reviewable execution log. Separate observed execution from an SOP's expected actions, later amendments, unobservable claims and instrument/user confirmations. Long-term interests include protocol-deviation verification, reproducibility, cross-lab generalization and timely AR-assisted guidance.
+**Next:** Audit the remaining FineBio object-detection (DINO/Deformable DETR) and manipulated/affected hand-object detection models, checkpoint/config compatibility and inference/evaluation contracts. After separate authorization, run bounded spatial validation and compare Qwen receiving **original video** with versus without timed steps, atomic candidates, object boxes and hand-object relations. Include controls for sampling differences, model anchoring, matched frame/compute budgets, missing detections and independent Qwen event discovery.
 
-**Near-term deliverable:** working offline video-to-source-linked timeline and experiment-log pipeline with defensible evaluation. **Streaming-compatible research constraint:** use causal video timestamps, buffered input, observable availability and emission times, and a replaceable fast-path interface so that offline work can later be adapted to continuous monitoring. An end-to-end real-time error-prevention guarantee is not an immediate acceptance criterion.
+**Target deliverable:** An inspectable offline video-to-evidence-linked chronological execution log with conservative uncertainty handling, event relationships, object/hand roles where visually grounded and a defensible comparative evaluation. External benchmarks such as LabOS/LSV, cross-dataset generalization, supervised fine-tuning and real-time streaming remain planned/conditional research components rather than immediate implementation requirements.
 
-## Current architecture direction
+## Research validity and approval boundary
 
-- **Two-speed processing:** low-cost continuous visual/temporal monitoring and optional responsive fast VLM or specialist, with asynchronous detailed analysis, shared event-state ledger and later correction/review.
-- **Backbones:** Qwen3-VL-8B-Instruct remains a frozen reference/detail model. Investigate 2B/4B serving feasibility under measured latency and lab-visual accuracy before expensive adaptation. Do not simply resume the Instruct-versus-Thinking selection loop.
-- **Adaptation:** independently trained task-specific LoRAs on a **common pinned backbone** are a potential method, particularly for detailed atomic, temporal and procedural inference, but several serial 8B calls per incoming window are not a viable default realtime architecture. No mandatory four-role chain or new model training at this point.
-- **CV:** optional hand/tool tracking, motion/contact, temporal actionness/progression and distillation, justified by a diagnosed gap and measured system tradeoffs; no prerequisite YOLO/I3D/ActionFormer cascade.
-- **Data input:** fixed natural training/inference windows are generated by timestamps, **without upstream learned event parsing**. Training labels can use source annotations; inference must not rely on oracle action boundaries. Candidate triggers are fallible and require coverage monitoring.
-- **Deployment:** initial recorded/simulated streaming, later smart-glasses capture/display with phone/edge or cloud GPU computation, respecting bandwidth, privacy, battery and delay.
+Preserve official FineBio 161/30/35 train/validation/test split, original labels, all raw predictions, configurations and older evaluations. Annotation-negative does not mean visually absent; annotation-positive does not mean visually recoverable. Use held-out test data only for frozen final assessment. Disclose exact FPS, resolution, windowing, frame selection, prompts, class maps, output format, scoring, hardware, timing and costs before evaluating a new comparison.
 
-## Data, evidence and evaluation
-
-FineBio is our initial supervised source with the official **161 train / 30 validation / 35 test recordings**; retain splits and original labels, and do not treat it as an exhaustive semantic truth source. A low strict FineBio label F1 does not by itself establish deficient scene comprehension. Evaluate independently: semantic accuracy, object/hand roles, event completeness and partial correctness, boundaries/order/steps, observed-vs-inferred evidence, schema reliability, temporal responsiveness, missed/stale alerts, sustained throughput and cost.
-
-The November 27 frozen 45-case prompt pilot completed Instruct A0/B0, stopped Thinking A0 at 22 cases, and documented historical C0 failures. It does **not** justify additional broad prompt tuning as the next project milestone. See [the empirical findings](../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
-
-## Proposed next gates, not automatic work orders
-
-1. **S0:** Agree on source timestamps, event/evidence ledger interface, causal streaming contract, latency and resource targets; inventory code and archived results.
-2. **S1:** Build a minimum streaming-compatible ingestion, rolling buffer, periodic/triggered scheduler and reviewable event store, after explicit authorization.
-3. **S2:** Bounded feasibility measurement for candidate small/8B serving configurations, with actual frame/input budgets, brief outputs and sustained throughput.
-4. **S3:** Train **one** task-specialized LoRA on a chosen backbone/supervision target if the feasibility and data gates support it.
-5. **S4:** Produce a working offline recording-to-atomic/step execution log, with human-audited sources.
-6. **S5–S7:** Conditional specialist/second adapter, causal streaming benchside prototype, and larger-scale/external evidence-based research.
-
-**Approval boundary:** This is a user-approved architectural direction. It is **not authorization to implement code, edit datasets, rent GPUs, launch inference/training or incur costs**. Consequential assumptions and comparisons require transparent discussion and explicit consent.
-
-## Historical context and navigation
-
-- [Full current design decision](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)
-- [Research agent instructions](../AGENTS.md)
-- [Dated decisions and supersession index](decisions/README.md)
-- [Broader November 22 research/method plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md)
-- [November 26 expanded pilot, superseded for current execution](decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md)
-- [Historical November 26 Qwen model-selection roadmap](decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md)
-- [Earlier November 15 VLM-first roadmap](decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
-- [Superseded November 13 temporal/CV architecture](decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md)
-- [Literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0)
-
-Preserve every historical experiment's raw predictions, annotations, prompts, sampling manifests, logs and exact evaluation configurations. The current direction aims for a **working evidence-grounded system**, not benchmark-only prompt optimization.
+**This file is a navigation summary, not permission for code changes, inference runs, downloads, fine-tuning, GPU rental or expenditures.** See the full [active v3 roadmap](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [decision archive](decisions/README.md), [repository research rules](../AGENTS.md), and [broader 2026-11-22 plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
