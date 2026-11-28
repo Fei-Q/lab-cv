@@ -1,10 +1,14 @@
-# [ACTIVE v2] SteMy Lab-CV: CV-Guided VLM Laboratory Execution Reconstruction
+> **DOCUMENT STATUS: [SUPERSEDED v2] (2026-11-28).** This is the preserved historical v2 implementation plan, **not** the current research roadmap. Its previous limitations on spatial CV, 30-video validation status, CV-first-only reasoning and external evaluation have been superseded by **[[ACTIVE v3] Four-Task FineBio Audit and CV-Qwen Integration Roadmap](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**. The original v2 decisions and historical assumptions below remain for provenance; do not treat its stages as current instructions.
+
+---
+
+# [SUPERSEDED v2] SteMy Lab-CV: CV-Guided VLM Laboratory Execution Reconstruction
 
 **Date:** 2026-11-28  
-**Status:** **[ACTIVE v2] Approved architecture and near-term implementation direction**  
+**Status:** **[SUPERSEDED v2] Historical architecture and implementation direction, replaced 2026-11-28**  
 **Project:** COMS 4991-10 Deep Learning for Computer Vision; SteMy laboratory video understanding  
 **Historical predecessor:** [[DEFERRED v1] Streaming-Compatible, Evidence-Grounded Video Understanding and Offline Execution Logs](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)  
-**Authority:** Current near-term design, priorities, limits, and implementation criteria. Actual code/checkpoints/outputs establish what is implemented. This document does not itself authorize additional paid GPU runs, training, or code changes.
+**Authority:** Historical v2 decision only, not current near-term design or priorities. Actual code/checkpoints/outputs establish what is implemented. This document does not itself authorize additional paid GPU runs, training, or code changes.
 
 > **Executive decision:** Build a working **offline laboratory video → specialist CV candidate evidence → Qwen3-VL-8B procedural reasoning → evidence-grounded chronological execution log** system. Qwen receives **original video plus fallible candidate predictions**, and may verify, revise, reject, augment, or abstain. Reuse FineBio checkpoints, features, mappings, splits and annotations. Do not begin LoRA training, custom annotation, a 4B benchmark, a general agent framework, or full 30-recording evaluation as prerequisites. Optional *bounded temporal reinspection* only after a working core pipeline. The streaming-compatible SteMy vision remains deferred, not abandoned.
 
