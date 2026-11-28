@@ -1,4 +1,8 @@
-# SteMy Lab-CV: VLM-First Research Execution and SteMy Integration Plan
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This file is preserved as historical documentation/index material. Any earlier claims that it is the current or authoritative implementation plan are superseded. See **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Existing historical content below remains unmodified for provenance.
+
+---
+
+# [SUPERSEDED] SteMy Lab-CV: VLM-First Research Execution and SteMy Integration Plan
 
 **Document type:** Research execution plan and methodological decision addendum  
 **Date:** 2026-11-22  
