@@ -1,4 +1,8 @@
-# [SUPERSEDED FOR CURRENT EXECUTION] Lab-CV: Expanded Qwen3-VL pilot evaluation and evidence audit
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+---
+
+# [SUPERSEDED] Lab-CV: Expanded Qwen3-VL pilot evaluation and evidence audit
 
 **Decision date:** 2026-11-26  
 **Status:** SUPERSEDED FOR CURRENT EXECUTION ON 2026-11-27. The original contemporaneous plan/status is preserved below for historical reproducibility.  
