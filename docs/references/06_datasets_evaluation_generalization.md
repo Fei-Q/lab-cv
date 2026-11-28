@@ -1,4 +1,8 @@
-# 06. Datasets, Evaluation & Generalization
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] 06. Datasets, Evaluation & Generalization
 
 **Literature review | November 15, 2026**  
 **Purpose:** Identify which video datasets can actually train or test SteMy's core capabilities, distinguish incompatible annotation and evaluation designs, assess benchmark contamination and domain shift, and define credible evidence for recognizing **what occurred** in a recorded experiment.  
