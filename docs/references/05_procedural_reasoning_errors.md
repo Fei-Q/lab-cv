@@ -1,4 +1,8 @@
-# 05. Protocol Reasoning, State Tracking & Mistake Detection
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] 05. Protocol Reasoning, State Tracking & Mistake Detection
 
 **Literature review | November 15, 2026**  
 **Purpose:** Critically examine methods that transform recognized video events into a *procedural execution history*: how steps relate to one another, which actions are prerequisites versus optional, what has been completed, how unexpected behavior is handled, and when evidence supports a mistake or an explanation. Evaluate these methods against SteMy's **primary offline use case, accurate step/action reconstruction and experiment documentation**, with mistake identification and live intervention as later extensions.
