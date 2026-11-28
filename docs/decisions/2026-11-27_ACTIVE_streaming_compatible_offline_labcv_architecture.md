@@ -1,13 +1,14 @@
 # [ACTIVE] SteMy Lab-CV: Streaming-Compatible, Evidence-Grounded Video Understanding and Offline Execution Logs
 
 **Decision date:** 2026-11-27  
+**Latest consensus update:** 2026-11-27, Sections 17-25. These update the near-term offline model/evaluation/vocabulary priorities while retaining the longer-term two-speed streaming direction.  
 **Status:** APPROVED RESEARCH DIRECTION AND DESIGN PRINCIPLES. IMPLEMENTATION CONFIGURATIONS, NEW GPU RUNS, TRAINING, MODEL DEPLOYMENT, AND COSTS REQUIRE EXPLICIT TASK-SPECIFIC AUTHORIZATION.  
 **Owner:** COMS 4991-10 Computer Vision / SteMy laboratory video understanding  
 **Supersedes for immediate execution planning:** [2026-11-26 expanded Qwen3-VL pilot evaluation decision](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). This does **not** invalidate its research/evidence principles or erase its completed pilot; it changes the next practical workstream from frozen-model prompt comparisons to a streaming-compatible system.  
 **Build orientation:** Offline-first deliverable, streaming-compatible data and interfaces, eventual selective real-time benchside guidance and AR-glasses integration.  
 **Primary background:** [November 22 VLM-first research execution plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [current Qwen pilot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), and verified external primary sources in Section 15.
 
-> **Read this first, including by future AI agents:** The user has approved the architectural direction and requested thorough documentation. The user has **not** authorized implementation, repository code edits, inference, training, rental GPU spending, dataset reannotation, model downloading, or changes to the empirical evaluation contract by this approval alone. Do not turn this architecture document into an autonomous execution order. Research validity, transparency about consequential assumptions, and delivery of a working offline system take precedence over optimizing a narrow FineBio F1. Preserve the full research scope.
+> **Read this first, including by future AI agents:** The user approved the offline-first, modular research direction; the three complementary evaluation tracks; the hierarchical hybrid vocabulary **direction**; keeping FineBio native annotations intact; incremental independent visual review; and a J0/H0 frozen-8B comparison as a **planned** next research milestone. The user expressly authorized **this documentation update**, not pipeline implementation, code changes, dataset annotation, GPU jobs, training, rentals, model downloads or expenditure. Exact J0/H0 sampling, model settings, budget, evaluation matching rules and review sample remain to be fixed before execution. Sections 17-25 supersede inconsistent earlier near-term implementation priorities, while preserving the overall two-speed streaming research scope. Do not optimize only FineBio F1 or treat unreviewed labels as complete video truth.
 
 ---
 
@@ -20,11 +21,11 @@ The project will pursue a **two-speed, modular, video-first architecture**. It d
 - **Common evidence interface:** Timestamped observations, operations, steps, objects/roles, event hypotheses, uncertainty/evidence statuses, sources and revisions. Separate observed execution from protocol expectation and guidance.
 - **Initial deliverable:** A working **offline video -> source-linked timeline -> inspectable execution log** that can be evaluated and corrected. Streaming-compatible interfaces are an architectural constraint; an independently validated real-time safety system is **not** an initial acceptance criterion.
 - **Future deployment:** Event-triggered and/or periodic responsive procedure alignment and guidance from camera/AR glasses, with local/edge or remote GPU processing and a documented end-to-end latency and false-alert profile.
-- **Model strategy:** Freeze the completed initial Qwen3-VL-8B-Instruct zero-shot work as a reusable baseline; **do not continue Instruct-versus-Thinking screening**. Evaluate whether 2B or 4B fits the fast path and retain 8B as a candidate for detailed inference. Training 8B adapters before resolving serving constraints is not an automatic next action.
+- **Model strategy:** Use frozen Qwen3-VL-8B-Instruct **provisionally** for the planned offline J0/H0 full-video baselines; stop further narrow Instruct/Thinking and 4B A0/B0 screening. The 4B-Instruct NF4 A0 ten-case run returned no atomic events (nine wholly empty cases), and its B0 VC_003 smoke was also empty; these do not exclude different 4B prompting, quantization or fine-tuning, but no new 4B run is planned. A compact model remains a *conditional* future streaming-fast-path option. Select training backbone/adapters only after failure and resource diagnosis.
 - **LoRA strategy:** VideoMind's shared-backbone, independently trained role adapters remain a promising research direction, especially for deep retrospective analysis. **Multiple serial 8B calls on every window are not the proposed streaming critical path**. Initial task-specific training, if authorized, should start with **one** well-motivated adapter; a second adapter is conditional. No requirement to train Planner/Grounder/Verifier/Answerer copies immediately.
 - **Optional hybrid CV:** Learned boundary/actionness models, object tracking/contact cues, dual-rate motion features or neural temporal segmentation may replace or augment fast perception after targeted evaluation. No YOLO/optical-flow/temporal-detector cascade is mandatory at inception.
 - **Evaluation:** Measure offline reconstruction and time-causal online performance separately; evaluate factual scene understanding, hierarchical operations, evidence fidelity, temporal/procedural accuracy, partial/unobservable events, latency, throughput, stale responses, alert precision, and cost. FineBio is a **starting annotation resource**, not a complete truth or optimization objective.
-- **Decision checkpoint:** Define interfaces and hardware/latency targets, then test the **minimum streaming-compatible skeleton** and bounded model-serving feasibility before extensive LoRA training. This is an implementation planning decision, not an authorization to start GPU jobs.
+- **Immediate decision checkpoint:** Define a minimal source-grounded event contract and a fixed J0/H0 *offline* evaluation protocol, then, after separate approval, build a continuous-video frozen-8B baseline and inspect its errors. Streaming skeleton, fast-path feasibility and latency service targets remain later conditional work, not prerequisites to obtaining an offline execution log. No GPU jobs or model training are authorized by this planning decision.
 
 ## 1. Project goal, hierarchy of capabilities, and delivery constraints
 
@@ -86,6 +87,8 @@ On the same first **22** cases, Thinking A0 produced **17 schema-valid** records
 **System consequence:** At the measured 21 s/clip for a three-second input, a serial call-every-three-seconds 8B pipeline requires roughly seven seconds of measured GPU inference per one second of recorded video, before networking and secondary stages. This implementation **cannot sustain that calling cadence on one equivalent worker**. The calculation does not prove that optimized model serving, shorter outputs, smaller models, caching or batching cannot reduce latency. They must be measured on the actual workload.
 
 **Scientific consequence:** The pilot exposes output repetition, omissions, object-role confusions, incomplete ontology and annotation-visibility limitations. It does **not** isolate whether visual sampling, model perception, representation, language decoding or references dominate. Further prompt A/B tuning is no longer the main development path.
+
+**Subsequent 4B diagnostic (November 27):** A separate frozen Qwen3-VL-4B-Instruct NF4 screen produced 10/10 schema-valid A0 outputs but zero atomic operations, nine entirely empty; a single B0 smoke on VC_003 also returned no observations/actions. One A0 example described visible writing. The matched archived 8B predictions had nonempty content but also schema/repetition problems. Preserve the exact [cross-run synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) and [4B findings report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). This is an exploratory test of one configuration, not a blanket model-size ranking.
 
 ### 2.4 Superseded immediate experimental plan, retained research principles
 
@@ -218,7 +221,7 @@ Guidance that arrives after an irreversible action may still be useful for docum
 ### 6.1 Three roles, not one universally best parameter count
 
 - **Qwen3-VL-8B-Instruct:** pinned frozen baseline; candidate offline/detail model, teacher and eventual verification role. Its 4090 pilot runtime is known, but optimized serving and other prompt lengths are not characterized.
-- **Qwen3-VL-4B:** candidate fast semantic inference model, possibly better throughput at acceptable quality; **not yet evaluated on our laboratory task**.
+- **Qwen3-VL-4B-Instruct:** **tested but not suitable as the current frozen structured zero-shot atomic baseline under the pinned NF4 A0/B0 conditions**: ten A0 cases generated zero atomic operations and nine empty responses; one B0 smoke was also empty. Its short response latency is not a matched-quality throughput comparison. Smaller trained or differently prompted models remain a conditional *later* fast-path study, not a queued experiment.
 - **Qwen3-VL-2B:** lower-compute alternative for terse, narrowly defined monitoring; risk of losing fine object and action semantics.
 - **32B or external larger models:** optional detail/teacher or rare escalation only with explicit cost and benefit; not a default.
 
@@ -416,7 +419,7 @@ Conceptual components: source decoder or frame receiver, causal rolling buffer, 
 
 ### Stage S2: short deployment feasibility screen (small, predeclared GPU budget)
 
-Compare a limited **2B/4B/8B** serving set only if warranted by available hardware, with one representative real-time replay plus challenging laboratory objects/step contexts, concise output limits and measured service times. Compare batching/caching and frame budgets only as controlled configurations. Do not re-open the broad Thinking vs Instruct model-ranking experiment.
+Compare a limited **candidate fast-backend set** (potentially 2B, an explicitly reconsidered 4B configuration, 8B or a specialist temporal model) **only when a future streaming service requirement warrants it**, with one representative causal replay plus challenging laboratory objects/step contexts, concise output limits and measured service times. Compare batching/caching and frame budgets only as controlled configurations. Do not re-open the broad Thinking vs Instruct model-ranking experiment.
 
 **Gate:** A fast backend can keep up at its proposed call cadence with tolerable p95 latency and acceptable scene/step accuracy, or the proposal documents why a CV/actionness model is required.
 
@@ -480,7 +483,7 @@ Record GPU architecture, rental rate, startup/loading, total elapsed wall time, 
 1. Offline-first usable system with streaming-capable data interfaces; eventual rapid benchside monitoring remains a research/deployment goal, not abandoned.
 2. Modular, asynchronous fast and detail paths with source-linked shared state.
 3. Qwen3-VL-8B-Instruct is the current **frozen reference**, not a mandatory fast-path model.
-4. Evaluate 2B/4B/8B feasibility at a bounded engineering checkpoint before expensive adapter development; model choice remains contingent.
+4. Prioritize frozen 8B J0/H0 offline feasibility/evaluation; reserve a bounded fast-backend 2B/4B/specialist feasibility screen for a later *explicitly justified* streaming checkpoint. Model choice is conditional.
 5. Keep Chain-of-LoRA **available for selected detailed tasks**, not a mandated per-frame serial chain.
 6. Optional conventional CV and temporal specialists when failures justify them; no up-front fixed cascade.
 7. Fixed natural windows require **no upstream event parsing**; event triggers are optional, fallible scheduling aids.
@@ -588,8 +591,199 @@ No private source/reference video or labels to public Git unless expressly clear
 
 ## 16. Bottom line and next action boundary
 
-**Architecture now selected at the conceptual level:** streaming-compatible two-speed pipeline, low-cost continuous monitoring, selective fast/detailed VLM reasoning, common evidence ledger, 8B retained as detailed reference, smaller model and CV specialists conditional, Chain-of-LoRA as future independent specialization, offline execution log as first useful output.
+**Architecture selected at the conceptual level:** an offline-first, modular, source-grounded execution-log system with streaming-compatible interfaces and a later two-speed fast/detail design. Frozen 8B-Instruct is the provisional detailed backbone; task-specific LoRA adapters, specialist CV and small models remain conditional. Approved evaluation tracks are task-level understanding, complete-recording reconstruction and output/computational quality.
 
-**First practical planning deliverable:** an explicit S0 service/data interface and a minimal S1 skeleton plan, plus a fixed-budget S2 serving-feasibility specification. Before actual implementation or GPU work, present the exact task definition, sampling policy, source recordings, latency thresholds, model list, resource ceiling, reference/metrics and alternative approaches for user agreement.
+**Immediate planning deliverable, updated after later November 27 consensus:** resolve the minimum typed event/claim schema and native FineBio mapping, then freeze the J0 (joint one-call) versus H0 (independent multiscale atomic/step) evaluation design on naturally sampled continuous validation recordings. Do not require a complete wet-lab ontology, 161 manually relabeled training recordings, trained heads, multiple LoRAs or a deployed streaming scheduler before this baseline. The original S0-S7 streaming roadmap remains a longer-term conditional path, **not a requirement to run S2 serving tests before the first offline J0/H0 comparison**. Exact sampling, matching tolerances, human-review scope, prompts, compute budget and implementation still require separate task-level agreement and authorization.
 
 **Do not re-enter a prolonged A0/B0/Thinking prompt-selection loop.** Do not declare 8B, 4B, event-triggering, temporal specialists or Chain-of-LoRA intrinsically superior before the corresponding task-relevant evidence. Do not confuse progress toward a working offline system with an established real-time benchside assistant.
+
+
+---
+
+## 17. [LATEST CONSENSUS, 2026-11-27] Interpretation and precedence
+
+This addendum records the subsequent user discussion and **approved conceptual plan** for the first meaningful offline continuous-recording research milestone. It refines, rather than replaces, Sections 0-16. Where the earlier roadmap implies that a streaming scheduler or small-model serving comparison must be built *before* the offline semantic baseline, the present sections take precedence. The eventual two-speed, event-gated or periodic streaming system is still in scope.
+
+### 17.1 Decision status, with precise authorization boundaries
+
+| Question | Status as of this addendum | Implication |
+| --- | --- | --- |
+| Main system objective | **Approved**: observable laboratory-video execution, from scene to atomic events to steps and evidence-linked history | Do not narrow correctness to FineBio exact JSON labels |
+| First delivery mode | **Approved**: offline continuous recording, streaming-compatible timestamps/records | No live guidance, AR headset, or real-time SLA required now |
+| First backbone | **Provisional decision**: frozen Qwen3-VL-8B-Instruct | Not a permanent architecture or final model-selection result |
+| More 8B Thinking/4B A0/B0 screens | **Stopped** under tested configuration | Preserve negative/partial results; do not infer universal model incapacity |
+| Architecture | **Approved direction**: modular interfaces; independently measurable tasks; compare frozen joint J0 and multiscale independent H0 | No mandatory new neural heads, specialized CV, adapter chain, or multi-model deployment |
+| Window strategy | **Approved direction**: natural, uniformly overlapping, no oracle event boundaries initially; potentially different temporal scales by task | Exact window duration, stride, FPS, pixel/visual-token budget **not approved** |
+| Representation | **Approved direction**: hierarchical hybrid; observations, states, actions, activities, steps, evidence distinct | Concrete field schema and mappings still need specification |
+| Source labels | **Approved**: reuse original FineBio train/val/test and annotations; no wholesale manual relabeling | Preserve original labels, build minimal versioned canonical mapping |
+| Evaluation | **Approved**: three tracks, detailed in Section 22 | Metric thresholds, reference sample and adjudication guide not yet frozen |
+| New visual reference | **Approved direction**: targeted, incremental annotation and review, separate from official labels | Numbers of recordings/interactions below are candidates, not an approved workload |
+| Initial training | **Conditional**: use FineBio native supervision after frozen baseline diagnoses needs; T1/T2/T3/T4 undecided | Approval of planning is not approval of GPU training |
+| Wider vocabulary | **Deferred**: action-family candidates and user-registered equipment | Do not declare any speculative expanded class list final |
+| Deployment personalization/continual learning | **Future research option**: registry and exemplars before new weight updates | No deployment, user-data collection or online training authorized |
+| Implementation/cost | **NOT authorized** by this document; only this documentation edit was requested | Separate explicit approval for code, annotation, downloads, inference, rental, training |
+
+**Evaluation approval does not mean every metric parameter has already been agreed.** It approves the separation of semantic understanding, atomic and procedural correctness, source evidence, output validity, complete-recording reconstruction and resource cost. Scorer thresholds and sampling choices must be frozen before scored model comparison.
+
+### 17.2 Model evidence from all selection rounds
+
+The consolidated [cross-run comparison](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) is the authoritative compact experiment record. The original five-recording 8B Instruct/Thinking screen reported about 26.1% versus 27.3% hand+verb F1 on its atomic subset and about sixfold Thinking runtime. The separate 45-case 8B A0/B0 study reported about 25.88% versus 28.17% hand+verb F1 on 23 clean positive clips, while revealing A0 duplicate generations, omitted actions, invalid schema in some outputs, and Thinking truncation. The targeted ten-case 4B A0 screen produced zero atomic operations and nine totally empty responses; the one-case B0 smoke was empty. 4B did recognize writing in one out-of-ontology A0 example. **These are exploratory, selected, non-identically scored sets**, not a three-way general-understanding leaderboard.
+
+The 4B experience illustrates why JSON-valid empty outputs, short latency, inferred model-size scaling, quantization and visual capability must be distinguished. No paired 4B-versus-8B fine-tuning throughput was measured; BF16 4B and genuinely unconstrained scene-caption prompting were not systematically evaluated. If later resources force a compact monitoring model, a bounded independent test could reconsider a small model under declared tasks; do not reflexively restart A0/B0 screening.
+
+## 18. VLM architecture mechanics and meaningful combinations
+
+### 18.1 Four independent design axes
+
+A **task prediction head** is a learned output module that can map shared visual/video features to object classes, action labels, event boundaries or step scores. This is distinct from a transformer's **multi-head attention**, which is an internal attention operation. A generative Qwen3-VL ordinarily uses a vision encoder, multimodal merger/integration, language decoder and token-distribution output head. The language decoder can serialize multiple kinds of answers in one response; it does **not** require a separate trained action or step head just to produce those text fields.
+
+A **model call** is an inference invocation. One call per short video window can generate observations, atomic events and tentative steps; a recording with N windows still requires roughly N such calls. A task-specific atomic prompt and an independent long-window step prompt using the same frozen checkpoint are **two calls with one backbone**, not a dual-head model.
+
+A **LoRA adapter** is a learned low-rank weight update applied to selected existing layers, not itself a task prediction head. Atomic and step LoRAs can share a pinned base and be selected for different calls. That does not imply independent complete model copies or guarantee free adapter switching/cache reuse. Adapter combination/merging does not guarantee multitask preservation.
+
+An **output representation** is a logical interface for observation, event, step and evidence records. It can be shared among joint-token generation, different LoRAs, dedicated CV heads, human annotations and deterministic reconciliation. A representation hierarchy is **not** a mandatory neural-call dependency chain.
+
+### 18.2 Whole-system candidate architectures
+
+| Design | Video input / model calls | Training needed to establish frozen baseline? | Advantage | Failure mode / why not mandatory |
+| --- | --- | --- | --- | --- |
+| A: joint single-pass generative VLM (J0) | Uniform short overlapping windows; **one** frozen 8B generation per window for multiple semantic levels | No | Minimal integration, context sharing, direct joint-output comparison | Joint prompt interference, premature step guesses, long repetitive outputs |
+| B: independent multiscale VLM (H0) | Short windows for scenes/actions plus longer windows for steps; same frozen 8B in **separate calls** | No | Different context scales; independent attribution; explicit reconciliation | More calls and visual tokens; inconsistent predictions; no inherent compute efficiency |
+| C: joint-output multitask LoRA (T3a) | Joint video/target representation and one adapted generation | Yes | One model optimized for combined output | Incomplete joint training labels, task interference, temporal-scale mismatch |
+| D: separate role LoRAs (T4) | Shared base, atomic and step adapter calls using appropriate window policies | Yes | Task-specific supervision, modular replacement | Multiple generations and adapter management; serial chain not required |
+| E: specialist temporal/hand-object CV plus VLM | Visual/motion head proposes boundaries or tracks; VLM interprets intervals/context | Often, unless using released specialist | High-rate localization and targeted expensive reasoning | Trigger recall, detector identity errors, model/data integration costs |
+| F: long-context whole-video generator | One or few long video inputs | No initially | Long-range context directly available | Visual compression/token cost, poor brief-action observability, ungrounded time estimates |
+
+**Preferred now:** B/H0 for interpretable multiscale evaluation, A/J0 as the simplest single-pass control. They use the **same frozen 8B base** initially. They must be compared on the same source recordings; attribution needs specific controls because B differs from A in both task decomposition and context length. A long-context model, specialized temporal head and multiple LoRAs are **not required** for the next milestone.
+
+### 18.3 Independent, sequential and joint reasoning are different
+
+1. **Joint one-call generation:** The VLM emits observation text, actions and local steps in one autoregressive sequence. Later tokens condition on previous tokens, but earlier text is not independently verified. A model can emit mutually consistent false claims. Order in a JSON response is not a guarantee of causal inference.
+2. **Independent calls:** The action and step tasks see original video at different scales; neither needs the other's predictions. Their outputs are aligned afterward. This is the preferred H0 control for disentangling recognition from step-prior influence.
+3. **Sequential conditional calls:** A later step model receives predicted actions or scene descriptions (and ideally original video) from an earlier call. This may improve context but can propagate earlier mistakes and induce protocol expectations. Test against independent inputs if adopted.
+4. **Prediction heads:** Multiple learned heads may operate on shared encoded features in parallel or sequentially. Passing one head's prediction to another requires an explicit conditional architecture/training policy. Do not assume a sequence of head invocations automatically transfers information.
+5. **Iterative verification:** A separate VLM reinspection can be invoked on flagged source intervals, possibly with denser frames or crops. This is additional inference and must be evaluated against independently reviewed evidence, not treated as an infallible judge.
+6. **Deterministic code:** Parsing, timestamp conversion, source ID checks, field validation, candidate duplication rules and ledger provenance are not additional VLM calls. Code cannot prove that a plunger moved merely because a field says 'press'.
+
+### 18.4 Why modularity does not commit us to multi-stage neural inference
+
+The planned shared interfaces should accept observations/actions/steps from joint generated text, task-specific frozen prompts, independently adapted LoRAs, temporal specialists or reviewer correction. We can train T1 atomic first and add a step LoRA later, **or** develop T3a one-call joint training. Independent adapters do not automatically merge into a correct generalist, but their training references and canonical outputs can support later distillation or retraining.
+
+The immediate software boundaries worth maintaining are: source decoder/timestamp manifest; window sampler; replaceable model task API; raw/parsed prediction archive; native-to-canonical mapping; deterministic source-time reconciler; and versioned evidence ledger/review interface. This is **interface planning**, not instruction to build every module or a streaming scheduler.
+
+## 19. Temporal scales, sampling hypotheses and inference conditions
+
+### 19.1 Different tasks need different spans
+
+| Semantic target | Candidate input policy for discussion | Why | Principal risk |
+| --- | --- | --- | --- |
+| Object, hand and brief atomic motion | Natural overlapping short windows, illustratively **3-6 seconds**, relatively dense frames | Resolves presses, releases, contact, overlap and changes | FPS/resolution may still miss sub-0.25-s events; short context obscures purpose |
+| Coarse step and transition | Longer overlapping windows, illustratively **12-30 seconds**, possibly lower FPS | Captures procedural context spanning several atomic actions | Sparse frames miss subtle motions; step may span multiple windows |
+| Full recording / procedure | Chronological merged event/step history plus selected original clips, or bounded long-context video | Relationships, long-range order, consistency and final notes | Summaries can hide upstream omissions; single full-video encoding can compress small actions |
+| Future streaming | Causal trailing windows with source availability/emission time; optional fast monitor and reinspection | Supports prospective step guidance without using future frames | Stale responses, missed triggers, queue growth and false alerts |
+
+Durations above and prior 3-second/8-FPS/448-pixel configurations are **illustrative or historical**, not optimized or approved. Freeze actual stride, rate, source dimensions, processor resizing, visual tokens, full/partial-window handling, context limits, max generation tokens and hardware before GPU runs. FPS alone is not a measure of visual information: pixels, camera viewpoint, video preprocessing and task context matter.
+
+For fixed-window coverage, windows are placed by time regardless of reference event boundaries; no FineBio labels, step intervals or oracle action proposals may determine primary inference windows. Preserve decoded source presentation timestamps and exact sampled frame IDs. Convert window-relative predictions to recording time before event matching, step alignment or deduplication. Retain overlapping concurrent hands and repeated legitimate operations rather than collapsing all equal action tuples.
+
+### 19.2 J0/H0 comparison and confounding
+
+**J0 (joint):** Frozen 8B-Instruct processes fixed short windows and generates scene observations, atomic events and **tentative** step hypotheses in a single response. Explicitly allow unknown/unresolved steps. This tests whether one generation can retain fine actions while producing broad contextual assertions.
+
+**H0-A (atomic):** Same frozen 8B, short windows, primarily objects, contact/holding states, all candidate atomic operations and source-relative times. **H0-S (step):** Same frozen 8B, independently processes longer natural windows to identify coarse steps, transitions, time ranges and ambiguities. **H0-R:** Deterministic source-time reconciliation and optional separate recording-level interpretation; event and step outputs remain independently auditable.
+
+The comparison **does not isolate one factor** because J0/H0 differ in prompt content, number of calls and potentially window duration/FPS/visual-token exposure. Report each task's semantics and end-to-end output at actual cost. If H0 improves, a **small bounded matched-input control** can compare joint versus task-specific prompts on exactly the same short windows. A separate matched-frame-budget context comparison can isolate longer-step-context effects. Do not expand into a broad automatic parameter grid.
+
+**Primary video-only condition:** Do not give the model expected protocol text or reference step boundaries at first. Future video-only versus correct-protocol and plausibly wrong/swapped-protocol controls can measure whether prior expectations aid interpretation or induce hallucinated performed steps. Do not confuse protocol knowledge with confirmed video observation.
+
+### 19.3 Later windowing alternatives and conditional evidence
+
+- **Uniform denser sampling:** A necessary compute-matched control when high-FPS/brief motion may be the issue; greater FPS alone does not guarantee recognition.
+- **Hierarchical coarse-to-fine inspection:** Longer context selects shorter detailed windows. Potentially efficient but a coarse miss creates a recall ceiling; maintain periodic/uniform fallback.
+- **Adaptive event-triggered selection:** Use actionness, frame differences, contact changes, optical flow, temporal model or VLM uncertainty/coverage cues; test missed-event recall and false-trigger cost on natural footage.
+- **Object crops and dual-rate inputs:** Useful if tiny tips/plungers are unresolved. Test crop selection, original context preservation and target visibility.
+- **Whole-video query or hierarchical summaries:** Useful for global procedure coherence. Must allow original evidence retrieval and preserve the distinction between inferred and reviewed steps.
+- **Causal streaming fast/detail paths:** Later system may continuously buffer and estimate coarse state while selectively invoking 8B/detail models, but neither a fast model nor real-time guarantee is required for the first offline baseline.
+
+## 20. Event vocabulary: approved architecture, minimal contract and deferred taxonomy
+
+### 20.1 A **hierarchy of semantics**, not a strict computational chain
+
+| Level | Concept | Example | Recommended record kind |
+| --- | --- | --- | --- |
+| L0 | Objects, actors and visible scene properties | Pipette, tube, hand, color, relative position | Entity / scene fact |
+| L1 | Continuous states and relations | Right hand holding pipette; cap open; tool inside tube | State interval / relation |
+| L2 | Atomic physical action or state transition | Take, put, press control, release control, insert, open | Localized event |
+| L3 | Functional laboratory activity | Pipetting, mixing, labeling, loading, moving between stations | Activity interval / candidate interpretation |
+| L4 | Procedural step and experiment history | Sample-preparation step, step transitions, ordering and purpose | Step hypothesis / procedure relation |
+
+No level is forced to be generated before another. Recognition of a step can depend on broader context; individual events can also inform step interpretation. A holding state does not equal the moment of taking an object. A pipetting activity is not reducible to one press label. A source-linked event ledger can express overlapping, concurrent and uncertain assertions at different levels.
+
+Evidence and epistemic status are **orthogonal to L0-L4**: direct visual claim, visually inferred function, expected protocol behavior, human-confirmed observation and external instrument/ELN fact must have distinguishable provenance. A VLM-written observation is still an **unreviewed model claim**, not automatically certified evidence.
+
+### 20.2 Three interacting vocabularies, not one flat class list
+
+**Layer N, native supervised labels (frozen):** Preserve FineBio's exact verb names and definitions, original manipulated/affected roles, original equipment categories (including dataset-specific color-coded pipettes) and original 32 step classes. The ten atomic labels are **take, put, insert, detach, open, close, press, release, shake, eject**. Keep source annotation IDs, taxonomy release, interval coordinates and participant/recording split. Do not retroactively rename FineBio references or substitute a new ontology for native official scoring. Treat FineBio's released *train* labels as usable baseline supervision, not a claim of exhaustive visible activity.
+
+**Layer C, canonical semantic representation:** Typed observations, states, physical transitions, functional activities and procedural steps; preserve free-text description and object relations. Map native labels to broader category/attributes when defensible. Missing correspondence is legal. Canonical categories are not yet a final hand-designed 40-verb wet-lab vocabulary.
+
+**Layer M, versioned cross-dataset mapping:** Source-specific mappings to canonical parents and any safe child/attribute labels; map back to FineBio only when physically/semantically equivalent. Maintain ambiguous, broader-parent, conflicting and no-mapping cases. Avoid simplistic string matching, and store mapping rule version with evaluations and training exports.
+
+For instance, a dataset label 'blue_pipette' can map to canonical 'pipette' with an observed/source-attributed color attribute, **not automatically a P200 capacity, specific instrument model, liquid identity or unique physical instance**. A color-coded category may convey useful distinctions within FineBio and should not be discarded from native scoring. Check the *actual released category table* and representative frames before freezing every mapping; the term 'micro_tube' must not be silently upgraded to a particular tube chemistry, model or size without evidence.
+
+### 20.3 Broader wet-lab action families, **candidates only**
+
+| Family | Potential expressions | Distinctions / annotation hazard |
+| --- | --- | --- |
+| Grasping and positioning | grasp, hold, stabilize, move, position, align, reposition | 'hold' is a state; 'take' is a transition; contact may precede grasp |
+| Control actuation | press, release control, turn, twist, adjust, toggle, squeeze | Control movement may be tiny or occluded; releasing control differs from letting go of tool |
+| Vessel manipulation | open, close, cap, uncap, insert, withdraw, remove, invert | Closed in appearance does not mean sealed; moving near opening does not prove insertion |
+| Liquid handling | aspirate, dispense, pour, decant, transfer | Visible plunger actuation is not sufficient proof of liquid movement, volume, or target content |
+| Mixing/agitation | shake, swirl, stir, invert, vortex, resuspend | Movement need not imply complete mixing or dissolution |
+| Equipment operations | load, unload, start, stop, set, adjust | Pressing start does not confirm completed machine program |
+| Sample preparation | add, combine, separate, collect, wash | May be L3/L4 procedure-level activities, not minimal atomic transitions |
+| Inspection/documentation | look at, inspect, read, write, label, record | Looking does not establish actual reading/comprehension; writing can occur outside FineBio verbs |
+
+This table is a **candidate descriptive family map**, not an instruction to expand the supervised vocabulary immediately. An event can have original free text, event kind, family, canonical action and **optional** native mapping. No arbitrary 'other' label should erase a correct visibly described out-of-vocabulary activity. New action families should be motivated by reviewed footage and other datasets, then versioned.
+
+### 20.4 Canonical interface sketch and required distinctions
+
+This is **a conceptual field contract**, not finalized machine-readable JSON and not guaranteed to be populated in every prediction. The minimal stable requirements are source IDs/time coordinates, claim/event kind, actor when applicable, semantic description, evidence pointer and producer/reference provenance. Candidate richer fields:
+
+| Field group | Candidate contents | Key policy |
+| --- | --- | --- |
+| Identification | stable assertion/event ID, recording ID, camera/source ID, version | Never silently reuse a merged/retracted ID |
+| Semantic claim | original text, event kind L0-L4, canonical verb/category, native label + mapping version | Retain both original and normalized meaning |
+| Actors/roles | left, right, both, other, unknown; manipulated, affected, tool, source, destination, target | Roles should not be invented to fill schema; bimanual overlap retained |
+| Objects | canonical category, native subtype, visible color/shape, optional tracked instance, possible parts | Category, subtype, state, part and unique instance are distinct |
+| Time | source start/end, exact sampled frame references, window offset, partial-event flag, interval uncertainty | Separate source event time from availability/emission time for later streaming |
+| Evidence | raw footage URI/ID, supporting interval/frame IDs, sampled input transform, source vs sampled observability | A timestamp citation is not proof that the interval actually supports the claim |
+| Epistemic | visually supported vs inferred/expected/external, unreviewed/support/contradicted/insufficient/unknown | Do not treat model confidence as calibrated |
+| Linking | candidate step IDs, preceding/following/overlap relations, alternative hypotheses | Unresolved associations are legal |
+| Provenance | model revision, adapter, prompt, sampling, reviewer, correction/retraction lineage | Original and revised assertions both auditable |
+
+Use explicitly different meanings for: **not applicable**, **identity unresolved**, **visually not observable**, **not annotated**, **review not completed**, **known absent in exhaustively reviewed interval**, and **model abstained**. One JSON null cannot express all of these without a separate reason/status. A model that reports an uncertain actor or object must not be forced to invent one.
+
+The canonical system should model tool/hand/object relations, optional physical object-instance continuity, partial video windows and simultaneous events, but **full bounding-box/mask/3D-track inference is not a prerequisite**. Later spatial specialists can populate optional coordinates or tracks.
+
+### 20.5 Avoid conflating motions, outcomes and protocol claims
+
+Examples of progressively stronger assertions:
+
+1. 'Right hand holds a pipette': a visible state if supported.
+2. 'Pipette tip enters a tube': an observable transition if the geometry is visible.
+3. 'Right hand presses pipette control': potentially visible if the part/motion is resolved.
+4. 'Operator aspirates reagent': functional interpretation; might be suggested by sequence, but actual liquid transport may be unobservable.
+5. 'Exactly 20 µL of sample A transferred into tube B': not established by plunger motion alone; requires readable settings, material IDs, device records or independent confirmation.
+6. 'Sample successfully mixed / experiment completed': physical/process outcome requiring additional evidence, never inferred solely from a standard SOP.
+
+Separately retain observed execution versus expected protocol. 'Not observed' does not imply 'did not occur' and does not imply a protocol deviation. Object labels from an uploaded equipment registry or an external record are user-supplied metadata, not automatically visual proof of the registered item being present.
+
+### 20.6 Why comprehensive vocabulary consolidation is **not** a training prerequisite
+
+The minimum stable **data types, mapping rules and evaluation scope** should be decided before a scored run. A complete exhaustive wet-lab verb and equipment taxonomy does **not** need to be decided before **native FineBio** SFT. Train on the released native labels for a declared closed task, preserve all source IDs, and do not claim that the resulting model has been trained to exhaustively narrate arbitrary lab activity.
+
+For frozen J0/H0, zero-shot inference requires **no new training annotations**. A model may provide general scene and activity descriptions, but their correctness needs reviewed references. For initial FineBio-native LoRA, use existing train labels and test only that declared supervised task. A broad joint supervised scene-caption target **cannot** be fabricated as confirmed truth from atomic labels. The broadened semantic reference can be built incrementally alongside baseline work.
+
+The next preimplementation decision is to freeze a *minimal* canonical mapping for the actual native FineBio equipment labels, without making global decisions about all scientific instruments. A parent category is useful for interpretation but is not an arbitrary substitute for the official evaluation label.
+
