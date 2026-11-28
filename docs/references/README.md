@@ -1,4 +1,8 @@
-# SteMy Literature Reviews
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] SteMy Literature Reviews
 
 **Organization:** One self-contained Markdown document **per research topic**. Each document has a navigable paper table, individual paper summaries with methods/results/critical assessment, and a concise comparison and synthesis. No nested `papers/` directories and no separate comparison files.
 
