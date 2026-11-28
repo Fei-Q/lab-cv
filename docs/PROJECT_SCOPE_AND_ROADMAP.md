@@ -1,8 +1,8 @@
 # Lab-CV project scope and current roadmap pointer
 
 **Status:** **[CURRENT PROJECT SCOPE POINTER]**, 2026-11-28  
-**Authoritative plan:** **[[ACTIVE v3] Four-Task FineBio Audit and CV-Qwen Integration](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**  
-**Prior implementation plan:** [[SUPERSEDED v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)
+**Authoritative plan:** **[[ACTIVE v2] Four-Task FineBio Audit and CV-Qwen Integration](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**  
+**Prior implementation plan:** [[SUPERSEDED predecessor] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)
 
 ## Purpose
 
@@ -20,4 +20,4 @@ Reconstruct **observed laboratory activity from video**, including scene and obj
 
 Preserve official FineBio 161/30/35 train/validation/test split, original labels, all raw predictions, configurations and older evaluations. Annotation-negative does not mean visually absent; annotation-positive does not mean visually recoverable. Use held-out test data only for frozen final assessment. Disclose exact FPS, resolution, windowing, frame selection, prompts, class maps, output format, scoring, hardware, timing and costs before evaluating a new comparison.
 
-**This file is a navigation summary, not permission for code changes, inference runs, downloads, fine-tuning, GPU rental or expenditures.** See the full [active v3 roadmap](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [decision archive](decisions/README.md), [repository research rules](../AGENTS.md), and [broader 2026-11-22 plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
+**This file is a navigation summary, not permission for code changes, inference runs, downloads, fine-tuning, GPU rental or expenditures.** See the full [active v2 roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [decision archive](decisions/README.md), [repository research rules](../AGENTS.md), and [broader 2026-11-22 plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
