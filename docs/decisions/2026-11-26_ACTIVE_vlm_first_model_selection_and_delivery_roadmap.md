@@ -1,4 +1,8 @@
-# [SUPERSEDED FOR CURRENT PILOT] SteMy Lab-CV: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+---
+
+# [SUPERSEDED] SteMy Lab-CV: VLM-First Model Selection, Training, and Offline Video-to-Log Delivery
 
 **Decision date:** 2026-11-26  
 **Updated:** 2026-11-26, five-recording validation design and FineBio-not-exclusive scope  
