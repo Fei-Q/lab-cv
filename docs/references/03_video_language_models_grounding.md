@@ -1,4 +1,8 @@
-# 03. Video-Language Models & Grounded Reasoning
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] 03. Video-Language Models & Grounded Reasoning
 
 **Literature review | November 15, 2026**  
 **Purpose:** Explain how modern video-language models (VLMs) ingest RGB video, learn and generate descriptions, associate events with timestamps, retain long context, and fail when they substitute plausible narratives for visual evidence. Assess model selection, instruction/fine-tuning methods, and reliability for SteMy's **offline video → observed steps and hand-level actions → evidence-linked experimental record**.  
