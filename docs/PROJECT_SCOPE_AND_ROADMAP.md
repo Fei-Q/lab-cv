@@ -1,4 +1,8 @@
-# SteMy Lab-CV: Current project scope and roadmap
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This file is preserved as historical documentation/index material. Any earlier claims that it is the current or authoritative implementation plan are superseded. See **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Existing historical content below remains unmodified for provenance.
+
+---
+
+# [SUPERSEDED] SteMy Lab-CV: Current project scope and roadmap
 
 **Current as of November 27, 2026.** This page is a concise compatibility pointer. The authoritative design, assumptions, stage gates and literature analysis are in:
 
