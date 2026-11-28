@@ -1,4 +1,8 @@
-# [ACTIVE] SteMy Lab-CV: Streaming-Compatible, Evidence-Grounded Video Understanding and Offline Execution Logs
+> **DOCUMENT STATUS: [DEFERRED v1] (2026-11-28).** The full streaming-compatible SteMy v1 direction is preserved for later research, but implementation is deferred while the course project builds the CV-guided offline pipeline. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+---
+
+# [DEFERRED v1] SteMy Lab-CV: Streaming-Compatible, Evidence-Grounded Video Understanding and Offline Execution Logs
 
 **Decision date:** 2026-11-27  
 **Latest consensus update:** 2026-11-27, Sections 17-25. These update the near-term offline model/evaluation/vocabulary priorities while retaining the longer-term two-speed streaming direction.  
