@@ -1,11 +1,11 @@
-> **DOCUMENT STATUS: [SUPERSEDED v2] (2026-11-28).** This is the preserved historical v2 implementation plan, **not** the current research roadmap. Its previous limitations on spatial CV, 30-video validation status, CV-first-only reasoning and external evaluation have been superseded by **[[ACTIVE v3] Four-Task FineBio Audit and CV-Qwen Integration Roadmap](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**. The original v2 decisions and historical assumptions below remain for provenance; do not treat its stages as current instructions.
+> **DOCUMENT STATUS: [SUPERSEDED predecessor] (2026-11-28).** This is the preserved historical implementation draft, **not** the current research roadmap. Its previous limitations on spatial CV, 30-video validation status, CV-first-only reasoning and external evaluation have been superseded by **[[ACTIVE v2] Four-Task FineBio Audit and CV-Qwen Integration Roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**. The original v2 decisions and historical assumptions below remain for provenance; do not treat its stages as current instructions.
 
 ---
 
-# [SUPERSEDED v2] SteMy Lab-CV: CV-Guided VLM Laboratory Execution Reconstruction
+# [SUPERSEDED predecessor] SteMy Lab-CV: CV-Guided VLM Laboratory Execution Reconstruction
 
 **Date:** 2026-11-28  
-**Status:** **[SUPERSEDED v2] Historical architecture and implementation direction, replaced 2026-11-28**  
+**Status:** **[SUPERSEDED predecessor] Historical architecture and implementation direction, replaced 2026-11-28**  
 **Project:** COMS 4991-10 Deep Learning for Computer Vision; SteMy laboratory video understanding  
 **Historical predecessor:** [[DEFERRED v1] Streaming-Compatible, Evidence-Grounded Video Understanding and Offline Execution Logs](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md)  
 **Authority:** Historical v2 decision only, not current near-term design or priorities. Actual code/checkpoints/outputs establish what is implemented. This document does not itself authorize additional paid GPU runs, training, or code changes.
