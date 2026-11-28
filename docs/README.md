@@ -1,6 +1,6 @@
 # Lab-CV documentation index
 
-**Current as of 2026-11-28.** The authoritative research roadmap is **[[ACTIVE v3] Four-Task FineBio Audit, CV-Qwen Ablations, and Evidence-Grounded Execution Logs](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**. The preceding [[SUPERSEDED v2] CV-Guided VLM Implementation](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md) is retained intact as historical reasoning below its supersession notice.
+**Current as of 2026-11-28.** The authoritative research roadmap is **[[ACTIVE v2] Four-Task FineBio Audit, CV-Qwen Ablations, and Evidence-Grounded Execution Logs](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)**. The preceding [[SUPERSEDED predecessor] CV-Guided VLM Implementation](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md) is retained intact as historical reasoning below its supersession notice.
 
 ## Scientific goal and current status
 
@@ -12,8 +12,8 @@ Reconstruct **what actually happened** in laboratory videos: objects and hand-ob
 
 ## Navigation
 
-- [**ACTIVE v3 roadmap and evidence/approval boundaries**](2026-11-28_ACTIVE_V3_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)
-- [[SUPERSEDED v2] CV-guided implementation plan](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)
+- [**ACTIVE v2 roadmap and evidence/approval boundaries**](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)
+- [[SUPERSEDED predecessor] CV-guided implementation plan](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)
 - [Condensed project scope and roadmap pointer](PROJECT_SCOPE_AND_ROADMAP.md)
 - [Dated decisions and historical status index](decisions/README.md)
 - [Research-agent instructions](../AGENTS.md)
