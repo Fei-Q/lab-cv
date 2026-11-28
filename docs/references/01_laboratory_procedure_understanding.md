@@ -1,4 +1,8 @@
-# 01. Laboratory AI Systems, Protocol Understanding & Researcher Collaboration
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+
+---
+
+# [SUPERSEDED] 01. Laboratory AI Systems, Protocol Understanding & Researcher Collaboration
 
 **Literature review | Revised November 15, 2026**  
 **Purpose:** Evaluate how computer vision, multimodal models, scientific agents, and human–AI interaction are combined in real laboratory research. Cover laboratory step/action recognition, observation-based protocol tracking, experiment recording, digital laboratory knowledge/instrument agents, physical guidance, researcher collaboration, and the adjacent field of autonomous experimentation. Explain what each system actually *does*, what was evaluated, what remains unproven, and what has already been demonstrated relative to SteMy.
