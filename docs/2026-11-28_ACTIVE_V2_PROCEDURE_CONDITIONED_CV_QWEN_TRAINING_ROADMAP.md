@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29 (ET)
 
-**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, provisionally BoT-SORT at flexible rates <= 8 FPS. One-clip smoke test complete; full pilot and recording-level cache not yet verified complete. Next design priority: task definitions and concrete examples, in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
+**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, provisionally BoT-SORT at flexible rates <= 8 FPS. One-clip smoke test complete; full pilot and recording-level cache not yet verified complete. Training strategy, six task families (A–F covering T1–T10), event reconstruction as the primary objective, and one shared QLoRA adapter with generative SFT are agreed (section 16.1). Provisional example allocation: 10/15/15/15/30/15%. Next design priority: input representation by task family (section 16.2), in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
@@ -23,9 +23,9 @@ Dates are ET. Each revision supersedes the previous active document's current-st
 | v2.6 | Nov 29 | Completed five-specialist train inference and archive audit (3,172 records); agreed minimal preprocessing (Approach B); bounded remaining diagnostic audit to approximately 20 minutes total. | [051920d](https://github.com/Fei-Q/lab-cv/commit/051920dd12b53030b21b427e1a97f8cc360331e1); blob `efc6b22bff7426fb3ca5980cd70444dc042ff097` |
 | v2.7 | Nov 29 | Completed diagnostic audit (budget overrun disclosed); selected MS-TCN++, ActionFormer (fused head primary), Deformable DETR. DINO and modified DINO deferred; relationship specialist improvement retained. | [f207812](https://github.com/Fei-Q/lab-cv/commit/f207812ec8894af4ecaeffea9d1700dc5f5ec853); blob `5bdd8bd1b6b9eda1e519a6720700be75e2d3f0d7` |
 | v2.8 | Nov 29 | Sampled-video spatial evidence extension; resolution/rate pilot and optional tracking plan; conditional future DETR/YOLO comparison. Reorganized revision history. | [e0dbfd4](https://github.com/Fei-Q/lab-cv/commit/e0dbfd4a94e475a782c9b8957c3a0bf672cd4e7d); blob `f66e1d5d8c42feddf542201ca5316fa97817cf19` |
-| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Add dedicated living training-design register with six decision areas. | This document |
+| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Added dedicated living training-design register with six decision areas. Subsequent §16.1 update (same v2.9): agreed hybrid multitask strategy, four understanding levels plus cross-level verification, six task families, provisional example allocations, and shared generative SFT; input design next. | This document; initial v2.9 register at [f26900a](https://github.com/Fei-Q/lab-cv/commit/f26900ab5e5fbe3a201797f20f3092050ef9c2db) |
 
-Published results are author-reported unless explicitly identified as our measurements. Prior audit results are recorded with their verification scope in section 9; a new document revision does not imply a new binary-integrity audit, inference run or experimental validation. The architecture, five endorsed tasks, M1/M2 comparisons and literature review remain in scope.
+Published results are author-reported unless explicitly identified as our measurements. Prior audit results are recorded with their verification scope in section 9; a new document revision does not imply a new binary-integrity audit, inference run or experimental validation. The architecture, original T1–T12 capability inventory, M1/M2 comparisons and literature review remain in scope. The initial five-objective selection has been expanded and consolidated into six task families covering T1–T10 (section 16.1); T11/T12 are deferred.
 
 ## 1. Research objective
 
@@ -138,7 +138,7 @@ After M1, a possible diagnostic uses the same Qwen checkpoint and matched valida
 
 ## 7. Initial training objectives
 
-Provisionally use Qwen3-VL-4B-Instruct with QLoRA. Verify exact training-compatible checkpoint, revision and processor; the quantized inference artifact is not automatically training compatible. One shared multitask adapter initially, with the native LM head. Five endorsed objectives:
+Use Qwen3-VL-4B-Instruct as the agreed initial backbone family with one shared QLoRA adapter and native LM head. Verify exact training-compatible checkpoint, revision and processor; the quantized inference artifact is not automatically training compatible. The table below records the historical initial five-objective selection (v2.1–v2.9 before the §16.1 agreement). **Current superseding training scope:** six task families A–F covering T1–T10, with event reconstruction primary and T11/T12 deferred; see section 16.1 for full inventory, examples, rationale and priorities. All five original objectives are retained within those families.
 
 | Priority | Task | Input | Target / mechanism |
 |---|---|---|---|
@@ -150,7 +150,7 @@ Provisionally use Qwen3-VL-4B-Instruct with QLoRA. Verify exact training-compati
 
 T2 incorporates object recognition and anatomical hand laterality, with separate manipulated/affected roles and visibility-aware supervision. T5/T10 can incorporate missing-event recovery, conflict resolution and duplicate consolidation; ActionFormer supplies no actor side, and procedural background is not evidence of inactivity. T3 must distinguish concurrent queried events and support censored boundaries. Independent protocol files and verified native step mapping now exist for T10; distinguish instance-level targets from lossy native runs and preserve history provenance. Use original interval annotations for finer procedural boundaries subject to synchronization and visibility checks. T6 annotation agreement is not visually verified support; mask unknown labels or obtain separately reviewed evidence. No automatic rejection of every unmatched candidate. Preserve compositional generative targets; a fixed fused-operation classifier is not a substitute for open-ended event reconstruction.
 
-Broader tasks retained for later: T1 object recognition, T4 unguided event discovery, T7 missing-event recovery, T8 conflict/duplicate resolution, T9 action-to-step association, T11 actual protocol discrepancy identification, T12 execution-log synthesis. Real deviations and synthetic candidate errors are distinct.
+Historically the remaining capabilities were listed as broader tasks: T1 object recognition, T4 unguided event discovery, T7 missing-event recovery, T8 conflict/duplicate resolution, T9 action-to-step association, T11 actual protocol discrepancy identification, T12 execution-log synthesis. In the current six-family design, T1/T4/T7/T8/T9 join initial training alongside the five original objectives; dedicated T11 and T12 training remains deferred. Real deviations and synthetic candidate errors are distinct.
 
 ## 8. M1 and M2 training architecture
 
@@ -162,20 +162,22 @@ flowchart TD
  C[Optional CV candidates] --> Q
  P[Optional protocol and prior history] --> Q
  Q --> LM[Native LM head]
- LM --> T2[T2 interaction]
- LM --> T3[T3 intervals]
- LM --> T5[T5 guided extraction]
- LM --> T10[T10 procedure reconstruction]
- LM --> T6[T6 assessment]
- T2 --> L[Assistant target token cross-entropy]
- T3 --> L
- T5 --> L
- T10 --> L
- T6 --> L
+ LM --> A[A: Scene and object grounding T1]
+ LM --> B[B: Atomic action recognition T2]
+ LM --> C1[C: Temporal grounding T3]
+ LM --> D[D: Verification and conflict resolution T6 T8]
+ LM --> E[E: Event reconstruction and discovery T4 T5 T7]
+ LM --> F[F: Procedural reasoning T9 T10]
+ A --> L[Assistant target token cross-entropy]
+ B --> L
+ C1 --> L
+ D --> L
+ E --> L
+ F --> L
  L -. gradients .-> Q
 ```
 
-Standard SFT is the least invasive trainable baseline. Mask prompts and padding; verify multimodal collator, assistant target masking, EOS, gradients, checkpoint saving/restoration. Tasks need not coexist in each example. Preserve unguided examples and use real imperfect specialist predictions for guided tasks.
+Standard generative SFT with token-level cross-entropy and one shared QLoRA adapter across all six families is the agreed initial optimization strategy (section 16.1.6). Mask prompts and padding; verify multimodal collator, assistant target masking, EOS, gradients, checkpoint saving/restoration. Tasks need not coexist in each example; instructions specify the desired task/output. Preserve unguided examples and use real imperfect specialist predictions for guided tasks. Auxiliary heads and separate task-specific LoRAs remain subsequent experiments only if the initial results justify them.
 
 ### M2: Hybrid generative and multihead Qwen
 
@@ -367,7 +369,8 @@ Current readiness (not a claim of completed execution):
 - [x] Complete one-clip video-frame DETR/tracking smoke test and agree initial detector cache configuration: ~1067 x 800 at 8 FPS, retain low-score candidates; optional tracking provisionally BoT-SORT (sections 9.13.6–9.13.7).
 - [ ] Review remaining six pilot clips if available; retain provisional tracker selection unless evidence warrants revision. Adapt runner for full recordings and generate/verify train and validation video detection caches under agreed settings; no new temporal inference or specialist retraining prerequisite. Full pilot/cache completion not yet verified.
 - [ ] Define compact window-local evidence and dataset contracts for the selected three specialists, including optional predicted track IDs and unavailable spatial-evidence handling.
-- [ ] Agree shared records, task supervision, visual sampling, candidate matching, fixed validation references and training configuration; derive T2/T3 and guided T5/T10/T6 examples.
+- [x] Agree six-family hybrid multitask scope, priorities and initial shared generative SFT (section 16.1).
+- [ ] Agree shared records, per-family input/output and supervision, visual sampling, candidate matching, fixed validation references and training configuration; derive A–F examples covering T1–T10.
 
 ### 9.6 Temporal and spatial synchronization audit (partial; v2.4)
 
@@ -657,7 +660,7 @@ This is a small matched-protocol comparison across different participants/record
 | DINO | Deferred, archive retained | Limited complementary object coverage |
 | Modified DINO | Deferred, archive retained | Unreliable decoded relationship/state outputs in evaluated configuration; future train/fine-tune or replacement candidate |
 
-User explicitly approved the three retained specialists. All five existing prediction archives remain usable for future comparisons. Approach B remains the initial representation strategy: relevant time-window predictions, validity filtering, compact source-specific serialization and uniform video sampling, with independent protocol context as appropriate. No extensive fusion, mandatory graph, adaptive sampling, or relationship-specialist input required initially. Spatial anchors are sparse and require verified frame correspondence for exact joins; absent detector evidence must not be treated as object absence. All five T2/T3/T5/T6/T10 objectives remain; retain original role and actor labels and reference validity masks. No finalized example schema, frame schedule, threshold, task mixture or training settings yet.
+User explicitly approved the three retained specialists. All five existing prediction archives remain usable for future comparisons. Approach B remains the initial representation strategy: relevant time-window predictions, validity filtering, compact source-specific serialization and uniform video sampling, with independent protocol context as appropriate. No extensive fusion, mandatory graph, adaptive sampling, or relationship-specialist input required initially. Spatial anchors are sparse and require verified frame correspondence for exact joins; absent detector evidence must not be treated as object absence. All five original T2/T3/T5/T6/T10 objectives remain within the current six-family scope (section 16.1); retain original role and actor labels and reference validity masks. No finalized example schema, frame schedule, threshold, task mixture or training settings yet.
 
 The bounded diagnostic phase is **complete** for initial training. The audit exceeded the intended approximately 20-minute total budget, primarily due to file retrieval and investigation of modified DINO. Record this overrun and do not expand further diagnostics without a concrete actionable downstream rationale and approval. The archive README discloses an inadvertently retrieved test annotation P08_05_01.txt before split verification; it was excluded without parsing/scoring and no test evaluation was performed according to the report. Keep it excluded from development; verify membership before future retrieval. No new GPU inference, specialist retraining or source-prediction modification was performed in the diagnostic audit or this documentation update. Remaining exact synchronization/visibility and reference-validity checks still apply during extraction and dataset construction; they are not a reopened specialist benchmark.
 
@@ -829,7 +832,7 @@ The discussion in `Continue Project Context (6).pdf`, p. 3, indicates the approv
 flowchart TD
  A[Completed original specialist runs and diagnostic audit; three specialists selected; partial synchronization] --> D[Agree Approach B data contracts and extraction checks]
  D --> I[Prepare agreed original-resolution 8 FPS DETR cache; optional tracking; derive window-local evidence]
- D --> U[Prepare unguided T2/T3 records]
+ D --> U[Prepare unguided scene action grounding and discovery records]
  I --> P[Prepare guided records and fixed validation references]
  U --> P
  P --> B[Matched frozen and CV-only baselines]
@@ -849,7 +852,7 @@ Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, chec
 
 ## 11. Decisions and open questions
 
-Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
+Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, six task families covering T1–T10 with event reconstruction primary, four understanding levels and cross-level verification, one shared QLoRA adapter with standard generative SFT/token cross-entropy initially (section 16.1). Provisional sample allocation A/B/C/D/E/F = 10/15/15/15/30/15%; exact ratios remain open. Dedicated T11/T12 training deferred. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
 
 Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR smoke test is complete for one clip; detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained, BoT-SORT provisional, tracking FPS/thresholds and model-facing spatial representation open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Agree the three-specialist Approach B input and supervision contracts, including timing and optional track provenance.
 
@@ -1112,7 +1115,7 @@ flowchart LR
     V -. diagnosed need only .-> M3["M2c: specialized interleaved decoding"]
 ```
 
-Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training priority. Prepare common target records with text and numeric/class fields so either auxiliary head can be derived from the same examples. Temporal regression has direct precedent and comparatively accessible annotation supervision; candidate assessment is more directly tied to our architecture but requires carefully defined labels. Choose the first head after auditing actual targets and runtime feasibility. Do not silently add both heads, multiple adapters, graph generation or more frozen-model trials. M2a and M2b share a trained checkpoint, so one training experiment can evaluate both uses.
+Preserve the five original objectives T2/T3/T5/T10/T6 within the agreed six-family T1–T10 scope (section 16.1) and the T0/T1 training priority. Prepare common target records with text and numeric/class fields so either auxiliary head can be derived from the same examples. Temporal regression has direct precedent and comparatively accessible annotation supervision; candidate assessment is more directly tied to our architecture but requires carefully defined labels. Choose the first head after auditing actual targets and runtime feasibility. Do not silently add both heads, multiple adapters, graph generation or more frozen-model trials. M2a and M2b share a trained checkpoint, so one training experiment can evaluate both uses.
 
 ### 14.2 Decision log: what changed and why
 
@@ -1123,7 +1126,7 @@ Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training prio
 | Possible atomic sequence alignment | Explicitly separate mandatory steps, dependencies and variable atomic implementations | FineBio [L12], task graphs [L22–L23] |
 | Candidate assessment first, temporal regression later | Both prioritized for design; temporal head may be first if supervision is cleaner | TimeRefine [L1], VideoMind [L2] |
 | M2 direct head outputs | Compare M2a training-only and M2b inference-active on same checkpoint | TimeRefine [L1]; controls for auxiliary supervision vs deployment use |
-| Simple generative baseline | Retain M1, same five tasks and matched comparison | TimeChat [L8], LabOS [L11] |
+| Simple generative baseline | Retain M1 and matched comparison; original five tasks now included in six agreed families (section 16.1) | TimeChat [L8], LabOS [L11] |
 | Generic timestamp handling | Verify native Qwen video vs irregular timestamped image pathway during collator development | Qwen3-VL [L9] |
 | Selective inspection and grouped synthesis | Retain; measure full cost and recall rather than borrowing QA frame budgets | VideoAgent [L14–L15], VideoTree [L16], AKS [L17], LENS [L18], joint inference [L19] |
 | No mandatory generated TAG | Retain; distinguish expected-procedure dependencies from observed-event graph | TRACE [L3], GTG2Vid [L22], task graph learning [L23] |
@@ -1134,7 +1137,7 @@ Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training prio
 
 Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
 
-Next work: discuss concrete task definitions and input-output examples, then the remaining training-design decisions in section 16. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); remaining pilot results can inform provisional tracking choices. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
+Next work: discuss input representation exclusively (section 16.2), specifying what Qwen receives for each of the six agreed task families and how it is represented. Section 16.1 now records the settled training strategy, task scope, priorities, illustrative examples and initial optimization approach; exact input/output contracts and real extracted training examples remain to be designed. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); remaining pilot results can inform provisional tracking choices. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
 
 This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
 
@@ -1145,23 +1148,193 @@ Source: `Continue Project Context (6).pdf`, pp. 1–3, and current user agreemen
 
 ### 16.1 Training tasks and objectives
 
-**Status: five objectives endorsed; exact per-task contracts open. Next discussion priority.**
+**Status: AGREED.** Training strategy, task scope, relative priorities and initial optimization approach are settled. Six task families A–F consolidate T1–T10, with event reconstruction as the primary objective, one shared Qwen3-VL-4B-Instruct backbone/QLoRA adapter, and standard generative supervised fine-tuning (SFT). Family sampling proportions are provisional. Dedicated T11/T12 training is deferred. Exact input/output representations, supervision, example selection and training hyperparameters remain open; next discussion is section 16.2 (input design).
 
-| Task | Intended learning objective | Capability |
+**Decision provenance:** `Continue Project Context (8).pdf` (pp. 1–3) records the proposed strategy, capability hierarchy, full task inventory, six-family consolidation, illustrative input-output examples, priorities, learning-objective alternatives and deferrals. `Continue Project Context (9).pdf` (pp. 1–2) records the subsequent final agreement. The user's current instruction confirms documenting that agreement. This update remains within v2.9 as an expansion of the living training-design register. The original five-objective plan in section 7 is retained for history, not a conflicting current scope.
+
+#### 16.1.1 Scientific objective and overall training strategy
+
+Task selection starts from what the frozen specialist models cannot already accomplish reliably, rather than reproducing their predictions or requiring a separate training task for every desirable capability. Qwen should learn to interpret visual evidence, integrate complementary predictions, correct specialist errors, and reconstruct what actually occurred during a laboratory experiment. The end goal remains evidence-grounded execution reconstruction, with scene and object understanding, interactions, temporal events and procedural context as constituent capabilities. Our existing specialists provide useful but incomplete evidence: Deformable DETR supplies object classes/boxes/scores and optionally tracked identities; ActionFormer supplies temporal operation hypotheses, including manipulated/affected object categories but no acting-hand attribution; MS-TCN++ supplies coarse procedural context. None individually establishes an actual execution log. The task design retains actor, relationship and procedural supervision even though modified DINO has been deferred.
+
+Three training strategies were considered:
+
+| Approach | Training objective | Benefit and tradeoff | Decision |
+|---|---|---|---|
+| End-to-end | Video and specialist predictions to execution log | Directly aligned with the system goal; difficult to diagnose which individual capabilities fail | Not the sole initial training strategy; retain integrated reconstruction as the main objective |
+| Task-specific | Train individual perception, localization, verification and reasoning tasks | Easier to supervise and evaluate specific capabilities; isolated training may not teach the model to combine them | Retain focused supervision within the shared model, not an independently trained adapter for every task initially |
+| Multitask hybrid | Train individual capabilities alongside integrated reconstruction | Flexible supervision for constituent capabilities and their integration; requires balancing related tasks | **Agreed** |
+
+Use one shared Qwen model to perform several related tasks, with different prompts specifying the desired output. Individual tasks provide targeted supervision and facilitate diagnosis of perception, grounding, reasoning and verification failures. Integrated event reconstruction teaches Qwen to combine those capabilities. This approach retains direct alignment with the system objective without relying exclusively on complex full-log supervision.
+
+Agreed initial architecture:
+- Shared backbone: Qwen3-VL-4B-Instruct (exact checkpoint revision, processor and training compatibility still to verify).
+- Specialist inputs: frozen Deformable DETR (optional tracking), ActionFormer and MS-TCN++; retain the agreed Approach B minimal preprocessing and original-resolution 8 FPS detector-cache configuration (section 9.13.7). Specialist evidence is optional or task-dependent, not required in every example.
+- One shared QLoRA adapter across all six task families initially; standard generative SFT. No mandatory independent VLM passes, graph-first generation, auxiliary heads or task-specific adapters at this stage.
+
+#### 16.1.2 Hierarchy of understanding
+
+The agreed capability hierarchy organizes supervision from local observations to integrated experimental interpretation. These are levels of understanding, not a mandatory serial architecture, four separate models or a requirement to run every level for each example.
+
+| Level | Capability | Question to answer | Relevant task families |
+|---|---|---|---|
+| L1: Scene and object understanding | Scene understanding, object recognition, localization and spatial relationships | What objects are present? Where are they? How are they interacting? | A (T1); supports subsequent families |
+| L2: Atomic action understanding | Fine-grained action recognition and temporal grounding | Who is doing what, to which object, and when? | B (T2), C (T3) |
+| L3: Event reconstruction | Multi-action understanding, discovery, sequencing and reconstruction | What sequence of actions actually occurred, including simultaneous actions? | E (T4/T5/T7) |
+| L4: Procedural reasoning | Experimental context, action-to-step association and procedural interpretation | What experimental step is being performed, and how does it relate to the expected protocol? | F (T9/T10) |
+| Cross-level: Evidence verification | Specialist error assessment, correction and conflict resolution | Which specialist predictions are correct, incorrect, incomplete or unsupported? | D (T6/T8), operates across L1–L4 |
+
+The hierarchy corresponds reasonably well to FineBio's available spatial, atomic and procedural annotations, but does not imply that FineBio fully supervises every capability. The design also draws on VideoMind's distinction between temporal grounding, verification and higher-level reasoning (section 13); we do not need to adopt VideoMind's multi-agent architecture. Verification is cross-cutting, rather than a fifth sequential understanding level. The level-to-family correspondence is an organizational aid; families can exercise capabilities at multiple levels.
+
+#### 16.1.3 Complete task inventory and original priorities
+
+Preserve all existing task identifiers for continuity with earlier roadmap revisions. The inventory and qualitative priorities below are those discussed before consolidation into the agreed six families. They identify capabilities, not twelve independently constructed training tasks. In the final agreement, family E receives the largest provisional allocation; T10 remains a primary procedural capability in the original qualitative inventory, while integrated event reconstruction is the overall primary training objective.
+
+| ID | Task | What Qwen learns | Discussed priority | Initial family/status |
+|---|---|---|---|---|
+| T1 | Scene and object understanding | Recognize and locate objects; describe the visible scene | Medium | A |
+| T2 | Atomic action recognition | Identify hand, verb, manipulated and affected objects | High | B |
+| T3 | Temporal grounding | Locate a specified event in time | High | C |
+| T4 | Action discovery | Identify actions without supplied candidates | High | E |
+| T5 | Event reconstruction (including CV-assisted extraction) | Produce a complete, corrected event sequence | Primary | E |
+| T6 | Candidate verification | Assess and correct specialist predictions | High | D |
+| T7 | Missing-event recovery | Identify events omitted by specialists | High | E |
+| T8 | Conflict resolution | Resolve conflicting predictions using visual evidence | Medium | D |
+| T9 | Action-to-step association | Associate atomic operations with procedural steps | Medium | F |
+| T10 | Procedure-conditioned reasoning | Interpret actual execution given an expected protocol | Primary | F |
+| T11 | Protocol deviation detection | Identify skipped, repeated or incorrect steps | Later | Dedicated training deferred |
+| T12 | Execution synthesis | Generate a coherent recording-level execution log | Later | Dedicated training deferred |
+
+Several tasks overlap in the capabilities they supervise, so the final decision is to consolidate rather than construct twelve isolated datasets or independently train twelve models. The original five objectives T2/T3/T5/T6/T10 all remain, but T1/T4/T7/T8/T9 are now explicitly incorporated into the initial scope. T11 and T12 remain within the broader research program.
+
+#### 16.1.4 Agreed six task families: intended inputs, targets, examples and rationale
+
+The following are the full conceptual examples and task definitions discussed in the source. They are **illustrative, not actual extracted FineBio training samples**, validated descriptions, finalized schemas or finalized prompts. Input modality, evidence availability, exact target representation and supervision validity are to be operationalized in sections 16.2–16.4.
+
+##### Family A. Scene understanding and object grounding (T1)
+
+- **Conceptual input:** image or short video clip, optionally Deformable DETR predictions.
+- **Task/target:** describe relevant objects, their locations and observable relationships.
+- **Illustrative output:** the right hand holds a yellow pipette, while the left hand holds an open microtube.
+- **Rationale:** preserve general visual understanding, scene context, object localization and relationships instead of restricting Qwen to reproducing the FineBio atomic-action vocabulary. Scene understanding supports interpretation of objects and interactions at subsequent levels, especially when an object category or relationship is not adequately described by specialist predictions.
+- **Supervision limitation:** FineBio does not provide comprehensive natural-language scene descriptions. Limited evidence-grounded descriptions may be derived from verified annotations, but richer scene supervision requires additional annotation. Do not infer scene-wide absence, exhaustive object lists, or unsupported relationships from sparse labels. The proposed example is illustrative, not evidence that every element of such a sentence is supervised.
+- **Provisional allocation:** 10% of sampled training examples.
+
+##### Family B. Atomic action recognition (T2)
+
+- **Conceptual input:** short video clip, optionally specialist predictions.
+- **Task/target:** identify the actors, actions and associated objects, including acting-hand laterality, manipulated-object and affected-object roles.
+- **Illustrative output:** right hand, insert, yellow pipette, microtube.
+- **Rationale:** provide targeted supervision of fine-grained visual and interaction understanding independently of full event reconstruction. Learn who performs which action on which objects, including information ActionFormer cannot supply directly.
+- **Preserved constraints:** retain the original hand-specific annotations and separate object roles rather than collapsing targets to the hand-agnostic fused ActionFormer label. Account for visible state where supported and overlapping/bimanual actions (sections 5.1, 7 and 9). Exact output fields, concurrency handling and input variant mixture remain open.
+- **Provisional allocation:** 15%.
+
+##### Family C. Temporal grounding (T3)
+
+- **Conceptual input:** video clip and an event description.
+- **Task/target:** identify when the specified event begins and ends.
+- **Illustrative query:** when does the right hand insert the pipette into the microtube?
+- **Illustrative answer:** 2.1–3.4 s.
+- **Rationale:** isolate temporal localization from action recognition by specifying the event in the question. This makes it possible to assess whether the model can localize a given event rather than confounding localization failure with failure to recognize its semantics.
+- **Preserved constraints:** distinguish simultaneous or repeated instances of the queried action; retain actual decoded timestamps, original boundaries and valid observable/censored endpoints. An action crossing a clip boundary must not be assigned a fabricated start or end. Timestamp convention, query formatting, precision, negative/ambiguous cases and regression supervision remain open.
+- **Provisional allocation:** 15%.
+
+##### Family D. Specialist prediction verification, correction and conflict resolution (T6, T8)
+
+- **Conceptual input:** video clip and candidate specialist predictions.
+- **Task/target:** retain, revise, reject or mark a prediction as unresolved; resolve conflicting hypotheses using visual evidence.
+- **Illustrative case:** ActionFormer predicts insertion into a tube rack; Qwen revises the affected object to a microtube based on visual evidence.
+- **Rationale:** explicitly teach Qwen to evaluate specialist outputs rather than copy them. T6 addresses whether a candidate is supported and what correction is necessary; T8 addresses conflicts among predictions. The shared family trains cross-level verification and allows uncertainty when the supplied evidence is insufficient.
+- **Supervision limitation:** unmatched predictions are not automatically negative examples because FineBio annotations can be incomplete and visibility ambiguous. Preserve unresolved/masked cases and distinguish annotation correspondence from visually established correctness. Use actual imperfect specialist evidence in intended guided conditions, without substituting oracle target labels. Exact candidate representation, correspondence, attribute-level decisions versus whole-candidate decisions and the form of revision supervision remain open (sections 7, 9, 16.2–16.4).
+- **Provisional allocation:** 15%.
+
+##### Family E. Event discovery, reconstruction and missing-event recovery (T4, T5, T7)
+
+- **Conceptual input:** video window with optional specialist predictions. T4 exercises discovery without supplied candidates; guided T5/T7 conditions exercise reconstruction and recovery beyond supplied hypotheses.
+- **Task/target:** reconstruct the complete sequence of observable events within the window, including concurrent actions and events omitted by specialists.
+- **Illustrative output:**
+
+| Interval | Observable event |
+|---|---|
+| 0.2–1.1 s | Left hand opens microtube |
+| 0.8–1.9 s | Right hand takes pipette |
+| 2.1–3.4 s | Right hand inserts pipette into microtube |
+
+The first two illustrated events overlap in time; an ordered event list need not imply nonoverlapping or strictly serial actions.
+
+- **Rationale:** combine action recognition, temporal localization, correction and missing-event discovery. This family is the most directly aligned with reconstructing actual experimental execution and receives the greatest training emphasis. It complements targeted tasks by requiring Qwen to integrate their capabilities within an entire window. Retain unguided discovery as well as guided reconstruction so the model is not limited to enumerating or copying candidates.
+- **Preserved constraints:** complete observable sequence is the intended capability, not a claim that reference annotations exhaust all events. Retain overlapping hypotheses, actor and object roles, evidence provenance, missing-label validity and uncertainty. Whether to generate corrected event lists, explicit revisions or a shared representation, and how to allocate unguided/guided examples inside E, remain open.
+- **Provisional allocation:** 30%, the largest family share and primary training objective.
+
+##### Family F. Action-to-step association and procedure-conditioned reasoning (T9, T10)
+
+- **Conceptual input:** video window, specialist predictions and independent expected protocol. Prior execution history may be considered as appropriate later.
+- **Task/target:** interpret the experimental purpose and associate observed actions with procedural steps.
+- **Illustrative distinction:** distinguish aspirating supernatant from adding wash buffer despite similar pipetting motions.
+- **Rationale:** connect low-level visual observations and atomic actions to laboratory-specific semantic understanding. Similar physical motions may have different procedural meanings depending on experimental context; T9 associates operations with steps and T10 interprets actual execution in light of an independent protocol.
+- **Preserved constraints:** protocol expectations inform interpretation but are not observations or evidence that a step occurred. Retain instance-level step identity distinct from lossy native class runs, separate observed, inferred and expected-but-unconfirmed operations, and avoid target execution leakage (sections 4.1, 7, 9.2). Exact protocol representation, execution history availability, output structure and supervision remain open.
+- **Provisional allocation:** 15%.
+
+#### 16.1.5 Relative priorities and provisional allocation
+
+| Family | Original task IDs | Agreed objective | Provisional share of sampled examples |
+|---|---|---|---:|
+| A | T1 | Scene understanding and object grounding | 10% |
+| B | T2 | Atomic action recognition | 15% |
+| C | T3 | Temporal grounding | 15% |
+| D | T6, T8 | Specialist prediction verification, correction and conflict resolution | 15% |
+| E | T4, T5, T7 | Event discovery, reconstruction and missing-event recovery | **30%** |
+| F | T9, T10 | Action-to-step association and procedure-conditioned reasoning | 15% |
+| Total | T1–T10 | Shared multitask training | 100% |
+
+Event reconstruction is primary because it is closest to the actual system objective; the other families provide more focused supervision of constituent capabilities. A lower provisional allocation for scene understanding does not remove general scene comprehension from scope; it also requires care because comprehensive natural-language scene supervision is not directly available. The 15% shares are a provisional balance for targeted action, temporal, verification and procedural supervision, not measured optimal proportions.
+
+These percentages refer to illustrative proportions of **sampled training examples**, not finalized loss weights, token proportions, gradient contributions, dataset sizes or empirically optimized ratios. They do not prescribe the split among original task IDs inside a family, video-only versus guided mixtures, oversampling policies or actual number of examples. Those decisions belong to section 16.4. With differing answer lengths and valid target counts, equal per-example shares need not imply equal optimization influence. Preserve this distinction when the sampling and loss design is finalized.
+
+#### 16.1.6 Learning objective and initial optimization agreement
+
+Three optimization approaches were considered, distinct from the choice of training tasks:
+
+| Approach | Mechanism | Decision and rationale |
 |---|---|---|
-| T2 Atomic action / hand-object interaction recognition | Identify anatomical hand, verb, manipulated and affected objects, and visible state where supported | Fine-grained interaction understanding |
-| T3 Temporal grounding / localization | Locate queried action start and end; distinguish concurrent instances and censored boundaries | Temporal localization |
-| T5 CV-assisted event reconstruction | Recover actual events in a window from video and imperfect specialist evidence | Joint perception and temporal reasoning |
-| T6 Prediction verification / candidate assessment | Retain, revise, reject or mark uncertain specialist hypotheses | Error correction and evidence verification |
-| T10 Procedure-conditioned reasoning / reconstruction | Interpret observed actions using independent expected protocol and available execution context | Procedural understanding |
+| Generative supervised fine-tuning | Qwen generates the desired answer using standard token-level cross-entropy | **Start here.** One shared adapter across all six families is the simplest test of whether Qwen learns complementary capabilities and integrates specialist evidence. |
+| Auxiliary task losses | Additional prediction heads for timestamps, verification classes or other structured quantities | Subsequent experiment if ordinary generative training is insufficient; preserve M2/M2a/M2b methodology and matched data (section 8). |
+| Separate task-specific LoRAs | Independently specialize adapters for different capabilities | Consider if shared multitask training produces interference; not an initial requirement. |
 
-Keep task IDs and previously endorsed definitions (section 7). Open: exact scientific question and scope per task, task prompts, required versus optional input sources, targets and validity masks, concrete FineBio input-output examples, how tasks relate to one another, whether they are separate tasks or views of a common representation, and what evaluation establishes the intended capability. Retain broader T1–T12 goals. Do not reduce interaction supervision merely because modified DINO is deferred. Expand task-by-task here after agreement.
+The initial experiment uses **one shared QLoRA adapter trained with standard generative SFT and token-level cross-entropy across all six task families**. Different prompts select the intended task. This is an agreement on the initial learning objective and training strategy, not approval of exact prompts, tokenization, labels, loss normalization, task weights, adapter rank/targets, learning rate, example counts, batch sizes, epochs, compute or execution. Keep the underlying dataset reusable for later explicit localization losses, verification classification or separate LoRA experiments where justified. Auxiliary heads and task-specific adapters are deferred until initial results motivate them; they are not abandoned. Retain M2a versus M2b and matched optimization/data comparison as the proposed framework if auxiliary training is pursued.
+
+#### 16.1.7 Deferred training objectives and justification
+
+| Capability | Current decision | Rationale and future gate |
+|---|---|---|
+| T11 dedicated protocol deviation detection | Defer dedicated initial training | Requires more reliable examples of actual procedural deviations, rather than treating sparse author metadata or missing visual evidence as confirmed error labels. Preserve actual deviation identification as a future research capability and keep the existing metadata (section 9.7). |
+| T12 dedicated full-recording execution synthesis | Defer dedicated initial training | Establish reliable short-window event reconstruction before introducing long-range context and accumulated execution history. Full-recording log synthesis remains the near-term system deliverable and broader research objective; deferral concerns a dedicated training objective, not the deliverable. |
+| Auxiliary heads / explicit localization or verification losses | Defer until initial SFT results justify them | Determine whether targeted non-generative supervision addresses observed failure modes; retain M2 design. |
+| Separate task-specific LoRAs | Defer until evidence of interference justifies them | Start with shared multitask adaptation; later compare specialized adapters using the same underlying dataset where possible. |
+
+Neither T11 nor T12 is excluded from the research scope. The short-window training focus is a staged learning strategy, not a redefinition of the final evidence-grounded execution-log objective.
+
+#### 16.1.8 Final agreement and next design decision
+
+| Component | Status |
+|---|---|
+| Training strategy (multitask hybrid, shared backbone and adapter) | Agreed |
+| Hierarchy (L1–L4, cross-level verification) | Agreed |
+| Task scope and priorities (six families covering T1–T10; E primary; T11/T12 deferred) | Agreed |
+| Initial learning objective (generative SFT/token-level cross-entropy) | Agreed |
+| Exact family sample allocation | Provisional 10/15/15/15/30/15%; revisit in dataset design |
+| Input representation | **Next: section 16.2** |
+| Output representation | Pending (16.3) |
+| Supervision and dataset construction | Pending (16.3–16.4) |
+| Evaluation and ablations | Pending (16.6) |
+| Training hyperparameters | Pending (16.5) |
+
+Final decision: adopt the six task families, with integrated event reconstruction as the primary objective and remaining families as complementary supervision; train one shared QLoRA adapter initially and preserve the option to specialize later. The conceptual input/output examples above define intended capabilities, not actual extracted data or finalized contracts. The next discussion should focus **exclusively on input design**, namely which information Qwen receives for each family and how that information is represented. Exact representations, counts, sampling and loss implementation will be decided separately. This agreement authorizes documentation of the design only; no dataset generation, training or new compute is initiated by this update.
 
 ### 16.2 Model input design
 
 **Status: Approach B and three frozen specialists agreed; DETR cache configuration agreed; Qwen input contract open.**
 
-Four potentially complementary sources: raw visual evidence (frames/timestamps/optional crops), spatial evidence (DETR classes, boxes, scores, optional predicted track IDs), temporal evidence (ActionFormer operations, MS-TCN++ steps) and independent procedural knowledge (expected protocol, optional prior execution history). Qwen3-VL-4B-Instruct remains the provisional trainable backbone. Not every task requires every source.
+Four potentially complementary sources: raw visual evidence (frames/timestamps/optional crops), spatial evidence (DETR classes, boxes, scores, optional predicted track IDs), temporal evidence (ActionFormer operations, MS-TCN++ steps) and independent procedural knowledge (expected protocol, optional prior execution history). Qwen3-VL-4B-Instruct is the agreed initial shared backbone family (exact checkpoint/processor open). Not every task requires every source. Section 16.1.4 specifies the conceptual input for each of A–F; the next design discussion must operationalize these family-specific inputs, including unguided and guided variants, without assuming exact prompts or representations are already settled.
 
 | Decision | Current direction / alternatives to resolve |
 |---|---|
@@ -1212,20 +1385,20 @@ Open: instance references, spatial grounding, evidence pointers, uncertainty, pr
 
 Design shared canonical records and task-specific examples for 161 official train recordings; keep validation for development and test untouched. Decide task sample counts, annotation-centered vs uniform/random vs specialist-selected windows and their proportions, coverage across protocols and rare/common actions, object roles and handedness, simultaneous/bimanual interactions, background and ambiguous cases, genuine specialist errors, event overlap and clip-boundary censoring. Preserve selection provenance; a reference-centered training clip is not an inference-time oracle. Do not turn ambiguous unmatched candidates into negatives.
 
-The sampled ActionFormer train/validation gap (section 9.12.4) motivates examining excessive reliance on CV. Retain video-only conditions and consider evidence withholding only if warranted; synthetic-error augmentation deferred. Compute actual observed procedural frequency/duration distributions during construction. Verify decoded frames, anchor alignment where used, source labels, evidence availability, task masks and target validity. Review actual examples before scaling. No exact task mixture, dataset size, sampling ratio or window schedule approved.
+The sampled ActionFormer train/validation gap (section 9.12.4) motivates examining excessive reliance on CV. Retain video-only conditions and consider evidence withholding only if warranted; synthetic-error augmentation deferred. Compute actual observed procedural frequency/duration distributions during construction. Verify decoded frames, anchor alignment where used, source labels, evidence availability, task masks and target validity. Review actual examples before scaling. The provisional A–F example allocation is 10/15/15/15/30/15% (section 16.1.5); it is not a finalized task mixture or loss weighting. Dataset size, actual family/task sampling ratios, guided/unguided proportions and window schedule remain open.
 
 ### 16.5 Fine-tuning methodology
 
-**Status: provisional QLoRA and staged progression; hyperparameters and auxiliary implementation open.**
+**Status: initial generative SFT with one shared QLoRA adapter across A–F agreed (section 16.1.6); staged budgets provisional; hyperparameters and auxiliary implementation open.**
 
 | Stage | Provisional method / size | Scientific purpose |
 |---|---|---|
 | T0 | Overfit 32–64 examples | Check preprocessing, masks, supervision, loss, gradient flow and checkpoint restoration |
-| M1 (T1 pilot in section 10) | Generative multitask QLoRA, approximately 200–500 initial examples | Determine whether ordinary SFT learns intended capabilities |
+| M1 (T1 pilot in section 10) | One shared generative multitask QLoRA adapter across the six families, approximately 200–500 initial examples (provisional) | Determine whether ordinary SFT learns intended capabilities and integrates specialist evidence |
 | M2 | Same backbone/data with optional auxiliary heads; M2a LM-only vs M2b LM + heads from same checkpoint | Isolate auxiliary supervision and direct head-output effects |
 | M3 / expanded training | Larger-scale multitask adaptation after bounded pilots | Expand coverage if justified by learning and validation results |
 
-All counts provisional, not fixed resource budgets. Retain section 8's M1/M2 design: comparable examples, targets, initialization and optimization; native LM loss; masked auxiliary assessment and/or temporal regression when enabled; first head and loss weights undecided. Open: exact checkpoint/processor, adapter target modules/rank, visual encoder adaptation, optimizer, learning rate, precision, sequence length, batch size/accumulation, epochs, seed, task sampling/weights, losses, memory and compute limits. Verify training pipeline empirically before scaling. No new training authorized by this design register.
+All counts provisional, not fixed resource budgets. Auxiliary heads and separate task-specific LoRAs are subsequent experiments only if justified by initial SFT results (section 16.1.6). Retain section 8's M1/M2 design: comparable examples, targets, initialization and optimization; native LM loss; masked auxiliary assessment and/or temporal regression when enabled; first head and loss weights undecided. Open: exact checkpoint/processor, adapter target modules/rank, visual encoder adaptation, optimizer, learning rate, precision, sequence length, batch size/accumulation, epochs, seed, task sampling/weights, losses, memory and compute limits. Verify training pipeline empirically before scaling. No new training authorized by this design register.
 
 ### 16.6 Evaluation and ablations
 
@@ -1246,12 +1419,13 @@ Retain specialist-only baselines where appropriate (section 10). These are compa
 ### 16.7 Decision sequence and status
 
 - [x] Select detector cache configuration (section 9.13.7); tracker remains provisional and optional.
-- [ ] Finalize T2/T3/T5/T6/T10 definitions and concrete input-output examples (16.1).
-- [ ] Agree input-output representations (16.2–16.3).
+- [x] Agree hybrid multitask strategy, four-level hierarchy plus cross-level verification, six families covering T1–T10, priorities and illustrative task examples; shared QLoRA/generative SFT; T11/T12 dedicated training deferred (16.1). Family allocation provisional; real extracted examples and exact contracts still pending.
+- [ ] **Next:** agree input representation exclusively, including per-family evidence and serialization (16.2).
+- [ ] Agree output representation (16.3).
 - [ ] Agree supervision and example selection (16.3–16.4).
 - [ ] Finalize evaluation and ablations before execution (16.6).
 - [ ] Construct and manually inspect pilot datasets and fixed validation references.
 - [ ] Agree exact QLoRA configuration; execute T0, then M1 only with approval (16.5).
 - [ ] Use downstream findings to prioritize M2 and targeted refinements.
 
-Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. Review remaining pilot evidence without reopening exhaustive specialist benchmarking. The next research discussion is task definitions and concrete examples, not another independent specialist audit.
+Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. Review remaining pilot evidence without reopening exhaustive specialist benchmarking. The next research discussion is input design for the six agreed families (section 16.2), not another independent specialist audit or reconsideration of settled task scope.
