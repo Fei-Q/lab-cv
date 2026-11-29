@@ -1,12 +1,14 @@
-# [ACTIVE v2] SteMy Lab-CV: Four-Task FineBio Audit, CV-Qwen Ablations, and Evidence-Grounded Execution Logs
+# [SUPERSEDED v2] SteMy Lab-CV: Four-Task FineBio Audit, CV-Qwen Ablations, and Evidence-Grounded Execution Logs
 
 **Date:** 2026-11-28  
-**Status:** **[ACTIVE v2] Agreed research direction; experiments, configurations, architecture and expenditure require separate authorization**  
+**Status:** **[SUPERSEDED v2] Historical roadmap; no longer authoritative**  
 **Project:** Columbia COMS 4991-10 Deep Learning for Computer Vision and the longer-term SteMy laboratory-video research program  
 **Supersedes:** [[SUPERSEDED predecessor] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)  
 **Historical context:** [November 27 streaming-compatible research plan](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [November 22 broader research plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
 
 > **November 28 decision:** First audit FineBio's *remaining spatial object-detection and manipulated/affected hand-object benchmarks* alongside the already executed temporal models. Then, **after agreement on precise experiment settings**, compare raw-video Qwen against controlled combinations of step, atomic-action, object and hand-object evidence. Retain or remove CV modules based on incremental correctness, completeness, grounding and cost, not on the number of integrated models. Broader datasets (including LabOS/LSV) and targeted fine-tuning are **planned research avenues, not authorized runs**. Independently discovering visible events remains essential: no CV module or protocol label is an oracle.
+
+> Superseded on 2026-11-28 by the [ACTIVE v2 procedure-conditioned CV-Qwen architecture and training roadmap](2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md). The following historical plan and empirical records are preserved; its next-stage priorities are no longer current.
 
 ---
 
