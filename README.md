@@ -1,10 +1,11 @@
-# Lab-CV: evidence-grounded laboratory video understanding
+# Lab-CV v2.10: evidence-grounded laboratory video understanding
 
 Research project for COMS 4991-10, Deep Learning for Computer Vision. The objective is an inspectable offline execution log reconstructed from laboratory video, with object/hand roles, atomic actions, temporal events, procedural reasoning and evidence support. FineBio is the initial benchmark, not the full definition of correctness.
 
 ## Start here
 
 - [Current approved research and evaluation plan (v2.10)](docs/decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md)
+- [Generated artifacts backup (Columbia Drive)](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm)
 - [Current implementation and execution guide](scripts/labcv_pipeline/README.md)
 - [Data staging and interface contracts](scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md)
 - [Qwen training, inference and evaluation runner](scripts/labcv_pipeline/qwen/README.md)

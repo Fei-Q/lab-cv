@@ -1,6 +1,19 @@
-# Data staging, interfaces and execution gates
+# Lab-CV v2.10: data staging, interfaces and execution gates
 
 This guide describes the published snapshot, not a command to execute new GPU work. The module READMEs are the source of the exact command line interfaces. Keep raw data, generated outputs and secrets outside Git.
+
+## Generated artifact backup (v2.10)
+
+Columbia Drive: `lab-cv/FineBio_data/prepared/labcv_v2.10_generated_artifacts_20261129` ([folder](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm)). Both archives include a README and SHA-256 manifest of the original nested files. No source data, predictions or review results were regenerated or relabeled.
+
+| Archive | Content | Status |
+|---|---|---|
+| [labcv_v2.10_preparation_artifacts_20261129.zip](https://drive.google.com/file/d/1ygjHoZMNxog3Tpwwu3aNoWJ7wB5PFlDI/view) | Original inspection dataset, multimodal/evaluation and training-runner snapshots, diagnostic audit | 49 unreleased examples; no trained checkpoint |
+| [labcv_v2.10_spatial_smoke_artifacts_20261129.zip](https://drive.google.com/file/d/174OPOvvxYsGCqx5DFmEoJqjvrXVKsVla/view) | Original one-clip detections/tracks and five review overlays | Historical smoke run, separate from full seven-clip pilot |
+
+Unpack the outer preparation archive, then `original/labcv_dataset_v3_pilot_rev1.zip`; its unchanged inner directory contains `labcv_dataset_v3_pilot/pilot_final`. Point `LABCV_PILOT` / `DATASET` at that directory. The old v3 name is historical, not an active version. The active project and implementation version is v2.10. Newly built records use `labcv.dataset.v2.10-pilot.1`; existing records retain their original schema identifier and are accepted by the unchanged structural schema and loader. Source hashes on the historical dataset refer to the original source snapshot. Do not relabel archived records to change their provenance.
+
+Existing backups: [specialist train predictions](https://drive.google.com/drive/folders/1RvCRr_9ymos_BohV7MjnpEbpVjPwLyOE), [full spatial pilot](https://drive.google.com/drive/folders/1aicN72YJBQX9wweCmJ2UekIB6UTYYni4), [interim dense audit](https://drive.google.com/drive/folders/1AiMpRm0Kx1hNlM5FD1fBap5MdFBGp7Tr), [validation outputs](https://drive.google.com/drive/folders/12BZeGCVbC6q0BuoRAyXpjsiFO2_Mzku7). These existing backups are not duplicated in the new archive.
 
 ## External data layout
 

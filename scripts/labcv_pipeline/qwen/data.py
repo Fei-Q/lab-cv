@@ -1,5 +1,5 @@
 """Exact-frame Qwen input adapter. No GPU work or weight download at import.
-Requires the v3 pilot record format. Physical batch size one by design.
+Requires the v2.10 pilot record format (compatible with archived pilot records). Physical batch size one by design.
 """
 import copy, hashlib, json, math, re, subprocess, tempfile
 from pathlib import Path

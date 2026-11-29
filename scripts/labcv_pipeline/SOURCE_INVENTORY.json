@@ -9,9 +9,9 @@
     },
     {
       "path": "scripts/labcv_pipeline/README.md",
-      "size": 7472,
-      "sha256": "82200e1862cb1fc4ecae0531f1b0f0c30f5a5cd08ce33c6dc40af5504fcdfd8f",
-      "git_blob": "9e709bea9ee7d911ef15dfd8744acf3f220f3e9f"
+      "size": 8087,
+      "sha256": "1caace13853d63c7fd5de2d13ef94c3ca091bed538ff4c5ae85a2d92a85fe369",
+      "git_blob": "c38739212e431537130df676067b0fb4535c6101"
     },
     {
       "path": "scripts/labcv_pipeline/cv/dense_v1/README.md",
@@ -303,21 +303,21 @@
     },
     {
       "path": "scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md",
-      "size": 5710,
-      "sha256": "a7a26826e528485d249318b22418f3486c4c56d98ca6423c120be24f15177fb9",
-      "git_blob": "1ce77cbd48b4a3bf3a18470a7433a94d3131efbc"
+      "size": 7783,
+      "sha256": "7dc8ef347fac4bdf762827f3a88c55221bc50e6c4c47632e9399012d698d9f62",
+      "git_blob": "48d69d09b710e5801842bb997f838ad75ad3eff9"
     },
     {
       "path": "scripts/labcv_pipeline/docs/design_v3_snapshot.md",
-      "size": 35520,
-      "sha256": "1dfd222f83f22829370ff19c653b503f0542a9ae58b6264bd637efeef2a6eea4",
-      "git_blob": "9610f9b3dba05dc41db06aad856751296cc0ed3f"
+      "size": 35703,
+      "sha256": "069deb15750c773eb4c73ff4f1e93d6073a857d887c61c75cb76e93dc1bcf967",
+      "git_blob": "d783209e93e3f07f32f2352f042fcbf9c27f6ee4"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/README.md",
-      "size": 13448,
-      "sha256": "6cd3732f3d8124245d62e6e46611664f05dd4595b72f0d1c72747238b06f06ef",
-      "git_blob": "92bbeac9965ac8c3b27e781c6950b8bfe4373696"
+      "size": 13906,
+      "sha256": "45a6b624ca4cc8640d38cebcd1fb38b6b7d4832788ef15fdfd259818d603e49a",
+      "git_blob": "89bb53335c3ad0d323f2aa9d4537352f1a8c4873"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/build.py",
@@ -327,15 +327,15 @@
     },
     {
       "path": "scripts/labcv_pipeline/qwen/config.json",
-      "size": 996,
-      "sha256": "823ff1b0121080b2e67380630ba64620ffb19cee211f31b82ab5b389c2944087",
-      "git_blob": "52efa4a675b86fdfa84a873a02ec648c2414c30f"
+      "size": 997,
+      "sha256": "61b3a90bb33e380947d3a69255d0fcd038eda5db0ff2d8aafb74e06a9101dc75",
+      "git_blob": "10d5708b2714c44f893726f7f643483650bcdb9c"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/data.py",
-      "size": 12984,
-      "sha256": "7dc57b924b72433392158526a5f78a087d6ae115e838c605dfca9992695a9f08",
-      "git_blob": "01be9557d7c14e0d6a09c3961d3b5c6e6de28c07"
+      "size": 13028,
+      "sha256": "05711cf181b331d20824a9793ec97a4f71f0e3cf3bcb5d18db7bf746e25900f3",
+      "git_blob": "7cacc14a224c1850f27b80a500274285cfaad579"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/evaluate.py",
@@ -375,9 +375,9 @@
     },
     {
       "path": "scripts/labcv_pipeline/qwen/pilot_README.md",
-      "size": 12823,
-      "sha256": "cc138d1570140c31ecf9c6bea478382bd2f64b9ffad7ebdfc8a845d92e161f46",
-      "git_blob": "d3044f42940419316f9355a2d7948d6e7421623b"
+      "size": 13099,
+      "sha256": "59092f59fbb0bdc323da50f5d9fe7272fde4a810063bd42fc71520836aafeeef",
+      "git_blob": "4932fa1caa8dafcf6984a40b6eec7b6989b2a509"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/plan_validation.py",
@@ -387,9 +387,9 @@
     },
     {
       "path": "scripts/labcv_pipeline/qwen/previous_README.md",
-      "size": 10479,
-      "sha256": "643ef0186693768fd19d37c78ee76e352e54acf85e74a9fbd50ba6d67793dd0b",
-      "git_blob": "9b40ea64d0320672adada73f368be759eb6d4704"
+      "size": 10539,
+      "sha256": "43ba7d96600ef8d68ffb3b2b30640a5b7acf6b45c946eb3a82b71f308764289a",
+      "git_blob": "cd06f4e9c5b1a193a319c61ebe3fea6ea8a014b1"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/probe_processor.py",
@@ -435,21 +435,21 @@
     },
     {
       "path": "scripts/labcv_pipeline/qwen/schemas/evidence_record.schema.json",
-      "size": 12937,
-      "sha256": "2da9cbd6555a3f4adef5b4691889dd62bfbe3799daf0ab68e746980844df6471",
-      "git_blob": "96aca14b10da7e0c12fba4cffbd1f75c81b3c736"
+      "size": 12938,
+      "sha256": "91c3d9579ff00f6d49f99a7a779613ecc730c2e664f1b1d59cafd62a311a13e2",
+      "git_blob": "042d892a1f6c303a501808ebed10f20ab4d8b0f4"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/schemas/example.schema.json",
-      "size": 2272,
-      "sha256": "1c9c3160ae034bbd116ea313f02831e7f8debcf561f21f1f6d1b00653c3cec44",
-      "git_blob": "eb56abcc022e177eb62de37f22b81a95afac32b8"
+      "size": 2273,
+      "sha256": "eb889d36c97318462b21fdee620c772e870621c128da125667781ab95beddd4d",
+      "git_blob": "d395bd4fc5efc1f6d6990cc34a3418a565cebfc0"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/schemas/output.schema.json",
-      "size": 12473,
-      "sha256": "1d8a3103e1bebbccc7930324c0508827f58025e276d98efca1844f203daa012c",
-      "git_blob": "7ebd5bd056884a59b8c85a25a05f6825f649f849"
+      "size": 12474,
+      "sha256": "cffb79838c912b39c902d0af2056741d2f514a5b31fd11c055e36973924897c1",
+      "git_blob": "b11b78fe42893bfde098bc5d0082bd3e2c3f5bfb"
     },
     {
       "path": "scripts/labcv_pipeline/qwen/test_local.py",

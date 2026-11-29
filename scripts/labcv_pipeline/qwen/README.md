@@ -1,6 +1,10 @@
-# Lab-CV v3 Qwen training and baseline runner, preparation pass 1
+# Lab-CV v2.10 Qwen training and baseline runner, preparation pass 1
 
 **Status:** implementation and CPU regression testing complete for the modules below; actual Qwen processor, GPU quantization, optimizer, and adapter restore remain P0 integration gates. No GPU work or model downloads occurred in this pass. Preserve the previous 49-example dataset and original CV caches. This is a new standalone runner directory, not an overwrite of earlier artifacts.
+
+## Archived preparation inputs
+
+[Generated artifacts backup (Columbia Drive)](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm) contains the original pilot and earlier runner snapshots. Extract the original nested archives without changing their contents or directory names. The active project and implementation version is v2.10; earlier v3 filenames are historical only. See [data staging](../docs/DATA_AND_EXECUTION.md).
 
 ## Contents
 
@@ -30,8 +34,8 @@ P0 supports an explicit `--allow-unreleased-probe` flag to test actual tensor pr
 Create a **new** Qwen environment separate from all CV environments. Python 3.10/3.11. Proposed core versions: torch 2.8.0 / torchvision 0.23.0 CUDA 12.6 wheel pair; Transformers 4.57.3, PEFT 0.18.0, bitsandbytes 0.48.2, Accelerate 1.11.0. These are candidate pins, not an installed and validated dependency lock. Check driver compatibility on chosen GPU; actual resolved package versions recorded by model audit. FFmpeg/ffprobe required. No install was executed in this pass.
 
 ```bash
-python3 -m venv ~/labcv-work/env_qwen_v3
-source ~/labcv-work/env_qwen_v3/bin/activate
+python3 -m venv ~/labcv-work/env_qwen_v2_10
+source ~/labcv-work/env_qwen_v2_10/bin/activate
 python -m pip install --upgrade pip
 python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
 python -m pip install -r requirements-gpu.txt

@@ -1,5 +1,5 @@
 {
-  "schema_version": "labcv.dataset.v3.0-pilot.1",
+  "schema_version": "labcv.dataset.v2.10-pilot.1",
   "seed": 42,
   "recordings": ["P02_01_02", "P06_02_01", "P22_03_01", "P02_04_01", "P01_05_01", "P26_06_01", "P27_07_01"],
   "visual": {

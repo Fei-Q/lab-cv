@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Lab-CV evidence_record v3.0 pilot",
+  "title": "Lab-CV evidence_record v2.10 pilot",
   "type": "object",
   "properties": {
     "schema_version": {

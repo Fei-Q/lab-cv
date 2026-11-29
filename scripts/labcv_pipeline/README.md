@@ -1,6 +1,6 @@
-# Lab-CV offline pipeline: implementation snapshot, 2026-11-29
+# Lab-CV v2.10 offline pipeline: implementation snapshot, 2026-11-29
 
-**Status:** Approved research design; source and preliminary CPU implementation available. Not an SFT dataset release, not an end-to-end validated training pipeline. No execution is implied by committing these files. Start with the [active v2.10 research plan](../../docs/decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md), which defines objectives, supervision, comparisons, and deferred work. The `v3` name used by the Qwen code packages is an implementation snapshot name, not a new methodological decision. The original [consolidated design snapshot](docs/design_v3_snapshot.md) is preserved for provenance.
+**Status:** Approved research design; source and preliminary CPU implementation available. Not an SFT dataset release, not an end-to-end validated training pipeline. No execution is implied by committing these files. Start with the [active v2.10 research plan](../../docs/decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md), which defines objectives, supervision, comparisons, and deferred work. The project and current implementation both use **v2.10**. The earlier proposed v3.0 designation was superseded by v2.10, not retained as a separate active implementation version. Historical archive filenames, schema identifiers, cache paths and hashes are preserved for reproducibility. The [superseded draft](docs/design_v3_snapshot.md) is retained only as provenance.
 
 ## Source layout
 
@@ -16,6 +16,10 @@
 | [`qwen/reports/`](qwen/reports/) | Prior CPU regression logs | Not held-out performance results |
 
 The original module-level documentation is retained; read the [dataset builder contract](qwen/pilot_README.md), [multimodal/evaluation contract](qwen/previous_README.md), then [current training/inference guide](qwen/README.md). Older README statements about pending runner implementation are historical and superseded by the latest guide. No raw footage, JPEGs, source annotations, features, checkpoints, native prediction arrays, generated datasets, optimizer states, or review previews are tracked in this directory. Lightweight label-free run manifests are included. The pre-existing `scripts/gcp_specialist_inference/` remains historical (v1.1 patch and monitoring utility).
+
+## Generated data backup
+
+[Generated artifacts backup (Columbia Drive)](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm) contains the unreleased 49-example inspection dataset (56 evidence records, target/prompt files and real visual previews), original evaluation diagnostics, and earlier one-clip spatial smoke-test outputs. See [data staging and archive inventory](docs/DATA_AND_EXECUTION.md). These are not training releases.
 
 ## Operational order
 

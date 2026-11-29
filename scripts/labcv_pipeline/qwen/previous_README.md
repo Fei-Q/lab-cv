@@ -1,6 +1,6 @@
-# Lab-CV v3 next pass: Qwen input adapter and evaluation (rev 1)
+# Lab-CV v2.10: Qwen input adapter and evaluation (rev 1)
 
-Independent extension of `labcv_dataset_v3_pilot_rev1.zip` and the agreed 2026-11-29 v3.0 plan. Source artifacts are read-only. No model weights downloaded, no new model inference/training or GPU allocation. Not a training dataset release.
+Independent extension of `labcv_dataset_v3_pilot_rev1.zip` and the agreed 2026-11-29 v2.10 plan. The nested archive filename is historical, not an active version. Source artifacts are read-only. No model weights downloaded, no new model inference/training or GPU allocation. Not a training dataset release.
 
 ## Files
 

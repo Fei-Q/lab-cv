@@ -1,6 +1,6 @@
-# Lab-CV v3.0 dataset design pilot (revision 1)
+# Lab-CV v2.10 dataset design pilot (revision 1)
 
-2026-11-29. CPU-only implementation pass for the approved v3.0 roadmap. **Inspection dataset, not a training release.** No new model inference or GPU training was performed. This directory is independent of the existing specialist runners and repository. Source data are read only.
+2026-11-29. CPU-only implementation pass for the approved v2.10 roadmap. **Inspection dataset, not a training release.** The original pilot archive is preserved under its historical filename in the [Generated artifacts backup (Columbia Drive)](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm). New records use the v2.10 schema label; no archived records are relabeled. No new model inference or GPU training was performed. This directory is independent of the existing specialist runners and repository. Source data are read only.
 
 ## Contents
 
@@ -78,7 +78,7 @@ The shipped tests verify the packaged `pilot_final/`. To validate rebuilt data u
 ## Consequential provisional choices
 
 - Pilot input formatting: JSON candidate sections with explicit availability, vocabulary and protocol. DETR minimum 0.3; max 8 uniformly selected snapshots, 16 boxes per snapshot; prioritize hands and AF-predicted classes while reserving general context. AF fused head minimum 0.2, max 48 local/96 global candidates. MS overlapping segments, no extra adjacent context. Scores uncalibrated. These thresholds/limits are working defaults for token-budget inspection, not empirically optimal. Raw native archives are untouched.
-- Qwen visual configs follow v3.0: A 1280x960 single image; B 4s/8fps; C 8s/4fps; D 6s/4fps; E 16s/4fps, B–E 768x576; F global at most 96 frames 640x480; F local provisional 60s/2fps 640x480 (higher than previously discussed 1fps; no claim of memory feasibility). Global frame plan uniformly selects from 8fps lattice; exact frame timestamps must be passed to the native processor, not invented regular timestamps. When dense or verified smoke data are unavailable, nominal CFR frame plans are explicitly pending decode. No video + CV + protocol dropout training introduced.
+- Qwen visual configs follow v2.10: A 1280x960 single image; B 4s/8fps; C 8s/4fps; D 6s/4fps; E 16s/4fps, B–E 768x576; F global at most 96 frames 640x480; F local provisional 60s/2fps 640x480 (higher than previously discussed 1fps; no claim of memory feasibility). Global frame plan uniformly selects from 8fps lattice; exact frame timestamps must be passed to the native processor, not invented regular timestamps. When dense or verified smoke data are unavailable, nominal CFR frame plans are explicitly pending decode. No video + CV + protocol dropout training introduced.
 - Pilot E windows are selected on a regular grid. P02_01_02 starts at 0 intentionally to exercise its smoke cache. B/C focus on sampled events, moderately inverse-frequency within a recording; B intentionally supplies a reference query interval, C a reference semantic query. These are focused tasks, not discovery. E/F target projection limits predictions to the annotated vocabulary; absence of annotations is not absence of actual activity. Review tasks do not silently mark predictions wrong.
 - Source JPEG bounding boxes quantized to integer 0–1000; collapsed boxes are omitted. Raw reference boxes retained in original COCO source. No human verification of the new targets is claimed. Scene relationship fields are sparse annotations, not complete scene graphs.
 
