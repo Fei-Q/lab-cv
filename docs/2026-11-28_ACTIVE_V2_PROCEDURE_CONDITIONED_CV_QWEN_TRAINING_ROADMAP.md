@@ -232,3 +232,279 @@ Deferred: specialist replacement/training and comprehensive error propagation; c
 - [FineBio implementation](https://github.com/aistairc/FineBio), [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [4B Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), [4-bit inference checkpoint](https://huggingface.co/unsloth/Qwen3-VL-4B-Instruct-bnb-4bit), [LoRA](https://arxiv.org/abs/2106.09685), [QLoRA](https://arxiv.org/abs/2305.14314). VideoMind role specialization is conceptual inspiration, not an implemented architecture.
 - [Audit archive](https://drive.google.com/drive/folders/1whTwXErtped1YijEMXWuFv2onRCFN-YX), [F0 results](https://drive.google.com/file/d/1ia9arysGfO186BOSSI1gj059jo5vgzLt/view), [C results](https://drive.google.com/file/d/1XDFR-laYdPj66wukeiBRhMGwaOk-E6ev/view), [reference v0.2](https://drive.google.com/file/d/1t_R7HoyNiPTllGSnQSEH_fES0q-ghso3/view).
 - [Previous roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming plan](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [decision history](decisions/README.md), [agent rules](../AGENTS.md).
+
+
+## 13. Targeted literature review (2026-11-28)
+
+This section preserves the findings from the November 28 literature review and evaluates their relevance to the current design. It is a targeted review, not a systematic novelty search or a reproduction of the published experiments. Results below are author-reported on the respective datasets and hardware, not measured on our pipeline. Related methods motivate our hypotheses; none establishes that our exact hybrid architecture or 4B checkpoint will succeed. The references include papers, implementation repositories, model cards, dataset cards and framework documentation; these source types support different claims.
+
+### 13.1 Multitask VLMs and specialized output heads
+
+**[L1] TimeRefine: Temporal Grounding with Time Refining Video LLM.** Wang et al., WACV 2026. [Paper](https://arxiv.org/abs/2412.09601).
+
+- Method: retains the pretrained generative pathway and introduces a refinement-token representation with an auxiliary continuous temporal regression head. Joint language token cross-entropy and L1 supervision explicitly penalize magnitude of time error.
+- Evaluation: the reviewed ablation reports a 1.6 percentage-point mIoU improvement from auxiliary L1 supervision; the auxiliary head can be removed at inference while retaining the generative pathway. Consult sections 3.2.3, 3.3 and 4.4.3 for exact mechanism and comparison.
+- Implication: direct precedent for T3 regression and M2a (training-only auxiliary supervision). This is stronger justification than merely assuming numeric token generation is inadequate. It also supports evaluating the same auxiliary checkpoint with and without direct head output, although our direct regression inference would be an extension, not a reproduction of TimeRefine.
+- Limitation: reported temporal grounding is not equivalent to subsecond concurrent laboratory actions, dense execution reconstruction, or candidate verification. Its effect size is not a forecast of our improvement.
+
+**[L2] VideoMind: A Chain-of-LoRA Agent for Temporal-Grounded Video Reasoning.** Liu et al., ICLR 2026. [Paper](https://arxiv.org/abs/2503.13444) · [Implementation](https://github.com/yeliudev/VideoMind).
+
+- Method: planner, grounder, verifier and answerer roles use specialized LoRA adapters; the grounder uses a temporal feature pyramid with foreground classification and boundary regression. Verification examines localized temporal crops.
+- Evaluation: reported competitive grounding/reasoning on benchmarks including CG-Bench, including a trained 2B configuration. Role-specific supervision uses large datasets (hundreds of thousands of examples across roles); these are not small-sample FineBio learning curves.
+- Implication: directly supports combining language-backbone representations and discriminative temporal decoders, localized verification, smaller specialized backbones, and retaining multiple adapters as an option.
+- Limitation: sequential agent calls can repeat visual/context processing; question-directed grounding does not require exhaustive execution discovery. We borrow the specialization and verification mechanisms, not the entire chain. The released code is an implementation reference for head extraction/losses, not verified compatible with our Qwen3-VL checkpoint.
+
+**[L3] TRACE: Temporal Grounding Video LLM via Causal Event Modeling.** Guo et al., ICLR 2025. [Paper](https://arxiv.org/abs/2410.05643).
+
+- Method: represents video events using time, saliency and semantic components, with specialized encoders and decoding heads for heterogeneous event information.
+- Evaluation: evaluates temporal grounding and event-centric video understanding; inspect the event representation and decoder ablations before borrowing exact losses. No TRACE number has been reproduced by us.
+- Implication: our event records could analogously separate interval, action, actor, instrument, affected object and assessment. Motivates M2c interleaved specialized decoding as a later extension, and direct structured event modeling without an intermediate generated graph.
+- Limitation: TRACE's event fields, training tasks and decoding are not our candidate-based reconciliation problem. Interleaved decoding requires more engineering than a small auxiliary classifier/regressor.
+
+**[L4] TimeExpert: An Expert-Guided Video LLM for Video Temporal Grounding.** Yang et al., ICCV 2025. [Paper](https://arxiv.org/abs/2508.01699) · [Project](https://mwxely.github.io/projects/yang2025time/).
+
+- Method: task-specific encoding/decoding modules with dynamic mixture-of-experts routing for heterogeneous temporal, saliency and semantic inputs/outputs.
+- Evaluation: authors report that removing task encoders/output heads impairs instruction-following in their configuration; training involves multiple stages and millions of samples. The project page is a supplemental architectural reference, not independent validation.
+- Implication: supports differentiated task pathways, especially if our simple M2 heads prove insufficient.
+- Limitation: an MoE changes internal computation, whereas an output head only reads shared features. We do not need learned expert routing or a large multistage pretraining program for the first experiment.
+
+**[L5] LISA: Reasoning Segmentation via Large Language Model.** Lai et al., CVPR 2024. [Paper and supplementary material](https://openaccess.thecvf.com/content/CVPR2024/html/Lai_LISA_Reasoning_Segmentation_via_Large_Language_Model_CVPR_2024_paper.html).
+
+- Method: special segmentation token whose contextual representation drives a mask prediction module; combines language generation with specialized non-text prediction.
+- Evaluation: reasoning segmentation and referring segmentation, not event classification. Consult token/segmentation-decoder design for implementation precedent.
+- Implication: supports using candidate/query-marker hidden states to feed dedicated output heads without forcing all predictions to be textual.
+- Limitation: a segmentation token emitted in a generated response differs from a candidate marker placed in a causal input prefix. Our candidate markers must be explicitly mapped and cannot attend to later answer tokens; their representation quality is unverified.
+
+**[L6] GLaMM: Pixel Grounding Large Multimodal Model.** Rasheed et al., CVPR 2024. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Rasheed_GLaMM_Pixel_Grounding_Large_Multimodal_Model_CVPR_2024_paper.html).
+
+- Method: integrates generative language with region/pixel grounding and non-text mask outputs.
+- Evaluation: spatial grounding, segmentation and grounded conversation tasks provide precedent for multi-output multimodal prediction.
+- Implication: reinforces the feasibility of retaining open-ended generation while adding specialized output pathways.
+- Limitation: static spatial grounding does not demonstrate multi-event temporal reasoning, correct hand-object roles or external specialist fusion.
+
+**[L7] Switching Heads and Softening Tokens: Turnkey Solutions to Visually Grounded Document QA.** Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.1818/).
+
+- Method/evaluation: combines a language-generation pathway with continuous spatial coordinate prediction in visually grounded document QA.
+- Implication: cross-domain evidence that coordinate prediction need not rely exclusively on autoregressive text; relevant to T3 and optional entity grounding.
+- Limitation: document QA is static and has different targets, geometry and evaluation from video. It is supplementary evidence, not the basis for our temporal-head choice.
+
+**[L8] TimeChat: A Time-sensitive Multimodal Large Language Model for Long Video Understanding.** Ren et al., CVPR 2024. [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Ren_TimeChat_A_Time-sensitive_Multimodal_Large_Language_Model_for_Long_Video_CVPR_2024_paper.html).
+
+- Method: time-sensitive visual features and sliding video Q-Former, instruction tuning across temporal grounding, dense captioning and highlight detection.
+- Evaluation: authors evaluate multiple temporal video tasks; supports joint instruction-conditioned learning rather than a mandatory head for every task.
+- Implication: direct motivation for M1 and timestamp-aware supervision; retain native language head and varied task examples.
+- Limitation: TimeChat's architecture and time representation differ from Qwen3-VL; does not establish that its performance transfers to laboratory operations or our irregularly sampled images.
+
+**[L9] Qwen3-VL technical report.** [Paper](https://arxiv.org/abs/2511.21631) · [Official code](https://github.com/QwenLM/Qwen3-VL) · [4B model card](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct).
+
+- Method: interleaved MRoPE, DeepStack intermediate vision-feature integration, text-based timestamp alignment.
+- Evaluation: report covers general multimodal tasks; not a direct evaluation of our specialist-guided pipeline.
+- Implication: reuse native multimodal capabilities before building custom feature projectors. Verify native video and individually timestamped image processing for irregular samples; frame order alone is insufficient to encode elapsed time.
+- Limitation: DeepStack is integration of the model's own vision features, not a ready-made external DINO/ActionFormer feature interface. Our inference checkpoint and training configuration require independent compatibility checks.
+
+**[L10] GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks.** Chen et al., ICML 2018. [Paper](https://proceedings.mlr.press/v80/chen18a.html).
+
+- Method/evaluation: balances multitask training by adapting loss weights based on gradient magnitudes and relative learning rates; evaluated in multitask settings.
+- Implication: useful if LM, assessment and regression objectives exhibit training imbalance.
+- Limitation: no need to add adaptive gradient optimization before a fixed-weight baseline; monitoring gradient competition and per-task validation is the first step.
+
+### 13.2 Laboratory-specific VLM adaptation and benchmark resources
+
+**[L11] LabOS: The AI-XR Co-Scientist That Sees and Works With Humans.** [Preprint](https://www.biorxiv.org/content/10.1101/2025.10.16.679418v2.full) · [LabOS-VLM-32B model card](https://huggingface.co/cong-lab/labos-vlm-32b) · [LabSuperVision dataset](https://huggingface.co/datasets/cong-lab/lsv).
+
+- Method: Qwen-family laboratory VLM adaptation for protocol monitoring, step prediction, procedural error recognition, spatial grounding, protocol generation and laboratory video QA. Monitoring context includes expected protocol, previous execution history and current observations.
+- Released 32B training configuration: Qwen2.5-VL-32B-Instruct, LoRA rank 32, alpha 64, dropout 0.05, attention and MLP projections, frozen vision tower and aligner, learning rate 5e-5, maximum sequence length 4096, MS-SWIFT, BF16, eight H100s. These are reported model-card settings, not our proposed hyperparameters.
+- Evaluation: LabOS/LSV supplies direct domain precedent for domain-specific multitask LoRA and protocol/history-conditioned monitoring. Its benchmark tasks are not identical to our atomic actor/instrument/target and execution-log metrics.
+- Implication: prioritize T10 and compact prior execution history alongside protocol context; frozen vision modules are a reasonable first configuration to evaluate. LabOS also establishes that laboratory Qwen fine-tuning and protocol conditioning alone are not novel contributions.
+- Limitation: larger backbone and substantially different compute; FineBio training exposure must be audited before using LabOS as an independently evaluated FineBio comparator. The project, adapter card and dataset each need separate access/version/license checks.
+
+**[L12] FineBio supplementary material and benchmark.** [Published supplement](https://static-content.springer.com/esm/art:10.1007%2Fs11263-025-02523-2/MediaObjects/11263_2025_2523_MOESM1_ESM.pdf) · [Benchmark code](https://github.com/aistairc/FineBio).
+
+- Source finding: Tables 3–6 specify independently designed procedural step sequences for seven protocols, based on manufacturers' guidelines and biological expertise. This resolves the previous question of whether step-level protocol specifications exist.
+- Protocol families: 1/2 lysis/recovery of cultured cells (two versus three PBS washes); 3/4 magnetic-bead DNA extraction (one versus two ethanol washes); 5 PCR; 6/7 spin-column DNA extraction (two versus three centrifugation operations). Verify exact order, repetition counts, terminology and mapping against the tables before making machine-readable records.
+- Evaluation relevance: FineBio distinguishes prescribed steps from variable and potentially simultaneous atomic operations; step-level protocol context is legitimate independent input if protocol identity is available. Typical atomic actions must not be treated as universally required.
+- Limitation: the prior review retrieved the supplement's text, but the publisher PDF page-rendering endpoint failed; exact table transcription is not yet validated. Main article and supplement appear to differ in counts of major/minor erroneous trials; inspect actual trial IDs, release/exclusion rules and split manifests before using error cases. Do not change official splits or claim verified mistake counts from the conflicting summaries. Protocol presence is not ground truth of actual execution.
+
+**[L13] LabProc and Tacit.** [LabProc dataset card](https://huggingface.co/datasets/LabProc/labproc) · [Tacit model card](https://huggingface.co/LabProc/tacit).
+
+- Method: benchmark for laboratory physical states, visual transitions, procedure continuation and subtle motion distinctions; domain-adapted V-JEPA-2.1 video encoder Tacit, with vision-only, VLM and compositional approaches.
+- Evaluation relevance: directly addresses distinctions between visually similar actions and state changes, which are recurring FineBio failure modes in our pilots.
+- Implication: retain external evaluation and possible future specialist encoder/composition studies; it motivates actual motion/state evidence rather than relying on static semantic hints.
+- Limitation: release documentation identifies NeurIPS 2026 submission status, not confirmed acceptance. AI-assisted single-annotator review and domain-specific coverage limit interpretation; verify release/license/split details, label quality and training overlap. No claim of independently reproduced performance or replacement for FineBio hand-centric labels.
+
+### 13.3 Specialist-assisted video reasoning and selective sampling
+
+**[L14] VideoAgent: A Memory-Augmented Multimodal Agent for Video Understanding.** Fan et al., ECCV 2024. [Paper](https://arxiv.org/abs/2403.11481) · [Project](https://videoagent.github.io/).
+
+- Method: temporal event-description memory and object-centric identity/tracking memory, queried by an LLM with visual tools for additional information.
+- Evaluation: long-form video reasoning and QA; supports heterogeneous evidence persistence and selective retrieval.
+- Implication: separate event/entity/source records can be useful without learned external feature fusion or a mandatory generated graph. Borrow memory organization, not mandatory iterative tool calls.
+- Limitation: QA is query-specific and can omit irrelevant events; dense execution reconstruction requires recall of unexpected actions and explicit provenance. Its iterative calls may be too expensive in our setting.
+
+**[L15] VideoAgent: Long-Form Video Understanding with Large Language Model as Agent.** Wang et al., ECCV 2024. [Paper](https://arxiv.org/abs/2403.10517). Distinct from [L14].
+
+- Method: iterative evidence search and frame selection driven by an LLM.
+- Evaluation: reported competitive QA with mean 8.4 frames on EgoSchema and 8.2 frames on NExT-QA.
+- Implication: intelligent selection may substantially reduce VLM visual input for suitable tasks.
+- Limitation: these are QA frame counts, not a sufficient budget for dense event reconstruction or an end-to-end cost comparison with our four specialists. Do not adopt them as default FPS/frame counts.
+
+**[L16] VideoTree: Adaptive Tree-based Video Representation for LLM Reasoning on Long Videos.** Wang et al., CVPR 2025. [Paper](https://arxiv.org/abs/2405.19209) · [Project](https://videotree2024.github.io/).
+
+- Method: query-adaptive hierarchical video representation, allocating greater sampling detail to relevant regions.
+- Evaluation: authors report accuracy improvements and approximately 40% inference-time reduction in their tested configuration.
+- Implication: hierarchy should allocate computation, not simply append global and local views. This reinforces our decision to discontinue additive D-style inputs as the default.
+- Limitation: different task, pipeline and hardware; reported speedup is not transferable to our pixel-to-log system without measuring specialist and VLM costs.
+
+**[L17] Adaptive Keyframe Sampling for Long Video Understanding (AKS).** Tang et al., CVPR 2025. [Paper](https://openaccess.thecvf.com/content/CVPR2025/html/Tang_Adaptive_Keyframe_Sampling_for_Long_Video_Understanding_CVPR_2025_paper.html).
+
+- Method/evaluation: adaptive keyframe selection for long-video understanding rather than uniform sampling; evaluate relevance and coverage under a limited visual budget.
+- Implication: methodological precedent for candidate/discrepancy-driven temporal selection and a matched uniform baseline.
+- Limitation: keyframe usefulness for long-video QA does not establish visibility of brief hand movements or dense event recall.
+
+**[L18] LENS: Adaptive Spatio-Temporal Zooming for Keyframe Sampling in Long-Form Videos.** July 2026 preprint. [Paper](https://arxiv.org/abs/2607.25125).
+
+- Method: allocate visual budget across temporal coverage and spatial zoom/detail.
+- Evaluation relevance: directly motivates comparing selective crops and temporal coverage at controlled visual budgets.
+- Implication: close conceptual precedent for choosing one appropriate spatial view per observation instead of encoding redundant streams. Use procedure and specialist discrepancy as relevance signals rather than assuming a QA query.
+- Limitation: recent preprint; no verified lab-video replication. Cropping can discard actors, targets and context or distort apparent motion; stable regions and discovery coverage remain essential.
+
+### 13.4 Procedural alignment, joint inference and discrepancy screening
+
+**[L19] Online Mistake Detection in Instruction-Conditioned Procedural Video.** Feldman, Shimshoni and Dror, November 19, 2026 preprint. [Paper](https://arxiv.org/abs/2611.25567).
+
+- Method: compares sequential modular action identification/localization/verification with joint VLM prediction given video, instructions and prior execution history.
+- Author-reported EgoPER results:
+
+| Metric | Modular | Joint |
+|---|---:|---:|
+| Step segmentation F1@0.5 | 93.6% | 92.1% |
+| Binary mistake detection F1@0.5 | 80.7% | 84.1% |
+| Slip recognition F1 | 37.5% | 56.4% |
+| Mean model-call latency per accepted action | 7.63 s | 5.58 s |
+
+Latency was measured on NVIDIA B200 in BF16, excluding startup and loading. These figures were reported in the prior review; consult the original tables and metric definitions before quoting in a manuscript.
+
+- Implication: joint semantic prediction can outperform sequential VLM stages in mistake recognition while reducing model-call latency, despite a small segmentation tradeoff. Supports our preference for one joint multimodal invocation per related candidate group. Its treatment of omissions after recording completion motivates separating pending expected steps from actual omissions.
+- Limitation: recent preprint, not independent replication; modular comparison is not our upstream frozen CV ensemble. Does not prove that specialist perception should be removed or that selective bypass preserves recall. No direct latency comparison to our L4 results.
+
+**[L20] PREGO: Online Mistake Detection in PRocedural EGOcentric Videos.** Flaborea et al., CVPR 2024. [Conference paper](https://openaccess.thecvf.com/content/CVPR2024/html/Flaborea_PREGO_Online_Mistake_Detection_in_PRocedural_EGOcentric_Videos_CVPR_2024_paper.html) · [arXiv](https://arxiv.org/abs/2404.01933).
+
+- Method: separates current-action recognition from anticipation based on prior action history and symbolic/language reasoning; disagreement indicates possible mistakes.
+- Evaluation: procedural mistake detection, not exhaustive action/role execution logs.
+- Implication: direct precedent for contrasting observed predictions with expectations. Our extension is using the discrepancy to allocate VLM inspection and then reconstruct detailed events.
+- Limitation: recognition/anticipation disagreement is not automatically an actual mistake, particularly with incomplete specialist predictions or optional procedure branches.
+
+**[L21] TI-PREGO.** [Paper](https://arxiv.org/abs/2411.02570).
+
+- Method/evaluation: task-informed extension of procedural recognition/anticipation discrepancy detection.
+- Implication: supports conditioning expected action reasoning on task information rather than blindly treating a universal action sequence as required.
+- Limitation: not a demonstration of our four-source integration or bypass policy; verify dataset and protocol assumptions before adopting exact metrics.
+
+**[L22] Error Recognition in Procedural Videos using Generalized Task Graph (GTG2Vid).** Lee et al., ICCV 2025. [Paper](https://openaccess.thecvf.com/content/ICCV2025/papers/Lee_Error_Recognition_in_Procedural_Videos_using_Generalized_Task_Graph_ICCV_2025_paper.pdf).
+
+- Method: language-derived descriptions of potential errors, video-language representations and alignment to generalized task graphs for procedural segmentation/error recognition.
+- Evaluation relevance: procedural alignment under alternative or erroneous executions.
+- Implication: expected-procedure dependencies may assist preliminary alignment and discrepancy screening without requiring a VLM-generated observed-event graph.
+- Limitation: task graph construction/optimization is a separate research problem. Start with explicit operation lists and dependencies rather than implement this graph system wholesale.
+
+**[L23] Differentiable Task Graph Learning.** NeurIPS 2024. [Paper](https://papers.nips.cc/paper_files/paper/2024/hash/6d19163eaec3b0f0accbe462a0139466-Abstract-Conference.html).
+
+- Method/evaluation: learn procedural dependencies in a differentiable task-graph framework; motivates alternatives to rigid total-order alignment.
+- Implication: useful later if optional steps, parallel operations and repeated procedures expose limitations of simple alignment.
+- Limitation: learned procedure graphs require suitable supervision and introduce complexity; no reason to make this a prerequisite for QLoRA.
+
+**[L24] SelectiveNet: A Deep Neural Network with an Integrated Reject Option.** Geifman and El-Yaniv, ICML 2019. [Paper](https://proceedings.mlr.press/v97/geifman19a.html).
+
+- Method/evaluation: selective prediction with an explicit coverage/risk tradeoff and reject option.
+- Implication: future bypass should be assessed as selective prediction: proportion bypassed, errors among bypassed events, overall event recall, cost and uncertainty.
+- Limitation: protocol agreement and uncalibrated native scores are not a trained/calibrated selection function. A separate learned reject network is not required now; bypass remains an unvalidated research option.
+
+### 13.5 Engineering references (not performance evidence)
+
+- [Hugging Face Qwen3-VL model documentation](https://huggingface.co/docs/transformers/model_doc/qwen3_vl): model hidden states and multimodal processing interface. Inspect exact installed version, output shapes, processor timing and caching before implementing a head; documentation alone does not establish compatibility.
+- [Hugging Face PEFT LoRA configuration](https://huggingface.co/docs/peft/main/en/package_reference/lora): additional trainable modules via modules_to_save and adapter configuration. Test save/restore of auxiliary heads and any new token embeddings; ensure quantized modules are not inadvertently trained.
+- [LoRA](https://arxiv.org/abs/2106.09685) and [QLoRA](https://arxiv.org/abs/2305.14314): parameter-efficient and quantized adaptation foundations. Their reported memory/quality tradeoffs do not establish L4 multimodal training feasibility; verify activation memory, collator and gradients empirically.
+- [Unsloth 4-bit checkpoint used in F0/D](https://huggingface.co/unsloth/Qwen3-VL-4B-Instruct-bnb-4bit): inference artifact reference, not proof that this exact checkpoint can support our training wrapper.
+
+### 13.6 Evidence synthesis and claim boundaries
+
+| Question | Strongest precedent | Current assessment |
+|---|---|---|
+| Can a VLM learn several temporal and laboratory tasks jointly? | TimeChat, LabOS | Established precedent; 4B FineBio performance open |
+| Can a pretrained generative VLM support non-text heads? | TimeRefine, VideoMind, TRACE, LISA, GLaMM | Direct architectural support |
+| Can auxiliary losses help even without using heads at deployment? | TimeRefine | Direct reported precedent; test M2a |
+| Can constrained head outputs save generation? | Specialized decoders and head literature | Plausible; measure M2b, visual encoding still costs |
+| Can independent specialist outputs aid reasoning? | VideoAgent, PREGO family | System precedent; our cross-source synthesis untested |
+| Can joint prediction reduce multi-stage overhead? | Instruction-conditioned mistake detection | Reported on EgoPER; not a direct test of our pipeline |
+| Can protocol/history guide laboratory reasoning? | LabOS, FineBio supplement | Direct domain motivation and independent step specifications |
+| Can selective sampling save computation? | VideoTree, AKS, LENS, VideoAgent | Supported for related tasks; dense event recall open |
+| Does agreement justify bypass? | SelectiveNet as evaluation methodology | Not established; defer calibration |
+| Is the exact proposed architecture novel? | No exact equivalent identified in this targeted review | Do not claim novelty without systematic prior-art search |
+
+## 14. Literature-informed implementation decisions and diagram
+
+The following diagram is an updated conceptual view of the architecture and its literature precedents. These are influences on components, not claims that the cited papers implement our whole pipeline.
+
+```mermaid
+flowchart TD
+    V["Original video"] --> CV["Frozen temporal / spatial / hand specialists"]
+    CV --> R["Candidate association and discrepancy screening"]
+    P["Independent step-level protocol (FineBio)"] --> R
+    R --> B{"Inspect or retain?"}
+    B -->|Provisional bypass| K["Retain CV-supported record"]
+    B -->|Inspect| X["Budgeted visual selection: VideoTree / AKS / LENS"]
+    V --> X
+    X --> Q["Qwen3-VL-4B multitask LoRA: TimeChat / LabOS"]
+    CV --> Q
+    P --> Q
+    H["Compact prior predicted execution history: LabOS / VideoAgent"] --> Q
+    Q --> LM["Generative LM: event reconstruction and discovery"]
+    Q --> AH["Optional auxiliary heads: TimeRefine / VideoMind / TRACE"]
+    AH -. M2a training supervision only .-> Q
+    AH -->|M2b direct predictions| M["Validate and merge records"]
+    LM --> M
+    K --> M
+    M --> L["Evidence-linked execution history"]
+    M -. earlier accepted events .-> H
+```
+
+### 14.1 Training comparison and sequencing
+
+```mermaid
+flowchart LR
+    D["Shared examples and target definitions"] --> M1["M1: generative SFT"]
+    D --> M2["M2: same SFT + masked auxiliary loss"]
+    M1 --> E1["Native LM output"]
+    M2 --> E2["M2a: native LM output only"]
+    M2 --> E3["M2b: LM plus direct head outputs"]
+    E1 --> V["Matched validation: quality, evidence, cost"]
+    E2 --> V
+    E3 --> V
+    V -. diagnosed need only .-> M3["M2c: specialized interleaved decoding"]
+```
+
+Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training priority. Prepare common target records with text and numeric/class fields so either auxiliary head can be derived from the same examples. Temporal regression has direct precedent and comparatively accessible annotation supervision; candidate assessment is more directly tied to our architecture but requires carefully defined labels. Choose the first head after auditing actual targets and runtime feasibility. Do not silently add both heads, multiple adapters, graph generation or more frozen-model trials. M2a and M2b share a trained checkpoint, so one training experiment can evaluate both uses.
+
+### 14.2 Decision log: what changed and why
+
+| Previous direction | Current revision | Rationale |
+|---|---|---|
+| Protocol availability unresolved | Independent step-level specifications located; transcribe and verify | FineBio supplement [L12] |
+| Expected procedure only | Add compact prior execution history, with predicted-history evaluation | LabOS [L11], procedural joint inference [L19], VideoAgent [L14] |
+| Possible atomic sequence alignment | Explicitly separate mandatory steps, dependencies and variable atomic implementations | FineBio [L12], task graphs [L22–L23] |
+| Candidate assessment first, temporal regression later | Both prioritized for design; temporal head may be first if supervision is cleaner | TimeRefine [L1], VideoMind [L2] |
+| M2 direct head outputs | Compare M2a training-only and M2b inference-active on same checkpoint | TimeRefine [L1]; controls for auxiliary supervision vs deployment use |
+| Simple generative baseline | Retain M1, same five tasks and matched comparison | TimeChat [L8], LabOS [L11] |
+| Generic timestamp handling | Verify native Qwen video vs irregular timestamped image pathway during collator development | Qwen3-VL [L9] |
+| Selective inspection and grouped synthesis | Retain; measure full cost and recall rather than borrowing QA frame budgets | VideoAgent [L14–L15], VideoTree [L16], AKS [L17], LENS [L18], joint inference [L19] |
+| No mandatory generated TAG | Retain; distinguish expected-procedure dependencies from observed-event graph | TRACE [L3], GTG2Vid [L22], task graph learning [L23] |
+| Potential bypass | Retain as later selective-prediction research, not presumed correctness | PREGO [L20–L21], SelectiveNet [L24] |
+| Specialist retraining and error propagation deferred | No change | Current project priority and resource constraints |
+
+## 15. Reading order, open issues and authorization
+
+Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
+
+Next work to agree: exact protocol transcription and identity mapping; training example inventory and supervision contract; actual specialist predictions for train recordings; Qwen training-compatible checkpoint/processor; bounded T0/T1 configuration; auxiliary-head target availability and loss specification. No further frozen-model screening is required.
+
+This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
