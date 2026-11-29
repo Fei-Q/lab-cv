@@ -1,0 +1,13 @@
+test_actual_draft_oracle_and_missing (__main__.SpecialistTests.test_actual_draft_oracle_and_missing) ... ok
+test_ambiguous_same_time_two_hands (__main__.SpecialistTests.test_ambiguous_same_time_two_hands) ... ok
+test_bad_candidate_contract (__main__.SpecialistTests.test_bad_candidate_contract) ... ok
+test_baseline_only_and_zero_denominator (__main__.SpecialistTests.test_baseline_only_and_zero_denominator) ... ok
+test_excludes_unreviewed_and_reports_wrong_decision (__main__.SpecialistTests.test_excludes_unreviewed_and_reports_wrong_decision) ... ok
+test_recovered_lost_retained (__main__.SpecialistTests.test_recovered_lost_retained) ... ok
+test_reject_and_unresolved_separate (__main__.SpecialistTests.test_reject_and_unresolved_separate) ... ok
+test_wrong_revision_content (__main__.SpecialistTests.test_wrong_revision_content) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.276s
+
+OK
