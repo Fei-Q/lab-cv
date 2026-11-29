@@ -10,7 +10,11 @@ Reconstruct **what actually happened** in laboratory videos: objects and hand-ob
 
 **Next agreed research direction:** Provisionally select Qwen3-VL-4B and retain the existing frozen specialist models. Prepare supervised multitask QLoRA data for T2 hand-object interaction, T3 temporal localization, T5 CV-assisted extraction, T10 procedure-conditioned reconstruction and T6 candidate assessment. Use independent expected protocol context, preliminary deterministic candidate association, discrepancy-driven selective visual inspection with discovery coverage, and joint Qwen semantic synthesis; avoid mandatory two-pass VLM processing, redundant full-plus-crop streams and generated intermediate graphs. Compare a generative M1 baseline with a proposed M2 auxiliary candidate-assessment head. Stop exploratory frozen-model screening; defer specialist retraining, calibrated bypass, feature fusion and further architectural optimization until justified. Exact protocol availability, supervision, training configuration and compute require separate approval.
 
+**2026-11-28 literature-informed revision (v2.1, ACTIVE v2):** Independent FineBio step-level protocol tables located; exact transcription and mapping pending. Add compact prior predicted execution history, distinguish required steps from variable atomic implementations, verify irregular timestamp handling in training, and compare M1 with M2a (auxiliary training only) and M2b (same checkpoint, inference-active heads). Candidate assessment and temporal regression are both prioritized options; head ordering remains open. The five initial tasks and T0/T1 priority are unchanged. See the active roadmap sections 13–15 for source-by-source evidence and limitations.
+
 ## Navigation
+
+- [SUPERSEDED v2 pre-literature snapshot](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md)
 
 - [**ACTIVE v2 roadmap and evidence/approval boundaries**](2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md)
 - [[SUPERSEDED v2] Four-task audit and CV-Qwen integration](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)
