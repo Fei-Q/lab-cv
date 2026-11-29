@@ -1,8 +1,8 @@
 # [ACTIVE v2] SteMy Lab-CV: Procedure-Conditioned CV-Qwen Architecture and Training
 
-**Date:** 2026-11-28; literature-informed revision, 22:08 ET.
+**Date:** 2026-11-28; v2.2 data-readiness and laterality update (following the 22:08 ET literature revision).
 
-**Revision:** v2.1 (status remains ACTIVE v2). This revision incorporates the November 28 targeted literature review and supersedes the [pre-review snapshot](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md). Sections 3–10 are updated in place; sections 13–15 explain the evidence, design changes and remaining uncertainty. Published results are author-reported unless explicitly identified as our measurements.
+**Revision:** v2.2 (status remains ACTIVE v2). Incorporates the subsequent November 28 Drive inventory, independent protocol preparation, native vocabulary/annotation audit, and agreed decision to retain existing specialist checkpoints while preserving actor laterality in Qwen supervision. Supersedes v2.1 (previous blob `e765109ab53b0338f6f427fa09fb77b5a9e5a432`, preserved in Git history) and the [pre-review snapshot](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md). The architecture, five endorsed tasks, M1/M2 comparisons and literature review are retained. Section 9 records current audit findings; sections 4, 5, 10, 11, 13–15 reconcile changed status. Published results are author-reported unless explicitly identified as our measurements; audit counts are reported from the documented November 28 work, not a new binary-integrity or inference run.
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
@@ -66,7 +66,7 @@ This is a logical architecture, not a mandatory series of VLM invocations. Use o
 
 ## 4. Procedure-conditioned selective sampling
 
-Independent expected procedures specify operations, roles, ordering, optional branches, repetitions and dependencies where actually available. FineBio's published supplementary material, Tables 3–6, provides independent procedural step sequences for seven protocols. The source has been located; exact transcription and recording-to-protocol mapping still require validation (section 13). Target-recording execution annotations cannot be used as the expected procedure or inference-time sampling oracle. If only coarse independent descriptions exist, use those or mask the affected task. Protocol expectations are not observed events.
+Independent expected procedures specify operations, roles, ordering, optional branches, repetitions and dependencies where actually available. FineBio's published supplementary material, Tables 3–6, provides independent procedural step sequences for seven protocols. All seven independent protocol sequences (124 step instances) have been transcribed and saved in Columbia Drive `FineBio_data/protocol/`, with source PDF, canonical master JSON, compact TXT and seven individual JSON files. The official recording naming convention `P<participant_id>_<protocol_id>_<take_id>` confirms the middle-field protocol mapping. Mapping published step instances to the native MS-TCN++ classes remains pending (section 9.2). Target-recording execution annotations cannot be used as the expected procedure or inference-time sampling oracle. If only coarse independent descriptions exist, use those or mask the affected task. Protocol expectations are not observed events.
 
 Preliminary alignment flags missing expected candidates, contradictory labels/roles, duplicates, unexpected operations and uncertain boundaries. Missing candidates may indicate perception failures, actual deviations or inadequate visibility. For P05, an illustrative expected transfer sequence includes retrieval/opening, insertion, press, detachment, closure and ejection. ActionFormer missed retrieval/opening and predicted release around the annotated press. Discrepancy-driven inspection could prioritize those neighborhoods, rather than inspecting every candidate boundary. This expected sequence is illustrative, not an independently verified SOP.
 
@@ -98,6 +98,18 @@ Illustrative revision output:
 
 Retain raw records even when removed from accepted events. Validate that referenced observations exist, were supplied to the call, and have compatible timestamps; valid IDs do not prove semantic truth. Separate CV-supported hypotheses, visual observations, inference, expected protocol, unresolved conflicts and rejected candidates. An annotation-positive event need not be visible; an unannotated event need not be absent.
 
+### 5.1 Actor laterality and replaceable specialist evidence (agreed v2.2)
+
+Retain the current ActionFormer and spatial checkpoints for initial Qwen fine-tuning; do not make specialist retraining a prerequisite. FineBio's original temporal annotations distinguish the anatomical acting hand, but the released ActionFormer benchmark omits that attribute. The native spatial categories include left/right hands, and modified DINO is hand-specific; verify runtime adapters retain these distinctions. Hand detection, anatomical laterality classification and attribution of an action to a particular hand are separate tasks. A localized hand does not by itself establish who performed an operation; screen-side position is not anatomical laterality, particularly with crossed hands or occlusion.
+
+Keep native labels and source-specific actor availability separate from canonical semantic targets. For instance, an ActionFormer event may have `actor.type = hand`, `actor.side = null`, `actor.side_status = not_predicted`; the corresponding valid supervised Qwen target may specify left or right. A future specialist could provide the same field with a predicted value, its source and score. These are illustrative fields, not a finalized schema. Distinguish not predicted, unknown/ambiguous, not applicable, and explicitly negative supervision. Do not substitute a reference actor into a real CV candidate or assume all annotation-positive actors are visually recoverable. Preserve multiple concurrent actors, evidence references and source/model/checkpoint provenance. Use manipulated_object and affected_object as the canonical roles, not universally instrument/target.
+
+The existing data representation is intended to allow specialist replacement without changing Qwen's output ontology. T2/T3 visual/reference examples remain reusable when their inputs are unchanged; T5/T10/T6 guided inputs and candidate-reference matches may require regeneration after a specialist upgrade, and continued QLoRA adaptation may be useful. Schema compatibility does not establish distributional compatibility: candidate counts, errors, confidences, sampling/routing and available attributes can change. Retain raw predictions, stable recording/frame/event references, separate native-to-canonical adapters and versioned derived examples. Consider varying evidence availability and explicitly marked synthetic conflicts/dropout in training, but do not treat simulated or oracle inputs as genuine predictions. Exact mixture remains to agree.
+
+Deferred options for laterality-aware ActionFormer, in increasing engineering complexity: post-hoc actor association with spatial observations; event-conditioned actor head on cached I3D features; separate left/right event-detection branches with shared temporal encoder; hand-conditioned visual features if existing features prove insufficient. Naively doubling the 244 fused classes to at most 488 exacerbates rare-combination sparsity. A single actor label at each temporal position cannot reliably represent overlapping events; preserve actor-event association and validate target assignment, suppression and decoding. Precomputed features and hand-specific annotations make bounded retraining plausible, but code changes, feature sufficiency, runtime and downstream benefit are unverified.
+
+After M1, a possible diagnostic uses the same Qwen checkpoint and matched validation windows: (A) current hand-agnostic ActionFormer; (B) spatially attributed candidates; (C) oracle actor attributes only for correctly matched candidates (diagnostic, not deployable); (D) laterality-aware retrained specialist if justified. Keep visual evidence and non-actor attributes fixed when isolating actor information; a full model swap tests a different intervention. Measure actor-aware and actor-agnostic event metrics, concurrent-event/role association, uncertainty/coverage and cost. Compare against hand/verb priors to detect shortcuts. The value of accurate hand evidence to downstream reconstruction, not native laterality accuracy alone, should determine priority. No specialist refinement or new experiment is authorized by this decision.
+
 ## 6. E1/E2/E3 revisions
 
 - E1: retain typed evidence records and candidate grouping; defer graph-first generation and learned graph encoders.
@@ -117,7 +129,7 @@ Provisionally use Qwen3-VL-4B-Instruct with QLoRA. Verify exact training-compati
 | 4 | T10 Procedure-conditioned reconstruction | Visual evidence, CV candidates, independent protocol | Actual execution, step association, expected-but-unconfirmed separate; generative |
 | 5 | T6 Candidate assessment | Candidate group, evidence and context | Retain/revise/reject/unresolved, optional attribute judgments; classification head candidate |
 
-T2 incorporates object recognition; T5/T10 can incorporate missing-event recovery, conflict resolution and duplicate consolidation. T3 must distinguish concurrent queried events. T10 depends on independent protocol availability. T6 annotation agreement is not visually verified support; mask unknown labels or obtain separately reviewed evidence. No automatic rejection of every unmatched candidate.
+T2 incorporates object recognition and anatomical hand laterality, with separate manipulated/affected roles and visibility-aware supervision. T5/T10 can incorporate missing-event recovery, conflict resolution and duplicate consolidation; ActionFormer supplies no actor side, and procedural background is not evidence of inactivity. T3 must distinguish concurrent queried events and support censored boundaries. Independent protocol files now exist for T10; native step mapping and history provenance remain to be resolved. T6 annotation agreement is not visually verified support; mask unknown labels or obtain separately reviewed evidence. No automatic rejection of every unmatched candidate. Preserve compositional generative targets; a fixed fused-operation classifier is not a substitute for open-ended event reconstruction.
 
 Broader tasks retained for later: T1 object recognition, T4 unguided event discovery, T7 missing-event recovery, T8 conflict/duplicate resolution, T9 action-to-step association, T11 actual protocol discrepancy identification, T12 execution-log synthesis. Real deviations and synthetic candidate errors are distinct.
 
@@ -190,7 +202,7 @@ M1 is the reference for M2. Use identical training examples, inputs, checkpoint,
 
 ## 9. Data and evaluation
 
-Preserve FineBio official 161/30/35 train/validation/test recordings. Train and demonstrations use train; development uses validation; untouched test for frozen final assessment. Group recordings/participants; prevent overlapping source frames across split-derived data. Inventory actual training-split specialist outputs, since validation outputs cannot train Qwen. Sparse spatial anchors may require authorized new inference. Pretrained specialist exposure to train recordings may yield cleaner training candidates; disclose distribution shift, defer out-of-fold inference and systematic error propagation analysis. Do not replace real predictions with oracle ground truth.
+Preserve FineBio official 161/30/35 train/validation/test recordings. Train and demonstrations use train; development uses validation; untouched test for frozen final assessment. Group recordings/participants; prevent overlapping source frames across split-derived data. The source-data inventory is complete at the coverage level; training-split specialist predictions were not located (section 9.1). Validation outputs cannot train Qwen. Generate train candidates only after runtime/configuration review and separate execution approval; sparse spatial anchors may require later authorized inference. Pretrained specialist exposure to train recordings may yield cleaner training candidates; disclose distribution shift, defer out-of-fold inference and systematic error propagation analysis. Do not replace real predictions with oracle ground truth.
 
 Version manifests for frame IDs, timestamps, crops, protocol source/version, history provenance, task prompts, native records and supervision. Verify Qwen3-VL processor handling of native video versus individually timestamped images, especially irregular sampling and actual elapsed time. Do not assume ordered images carry physical timestamps. Keep exact source times, frame indices and processor metadata; if the native video pathway assumes uniform FPS, use an explicitly verified timestamp mechanism or retain individually timestamped images. This is a collator correctness check, not another frozen-model screening requirement. Preserve original annotations and independently version visual corrections. Mask unavailable supervision, do not invent visual evidence from annotation timestamps. Declare task mixture, sample counts, resolution, token budget, adapter rank/targets, optimizer, learning rate, batch/accumulation, epochs, seed, precision and GPU budget before execution.
 
@@ -198,12 +210,124 @@ Broader fixed validation sample with multiple recordings, procedures, small obje
 
 Separate scene semantics, object/role correctness, event precision/recall/F1, temporal boundaries/IoU, step association, unsupported claims, uncertainty, evidence references, schema validity and cost. Declare semantic matching rules before scoring. Native benchmark metrics are separate. Measure full pixel-to-log cost including specialist inference, preprocessing, visual/generation tokens, call counts, memory and latency. Audit bypass errors and missing-event recall before efficiency claims. External LabOS/LSV and LabProc remain in scope after data/license/task compatibility review. Streaming needs causal replay and emission latency, not offline throughput alone.
 
+### 9.1 Source-data inventory and specialist prediction readiness
+
+Source: November 28 Columbia Drive inventory and readback checks documented in the "11/28 V2 continue" conversation (pp. 37–46, 54–71 of the exported transcript). Coverage was checked from file listings, recording IDs, selected contents and manifests; this is not a full byte-integrity, tensor-compatibility or video-decoding audit.
+
+| Asset | Verified coverage / status |
+|---|---|
+| FPV train / validation / test MP4 | 161/161 (30.60 GB), 30/30 (6.57 GB), 35/35 (6.17 GB); 226 total, approximately 43.35 GB |
+| Atomic annotations and prepared procedural labels | 226 recordings each; all 161 train recordings |
+| Atomic and procedural I3D collections | 226 NPY each, 452 files total (~16.06 GB); exact recording-ID coverage |
+| FPV spatial train images | 950/950 annotated filenames present, across 144 train recordings; 17 train recordings lack spatial anchors |
+| FPV spatial train annotations | 34,226 boxes, 35 categories, 915 left/right triplets (323 left, 572 right) |
+| Specialist checkpoints | Required checkpoints located; verify exact config and environment before inference |
+| Independent protocol definitions | 7/7, prepared and verified as described below |
+| Train specialist predictions | Not located in audited directories; absence elsewhere not established |
+
+Recording IDs match across all 226 FPV videos, temporal annotations and both feature collections. The spatial training-image filename lists from Drive and COCO annotation data matched computed checksums; this was a filename-set check, not image-file integrity verification. Use official train-only annotations, not trainval. Sparse spatial annotations cannot establish continuous hand-object supervision or tracks. Available checkpoint files: `mstcn.model`, `actionformer.pth.tar`, `dino.pth`, `deformable-detr.pth`, `dino_checkpoint_e30.pth`, `handobj_checkpoint_e5.pth`, `asformer.model` (ASFormer available but not an initial required specialist). Existing notebooks: `FineBio_MS_TCN2_P05_02_02_Colab.ipynb`, `FineBio_ActionFormer_P05_02_02_Colab.ipynb`, `FineBio_Spatial_Three_Models_Colab.ipynb`, `FineBio_CV_Qwen_Spatial_Ablation_Pilot.ipynb`.
+
+The prior spatial manifest confirms all 183 official FPV validation images were processed by the three spatial specialists with no invalid outputs and no oracle reference annotations as prediction inputs; native relationship mAP was not reproduced. Training predictions are the main missing derived input. Proposed scope, subject to runtime inspection and approval:
+
+| Specialist | Train inference scope | Existing validation scope |
+|---|---:|---:|
+| MS-TCN++ | 161 recordings using cached features | 30 recordings |
+| ActionFormer | 161 recordings using cached features | 30 recordings |
+| DINO | 950 annotated FPV images | 183 images |
+| Deformable DETR | 950 annotated FPV images | 183 images |
+| Modified DINO | 950 annotated FPV images | 183 images |
+
+Total proposed: 322 recording-level temporal results and 2,850 image-level spatial results. Reuse prior implementations, not new I3D extraction or frame-dense spatial inference. Preserve model configs, native predictions, scores, coordinate/time conventions and split membership. Spatial inference beyond these anchors may be needed for specific snippets; scope later. T2/T3 data construction need not wait for full train specialist predictions once their synchronization and supervision contracts are ready. T5/T10/T6 depend on actual candidates for their intended guided conditions.
+
+### 9.2 Independent protocol preparation and alignment
+
+Completed: transcribed FineBio supplement Tables 3–6 (PDF pp. 5–8) with unique ordered step-instance IDs and source provenance, retaining repeated operations as separate instances. Saved and verified ten files under Columbia Drive `FineBio_data/protocol/`: `finebio_protocols_v1.json` (canonical master), `finebio_protocols_v1.txt`, `protocol_01.json` through `protocol_07.json`, and original `11263_2025_2523_MOESM1_ESM.pdf`. The seven individual JSONs are derived from the master, include its SHA-256 and were validated against it; do not maintain independent divergent copies. Serialize only the relevant protocol into compact numbered text for Qwen. Minor transcription normalization is documented; no inferred atomic operations added.
+
+| Protocol ID | Published protocol | Step instances |
+|---|---|---:|
+| 01 | Lysis and recovery of cultured cells (1) | 9 |
+| 02 | Lysis and recovery of cultured cells (2) | 12 |
+| 03 | DNA extraction with magnetic beads (1) | 25 |
+| 04 | DNA extraction with magnetic beads (2) | 31 |
+| 05 | Polymerase chain reaction | 10 |
+| 06 | DNA extraction with spin columns (1) | 17 |
+| 07 | DNA extraction with spin columns (2) | 20 |
+| Total | Seven variants | 124 |
+
+Official [FineBio repository](https://github.com/aistairc/FineBio) confirms `P<participant_id>_<protocol_id>_<take_id>`, e.g. P05_02_02 maps to protocol_02. All seven protocol IDs occur in train. Next: map published step instances to the 32 native procedural labels, preserving repeats, non-one-to-one correspondence and unresolved mappings. Check against native label dictionary and recorded executions without deriving the expected protocol from the target execution. Store a separate versioned mapping (proposed filename `protocol_step_mapping.json`) rather than altering source protocol transcriptions. Distinguish independent prescribed steps from variable atomic realizations. Supplement Table 1 (p. 3) lists three major and eight minor error cases; extract IDs, descriptions, exclusion/release status and official split membership before using them. Counts differ across publication materials; do not assume all cases are available in the official split.
+
+### 9.3 Native vocabularies, role semantics and label validity
+
+Core vocabulary audit complete (transcript pp. 63–71). Consolidated machine-readable [FineBio vocabulary reference](https://drive.google.com/file/d/1i0gWYu2iy1I5kxBZYzOgIcXeD_1ka6S6/view) saved under `FineBio_data/annotations/` and verified by Drive readback. Contains full dictionaries, object crosswalks, fused decomposition, native model-head/annotation semantics, frequencies, anomalies, source URLs, Git blob IDs and SHA-256 checksums. Reconstructed fused dictionary matched its original Git blob SHA; aggregated component counts matched independently computed frequencies.
+
+| Native namespace | Classes | IDs |
+|---|---:|---|
+| MS-TCN++ steps | 32 + background | 0–32 |
+| ActionFormer verb | 10 | 0–9 |
+| ActionFormer object | 35 + none | 0–35 |
+| ActionFormer fused operation | 244 | 0–243 |
+| COCO spatial object | 35 | 1–35 |
+
+Map by source namespace and label, never integer alone (e.g. micro_tube ActionFormer 16 vs COCO 17). Preserve native identifiers; verify runtime-specific detector ID offsets. Released dictionary has 244 fused classes despite supplement reporting 224; retain discrepancy and use release for native parsing. Atomic labels represent hand-specific verb/manipulated/affected tuples; ActionFormer omits acting hand (section 5.1). Directly manipulated objects need not be tools; affected objects can be another hand, a rack, or none. Preserve compound categories such as tube_with_spin_column and 8_channel_tip. Spatial contact_state is physical contact; manipulated_left/right and affected_left/right encode roles in operations. Modified DINO hand_state describes manipulation, not necessarily physical contact. Explicit left/right triplets link annotations; preserve semantic and box validity independently.
+
+| Audit finding | Required handling |
+|---|---|
+| 42 spatial triplets with affected label but no corresponding box reference | Preserve semantic label; mask unavailable localization |
+| 425/915 triplets have all three linked boxes | Permit partial spatial grounding |
+| 19,936 temporal operations with affected_object none | Valid semantic class, not missing data |
+| Exact duplicate annotation P02_01_02 | Flag; retain original, version any correction |
+| Interval extends beyond recording duration P18_05_02 | Verify timebase; flag for boundary review/censoring |
+| Empty object-state list | No positive state annotation at that frame, not universal negative evidence |
+| Missing contact field on non-hand object | Not applicable |
+| Unmatched temporal candidate | May be unannotated, incorrect or not observable; no automatic rejection |
+| Procedural background | Outside labeled step, not necessarily inactivity |
+
+Available spatial triplet references matched image/category/manipulation-state labels; training temporal IDs matched native dictionaries. Preserve originals, use separate validity masks and avoid conflating none, unknown, unavailable, not applicable, unannotated and explicit negative.
+
+### 9.4 Training annotation distributions and implications
+
+From all 36,941 original hand-specific operations in the 161 official train recordings, using the released annotation bundle with recording IDs matching Drive and verb counts matching the independently prepared annotations_verb.json.
+
+| Statistic | Value |
+|---|---:|
+| Mean / median / P90 duration | 0.90 / 0.73 / 1.62 s |
+| Duration range | 0.05–17.19 s |
+| Operations shorter than 1 s | 25,375 (68.7%) |
+| Operations overlapping another | 17,473 (47.3%) |
+| Right-hand operations | 67.9% |
+| Fused classes with 0 / 1 / 2–4 / >=5 examples | 16 / 24 / 30 / 174 (of 244) |
+
+Verb counts: put 6,536; take 6,357; press 4,616; release 4,390; insert 4,231; open 3,228; detach 3,134; close 3,126; eject 1,092; shake 231. Open and close occur more often with the left hand despite overall right-hand predominance. Frequent manipulated objects: yellow pipette 10,327; microtube 5,892; blue pipette 4,350; 8-channel pipette 2,330; red pipette 2,100; 8-tube stripes 1,700; tube with spin column 1,534. Spatial object-state label occurrences (not independent events): manipulated right 956, left 841; affected right 408, left 200.
+
+Nine frames over six seconds imply about 0.75 s between samples under endpoint-inclusive uniform selection, approximately the median operation duration; this may miss brief transitions. Revisit sampling for T2/T3 and candidate neighborhoods, retaining the earlier condition as diagnostic baseline; no FPS or resolution has been approved. Preserve concurrent hypotheses and hand/object-role identity. Select examples across procedures, recordings, actors, common and rare classes, overlapping and isolated events, visible and ambiguous situations; record selection bias and retain representative evaluation. Compositional supervision may help rare operations, but this is a hypothesis. Report actor/verb/object attribute correctness and complete-event correctness separately; test against handedness priors to detect shortcut learning. Full procedural step frequency/duration and protocol/recording distributions remain pending.
+
+### 9.5 Shared data construction and remaining readiness checks
+
+Use shared canonical reference/evidence records and derive task-specific examples instead of duplicating visual assets. Consider annotation-centered, uniform/random and CV-selected windows; declare sampling proportions and distinguish reference-guided selection during training from inference-available selection. T2 supports multiple interactions; T3 queried-event intervals and boundary masks; T5 initially consider complete corrected event lists while preserving candidate/revision metadata; T10 independent protocol context with empty or explicitly reference-derived history initially and predicted-history evaluation; T6 reliable matches/revisions with ambiguous unmatched candidates masked. These are working design considerations, not a finalized prompt/schema/loss configuration. Keep text, numerical and class targets reusable for M1/M2 with the same source IDs. Audit visibility and target completeness; annotation absence is not a negative label.
+
+Remaining synchronization audit: inspect MP4 duration, FPS, resolution, frame counts, decode integrity and variable-FPS behavior; verify indexing origins, feature tensor shapes, extraction strides/receptive fields/offsets, model-specific time conversions, original annotations and spatial-image/frame IDs. Distinguish recording-absolute and clip-relative times, account for censoring, and retain exact sampled timestamps and transforms in Qwen processor inputs. Test representative recordings including the flagged out-of-range interval and spatial anchors; expand checks before large-scale generation. Do not infer timestamps solely from filename or assumed FPS. Runtime ID/coordinate and checkpoint/configuration compatibility remain pending.
+
+Current readiness (not a claim of completed execution):
+- [x] Inventory raw videos, official splits, temporal annotations and I3D features.
+- [x] Inventory spatial train images/annotations, specialist checkpoints and existing inference notebooks.
+- [x] Transcribe and verify seven independent protocols and individual files.
+- [x] Confirm recording-to-protocol convention.
+- [x] Audit native dictionaries, crosswalks, annotation semantics and atomic/spatial training statistics; save consolidated vocabulary.
+- [ ] Map protocol step instances to native procedural labels; compute procedural/recording distributions and extract documented error metadata.
+- [ ] Verify temporal/spatial synchronization, runtime detector IDs and source integrity/compatibility.
+- [ ] Review existing specialist inference notebooks, resource needs and output contracts; obtain execution approval.
+- [ ] Generate authorized train specialist outputs and version raw/canonical predictions.
+- [ ] Agree shared records, task supervision, visual sampling, candidate matching, fixed validation references and training configuration; derive T2/T3 and guided T5/T10/T6 examples.
+
 ## 10. Implementation and training gates
 
 ```mermaid
 flowchart TD
- A[Completed A B C F0 D] --> D[Agree data contracts and audit protocol availability]
- D --> P[Prepare small training set and fixed validation references]
+ A[Completed A B C F0 D; source inventory and protocol/vocabulary audits] --> D[Protocol-step mapping and timebase audit; agree data contracts]
+ D --> I[Review and authorize training specialist inference]
+ D --> U[Prepare unguided T2/T3 records]
+ I --> P[Prepare guided records and fixed validation references]
+ U --> P
  P --> B[Matched frozen and CV-only baselines]
  P --> T0[Overfit sanity check]
  T0 --> T1[Small M1 supervised pilot]
@@ -217,13 +341,13 @@ flowchart TD
  L --> Z[Untouched test and external evaluation]
 ```
 
-Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, checkpoint restoration and ability to overfit. T1 200–500 examples: matched frozen-vs-trained learning and validation. M2 uses same records and bounded comparison. Expanded training 1,000–5,000 then suitable full dataset if justified. Counts are suggestions, not established optimal sizes. If protocol or spatial data is unavailable, begin supported objectives with explicit masks rather than inventing targets. Do not require complete routing or all heads before training.
+Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, checkpoint restoration and ability to overfit. T1 200–500 examples: matched frozen-vs-trained learning and validation. M2 uses same records and bounded comparison. Expanded training 1,000–5,000 then suitable full dataset if justified. Counts are suggestions, not established optimal sizes. Protocols and sparse spatial anchors are available, but native step mapping, synchronization and guided candidate availability still constrain specific examples. Begin supported objectives with explicit masks rather than inventing targets. Do not use validation predictions as train data. Do not require complete routing or all heads before training.
 
 ## 11. Decisions and open questions
 
-Agreed: provisional 4B, frozen specialists, independent protocol context, discrepancy-driven selective inspection with discovery, code for preliminary association and state updates, Qwen for semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning.
+Agreed: provisional 4B, frozen existing specialists for initial training (including hand-agnostic ActionFormer), independent protocol context, discrepancy-driven selective inspection with discovery, code for preliminary association and state updates, Qwen for semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
 
-Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent step-level protocol tables have been located; exact transcription, protocol ID mapping, atomic constraints, candidate-association rules, task supervision, training mixture and hyperparameters require review.
+Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping and core vocabulary audit are complete. Native step-instance mapping, timebase/coordinate verification, documented error cases, procedural distributions, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference scope is proposed, not executed or authorized.
 
 Deferred: specialist replacement/training and comprehensive error propagation; confidence calibration; learned feature fusion; graph encoders; further heads/adapters; adaptive routing; external adaptation and streaming. Preserve scope and empirical history. This roadmap authorizes no new experiments or compute.
 
@@ -231,6 +355,7 @@ Deferred: specialist replacement/training and comprehensive error propagation; c
 
 - [FineBio implementation](https://github.com/aistairc/FineBio), [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [4B Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), [4-bit inference checkpoint](https://huggingface.co/unsloth/Qwen3-VL-4B-Instruct-bnb-4bit), [LoRA](https://arxiv.org/abs/2106.09685), [QLoRA](https://arxiv.org/abs/2305.14314). VideoMind role specialization is conceptual inspiration, not an implemented architecture.
 - [Audit archive](https://drive.google.com/drive/folders/1whTwXErtped1YijEMXWuFv2onRCFN-YX), [F0 results](https://drive.google.com/file/d/1ia9arysGfO186BOSSI1gj059jo5vgzLt/view), [C results](https://drive.google.com/file/d/1XDFR-laYdPj66wukeiBRhMGwaOk-E6ev/view), [reference v0.2](https://drive.google.com/file/d/1t_R7HoyNiPTllGSnQSEH_fES0q-ghso3/view).
+- November 28 data-readiness audit and protocol preparation: exported conversation `ChatGPT-1128 V2 continue-20261128-2314.pdf`, pp. 37–71; prepared source files in Columbia Drive `FineBio_data/protocol/`; [consolidated native vocabulary reference](https://drive.google.com/file/d/1i0gWYu2iy1I5kxBZYzOgIcXeD_1ka6S6/view). Laterality decision agreed in subsequent discussion, 2026-11-28.
 - [Previous roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming plan](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [decision history](decisions/README.md), [agent rules](../AGENTS.md).
 
 
@@ -321,9 +446,9 @@ This section preserves the findings from the November 28 literature review and e
 **[L12] FineBio supplementary material and benchmark.** [Published supplement](https://static-content.springer.com/esm/art:10.1007%2Fs11263-025-02523-2/MediaObjects/11263_2025_2523_MOESM1_ESM.pdf) · [Benchmark code](https://github.com/aistairc/FineBio).
 
 - Source finding: Tables 3–6 specify independently designed procedural step sequences for seven protocols, based on manufacturers' guidelines and biological expertise. This resolves the previous question of whether step-level protocol specifications exist.
-- Protocol families: 1/2 lysis/recovery of cultured cells (two versus three PBS washes); 3/4 magnetic-bead DNA extraction (one versus two ethanol washes); 5 PCR; 6/7 spin-column DNA extraction (two versus three centrifugation operations). Verify exact order, repetition counts, terminology and mapping against the tables before making machine-readable records.
+- Protocol families: 1/2 lysis/recovery of cultured cells (two versus three PBS washes); 3/4 magnetic-bead DNA extraction (one versus two ethanol washes); 5 PCR; 6/7 spin-column DNA extraction (two versus three centrifugation operations). The later November 28 preparation transcribed the tables and verified seven machine-readable protocols, including repeated step instances (section 9.2). Native segmentation-label alignment remains open.
 - Evaluation relevance: FineBio distinguishes prescribed steps from variable and potentially simultaneous atomic operations; step-level protocol context is legitimate independent input if protocol identity is available. Typical atomic actions must not be treated as universally required.
-- Limitation: the prior review retrieved the supplement's text, but the publisher PDF page-rendering endpoint failed; exact table transcription is not yet validated. Main article and supplement appear to differ in counts of major/minor erroneous trials; inspect actual trial IDs, release/exclusion rules and split manifests before using error cases. Do not change official splits or claim verified mistake counts from the conflicting summaries. Protocol presence is not ground truth of actual execution.
+- Limitation: the initial literature review retrieved the supplement's text but could not render the publisher PDF. Subsequent local supplement inspection and transcription resolved this source-access issue; seven protocol JSONs and the master were checked and saved (section 9.2). Main article and supplement appear to differ in counts of major/minor erroneous trials; inspect actual trial IDs, release/exclusion rules and split manifests before using error cases. Do not change official splits or claim verified mistake counts from the conflicting summaries. Protocol presence is not ground truth of actual execution. The supplement's Table 2 reports atomic detection average mAP of 31.9 (single set head), 28.3 (separate entity heads), 28.1 (separate models), and 34.1 (separate heads plus joint set head). This is domain-specific motivation for compositional supervision plus joint prediction, not direct evidence for Qwen auxiliary heads. The released ActionFormer benchmark excludes acting-hand laterality despite hand-specific source labels; retain current model initially and evaluate the benefit of laterality refinement downstream (section 5.1).
 
 **[L13] LabProc and Tacit.** [LabProc dataset card](https://huggingface.co/datasets/LabProc/labproc) · [Tacit model card](https://huggingface.co/LabProc/tacit).
 
@@ -489,7 +614,7 @@ Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training prio
 
 | Previous direction | Current revision | Rationale |
 |---|---|---|
-| Protocol availability unresolved | Independent step-level specifications located; transcribe and verify | FineBio supplement [L12] |
+| Protocol availability unresolved | Seven independent protocols transcribed and saved; recording naming verified; native step mapping pending | FineBio supplement [L12] and November 28 data audit |
 | Expected procedure only | Add compact prior execution history, with predicted-history evaluation | LabOS [L11], procedural joint inference [L19], VideoAgent [L14] |
 | Possible atomic sequence alignment | Explicitly separate mandatory steps, dependencies and variable atomic implementations | FineBio [L12], task graphs [L22–L23] |
 | Candidate assessment first, temporal regression later | Both prioritized for design; temporal head may be first if supervision is cleaner | TimeRefine [L1], VideoMind [L2] |
@@ -499,12 +624,12 @@ Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training prio
 | Selective inspection and grouped synthesis | Retain; measure full cost and recall rather than borrowing QA frame budgets | VideoAgent [L14–L15], VideoTree [L16], AKS [L17], LENS [L18], joint inference [L19] |
 | No mandatory generated TAG | Retain; distinguish expected-procedure dependencies from observed-event graph | TRACE [L3], GTG2Vid [L22], task graph learning [L23] |
 | Potential bypass | Retain as later selective-prediction research, not presumed correctness | PREGO [L20–L21], SelectiveNet [L24] |
-| Specialist retraining and error propagation deferred | No change | Current project priority and resource constraints |
+| Specialist retraining and error propagation deferred | Retain existing checkpoints; preserve hand-specific Qwen targets and versioned optional actor evidence; laterality-aware ActionFormer deferred | Audit confirms original hand labels, class sparsity, concurrency and incomplete CV evidence; downstream benefit remains unmeasured |
 
 ## 15. Reading order, open issues and authorization
 
 Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
 
-Next work to agree: exact protocol transcription and identity mapping; training example inventory and supervision contract; actual specialist predictions for train recordings; Qwen training-compatible checkpoint/processor; bounded T0/T1 configuration; auxiliary-head target availability and loss specification. No further frozen-model screening is required.
+Next work: protocol-to-native-step alignment and temporal/spatial synchronization are immediate priorities (sections 9.2 and 9.5). Complete procedural distributions and error-case metadata audit, review specialist inference implementations and actual resource requirements, agree and authorize train candidate generation, then finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
 
 This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
