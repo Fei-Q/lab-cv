@@ -92,7 +92,7 @@ class Materializer(Builder):
         self.records={};self.examples=[];self.review=[];self.issues=[];self.sources={};self.counts=collections.Counter();self.slot_status=[];self.used=set()
     def start_recording(self,v):
         self.v=v;self.meta=self.db[v];self.duration=self.meta['duration'];p=self.a.annotations_dir/(v+'.txt');self.acts=[];self.steps=[];self.have_labels=p.is_file()
-        self.sources[v]={};self.prot=self.protocol['protocol_'+v.split('_')[1]];self.smoke=None
+        self.sources[v]={'duration_s':self.duration,'duration_basis':'FineBio recording metadata (not decoded media duration)'};self.prot=self.protocol['protocol_'+v.split('_')[1]];self.smoke=None
         if self.have_labels:
             self.acts,self.steps,issues=read_rows(p,self.meta,self.ns);self.issues.extend({'video_id':v,**i} for i in issues);self.sources[v]['atomic_step_txt']={'file':p.name,'sha256':sha(p)}
         af,ar=self.cache.get('actionformer',v,'candidates_all.json');ms,mr=self.cache.get('mstcn',v,'segments_steps_only.json');self.af=[];self.ms=[]
