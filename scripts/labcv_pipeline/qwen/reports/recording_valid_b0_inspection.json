@@ -1,0 +1,45 @@
+{
+  "split": "valid",
+  "scope": "inspection",
+  "mode": "b0",
+  "dataset_hashes": {
+    "examples.jsonl": "70340c81065b02cc75e7652f157319c2caf2a06d7607d756e026e6141a145091",
+    "evidence_records.jsonl": "7fbae42ad6a66bae20b50410a26665e4ea682e18f93bde683e8e11cefbdee200",
+    "source_manifest.json": "1b1cb5d1184c198f7deaa789b260f3c4eb2b923ecfadc518f5140a01be4d4196"
+  },
+  "recordings": 23,
+  "windows": 34,
+  "streams": {
+    "actions": {
+      "input_count": 858,
+      "output_count": 858,
+      "merged_count": 0,
+      "ambiguous_links": 0,
+      "recordings": 22,
+      "coverage_seconds": 384.0,
+      "failed_windows": 0,
+      "full_recording_coverage": 0
+    },
+    "steps": {
+      "input_count": 75,
+      "output_count": 71,
+      "merged_count": 4,
+      "ambiguous_links": 0,
+      "recordings": 23,
+      "coverage_seconds": 652.0,
+      "failed_windows": 0,
+      "full_recording_coverage": 0
+    },
+    "global_steps": {
+      "input_count": 76,
+      "output_count": 76,
+      "merged_count": 0,
+      "ambiguous_links": 0,
+      "recordings": 5,
+      "coverage_seconds": 1392.2909,
+      "failed_windows": 0,
+      "full_recording_coverage": 5
+    }
+  },
+  "caution": "Partial observation logs, not verified execution histories. Global F steps separate. No coverage inferred beyond successful windows; unknown duration prevents full-coverage claim. No GT or protocol used for merging."
+}
