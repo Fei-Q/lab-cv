@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29 (ET)
 
-**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, BoT-SORT recommended at 8 FPS initially (flexible <= 8 FPS, camera-motion compensation on, ReID off). Seven-clip spatial pilot and sampled visual review complete per supplied reports; full-recording cache remains pending. Training strategy, six task families (A–F covering T1–T10), event reconstruction as the primary objective, and one shared QLoRA adapter with generative SFT are agreed (section 16.1). Provisional example allocation: 10/15/15/15/30/15%. Input architecture agreed (section 16.2): focused plus joint reconstruction examples, one joint Qwen invocation per inference window, native full-frame video, independent CV candidates and full compact protocol, no deliberate evidence dropout initially. Provisional Qwen visual settings subject to training feasibility. Next design priority: output representation (section 16.3), in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
+**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, BoT-SORT recommended at 8 FPS initially (flexible <= 8 FPS, camera-motion compensation on, ReID off). Seven-clip spatial pilot and sampled visual review complete per supplied reports; full-recording cache remains pending. Training strategy, six task families (A–F covering T1–T10), event reconstruction as the primary objective, and one shared QLoRA adapter with generative SFT are agreed (section 16.1). Provisional example allocation: 10/15/15/15/30/15%. Input architecture agreed (section 16.2): focused plus joint reconstruction examples, one joint Qwen invocation per inference window, native full-frame video, independent CV candidates and full compact protocol, no deliberate evidence dropout initially. Provisional Qwen visual settings subject to training feasibility. Output design agreed (section 16.3): hierarchical graph-compatible JSON, hybrid vocabulary, referenced multi-level records, clip-relative intervals, separate verification and evidential status, compact annotation-supported targets. Next design priority: supervision and training-example construction (section 16.4), in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
@@ -23,7 +23,7 @@ Dates are ET. Each revision supersedes the previous active document's current-st
 | v2.6 | Nov 29 | Completed five-specialist train inference and archive audit (3,172 records); agreed minimal preprocessing (Approach B); bounded remaining diagnostic audit to approximately 20 minutes total. | [051920d](https://github.com/Fei-Q/lab-cv/commit/051920dd12b53030b21b427e1a97f8cc360331e1); blob `efc6b22bff7426fb3ca5980cd70444dc042ff097` |
 | v2.7 | Nov 29 | Completed diagnostic audit (budget overrun disclosed); selected MS-TCN++, ActionFormer (fused head primary), Deformable DETR. DINO and modified DINO deferred; relationship specialist improvement retained. | [f207812](https://github.com/Fei-Q/lab-cv/commit/f207812ec8894af4ecaeffea9d1700dc5f5ec853); blob `5bdd8bd1b6b9eda1e519a6720700be75e2d3f0d7` |
 | v2.8 | Nov 29 | Sampled-video spatial evidence extension; resolution/rate pilot and optional tracking plan; conditional future DETR/YOLO comparison. Reorganized revision history. | [e0dbfd4](https://github.com/Fei-Q/lab-cv/commit/e0dbfd4a94e475a782c9b8957c3a0bf672cd4e7d); blob `f66e1d5d8c42feddf542201ca5316fa97817cf19` |
-| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Added dedicated living training-design register with six decision areas. Subsequent §16.1 update (same v2.9): agreed hybrid multitask strategy, four understanding levels plus cross-level verification, six task families, provisional example allocations, and shared generative SFT. Subsequent §16.2 update (same v2.9): Option C focused + joint training and joint inference; native video and revised multiscale-duration input defaults; independent textual CV candidates, full protocol, independent windows, no initial dropout, canonical evidence records; output design next. Subsequent §9.13.6–9.13.7 update: full seven-clip DETR/resolution/tracking pilot and 42-scene qualitative review complete; original-resolution 8 FPS cache reaffirmed, BoT-SORT at 8 FPS recommended, spatial pilot closed. | This document; §16.2 snapshot at [b28806e](https://github.com/Fei-Q/lab-cv/commit/b28806e7380538c272c9a55266d8a2383b647eb7); §16.1 snapshot at [a4898ea](https://github.com/Fei-Q/lab-cv/commit/a4898ead42d1ea076ac1d3e072d39a24b739fd97); initial v2.9 register at [f26900a](https://github.com/Fei-Q/lab-cv/commit/f26900ab5e5fbe3a201797f20f3092050ef9c2db) |
+| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Added dedicated living training-design register with six decision areas. Subsequent §16.1 update (same v2.9): agreed hybrid multitask strategy, four understanding levels plus cross-level verification, six task families, provisional example allocations, and shared generative SFT. Subsequent §16.2 update (same v2.9): Option C focused + joint training and joint inference; native video and revised multiscale-duration input defaults; independent textual CV candidates, full protocol, independent windows, no initial dropout, canonical evidence records; output design next. Subsequent §9.13.6–9.13.7 update: full seven-clip DETR/resolution/tracking pilot and 42-scene qualitative review complete; original-resolution 8 FPS cache reaffirmed, BoT-SORT at 8 FPS recommended, spatial pilot closed. Subsequent §16.3 update: agreed canonical hierarchical graph-compatible JSON, hybrid vocabulary, spatial/temporal conventions, separate candidate assessment and evidential status, focused/joint target projections and supervision-dependent implementation scope; dataset construction next. | This document; spatial pilot snapshot at [fdb3f66](https://github.com/Fei-Q/lab-cv/commit/fdb3f66a62cbaaaeb78d23548a766265e63d1048); §16.2 snapshot at [b28806e](https://github.com/Fei-Q/lab-cv/commit/b28806e7380538c272c9a55266d8a2383b647eb7); §16.1 snapshot at [a4898ea](https://github.com/Fei-Q/lab-cv/commit/a4898ead42d1ea076ac1d3e072d39a24b739fd97); initial v2.9 register at [f26900a](https://github.com/Fei-Q/lab-cv/commit/f26900ab5e5fbe3a201797f20f3092050ef9c2db) |
 
 Published results are author-reported unless explicitly identified as our measurements. Prior audit results are recorded with their verification scope in section 9; a new document revision does not imply a new binary-integrity audit, inference run or experimental validation. The architecture, original T1–T12 capability inventory, M1/M2 comparisons and literature review remain in scope. The initial five-objective selection has been expanded and consolidated into six task families covering T1–T10 (section 16.1); T11/T12 are deferred.
 
@@ -922,7 +922,7 @@ These extrapolate pilot performance, exclude decoding, disk I/O and transfers, a
 
 The estimated original-resolution premium over 800 x 600 at 8 FPS is ~1.90 detector GPU hours, close to the earlier 1.85 h estimate. Full-pilot findings strengthen the previous reuse/small-object rationale.
 
-The final report recommends closing the spatial pilot and preparing the 191-recording (161 train + 30 validation) pipeline: stream decode at 8 FPS without permanent extracted frame storage; run frozen DETR at original checkpoint resolution and cache all native returned candidates in original-image coordinates; derive BoT-SORT tracks at 8 FPS initially, camera-motion compensation enabled, appearance-based ReID disabled; compressed separate raw detections and derived tracks with per-recording resumption, exact timestamp verification, source/run provenance and separate GPU detection and CPU tracking stages. Reuse cached detections and corresponding source frames to change tracking settings without repeating DETR inference. Test remains untouched until final evaluation. This is the report's recommended tracker implementation baseline, not a new mandate to supply tracking in every Qwen example; the earlier user agreement retained flexibility <=8 FPS and optional tracking. No further resolution/throughput/tracker optimization, YOLO training or new specialist training is recommended before Qwen training. The pilot is complete per the supplied reports; full-recording implementation and cache generation/verification remain pending. Output-design discussion (§16.3) remains the next training-design priority.
+The final report recommends closing the spatial pilot and preparing the 191-recording (161 train + 30 validation) pipeline: stream decode at 8 FPS without permanent extracted frame storage; run frozen DETR at original checkpoint resolution and cache all native returned candidates in original-image coordinates; derive BoT-SORT tracks at 8 FPS initially, camera-motion compensation enabled, appearance-based ReID disabled; compressed separate raw detections and derived tracks with per-recording resumption, exact timestamp verification, source/run provenance and separate GPU detection and CPU tracking stages. Reuse cached detections and corresponding source frames to change tracking settings without repeating DETR inference. Test remains untouched until final evaluation. This is the report's recommended tracker implementation baseline, not a new mandate to supply tracking in every Qwen example; the earlier user agreement retained flexibility <=8 FPS and optional tracking. No further resolution/throughput/tracker optimization, YOLO training or new specialist training is recommended before Qwen training. The pilot is complete per the supplied reports; full-recording implementation and cache generation/verification remain pending. Output design (§16.3) is now agreed; supervision and training-example construction (§16.4) remain the next training-design priority.
 
 #### 9.13.7 Agreed reusable detector-cache configuration (v2.9)
 
@@ -978,9 +978,9 @@ Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, chec
 
 ## 11. Decisions and open questions
 
-Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, six task families covering T1–T10 with event reconstruction primary, four understanding levels and cross-level verification, one shared QLoRA adapter with standard generative SFT/token cross-entropy initially (section 16.1). Provisional sample allocation A/B/C/D/E/F = 10/15/15/15/30/15%; exact ratios remain open. Dedicated T11/T12 training deferred. Input architecture now agreed (section 16.2): Option C focused + joint examples, one joint Qwen invocation per window, native full-frame video with task-dependent uniform sampling, independent textual specialist evidence, full compact protocol, independent windows with optional surrounding specialist context; one initial video + CV + protocol condition, no deliberate dropout. Visual settings provisional. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
+Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, six task families covering T1–T10 with event reconstruction primary, four understanding levels and cross-level verification, one shared QLoRA adapter with standard generative SFT/token cross-entropy initially (section 16.1). Provisional sample allocation A/B/C/D/E/F = 10/15/15/15/30/15%; exact ratios remain open. Dedicated T11/T12 training deferred. Input architecture now agreed (section 16.2): Option C focused + joint examples, one joint Qwen invocation per window, native full-frame video with task-dependent uniform sampling, independent textual specialist evidence, full compact protocol, independent windows with optional surrounding specialist context; one initial video + CV + protocol condition, no deliberate dropout. Visual settings provisional. Output design agreed (section 16.3): hierarchical graph-compatible JSON with FineBio-aligned core vocabulary and optional open descriptions, output-local references, normalized XYXY boxes, clip-relative intervals with truncation, concurrent actions, actual step occurrences separate from expected steps, categorical assessment and evidential status, and compact targets with unavailable supervision omitted/masked. Human-readable logs and graphs derived downstream. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
 
-Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR seven-clip pilot and 42-scene qualitative review are complete per reports (section 9.13.6); detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained; BoT-SORT at 8 FPS with camera-motion compensation on and ReID off is the recommended tracking baseline; flexible tracking rate, thresholds and exact model-facing serialization remain open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Input architecture is agreed in section 16.2; exact numeric settings, serialization, timing and optional track provenance require operational verification. Next agree output and supervision contracts.
+Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR seven-clip pilot and 42-scene qualitative review are complete per reports (section 9.13.6); detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained; BoT-SORT at 8 FPS with camera-motion compensation on and ReID off is the recommended tracking baseline; flexible tracking rate, thresholds and exact model-facing serialization remain open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Input architecture is agreed in section 16.2; exact numeric settings, serialization, timing and optional track provenance require operational verification. Output representation principles are agreed in section 16.3; exact schema and supervision construction remain to operationalize. Next agree training-example construction (section 16.4).
 
 Deferred: specialist replacement/training and comprehensive error propagation; confidence calibration; learned feature fusion; graph encoders; further heads/adapters; adaptive routing; external adaptation and streaming. Preserve scope and empirical history. This roadmap authorizes no new experiments or compute.
 
@@ -1263,7 +1263,7 @@ Preserve the five original objectives T2/T3/T5/T10/T6 within the agreed six-fami
 
 Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
 
-Next work: discuss output representation (section 16.3), including focused and joint multi-level outputs, links between levels, JSON versus temporal action graphs versus natural language/hybrid formats. Sections 16.1–16.2 record the agreed training strategy, task scope, priorities, input architecture and provisional visual settings; exact serialization, numerical budgets, supervision contracts and real extracted training examples remain to be finalized. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); the completed pilot recommends optional BoT-SORT at 8 FPS initially; no further spatial pilot is needed. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
+Next work: discuss supervision and training-example construction (section 16.4): convert original annotations, cached specialist evidence and independent protocols into valid focused and joint examples without leakage, sampling bias or fabricated targets. Sections 16.1–16.3 record the agreed training strategy, task scope, input architecture, provisional visual settings and canonical output design; exact schema/serialization, numerical budgets, supervision contracts and real extracted examples remain to be finalized. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); the completed pilot recommends optional BoT-SORT at 8 FPS initially; no further spatial pilot is needed. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
 
 This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
 
@@ -1274,7 +1274,7 @@ Source: `Continue Project Context (6).pdf`, pp. 1–3, and current user agreemen
 
 ### 16.1 Training tasks and objectives
 
-**Status: AGREED.** Training strategy, task scope, relative priorities and initial optimization approach are settled. Six task families A–F consolidate T1–T10, with event reconstruction as the primary objective, one shared Qwen3-VL-4B-Instruct backbone/QLoRA adapter, and standard generative supervised fine-tuning (SFT). Family sampling proportions are provisional. Dedicated T11/T12 training is deferred. The subsequent §16.2 agreement settles input architecture and the focused-plus-joint example strategy; exact numerical input settings and serialization, output design, supervision, example selection and hyperparameters remain open. Next discussion is section 16.3.
+**Status: AGREED.** Training strategy, task scope, relative priorities and initial optimization approach are settled. Six task families A–F consolidate T1–T10, with event reconstruction as the primary objective, one shared Qwen3-VL-4B-Instruct backbone/QLoRA adapter, and standard generative supervised fine-tuning (SFT). Family sampling proportions are provisional. Dedicated T11/T12 training is deferred. The subsequent §16.2 agreement settles input architecture and the focused-plus-joint example strategy; output representation principles are subsequently agreed in §16.3; exact numerical input settings, machine-readable schema/serialization, supervision, example selection and hyperparameters remain open. Next discussion is section 16.4.
 
 **Decision provenance:** `Continue Project Context (8).pdf` (pp. 1–3) records the proposed strategy, capability hierarchy, full task inventory, six-family consolidation, illustrative input-output examples, priorities, learning-objective alternatives and deferrals. `Continue Project Context (9).pdf` (pp. 1–2) records the subsequent final agreement. The user's current instruction confirms documenting that agreement. This update remains within v2.9 as an expansion of the living training-design register. The original five-objective plan in section 7 is retained for history, not a conflicting current scope.
 
@@ -1449,16 +1449,16 @@ Neither T11 nor T12 is excluded from the research scope. The short-window traini
 | Initial learning objective (generative SFT/token-level cross-entropy) | Agreed |
 | Exact family sample allocation | Provisional 10/15/15/15/30/15%; revisit in dataset design |
 | Input representation | Subsequently agreed at architecture level (16.2); numerical settings provisional |
-| Output representation | Pending (16.3) |
+| Output representation | Subsequently agreed at representation level (16.3); exact schema and supervision operationalization pending |
 | Supervision and dataset construction | Pending (16.3–16.4) |
 | Evaluation and ablations | Pending (16.6) |
 | Training hyperparameters | Pending (16.5) |
 
-Final decision: adopt the six task families, with integrated event reconstruction as the primary objective and remaining families as complementary supervision; train one shared QLoRA adapter initially and preserve the option to specialize later. The conceptual input/output examples above define intended capabilities, not actual extracted data or finalized contracts. The next discussion at the time of this agreement focused on input design; its subsequent consensus is documented in section 16.2. The current next topic is output design (section 16.3). Exact representations, counts, sampling and loss implementation will be decided separately. This agreement authorizes documentation of the design only; no dataset generation, training or new compute is initiated by this update.
+Final decision: adopt the six task families, with integrated event reconstruction as the primary objective and remaining families as complementary supervision; train one shared QLoRA adapter initially and preserve the option to specialize later. The conceptual input/output examples above define intended capabilities, not actual extracted data or finalized contracts. The next discussion at the time of this agreement focused on input design; its subsequent consensus is documented in section 16.2. Output design has subsequently been agreed (section 16.3); the current next topic is supervision and training-example construction (section 16.4). Exact representations, counts, sampling and loss implementation will be decided separately. This agreement authorizes documentation of the design only; no dataset generation, training or new compute is initiated by this update.
 
 ### 16.2 Model input design
 
-**Status: AGREED input architecture and representation principles; numerical configurations provisional pending actual processor token counts and training-memory feasibility.** Initial training uses a hybrid of focused task-specific and joint reconstruction examples (Option C below), one shared Qwen3-VL-4B-Instruct/QLoRA adapter and generative SFT. Primary inference is joint multi-level reconstruction in one Qwen invocation per window. Native full-frame video, independent spatial/temporal specialist candidates, full compact expected protocol and independent windows are the baseline. Initial evidence condition is video + CV + protocol, without deliberate modality dropout. Exact prompt/serialization, frame/window budgets, thresholds and task-mixture implementation remain open. Next: output representation (§16.3).
+**Status: AGREED input architecture and representation principles; numerical configurations provisional pending actual processor token counts and training-memory feasibility.** Initial training uses a hybrid of focused task-specific and joint reconstruction examples (Option C below), one shared Qwen3-VL-4B-Instruct/QLoRA adapter and generative SFT. Primary inference is joint multi-level reconstruction in one Qwen invocation per window. Native full-frame video, independent spatial/temporal specialist candidates, full compact expected protocol and independent windows are the baseline. Initial evidence condition is video + CV + protocol, without deliberate modality dropout. Exact prompt/serialization, frame/window budgets, thresholds and task-mixture implementation remain open. Output architecture subsequently agreed (§16.3); next: supervision and training-example construction (§16.4).
 
 **Provenance and chronology:** `Continue Project Context (6)(1).pdf` (initial input-design proposal); first intervening user message (approves native video, task-dependent windows and FPS, full-frame baseline, spatial and independent temporal evidence, full protocol, independent-window history approach and unified records; challenges overly short procedural windows, pixel retention and factorial-dropout cost); `Continue Project Context (7)(1).pdf` (reconsidered temporal scope, resolution, visual budgets and dropout); second intervening user message (questions 1 FPS and distinction between multitask, multihead and single-pass inference; chooses one full-evidence condition initially); `Continue Project Context (10).pdf` (reconciles task-conditioned and joint training, revises visual defaults, defers dropout); `Continue Project Context (11).pdf` (final consensus). The latest user decisions and final response supersede earlier alternatives, which remain recorded for rationale. No new measurements, training runs or cache completion are claimed in this update.
 
@@ -1495,7 +1495,7 @@ The earlier Option A illustration used atomic recognition (4 s, 8 FPS), reconstr
 | Multistage | Repeated Qwen invocations using intermediate outputs | Deferred |
 | Multi-adapter | Separate task-specific LoRAs | Deferred |
 
-Use one shared model and one QLoRA adapter with token-level generative cross-entropy. Separate training examples may have different input scopes, but a joint example supplies one common visual/contextual input for its requested levels; do not feed six independently processed clips merely because six capability families exist. Deployment initially uses joint multi-level reconstruction in **one Qwen invocation per window**, not one call per task. Here one invocation means a single model generation request, which can still require autoregressive decoding steps; it does not mean one neural-network forward operation generates all tokens simultaneously. Long recordings may require multiple windows, not a mandatory sequential task chain. Exact joint output structure, field availability and masking remain to be determined in §16.3; no requirement that every joint sample has valid labels for every level.
+Use one shared model and one QLoRA adapter with token-level generative cross-entropy. Separate training examples may have different input scopes, but a joint example supplies one common visual/contextual input for its requested levels; do not feed six independently processed clips merely because six capability families exist. Deployment initially uses joint multi-level reconstruction in **one Qwen invocation per window**, not one call per task. Here one invocation means a single model generation request, which can still require autoregressive decoding steps; it does not mean one neural-network forward operation generates all tokens simultaneously. Long recordings may require multiple windows, not a mandatory sequential task chain. The joint output representation is agreed in §16.3; exact schema, field availability and masking remain to be operationalized during supervision design. No requirement that every joint sample has valid labels for every level.
 
 #### 16.2.3 Visual modality and sampling
 
@@ -1768,23 +1768,133 @@ The example illustrates modular formatting and epistemic separation; its 10 s/51
 
 The agreed detector cache (original checkpoint resolution ~1067 x 800 at 8 FPS) is independent of Qwen input resolution and FPS. The full spatial pilot is complete per the supplied reports (§9.13.6); BoT-SORT at 8 FPS is the recommended optional tracking baseline, and completion of full-recording DETR inference remains unverified. Neither blocks output-design discussion. Numerical input settings, candidate filtering/limits, exact time/coordinate serialization, actual processor behavior and realized text/visual/target token budgets require representative example inspection and measured training feasibility. No exact prompt or training-data format approved by this input agreement. No new experiments, code, dataset generation or GPU execution authorized by this documentation update.
 
-**Next: §16.3 output design.** Define what Qwen generates for focused tasks and joint reconstruction, representation of relationships across understanding levels, and natural language versus JSON versus temporal action graph/hybrid outputs. Then settle supervision/example construction, evaluation/ablations and exact training hyperparameters.
+**Subsequent agreement:** §16.3 establishes hierarchical graph-compatible JSON for focused and joint outputs, with explicit cross-level references and annotation-supported target projections. Next settle supervision/example construction (§16.4), evaluation/ablations and exact training hyperparameters.
 
 ### 16.3 Output and supervision design
 
-**Status: NEXT.** Input architecture agreed (§16.2); output schema and field-level supervision open. Define focused and joint multi-level response structures and relationships between levels, then determine how supervision supports each field.
+**Status: AGREED output representation architecture, conventions and initial target scope.** Canonical hierarchical, graph-compatible JSON; hybrid FineBio-aligned core vocabulary plus optional open-vocabulary descriptions; output-local identifiers and references; focused task projections and joint multi-level generation in one Qwen invocation; human-readable execution logs and temporal action graphs derived downstream from the same predictions. Compact initial SFT targets are limited to defensible supervision. Exact versioned machine-readable schema, key requirements/types, serialization, target projections, annotation-to-target conversion, validity masks and evaluation rules remain to be specified and verified during dataset construction. Next: §16.4 supervision and training-example construction.
 
-| Decision | Alternatives / constraints |
+**Provenance:** `Continue Project Context(3).pdf` (11 pp., complete design discussion and conceptual examples) and `Continue Project Context (1)(3).pdf` (2 pp., final agreed design and next decision). Both are supplied conversation exports. The final agreement takes precedence over earlier alternatives. No new literature review, annotation audit, schema implementation, data generation or training run is performed by this documentation update. All examples below are hypothetical, not verified FineBio observations or mandatory exact M1 schemas.
+
+#### 16.3.1 Scientific objective and representation alternatives
+
+The output must serve both human interpretation and machine-readable reconstruction of laboratory execution. It should express object categories and locations, observable object relationships and states, atomic actions and actors/manipulated/affected roles, temporal boundaries, concurrency and event order, procedural occurrences, relationships among understanding levels, evidence supporting claims, uncertainty and specialist corrections. FineBio directly supervises some of these dimensions but does not supply exhaustive scene descriptions, dense physical identity trajectories or a complete execution history. The broader representation should therefore remain more expressive than the immediately available targets. Do not reduce the scientific objective to reproducing a specialist vocabulary, nor manufacture labels to fill an ambitious representation.
+
+| Representation | Advantages | Limitations |
+|---|---|---|
+| Natural language | Expressive, flexible, supports general scene understanding | Difficult to parse, compare and aggregate systematically |
+| Flat structured JSON | Easy to parse, validate and evaluate | Limited expressiveness for explicit relationships and hierarchy if treated as independent flat records |
+| Temporal action graph (TAG) | Explicit entities, actions, temporal relationships and procedural hierarchy | More complex direct generation and supervision |
+| Hierarchical JSON | Multiple understanding levels with nested records and references | Requires consistent identifiers and schema design |
+| Hybrid structured + natural language | Machine-readable fields and flexible semantic interpretation | Longer responses, possible contradictions between structured labels and descriptions |
+
+**Agreed:** hierarchical, graph-compatible JSON with optional natural-language descriptions. JSON is a serialization format; a temporal action graph is a semantic representation of entities and edges. A graph can be serialized as JSON or constructed from referenced JSON records without training a graph neural network, requiring a distinct graph-generation pass or adding new output heads. Use one canonical representation, with natural language as optional descriptive fields, rather than making Qwen independently generate JSON, a graph and a prose log. This permits reproducible parsing and evaluation while preserving the option of graph-based reasoning and richer semantic outputs later. Generate the requested components autoregressively with the native LM head under the §16.1–16.2 shared QLoRA/generative SFT agreement.
+
+#### 16.3.2 Output hierarchy and references
+
+| Level | Component | Predicted content |
+|---|---|---|
+| L1 | `scene` | General description, relevant scene context and observable relationships |
+| L1 | `objects` | Entities, object classes, spatial observations, states and optional instance references |
+| L2 | `actions` | Atomic operations: acting hand, verb, manipulated and affected objects, temporal boundaries |
+| L3 | `events` | Semantically meaningful groupings of atomic operations |
+| L4 | `steps` | Actual procedural step occurrences, constituent actions/events and possible expected-step associations |
+| Cross-level | `verification` | Assessment/correction of specialist predictions and unresolved discrepancies |
+
+The conceptual hierarchy illustrated on p. 2 of the initial proposal is: object entities O01 (right hand), O02 (yellow pipette), O03 (microtube); constituent operations insert pipette (1.0–2.0 s), press plunger (2.2–2.7 s), detach pipette (3.0–3.5 s); a potential solution-transfer event; and an add-wash-buffer procedural interpretation. Cross-level evidence verification considers video, specialist predictions and independent protocol context. This is an illustration of relationships, not evidence of successful transfer or a particular reagent. The hierarchy is not a strict tree: objects may be shared, actions may overlap, events and steps may have uncertain or multiple associations, and reference availability varies. The components are logical records generated in a single response, not six neural prediction heads, six adapters or sequential inference stages.
+
+Use output-local identifiers and typed references to connect components, avoiding repeated copies of entire object/action records. Distinguish output-generated object IDs, specialist detection/candidate IDs, predicted track IDs, source annotation IDs, and independent expected-protocol step-instance IDs. They refer to different entities and must not be conflated. The final schema must define their scope, referential validity and missing/uncertain associations. Across-window identity resolution is not established by local IDs.
+
+#### 16.3.3 L1: Scene understanding, object states and spatial grounding
+
+Six levels of object/scene detail were considered, all supported conceptually by the extensible representation:
+
+| Information | Illustrative example |
 |---|---|
-| Output format | Natural language, JSON, temporal action graph, hybrid; no mandatory graph-first generation |
-| Vocabulary | Native FineBio labels plus canonical representations; closed, open or hierarchical outputs as task requires |
-| Object grounding | Categories, particular instances, boxes, track IDs; predicted IDs not verified identities |
-| Temporal prediction | Recording-relative seconds, clip-relative seconds or normalized intervals; preserve timebase and censoring |
-| Uncertainty | Explicit unknown/unresolved, alternatives, confidence estimates; define supervision and scoring |
-| Annotation incompleteness | Mask unavailable labels, review questionable cases, preserve originals; unannotated is not absent |
-| Verification | Complete corrected outputs versus explicit candidate assessment / attribute revisions; candidate correspondence and validity open |
+| Object inventory | Yellow pipette, microtube, right hand |
+| Spatial grounding | Yellow pipette at [510, 280, 710, 820] |
+| Object-instance grounding | Pipette O02 associated with predicted track P03 |
+| Object state | Microtube is open |
+| Object relationship | Right hand holds yellow pipette |
+| General scene description | Experimenter manipulates a pipette above a tube rack |
 
-Illustrative T5 target from the source discussion, not a finalized schema or an actual annotated event:
+Illustrative object record from the discussion:
+
+```json
+{
+  "id": "O02",
+  "class": "yellow_pipette",
+  "observations": [
+    {
+      "time_s": 1.0,
+      "bbox": [510, 280, 710, 820],
+      "track_ref": "P03"
+    }
+  ]
+}
+```
+
+**Agreed spatial conventions:** normalized XYXY coordinates on the 0–1000 scale, matching §16.2.7; preserve original image geometry, frame/timestamp association and coordinate transform provenance in underlying records. Support both reference-based grounding (select a supplied DETR detection or predicted track) and independent bounding-box prediction (correct a supplied box or recover an object missed by DETR). Restricting grounding to supplied candidates would constrain Qwen to specialist recall and defeat missing-object recovery. Both are supported by the output design; exact reference syntax, spatial target projection and treatment of mismatched detection references remain open.
+
+O02 is an output-local entity, while P03 is a hypothesized tracker association, not verified physical identity. Persistent identities are optional. Do not assume two different predicted track IDs denote two physical objects or that one track cannot merge distinct objects (§9.13.6). Existing annotated spatial frames supply category/box targets; spatial triplets and states supply certain relationship/state labels where valid (§9.3). Dense trajectories, persistent instance identities and richer states/scene descriptions are not generally supervised by the existing sparse annotations. Use exact annotated frames with verified correspondence where attached to video; do not use arbitrary decoded-frame DETR predictions as ground-truth boxes. No requirement to generate a full object inventory for every frame of every joint example. FineBio absence of a label is not evidence of visual absence.
+
+#### 16.3.4 L2: Atomic action representation and hybrid vocabulary
+
+Atomic operations are the most directly supported fine-grained target. Preserve FineBio's acting anatomical hand, verb, manipulated object, affected object and interval. The relationship illustrated on p. 4 is actor (right hand) acts on manipulated object (pipette), which affects another object (microtube), during an insertion operation (1–2 s). Do not reduce these roles to a generic subject-verb-object triple or always equate manipulated object with a tool. ActionFormer does not supply laterality; reference supervision retains it (§5.1).
+
+Illustrative action record:
+
+```json
+{
+  "id": "A01",
+  "start_s": 1.0,
+  "end_s": 2.0,
+  "hand": "right_hand",
+  "verb": "insert",
+  "manipulated_object": "yellow_pipette",
+  "affected_object": "micro_tube",
+  "object_refs": {
+    "actor": "O01",
+    "manipulated": "O02",
+    "affected": "O03"
+  }
+}
+```
+
+Semantic category/role fields remain useful when specific instance grounding is unavailable. Object references are optional where not established, rather than fabricated based on a detector hypothesis. Different attributes permit different evaluation dimensions:
+
+| Correct predicted attribute | Capability evaluated |
+|---|---|
+| Verb | Action recognition |
+| Verb + hand | Actor-specific action recognition |
+| Manipulated object | Hand-object understanding |
+| Affected object | Interaction consequence/affected-role understanding (category correctness does not itself establish a physical or biochemical consequence) |
+| Temporal interval | Temporal localization |
+| Specific object reference | Instance-level grounding |
+
+Report attribute-level correctness and joint event correctness separately; an entire event need not be judged semantically worthless because one field is wrong. Exact partial-credit scoring and event correspondence are evaluation design decisions (§16.6), not settled by the output agreement.
+
+Vocabulary alternatives:
+
+| Approach | Advantages | Limitations |
+|---|---|---|
+| Closed FineBio vocabulary | Direct label alignment and reproducible annotation-based evaluation | Excludes novel objects/operations |
+| Open vocabulary | Expressive and transferable across protocols/labs | Ambiguous descriptions, harder evaluation |
+| Hybrid | Standardized core categories with optional flexible descriptions | Must preserve consistency between representations |
+
+**Agreed hybrid vocabulary:** exact FineBio labels for annotated core concepts, optional open descriptions for additional supported observations; do not force an out-of-vocabulary operation into the nearest native class. Preserve native namespace/canonical mapping (§9.3); exact textual field definitions remain to be specified. Illustrative extension from p. 5:
+
+```json
+{
+  "verb": "press",
+  "manipulated_object": "yellow_pipette",
+  "description": "The right thumb depresses the pipette plunger."
+}
+```
+
+A description can add visually meaningful specificity, but only when reliable supervision exists. Automatically paraphrasing class labels cannot establish thumb identity, plunger movement or other new evidence. Detailed descriptions may be evaluated/supervised after additional review; preserve open-vocabulary support without requiring unsupported prose in initial targets.
+
+The earlier §16.3 placeholder contained a simpler illustrative T5 target (preserved here for provenance, not an alternative finalized schema):
 
 ```json
 {
@@ -1797,11 +1907,246 @@ Illustrative T5 target from the source discussion, not a finalized schema or an 
 }
 ```
 
-Open: instance references, spatial grounding, evidence pointers, uncertainty, procedural associations, output completeness and loss masks; distinguish known semantic none from unavailable/ambiguous/unannotated/negative. Maintain expected protocol independently of observed execution. Reference labels do not guarantee visual recoverability. Use original intervals and censoring checks rather than fabricated endpoints. Define target and scoring for each task before generating large datasets.
+#### 16.3.5 Temporal coordinates, concurrent operations and censoring
+
+| Time representation | Example | Tradeoff |
+|---|---|---|
+| Recording-relative seconds | 103.2–104.5 s | Easy to aggregate across windows, requires reasoning about recording offset |
+| Clip-relative seconds | 3.2–4.5 s | Simple local prediction, deterministic aggregation |
+| Normalized interval | 0.32–0.45 | Independent of duration but less directly interpretable |
+| Sampled frame indices | Frames 13–18 | Direct connection to sampled evidence; must map to actual timestamps |
+
+**Agreed:** generate clip-relative times in seconds and convert programmatically to recording-relative times. For a clip starting at 100 s, t_recording = 100 + t_clip. Whole-recording examples beginning at recording time zero naturally use the same coordinate system. Keep observation/query scope separate (§16.2.4), actual sampled PTS and source timebase, and verify temporal transforms during extraction (§9.6). Numerical precision is not visual temporal precision; an output expressed to milliseconds may be poorly supported at 4 FPS. Exact rounding/interval convention and evaluation tolerance are not yet finalized.
+
+Preserve overlapping intervals. The p. 6 timeline illustrates left-hand opening of a tube overlapping right-hand pipette retrieval, followed by insertion and pressing; distinct atomic actions can contribute to the same activity. Do not constrain the list to strictly nonoverlapping sequential events or serialize concurrent hands as if they were sequential. Temporal ordering (before, overlaps, during, after) can be computed deterministically from predicted intervals where well-defined, rather than forcing Qwen to repeat all pairwise edges. Interval-derived relations are only as accurate as the predicted bounds and do not establish causal or semantic contribution. Preserve concurrent action identities and distinguish temporally related events from functionally related ones.
+
+Explicitly mark window-truncated boundaries rather than teach Qwen to predict unseen onset/offset as exact. Illustrative output:
+
+```json
+{
+  "start_s": 0.0,
+  "end_s": 1.6,
+  "start_truncated": true,
+  "end_truncated": false
+}
+```
+
+This represents the available part of an event whose true onset precedes the clip, not proof it began at 0.0 s. Preserve original source intervals, derived observable intervals and endpoint validity/censoring in reference records; no supervision of an unavailable true endpoint as the clipped boundary (§9.6). Clip truncation and other annotation/visibility uncertainty remain distinguishable. Exact handling of requested scope, censored endpoints, target formatting and loss masks belongs to dataset design.
+
+#### 16.3.6 L3: Atomic event reconstruction versus semantic grouping
+
+| Reconstruction scope | Target |
+|---|---|
+| Atomic reconstruction | Complete time-ordered collection of observable atomic operations; overlap allowed |
+| Semantic event reconstruction | Group constituent operations into meaningful experimental activities |
+
+Both are supported by the canonical design. Initial primary E/joint target: complete supported atomic action collection. Intermediate semantic grouping is included only with valid supervision, not manufactured from class sequences. The p. 6 illustration groups pipette insertion, plunger pressing and detachment as a potential solution transfer. Useful execution logs communicate experimental activities instead of listing only thousands of hand movements, but the listed operations do not independently establish successful transfer.
+
+Illustrative semantic event:
+
+```json
+{
+  "id": "E01",
+  "description": "Potential transfer of solution into a microtube.",
+  "start_s": 1.0,
+  "end_s": 3.5,
+  "action_refs": ["A01", "A02", "A03"],
+  "object_refs": ["O02", "O03"]
+}
+```
+
+FineBio lacks exhaustive intermediate semantic-event labels. The representation permits event associations and descriptions without requiring them in every training example. Establish grouping validity and evidence provenance before using such targets; temporal co-occurrence alone is insufficient for functional grouping. Missing-event discovery is expressed naturally by adding a supported action without a corresponding specialist candidate, rather than requiring a special missing-event field. Complete observable action reconstruction is the objective; annotation completeness and visual recoverability must be evaluated independently.
+
+#### 16.3.7 L4: Actual procedural occurrences versus expected steps
+
+Independent protocols describe what should happen, while the output records what actually appears to have happened. Keep actual occurrence IDs distinct from expected step-instance IDs, even when the native procedural label is identical. Allow repeated, omitted, reordered, additional and unmatched occurrences and uncertain associations. Do not treat adherence to the prescribed order as established execution or constrain matching so deviations cannot be represented. Dedicated deviation training T11 remains deferred, not the ability to represent actual behavior.
+
+The source p. 7 hypothetical illustration (not the actual canonical protocol mapping) contrasts these sequences:
+
+| Expected protocol instance | Actual execution occurrence |
+|---|---|
+| P04_S08: add wash buffer | S01, 0–6 s: add wash buffer |
+| P04_S09: pipetting | S02, 6–12 s: pipetting |
+| P04_S10: vortex | S03, 12–16 s: pipetting again |
+
+Illustrative step record:
+
+```json
+{
+  "id": "S01",
+  "label": "add_wash_buffer",
+  "start_s": 0.0,
+  "end_s": 6.0,
+  "expected_step_ref": "P04_S08",
+  "action_refs": ["A01", "A02", "A03"],
+  "interpretation": "Actions are consistent with adding wash buffer."
+}
+```
+
+Canonical expected IDs and instructions must actually come from the independent protocol files/mapping (§9.2); the hypothetical IDs above are not verified source identifiers. Preserve native class and distinct expected step-instance mappings, including repeated steps and the 124-instance/122-run granularity mismatch. Actual step class and intervals are available from original annotations; expected-instance associations are sometimes derivable but must remain uncertain/unmatched when ambiguity exists. Temporal overlap may supply a candidate action-to-step association with explicit derivation provenance, not automatically a manually verified semantic/functional association. Procedural interpretation may require surrounding context; reagent identity, specified volume or successful transfer cannot be asserted merely from matching an expected step. Expected protocol information is an input, not ground-truth actual execution. Use appropriate validation/censoring when steps cross windows. No new step-alignment algorithm or T11 labels are finalized by this agreement.
+
+#### 16.3.8 Cross-level verification and evidential status
+
+The two categorical concepts below answer different questions and must remain separate.
+
+**Candidate assessment:** how should a specific supplied specialist prediction be handled?
+
+| Assessment | Meaning |
+|---|---|
+| `retain` | Candidate is supported by evidence |
+| `revise` | Candidate is partly correct and requires modification |
+| `reject` | Available evidence contradicts the candidate |
+| `unresolved` | Available evidence cannot establish candidate correctness |
+
+Illustrative correction:
+
+```json
+{
+  "candidate_ref": "AF_017",
+  "assessment": "revise",
+  "corrected_action_ref": "A01",
+  "changed_fields": ["affected_object"]
+}
+```
+
+Link the candidate to the corrected record so one can trace what was retained or changed. Missing-event recovery may generate a new action with no corresponding specialist candidate. For joint reconstruction, prioritize supported relevant corrections, not assessment of every raw candidate, because output size could be excessive. Focused D examples can query individual or conflicting candidates. Unmatched candidates must not automatically be rejected; incomplete annotations, weak localization, occlusion and differing granularity may prevent a reference match. Defensible candidate-target correspondences, attribute-level corrections and rejection labels are to be designed in §16.4.
+
+**Evidential status:** what kind of evidence supports a claim?
+
+| Status | Meaning |
+|---|---|
+| `observed` | Directly supported by supplied visual evidence |
+| `inferred` | Supported indirectly by context or relationships |
+| `unresolved` | Insufficient supporting evidence |
+
+| Example claim | Possible status (depends on supplied evidence) |
+|---|---|
+| Right hand holds a pipette | Observed |
+| Pipette is inserted into a tube | Observed |
+| Liquid was successfully transferred | Inferred or unresolved |
+| Liquid is wash buffer | Inferred from protocol context, not directly observed from the motion |
+| Exactly 200 microliters transferred | Unresolved unless independently supported |
+
+Use claim-specific evidence rather than promote specialist predictions, expected instructions or biochemical assumptions to direct visual observations. A candidate assessment and a claim's evidential status are not interchangeable even if both use `unresolved`. Optional sampled-frame and specialist-candidate references support traceability; generated references do not prove that Qwen actually used those inputs, and their correspondence/support must be independently evaluated. The exact granularity of evidence fields and permissible references remains open.
+
+Confidence alternatives considered: numerical confidence (e.g. 0.87, risks apparent precision without calibration); high/medium/low categories (subjective boundaries); categorical evidential status (describes nature of evidence, not a numerical probability). **Agreed:** categorical evidential status where verifiable, numerical Qwen confidence prediction deferred. Retain native specialist scores in evidence (§16.2); this is distinct from teaching Qwen its own calibrated confidence. FineBio annotation presence/absence is not sufficient supervision for uncertainty; use independently reviewed or defensibly derived targets. No mandatory status assignment to every claim when it cannot be supervised. No calibration loss, confidence scale or uncertainty annotation procedure is approved.
+
+#### 16.3.9 Focused and joint target projections
+
+All six task families and joint reconstruction use compatible components of the same canonical representation, not unrelated schemas or additional neural heads.
+
+| Training family | Requested output |
+|---|---|
+| A (T1), scene understanding | `scene`, `objects`: supported scene descriptions/object records and spatial grounding |
+| B (T2), atomic recognition | Atomic action labels/records and optional grounded references |
+| C (T3), temporal grounding | Intervals for the queried event, with truncation indicators where applicable |
+| D (T6/T8), prediction verification | Candidate assessments and corrected records |
+| E (T4/T5/T7), event reconstruction | Complete supported atomic action collection, optional objects and supported semantic event associations |
+| F (T9/T10), procedural reasoning | Actual procedural step occurrences, contextual interpretation and associations |
+| Joint reconstruction | Multiple interconnected supported components across levels in one generation |
+
+Under Option C (§16.2), common video + CV + protocol evidence goes to the shared Qwen/QLoRA model; focused instructions request selected components, joint instructions request multiple related components. Reuse the atomic record structure in B, D, E and joint examples, enabling reusable semantic representations. Do not require all components or dense annotations in each sample. The output should be compact enough for actual training/inference budgets; exact prompts, task projections and referential validity when components are omitted remain to be settled.
+
+The source's joint JSON example (pp. 9–10) is visibly truncated in the supplied PDF after the second action's affected-object field. The following is the visible substantive excerpt, retained as an illustration rather than a valid complete JSON training target (no missing tail reconstructed):
+
+```text
+{
+  "scene": "The experimenter manipulates a pipette above a microtube.",
+  "objects": [
+    {"id": "O01", "class": "right_hand"},
+    {"id": "O02", "class": "yellow_pipette"},
+    {"id": "O03", "class": "micro_tube"}
+  ],
+  "actions": [
+    {
+      "id": "A01",
+      "start_s": 1.0,
+      "end_s": 2.0,
+      "hand": "right_hand",
+      "verb": "insert",
+      "manipulated_object": "yellow_pipette",
+      "affected_object": "micro_tube",
+      "object_refs": {"actor": "O01", "manipulated": "O02", "affected": "O03"}
+    },
+    {
+      "id": "A02",
+      "start_s": 2.2,
+      "end_s": 2.7,
+      "hand": "right_hand",
+      "verb": "press",
+      "manipulated_object": "yellow_pipette",
+      "affected object": "none"
+[source excerpt ends here]
+```
+
+The last visible key is spelled with a space in the source; this is not a separate adopted field name. The preceding atomic-record example uses `affected_object`. Exact schema validation and consistent keys are still necessary. The separate event, step and verification examples above illustrate the other intended components; do not invent missing joint-example fields or treat the examples as real labeled footage.
+
+Downstream code can convert the canonical predictions into a graph, structured database entry or human-readable time-ordered execution log, deriving deterministic temporal relations and recording-relative times. The baseline does not require Qwen to generate these redundant views independently. Derived edges and logs inherit the evidence/uncertainty limitations of the canonical predictions. Full-recording merging and identity continuity remain separate system-level work, not finalized output fields.
+
+#### 16.3.10 What can be supervised now: availability and target validity
+
+| Output capability | Existing supervision | Agreed initial treatment |
+|---|---|---|
+| Object classes | Available | Include where annotated |
+| Bounding boxes | Sparse annotated frames | Include where available, verified frame correspondence |
+| Hand, verb, manipulated/affected roles | Available | Core target |
+| Atomic action intervals | Available | Core target with observable-boundary validity |
+| Procedural classes and intervals | Available | Core target |
+| Persistent object identities | Insufficient | Optional, not mandatory |
+| Action-to-step association | Partly derivable via temporal overlap | Include where supported, retain provenance and distinguish temporal association from verified contribution |
+| Expected step-instance mapping | Derivable in some cases | Include where unambiguous |
+| General scene descriptions | Limited | Detailed descriptions require additional supervision |
+| Intermediate semantic event groups | Limited | Include where supported; richer labels require additional supervision |
+| Specialist verification/correction | Candidate-reference comparisons can support some assessments; visual truth not guaranteed | Include with defensible supervision |
+| Candidate rejection and uncertainty | Insufficient from annotation presence/absence alone | Verified or carefully derived examples only |
+| Evidence references and status | Depend on verified correspondence/support | Include where verifiable |
+| Reagent identity, volume, successful liquid transfer | Often not visually established | Do not fabricate |
+
+**Critical missing-information distinction:** an explicitly annotated affected object `none` is a valid semantic class, unlike an unknown affected object, an unannotated field, an unavailable modality or a field not applicable to the task. Unavailable supervision must be omitted or masked, not automatically set to `none`, a negative label, or `null`. Do not interpret a missing target field or empty array as evidence that no object/action exists. With generative SFT, the proposed practical route is task-specific target projections or omission of unsupported fields, with masks where operationally justified. Define how the task requests supported components and how absence/omission is interpreted before generating datasets; otherwise omission can itself teach spurious absence. Exact supervision and loss-masking implementation, canonical unknown representation and field-availability semantics remain open. Preserve original annotations and separately version derived labels. An annotated event is not necessarily visually recoverable in the sampled clip; do not silently use expected instructions as actual labels or substitute reference truth for specialist inputs.
+
+#### 16.3.11 Output complexity and initial scope
+
+A 30-second window can contain dozens of atomic actions, concurrent manipulations and many repeated spatial detections. Generating dense object observations, all actions, all candidate assessments and detailed procedural explanations would increase target tokens and supervision demands. The source distinguishes three output scopes:
+
+| Scope | Contents |
+|---|---|
+| Core baseline | Atomic actions and roles, intervals, actual procedural step records, supported candidate corrections |
+| Focused supervision | Object localization, specific temporal queries and individual verification assessments |
+| Extended representation | Persistent instance grounding, semantic event groups, detailed evidence references, uncertainty, richer scene descriptions |
+
+The extended schema remains within the research design; it is not a mandatory exhaustive target for M1. Object boxes/classes are included where annotated, and supported action-to-step/event associations and verifiable evidence may be included even in the initial baseline. Distinguish compact initial target from long-term capability, not a prohibition on richer fields. Exact output token budgets, generation ceilings, required fields, reference rules, formatting, validity checks, target sampling and metric definitions require inspection of real examples and training feasibility. Evaluate semantic correctness separately from parse/schema validity. Do not silently truncate the target or force unavailable supervision to fill the schema. The proposed joint JSON illustrates intended capabilities rather than a requirement to solve dense spatiotemporal scene graphs, verification and procedural reasoning simultaneously in every first-round SFT sample.
+
+#### 16.3.12 Final agreement and next decision
+
+| Design component | Current agreement |
+|---|---|
+| Canonical serialization | Hierarchical, graph-compatible JSON |
+| Semantic hierarchy | `scene`, `objects`, `actions`, `events`, `steps`, `verification`; output-local references linking levels |
+| Vocabulary | FineBio-aligned standardized labels plus optional open descriptions |
+| Spatial coordinates | Normalized XYXY 0–1000 |
+| Spatial grounding | Independent boxes and/or specialist detection references |
+| Object identities | Optional local instances; tracker IDs remain unverified hypotheses |
+| Temporal coordinates | Clip-relative seconds; deterministic conversion to recording-relative time |
+| Concurrency | Preserve overlapping intervals |
+| Temporal edges | Compute deterministically from intervals where possible |
+| Window boundaries | Explicit truncation indicators |
+| L3 reconstruction | Complete supported atomic collection initially; semantic grouping where supported |
+| L4 reasoning | Actual step occurrence IDs distinct from expected step-instance IDs; uncertain associations permitted |
+| Candidate assessment | retain / revise / reject / unresolved |
+| Evidential status | observed / inferred / unresolved, separately represented, where verifiable |
+| Confidence | No numerical Qwen confidence prediction initially |
+| Traceability | Optional frame/candidate references; verify support independently |
+| Focused outputs | Selected canonical components |
+| Joint outputs | Multiple interconnected components in one invocation |
+| Derived views | Human-readable log and temporal action graph generated from canonical predictions downstream |
+| Missing supervision | Explicit absence distinct from unknown and unavailable; omit/mask unavailable targets |
+| Initial scope | Compact annotation-supported targets, extensible canonical design |
+
+**Progress:** specialist selection/detector configuration, training strategy/tasks, input design and output design are agreed at their respective design levels. §16.3 closes the representation decision, not the exact executable schema or supervision policy. Next: §16.4, convert FineBio annotations, cached specialist predictions and independent protocol data into valid focused and joint examples without leakage, biased or unjustified sampling, unsupported supervision or loss of concurrency/role semantics. Agree candidate correspondence, reference validity, visibility/censoring, task projections, actual sample allocation, fixed validation references and example inspection before scaling; subsequently finalize evaluation/ablations and training hyperparameters. Full-recording spatial cache preparation remains parallel. No experimental execution, new schema file or dataset construction authorized by this documentation update.
 
 ### 16.4 Training-example construction
 
-**Status: sources and major constraints audited; dataset construction policy open.**
+**Status: NEXT.** Input/output architecture agreed (§16.2–16.3); sources and major constraints audited. Exact schema, target projections, defensible supervision, example selection and dataset construction policy are open.
 
 Design shared canonical records and task-specific examples for 161 official train recordings; keep validation for development and test untouched. Decide task sample counts, annotation-centered vs uniform/random vs specialist-selected windows and their proportions, coverage across protocols and rare/common actions, object roles and handedness, simultaneous/bimanual interactions, background and ambiguous cases, genuine specialist errors, event overlap and clip-boundary censoring. Preserve selection provenance; a reference-centered training clip is not an inference-time oracle. Do not turn ambiguous unmatched candidates into negatives.
 
@@ -1841,11 +2186,11 @@ Retain specialist-only baselines where appropriate (section 10). These are compa
 - [x] Select detector cache configuration (section 9.13.7); seven-clip spatial pilot and sampled visual review complete (§9.13.6). BoT-SORT at 8 FPS recommended, optional tracking retained.
 - [x] Agree hybrid multitask strategy, four-level hierarchy plus cross-level verification, six families covering T1–T10, priorities and illustrative task examples; shared QLoRA/generative SFT; T11/T12 dedicated training deferred (16.1). Family allocation provisional; real extracted examples and exact contracts still pending.
 - [x] Agree input architecture and representation principles (16.2): focused + joint examples, native full-frame video, task-dependent uniform sampling, independent CV, full protocol, independent windows, single full-evidence training condition without deliberate dropout, canonical records. Numerical settings and exact serialization provisional.
-- [ ] **Next:** agree output representation for focused and joint examples, including relationships between understanding levels (16.3).
-- [ ] Agree supervision and example selection (16.3–16.4).
+- [x] Agree output representation (16.3): hierarchical graph-compatible JSON, hybrid vocabulary, cross-level local references, normalized boxes, clip-relative intervals/censoring, actual/expected step distinction, separate assessment and evidential status, compact supported focused/joint targets. Exact executable schema and supervision conversion pending.
+- [ ] **Next:** agree supervision and training-example construction (16.4), including target projections and validity.
 - [ ] Finalize evaluation and ablations before execution (16.6).
 - [ ] Construct and manually inspect pilot datasets and fixed validation references.
 - [ ] Agree exact QLoRA configuration; execute T0, then M1 only with approval (16.5).
 - [ ] Use downstream findings to prioritize M2 and targeted refinements.
 
-Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. The spatial pilot is complete per reports; do not reopen exhaustive specialist benchmarking before Qwen training. The next research discussion is output representation (section 16.3), not another independent specialist audit or reconsideration of settled task/input architecture.
+Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. The spatial pilot is complete per reports; do not reopen exhaustive specialist benchmarking before Qwen training. The next research discussion is supervision and training-example construction (section 16.4), not another independent specialist audit or reconsideration of settled task/input/output architecture.
