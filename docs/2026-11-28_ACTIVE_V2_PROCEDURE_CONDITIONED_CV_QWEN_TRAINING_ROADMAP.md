@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29 (ET)
 
-**Revision:** v2.8 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Current work: extend DETR from sparse annotated images to sampled video frames, with a bounded optional tracking pilot before finalizing spatial input design. YOLO comparison is a deferred extension. See [revision history](#revision-history) and section 9.13.
+**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, provisionally BoT-SORT at flexible rates <= 8 FPS. One-clip smoke test complete; full pilot and recording-level cache not yet verified complete. Next design priority: task definitions and concrete examples, in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
@@ -22,7 +22,8 @@ Dates are ET. Each revision supersedes the previous active document's current-st
 | v2.5 | Nov 29 | Preliminary recording/protocol distributions; existing specialist notebook and runtime review; initial deviation-specific supervision deferred. | [05b6ba3](https://github.com/Fei-Q/lab-cv/commit/05b6ba3fe3521bde2e84a22a6f8a72cbc7ba42fd); blob `f21b587d7bb7859fa66ffaee1a877426e7b22076` |
 | v2.6 | Nov 29 | Completed five-specialist train inference and archive audit (3,172 records); agreed minimal preprocessing (Approach B); bounded remaining diagnostic audit to approximately 20 minutes total. | [051920d](https://github.com/Fei-Q/lab-cv/commit/051920dd12b53030b21b427e1a97f8cc360331e1); blob `efc6b22bff7426fb3ca5980cd70444dc042ff097` |
 | v2.7 | Nov 29 | Completed diagnostic audit (budget overrun disclosed); selected MS-TCN++, ActionFormer (fused head primary), Deformable DETR. DINO and modified DINO deferred; relationship specialist improvement retained. | [f207812](https://github.com/Fei-Q/lab-cv/commit/f207812ec8894af4ecaeffea9d1700dc5f5ec853); blob `5bdd8bd1b6b9eda1e519a6720700be75e2d3f0d7` |
-| **v2.8** | **Nov 29** | **Current:** extend spatial evidence to sampled video frames; plan resolution/rate pilot and detector-only versus optional tracking comparison; conditional future DETR/YOLO comparison. Reorganize revision history. | This document |
+| v2.8 | Nov 29 | Sampled-video spatial evidence extension; resolution/rate pilot and optional tracking plan; conditional future DETR/YOLO comparison. Reorganized revision history. | [e0dbfd4](https://github.com/Fei-Q/lab-cv/commit/e0dbfd4a94e475a782c9b8957c3a0bf672cd4e7d); blob `f66e1d5d8c42feddf542201ca5316fa97817cf19` |
+| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Add dedicated living training-design register with six decision areas. | This document |
 
 Published results are author-reported unless explicitly identified as our measurements. Prior audit results are recorded with their verification scope in section 9; a new document revision does not imply a new binary-integrity audit, inference run or experimental validation. The architecture, five endorsed tasks, M1/M2 comparisons and literature review remain in scope.
 
@@ -363,7 +364,8 @@ Current readiness (not a claim of completed execution):
 - [x] Agree Approach B (minimal preprocessing); defer complex fusion and additional specialist development (section 9.11).
 - [x] Complete actionable diagnostic audit, correct modified-DINO vector interpretation and derive native relationship hypotheses; inspect complementarity, ActionFormer heads and sampled train/validation differences (section 9.12).
 - [x] Select MS-TCN++, ActionFormer and Deformable DETR for initial Approach B. Defer both DINO variants and close specialist diagnostic phase; retain all native archives and diagnostic evidence.
-- [ ] Bounded video-frame DETR pilot: compare resolution, detection sampling rate, and optional ByteTrack/BoT-SORT; choose an initial spatial configuration and assess cost before a train/validation video cache (section 9.13). No new temporal specialist inference or retraining prerequisite.
+- [x] Complete one-clip video-frame DETR/tracking smoke test and agree initial detector cache configuration: ~1067 x 800 at 8 FPS, retain low-score candidates; optional tracking provisionally BoT-SORT (sections 9.13.6–9.13.7).
+- [ ] Review remaining six pilot clips if available; retain provisional tracker selection unless evidence warrants revision. Adapt runner for full recordings and generate/verify train and validation video detection caches under agreed settings; no new temporal inference or specialist retraining prerequisite. Full pilot/cache completion not yet verified.
 - [ ] Define compact window-local evidence and dataset contracts for the selected three specialists, including optional predicted track IDs and unavailable spatial-evidence handling.
 - [ ] Agree shared records, task supervision, visual sampling, candidate matching, fixed validation references and training configuration; derive T2/T3 and guided T5/T10/T6 examples.
 
@@ -661,7 +663,7 @@ The bounded diagnostic phase is **complete** for initial training. The audit exc
 
 Next (v2.7 status, updated by v2.8 section 9.13): discuss and agree concrete training examples (task inputs, outputs, evidence/target separation, windows, synchronization, compact serialization, supervision and validity masks, fixed validation references and small pilot composition). The new bounded spatial video-frame pilot can inform this design; it does not reopen the broad diagnostic phase. Construct T0/M1 data only after agreement, then validate training pipeline and compare video-only/CV-assisted conditions. Retain M2 auxiliary-head development and longer-term research objectives. Further investigation is driven by actual downstream failures, not a requirement to repair modified DINO or benchmark every specialist before Qwen training.
 
-### 9.13 Sampled-video spatial detection and optional object tracking (v2.8; pilot planning)
+### 9.13 Sampled-video spatial detection and optional object tracking (v2.8–v2.9)
 
 Sources: subsequent conversation responses supplied as six PDFs: `Continue Project Context(2).pdf` (coverage and training design), `Continue Project Context (1)(2).pdf` (sparse spatial coverage), `Continue Project Context (2)(2).pdf` (tracking discussion), `Continue Project Context (3)(2).pdf` (detector alternatives), `Continue Project Context (4).pdf` (optional tracker module), and `Continue Project Context (5).pdf` (resolution/rate pilot); user explicitly requests recording the extension to sampled video-frame DETR, optional tracking, and possible future DETR/YOLO comparison. The reports propose experiments, not completed pilot measurements. Retain the previous diagnostic closure and baseline specialist selection. This work package adds temporal spatial coverage and potential object-instance continuity rather than characterizing fixed specialists for its own sake.
 
@@ -719,11 +721,11 @@ Using the prior 82.4 ms/image latency and approximately 10.3 h of train video, t
 
 These are approximate counts and extrapolations, not a measured full video runtime. Actual frame counts depend on verified source duration/PTS and sampling policy; nominal 30 differs from 30000/1001. Exclude decoding, frame transfer, I/O, environment setup, tracking, serialization and batching improvements. Resolution-dependent speedup is unmeasured. Do not commit to full-split cost from these estimates alone.
 
-**Latest proposed pilot:** approximately seven 30-second train clips, one per protocol, selected to cover rapid manipulation, small objects, camera motion, occlusion and visually similar objects. Run frozen DETR at 8 FPS at the three resolutions, cache native detections, and use time-aligned 4/2 FPS subsets for lower-rate experiments. Compare ByteTrack and BoT-SORT on the same cached detection subsets, alongside detection-only. Keep the run bounded and use actual measured end-to-end throughput, detector quality on relevant objects, missed detections, identity switches, fragmentation and brief manual inspection of annotated clips. Sparse FineBio spatial annotation does not provide dense object identity ground truth; this pilot is diagnostic, not a comprehensive MOT benchmark. Quantitative tracking accuracy claims require independently verified identity references. Preserve exact decoded frame IDs and PTS; avoid treating the anchor filename number as verified video correspondence.
+**Original v2.8 pilot design (retained for provenance; smoke-test results in section 9.13.6):** approximately seven 30-second train clips, one per protocol, selected to cover rapid manipulation, small objects, camera motion, occlusion and visually similar objects. Run frozen DETR at 8 FPS at the three resolutions, cache native detections, and use time-aligned 4/2 FPS subsets for lower-rate experiments. Compare ByteTrack and BoT-SORT on the same cached detection subsets, alongside detection-only. Keep the run bounded and use actual measured end-to-end throughput, detector quality on relevant objects, missed detections, identity switches, fragmentation and brief manual inspection of annotated clips. Sparse FineBio spatial annotation does not provide dense object identity ground truth; this pilot is diagnostic, not a comprehensive MOT benchmark. Quantitative tracking accuracy claims require independently verified identity references. Preserve exact decoded frame IDs and PTS; avoid treating the anchor filename number as verified video correspondence.
 
-Provisional starting candidate from the latest discussion: existing frozen DETR, approximately 1067 x 800, 4 FPS, compare ByteTrack/BoT-SORT, cache native detections and store tracking separately. Earlier 2 FPS full-train/validation suggestion is superseded by the pilot-first proposal; 2, 4 and 8 FPS remain alternatives. The pilot should establish whether 800 x 600 retains useful small-object detections and whether 8 FPS improves continuity enough to justify the cost. No final resolution, FPS, tracker, thresholds, clip IDs, full-split scope/cost, or additional GPU execution is established by these PDFs. No completed pilot outputs or new video cache supplied in this revision.
+Historical v2.8 starting candidate: existing frozen DETR, approximately 1067 x 800, 4 FPS, compare ByteTrack/BoT-SORT, cache native detections and store tracking separately. The subsequent smoke test and explicit user agreement supersede this provisional detector rate/resolution selection (sections 9.13.6–9.13.7). The older 2 FPS full-train/validation suggestion is also superseded. The pilot design remains useful for interpreting results; do not confuse proposed full-pilot settings with completed runs.
 
-After pilot review and explicit execution-setting agreement, consider sampled-video DETR for official train and validation recordings, cached per recording and configuration. No full-frame-rate rerun by default; no MS-TCN++/ActionFormer rerun; no new I3D extraction; no test inference until final evaluation. T2/T3 and other unaffected data-contract work can proceed in parallel. A tracking comparison should not expand into independent tracker optimization or block a detection-only Qwen baseline if its downstream benefit is weak.
+After the v2.9 agreement, prepare sampled-video DETR at the selected configuration for official train and validation recordings, cached per recording and configuration; runner adaptation, execution logistics and output verification remain separate work. No full-frame-rate rerun by default; no MS-TCN++/ActionFormer rerun; no new I3D extraction; no test inference until final evaluation. T2/T3 and other unaffected data-contract work can proceed in parallel. A tracking comparison should not expand into independent tracker optimization or block a detection-only Qwen baseline if its downstream benefit is weak.
 
 #### 9.13.4 Optional future extension: DETR versus YOLO
 
@@ -735,14 +737,98 @@ If DETR is sufficiently fast and its tracks useful, retain it. If it is accurate
 
 #### 9.13.5 Current status and next research decision
 
-The existing sparse-image and temporal inference, original diagnostics, and three-specialist baseline decision remain complete. The project has temporarily added a sampled-video spatial pipeline pilot to support arbitrary-window evidence and potential object continuity; its settings/results are not finalized. Agree the bounded pilot settings and budget, evaluate the available resolution/rate/tracking conditions, decide whether and how to cache wider train/validation detections, then finalize compact model-facing spatial evidence and construct the five task datasets. Preserve detection-only and video-only conditions, and keep optional tracking identifiable as a separate intervention. Do not shrink the execution-log research objective or introduce a mandatory tracker, a new specialist training dependency, or a comprehensive upstream benchmark.
+The existing sparse-image and temporal inference, original diagnostics, and three-specialist baseline decision remain complete. The sampled-video spatial pipeline pilot has a successful one-clip smoke test and agreed detector cache settings as of v2.9 (below). Remaining pilot findings may change the choice if compelling; tracker/rate and model-facing representation are not finalized. Full-recording DETR cache preparation and training-design discussion can proceed independently. Preserve detection-only and video-only conditions and optional tracking as a separate intervention. Do not shrink the execution-log research objective or introduce a mandatory tracker, a new specialist training dependency, or a comprehensive upstream benchmark.
+
+#### 9.13.6 Smoke-test results (v2.9; one clip)
+
+Source: supplied `Continue Project Context (7).pdf`, pp. 1–3. The prior analysis reports reading the uploaded pilot archives and inspecting sampled comparison-video frames. This revision transcribes the reported measurements; raw pilot archives were not supplied for independent reanalysis here.
+
+| Output | Completed smoke test | Planned full pilot |
+|---|---:|---:|
+| 30-second clips | 1 (P02_01_02) | 7 |
+| Frame-resolution detector prediction records | 720 | 5,040 |
+| Tracking configurations | 18 | 126 |
+| Comparison videos | 5 | 35 |
+
+All three resolutions, 2/4/8 FPS tracking subsets and both trackers completed on this clip. The smoke test does not establish full-pilot completion.
+
+| Detector resolution | Mean latency / image | Detections per frame (score >= 0.3) | Relative speed |
+|---|---:|---:|---:|
+| ~1067 x 800 | 68.35 ms | 34.20 | 1.00x |
+| 800 x 600 | 45.87 ms | 33.95 | 1.49x |
+| 640 x 480 | 38.96 ms | 34.20 | 1.75x |
+
+Reducing resolution decreases latency but similar detection counts do not establish equivalent accuracy. Match lower-resolution predictions to original-resolution predictions by identical class, box IoU >= 0.5 and one-to-one matching:
+
+| Class | 800 x 600 agreement | 640 x 480 agreement |
+|---|---:|---:|
+| All objects | 96.4% | 94.1% |
+| Left hand | 98.7% | 96.6% |
+| Right hand | 97.4% | 96.5% |
+| Blue pipette | 89.3% | 87.3% |
+| Blue pipette tip | 83.4% | 75.7% |
+| Microtube | 97.3% | 93.7% |
+| Cell culture plate | 100% | 100% |
+| Cell culture plate lid | 9.1% | 13.6% |
+
+Agreement is relative to original-resolution predictions, not ground truth; only 22 qualifying reference lid detections, so the lid result is especially uncertain. Small-object prediction changes motivate preserving native resolution, not a claim that native resolution is uniformly more accurate.
+
+Tracking at original detector resolution (reported):
+
+| FPS | Tracker | Unique IDs | Single-frame tracks | Mean visible duration | Tracking latency |
+|---:|---|---:|---:|---:|---:|
+| 2 | ByteTrack | 271 | 112 | 1.62 s | 17.0 ms |
+| 2 | BoT-SORT | 290 | 94 | 2.25 s | 77.8 ms |
+| 4 | ByteTrack | 439 | 126 | 1.43 s | 18.1 ms |
+| 4 | BoT-SORT | 371 | 62 | 2.19 s | 69.2 ms |
+| 8 | ByteTrack | 572 | 111 | 1.34 s | 18.7 ms |
+| 8 | BoT-SORT | 404 | 51 | 2.30 s | 62.7 ms |
+
+| Class at 8 FPS | ByteTrack IDs | BoT-SORT IDs | ByteTrack longest observed duration | BoT-SORT longest observed duration |
+|---|---:|---:|---:|---:|
+| Left hand | 10 | 8 | 9.25 s | 10.75 s |
+| Right hand | 14 | 14 | 10.88 s | 11.00 s |
+| Blue pipette | 20 | 14 | 4.75 s | 11.38 s |
+| Blue pipette tip | 13 | 16 | 3.25 s | 2.88 s |
+| Cell culture plate | 7 | 2 | 10.88 s | 16.50 s |
+
+BoT-SORT produces longer mean visible durations and fewer single-frame tracks at all three rates, at approximately 3–5x tracking latency. This is consistent with usefulness of camera-motion compensation but does not isolate its causal contribution or establish correct associations. Both trackers fragment hands; dense overlapping rack boxes and fragmentation were observed in sampled comparison-video frames. Tracking evidence remains fallible; do not equate longer trajectories with verified identity, IDF1 or HOTA. Blue pipette tip results do not uniformly favor BoT-SORT. This is one protocol/one clip, not a representative tracking benchmark.
+
+The earlier report tentatively favored 800 x 600 and unresolved 4–8 FPS; the user's later explicit configuration agreement below supersedes those preferences. Remaining six clips may be resumed with the existing pilot runner rather than rerunning the smoke test; their outputs have not been verified here.
+
+#### 9.13.7 Agreed reusable detector-cache configuration (v2.9)
+
+**Current agreement (explicit user decision):** prioritize reusable spatial evidence over minimum initial inference cost; revise only if remaining pilot evidence supplies a compelling reason. This is an agreement on configuration, not a claim that the full cache already exists.
+
+| Parameter | Current decision |
+|---|---|
+| Detector | Frozen FineBio Deformable DETR |
+| Detector resolution | ~1067 x 800, original checkpoint resize configuration (max width 1333, max height 800; preserve aspect ratio) |
+| Detection sampling | 8 FPS |
+| Tracking sampling | Flexible, <= 8 FPS; use time-aligned subsets of cache |
+| Tracker | Provisionally BoT-SORT; optional, retain detection-only and ByteTrack comparison |
+| Storage | Native detections in original-image coordinates; track outputs separate; retain low-confidence candidates within native export limits |
+
+New training-split detector-only runtime estimates provided by the user, based on smoke-test latency and approximately 10.3 h footage (supersede the earlier 82.4 ms/image extrapolation in section 9.13.3 for planning):
+
+| Resolution | 2 FPS | 4 FPS | 8 FPS |
+|---|---:|---:|---:|
+| ~1067 x 800 | 1.41 h | 2.82 h | 5.63 h |
+| 800 x 600 | 0.95 h | 1.89 h | 3.78 h |
+| 640 x 480 | 0.80 h | 1.61 h | 3.21 h |
+
+These are rounded estimates, not full-split measurements; exclude decoding, tracking and I/O, and are not total billed VM time. Actual counts depend on decoded PTS/duration and sampling policy. At 8 FPS the original resolution costs approximately 1.85 extra detector GPU hours compared with 800 x 600, justified by small laboratory objects, observed pipette-tip disagreement at reduced resolution, reuse across later Qwen experiments, and avoiding a costly repeat full-dataset inference if lower resolution proves insufficient.
+
+Preserve low-score detections and provenance to support offline threshold/top-K experiments, tracker algorithm and rate changes, and independent Qwen frame sampling. Subsampling supports only timestamps present in the cache; requesting different frame times or higher-rate detections may require new inference. BoT-SORT camera-motion compensation may require decoded corresponding frames. Retain native checkpoint/resize config, exact frame indices and PTS, original dimensions, boxes/scores/classes, run fingerprint and manifest; track IDs remain predictions in a separate versioned artifact. Qwen's own resolution, frame rate, clip duration, visual token budget, confidence selection and track serialization remain independent open design variables (section 16.2).
+
+The discussion in `Continue Project Context (6).pdf`, p. 3, indicates the approved full-dataset DETR inference can proceed independently once the pilot runner is adapted to full recordings. Keep train and validation caches separate, defer test inference to final held-out evaluation. Exact run logistics, full-pilot results and cache completion are not supplied; no new computation is launched by this document update. The six remaining pilot clips need not block agreement on Qwen task definitions. YOLO fine-tuning and relationship-specialist refinement remain deferred.
 
 ## 10. Implementation and training gates
 
 ```mermaid
 flowchart TD
  A[Completed original specialist runs and diagnostic audit; three specialists selected; partial synchronization] --> D[Agree Approach B data contracts and extraction checks]
- D --> I[Bounded video-frame DETR resolution/rate pilot and optional tracking; decide spatial cache; derive window-local evidence]
+ D --> I[Prepare agreed original-resolution 8 FPS DETR cache; optional tracking; derive window-local evidence]
  D --> U[Prepare unguided T2/T3 records]
  I --> P[Prepare guided records and fixed validation references]
  U --> P
@@ -763,9 +849,9 @@ Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, chec
 
 ## 11. Decisions and open questions
 
-Agreed: provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
+Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
 
-Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. A separate sampled-video DETR pilot with optional ByteTrack/BoT-SORT now informs the spatial input contract (section 9.13); detector-only is retained. Resolution/rate/tracker selection and full-split cache settings are open. Optional future DETR/YOLO comparison does not replace the current baseline. Agree the three-specialist Approach B input and supervision contracts, including timing and optional track provenance.
+Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR smoke test is complete for one clip; detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained, BoT-SORT provisional, tracking FPS/thresholds and model-facing spatial representation open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Agree the three-specialist Approach B input and supervision contracts, including timing and optional track provenance.
 
 Deferred: specialist replacement/training and comprehensive error propagation; confidence calibration; learned feature fusion; graph encoders; further heads/adapters; adaptive routing; external adaptation and streaming. Preserve scope and empirical history. This roadmap authorizes no new experiments or compute.
 
@@ -1048,6 +1134,124 @@ Preserve the five initial objectives T2/T3/T5/T10/T6 and the T0/T1 training prio
 
 Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
 
-Next work: agree the bounded sampled-video DETR resolution/rate and optional tracking pilot (section 9.13), use its results to select spatial coverage/cache settings, and finalize compact Approach B input and supervision contracts for MS-TCN++, ActionFormer and Deformable DETR before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
+Next work: discuss concrete task definitions and input-output examples, then the remaining training-design decisions in section 16. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); remaining pilot results can inform provisional tracking choices. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
 
 This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
+
+
+## 16. Training design (living decision register)
+
+Source: `Continue Project Context (6).pdf`, pp. 1–3, and current user agreement on spatial configuration. This section is the maintained location for current training design decisions. Sections 7–8 retain the architectural rationale and task framework; section 9 retains the empirical/data-preparation basis. Expand the subsections below as decisions are discussed and approved; distinguish agreed, provisional, open and deferred choices. Do not treat an illustrative alternative as a finalized configuration. The detector-cache agreement (section 9.13.7) is settled for planning; it does not settle Qwen's visual inputs.
+
+### 16.1 Training tasks and objectives
+
+**Status: five objectives endorsed; exact per-task contracts open. Next discussion priority.**
+
+| Task | Intended learning objective | Capability |
+|---|---|---|
+| T2 Atomic action / hand-object interaction recognition | Identify anatomical hand, verb, manipulated and affected objects, and visible state where supported | Fine-grained interaction understanding |
+| T3 Temporal grounding / localization | Locate queried action start and end; distinguish concurrent instances and censored boundaries | Temporal localization |
+| T5 CV-assisted event reconstruction | Recover actual events in a window from video and imperfect specialist evidence | Joint perception and temporal reasoning |
+| T6 Prediction verification / candidate assessment | Retain, revise, reject or mark uncertain specialist hypotheses | Error correction and evidence verification |
+| T10 Procedure-conditioned reasoning / reconstruction | Interpret observed actions using independent expected protocol and available execution context | Procedural understanding |
+
+Keep task IDs and previously endorsed definitions (section 7). Open: exact scientific question and scope per task, task prompts, required versus optional input sources, targets and validity masks, concrete FineBio input-output examples, how tasks relate to one another, whether they are separate tasks or views of a common representation, and what evaluation establishes the intended capability. Retain broader T1–T12 goals. Do not reduce interaction supervision merely because modified DINO is deferred. Expand task-by-task here after agreement.
+
+### 16.2 Model input design
+
+**Status: Approach B and three frozen specialists agreed; DETR cache configuration agreed; Qwen input contract open.**
+
+Four potentially complementary sources: raw visual evidence (frames/timestamps/optional crops), spatial evidence (DETR classes, boxes, scores, optional predicted track IDs), temporal evidence (ActionFormer operations, MS-TCN++ steps) and independent procedural knowledge (expected protocol, optional prior execution history). Qwen3-VL-4B-Instruct remains the provisional trainable backbone. Not every task requires every source.
+
+| Decision | Current direction / alternatives to resolve |
+|---|---|
+| Clip duration / windows | Fixed, task-specific, event-centered, sliding windows; exact lengths open |
+| Qwen frame sampling | Uniform initial baseline under B; adaptive/event-guided later alternatives; exact rates/counts open |
+| Qwen visual resolution | Full frames, reduced resolution, targeted high-resolution crops; open independently of detector resize |
+| Spatial evidence | Compact original-coordinate boxes/classes/scores and actual frame IDs/timestamps; compare detection-only versus optional tracks; coordinate serialization/overlays/trajectories open |
+| Temporal evidence | Window-local native MS-TCN++ segments and ActionFormer fused operations primary; optional separate heads; raw lists vs compact lists vs later graphs; exact selection/serialization open |
+| Specialist confidence | Preserve native scores; thresholds/top-K/context budgets open; do not treat scores as calibrated or discard raw candidates |
+| Protocol context | Independent full protocol, relevant steps, prior execution history as task permits; avoid target execution leakage |
+| Missing inputs | Retain video-only conditions; consider selective evidence withholding if excessive dependence emerges; no artificial-error scheme approved |
+| Synchronization | Actual decoded PTS, frame IDs, time origins, transforms, annotation correspondence and processor timing; verify per example |
+
+DETR is agreed at original checkpoint resolution (~1067 x 800), 8 FPS, raw original-coordinate detections with low-score candidates retained; tracker optional, provisionally BoT-SORT at flexible <= 8 FPS, separate tracks. See section 9.13.7. These are detector/tracker settings, not Qwen resolution or FPS. Exact prompt format, visual and textual token budget, task-specific source availability and evidence/reference separation remain to agree.
+
+### 16.3 Output and supervision design
+
+**Status: principles agreed; output schema and field-level supervision open.**
+
+| Decision | Alternatives / constraints |
+|---|---|
+| Output format | Natural language, JSON, temporal action graph, hybrid; no mandatory graph-first generation |
+| Vocabulary | Native FineBio labels plus canonical representations; closed, open or hierarchical outputs as task requires |
+| Object grounding | Categories, particular instances, boxes, track IDs; predicted IDs not verified identities |
+| Temporal prediction | Recording-relative seconds, clip-relative seconds or normalized intervals; preserve timebase and censoring |
+| Uncertainty | Explicit unknown/unresolved, alternatives, confidence estimates; define supervision and scoring |
+| Annotation incompleteness | Mask unavailable labels, review questionable cases, preserve originals; unannotated is not absent |
+| Verification | Complete corrected outputs versus explicit candidate assessment / attribute revisions; candidate correspondence and validity open |
+
+Illustrative T5 target from the source discussion, not a finalized schema or an actual annotated event:
+
+```json
+{
+  "start_s": 1.2,
+  "end_s": 2.6,
+  "hand": "right_hand",
+  "verb": "insert",
+  "manipulated_object": "yellow_pipette",
+  "affected_object": "micro_tube"
+}
+```
+
+Open: instance references, spatial grounding, evidence pointers, uncertainty, procedural associations, output completeness and loss masks; distinguish known semantic none from unavailable/ambiguous/unannotated/negative. Maintain expected protocol independently of observed execution. Reference labels do not guarantee visual recoverability. Use original intervals and censoring checks rather than fabricated endpoints. Define target and scoring for each task before generating large datasets.
+
+### 16.4 Training-example construction
+
+**Status: sources and major constraints audited; dataset construction policy open.**
+
+Design shared canonical records and task-specific examples for 161 official train recordings; keep validation for development and test untouched. Decide task sample counts, annotation-centered vs uniform/random vs specialist-selected windows and their proportions, coverage across protocols and rare/common actions, object roles and handedness, simultaneous/bimanual interactions, background and ambiguous cases, genuine specialist errors, event overlap and clip-boundary censoring. Preserve selection provenance; a reference-centered training clip is not an inference-time oracle. Do not turn ambiguous unmatched candidates into negatives.
+
+The sampled ActionFormer train/validation gap (section 9.12.4) motivates examining excessive reliance on CV. Retain video-only conditions and consider evidence withholding only if warranted; synthetic-error augmentation deferred. Compute actual observed procedural frequency/duration distributions during construction. Verify decoded frames, anchor alignment where used, source labels, evidence availability, task masks and target validity. Review actual examples before scaling. No exact task mixture, dataset size, sampling ratio or window schedule approved.
+
+### 16.5 Fine-tuning methodology
+
+**Status: provisional QLoRA and staged progression; hyperparameters and auxiliary implementation open.**
+
+| Stage | Provisional method / size | Scientific purpose |
+|---|---|---|
+| T0 | Overfit 32–64 examples | Check preprocessing, masks, supervision, loss, gradient flow and checkpoint restoration |
+| M1 (T1 pilot in section 10) | Generative multitask QLoRA, approximately 200–500 initial examples | Determine whether ordinary SFT learns intended capabilities |
+| M2 | Same backbone/data with optional auxiliary heads; M2a LM-only vs M2b LM + heads from same checkpoint | Isolate auxiliary supervision and direct head-output effects |
+| M3 / expanded training | Larger-scale multitask adaptation after bounded pilots | Expand coverage if justified by learning and validation results |
+
+All counts provisional, not fixed resource budgets. Retain section 8's M1/M2 design: comparable examples, targets, initialization and optimization; native LM loss; masked auxiliary assessment and/or temporal regression when enabled; first head and loss weights undecided. Open: exact checkpoint/processor, adapter target modules/rank, visual encoder adaptation, optimizer, learning rate, precision, sequence length, batch size/accumulation, epochs, seed, task sampling/weights, losses, memory and compute limits. Verify training pipeline empirically before scaling. No new training authorized by this design register.
+
+### 16.6 Evaluation and ablations
+
+**Status: candidate comparisons and metric dimensions identified; exact benchmark and scoring contract open.**
+
+| Configuration | Question |
+|---|---|
+| Frozen Qwen, video only | Native video-understanding baseline |
+| Frozen Qwen, video + CV | Effect of specialist evidence without adaptation |
+| Fine-tuned Qwen, video only | Effect of domain-specific training |
+| Fine-tuned Qwen, video + CV | Effect of learned specialist integration |
+| Fine-tuned Qwen, video + CV + protocol | Incremental benefit of procedural context |
+| With versus without tracking | Benefit of predicted object-instance continuity with matched evidence |
+| M1 vs M2a vs M2b | Effects of auxiliary training supervision and auxiliary inference outputs |
+
+Retain specialist-only baselines where appropriate (section 10). These are comparison candidates, not a finalized factorial design or approved run list. Define which checkpoints are trained with which evidence, matched video/context and optimization conditions, metrics for semantic action and role correctness, spatial grounding, temporal intervals, procedural reconstruction, evidence support/omissions, uncertainty, hallucination, schema validity and compute/latency/memory. Distinguish annotation agreement from actual execution correctness and actor/category/instance-level evaluation. Establish fixed validation references and human review where needed; untouched official test only after model/threshold selection. No finalized metric weights or thresholds.
+
+### 16.7 Decision sequence and status
+
+- [x] Select detector cache configuration (section 9.13.7); tracker remains provisional and optional.
+- [ ] Finalize T2/T3/T5/T6/T10 definitions and concrete input-output examples (16.1).
+- [ ] Agree input-output representations (16.2–16.3).
+- [ ] Agree supervision and example selection (16.3–16.4).
+- [ ] Finalize evaluation and ablations before execution (16.6).
+- [ ] Construct and manually inspect pilot datasets and fixed validation references.
+- [ ] Agree exact QLoRA configuration; execute T0, then M1 only with approval (16.5).
+- [ ] Use downstream findings to prioritize M2 and targeted refinements.
+
+Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. Review remaining pilot evidence without reopening exhaustive specialist benchmarking. The next research discussion is task definitions and concrete examples, not another independent specialist audit.
