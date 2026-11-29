@@ -209,7 +209,10 @@ def frame_plan(s,e,visual,meta,dense,smoke):
             x=Fraction(k,8)*FPS;lo=x.numerator//x.denominator;n=min(lo+int(x-lo>Fraction(1,2)),meta['frame']-1)
             f={'sample_index_8fps':k,'requested_time_s':k/8,'planned_source_frame_index':n,'status':'nominal_cfr_plan_pending_decode'}
         # Do not include actual samples outside the provided interval (nearest-frame rounding near boundaries).
-        if 'actual_time_s' in f and not s<=f['actual_time_s']<e:continue
+        # Use the same half-open window rule for the nominal CFR plan; this remains
+        # a plan, never a verified PTS. Dense-cache receipts still determine actual times.
+        t=f['actual_time_s'] if 'actual_time_s' in f else roundtime(Fraction(f['planned_source_frame_index'],1)/FPS)
+        if not s<=t<e:continue
         out.append(f)
     return out
 
