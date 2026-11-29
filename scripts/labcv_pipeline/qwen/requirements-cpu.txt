@@ -1,0 +1,5 @@
+# CPU tests used the versions recorded in reports/environment.json.
+numpy>=1.26,<3
+scipy>=1.11,<2
+jsonschema>=4.20,<5
+Pillow>=10,<13

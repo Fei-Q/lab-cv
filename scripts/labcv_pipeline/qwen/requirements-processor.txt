@@ -1,0 +1,4 @@
+-r requirements-cpu.txt
+transformers==4.57.3
+# Install a compatible torch + torchvision pair in an isolated environment first.
+# GPU training dependencies (PEFT, bitsandbytes, attention kernels) intentionally separate.

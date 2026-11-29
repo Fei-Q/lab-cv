@@ -1,0 +1,14 @@
+ckpts/mstcn.model
+ckpts/actionformer.pth.tar
+ckpts/dino.pth
+ckpts/deformable-detr.pth
+ckpts/handobj_checkpoint_e5.pth
+features/i3d_features_step_segmentation_fpv/P02_01_02.npy
+features/i3d_features_step_segmentation_fpv/P22_01_02.npy
+features/i3d_features_step_segmentation_fpv/P27_07_01.npy
+features/i3d_features_atomic_operation_detection_fpv/P02_01_02.npy
+features/i3d_features_atomic_operation_detection_fpv/P22_01_02.npy
+features/i3d_features_atomic_operation_detection_fpv/P27_07_01.npy
+object_detection_images/P02_01_02_000402.jpg
+object_detection_images/P22_01_02_000599.jpg
+object_detection_images/P27_07_01_000631.jpg

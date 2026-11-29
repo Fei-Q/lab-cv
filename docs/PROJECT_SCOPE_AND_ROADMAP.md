@@ -1,7 +1,7 @@
 # Lab-CV project scope and current roadmap pointer
 
-**Status:** **[CURRENT PROJECT SCOPE POINTER]**, 2026-11-28  
-**Authoritative plan:** **[[ACTIVE v2] Procedure-Conditioned CV-Qwen Architecture and Training](2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md)**  
+**Status:** **[CURRENT PROJECT SCOPE POINTER]**, 2026-11-29  
+**Authoritative plan:** **[ACTIVE v2.10 integrated research, evaluation and implementation plan](decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md)**  
 **Prior roadmap:** [[SUPERSEDED v2] Four-task audit and integration](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md)
 
 ## Purpose
@@ -12,11 +12,11 @@ Reconstruct **observed laboratory activity from video**, including scene and obj
 
 **Completed:** Pretrained MS-TCN++ and ActionFormer inference on 30/30 official FineBio validation recordings, with raw model predictions, timing/feature checks and native metrics saved to Columbia Drive. These establish native baselines, **not** complete execution-log accuracy.
 
-**Next:** Provisionally select Qwen3-VL-4B and retain the existing frozen specialist models. Prepare supervised multitask QLoRA data for T2 hand-object interaction, T3 temporal localization, T5 CV-assisted extraction, T10 procedure-conditioned reconstruction and T6 candidate assessment. Use independent expected protocol context, preliminary deterministic candidate association, discrepancy-driven selective visual inspection with discovery coverage, and joint Qwen semantic synthesis; avoid mandatory two-pass VLM processing, redundant full-plus-crop streams and generated intermediate graphs. Compare a generative M1 baseline with a proposed M2 auxiliary candidate-assessment head. Stop exploratory frozen-model screening; defer specialist retraining, calibrated bypass, feature fusion and further architectural optimization until justified. Exact protocol availability, supervision, training configuration and compute require separate approval.
+**Current research direction:** One shared Qwen3-VL-4B-Instruct decoder-only QLoRA adapter, trained with focused and joint reconstruction examples across six task families (A–F), using native full-frame video, independent frozen MS-TCN++/ActionFormer/Deformable DETR candidates, optional BoT-SORT associations, and independent expected protocol. Dense DETR is configured at the original checkpoint resize (~1067 × 800), 8 FPS. Initial SFT uses assistant-only token cross-entropy and full inputs; modality dropout, mandatory cross-specialist association, auxiliary heads and multistage Qwen inference are deferred. Compare B0/B1/B2/M1 with matched inputs and human-reviewed evidence. P0 → T0 → fresh M1 are preparation/validation stages, not authorization to execute.
 
 **Target deliverable:** An inspectable offline video-to-evidence-linked chronological execution log with conservative uncertainty handling, event relationships, object/hand roles where visually grounded and a defensible comparative evaluation. Supervised fine-tuning is the next development priority; external benchmarks, cross-dataset generalization and real-time streaming remain longer-term research components.
 
-**2026-11-28 literature-informed revision (v2.1, ACTIVE v2):** Independent FineBio step-level protocol tables located; exact transcription and mapping pending. Add compact prior predicted execution history, distinguish required steps from variable atomic implementations, verify irregular timestamp handling in training, and compare M1 with M2a (auxiliary training only) and M2b (same checkpoint, inference-active heads). Candidate assessment and temporal regression are both prioritized options; head ordering remains open. The five initial tasks and T0/T1 priority are unchanged. See the active roadmap sections 13–15 for source-by-source evidence and limitations.
+**Implementation status:** Implementation snapshot (2026-11-29): the train-only builder has produced 49 unreleased inspection examples; canonical schemas, multimodal adapter, core window-level scorer, frozen-model inference and QLoRA runner are implemented and CPU-tested. The 74-slot validation plan is not a released dataset. Completed dense cache coverage, actual processor/GPU integration, scalable dataset allocation, reviewed targets, validation materialization, remaining evaluation extensions and training still require verification. See the [pipeline guide](../scripts/labcv_pipeline/README.md).
 
 [Superseded pre-literature snapshot](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md).
 

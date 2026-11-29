@@ -1,0 +1,7 @@
+{
+  "rank": 16, "alpha": 32, "lora_dropout": 0.05,
+  "lr": 0.0001, "weight_decay": 0.01, "beta1": 0.9, "beta2": 0.999,
+  "grad_clip": 1.0, "warmup_fraction": 0.05, "accumulation": 8,
+  "max_tokens": 32768, "seed": 42, "attention": "sdpa",
+  "stages": {"P0": {"min_examples": 6, "max_examples": 12}, "T0": {"min_examples": 32, "max_examples": 64, "updates": 50}, "M1": {"examples": 500, "epochs": 3}}
+}

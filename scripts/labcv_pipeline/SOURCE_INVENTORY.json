@@ -1,0 +1,509 @@
+{
+  "snapshot": "2026-11-29",
+  "files": [
+    {
+      "path": "scripts/labcv_pipeline/.gitignore",
+      "size": 318,
+      "sha256": "06dcd55f913b70a994b5b759078f8b1b71c207baf26bf7d4a778d488b674515d",
+      "git_blob": "34b16d8d339b581068be81e961f835347003f846"
+    },
+    {
+      "path": "scripts/labcv_pipeline/README.md",
+      "size": 7472,
+      "sha256": "82200e1862cb1fc4ecae0531f1b0f0c30f5a5cd08ce33c6dc40af5504fcdfd8f",
+      "git_blob": "9e709bea9ee7d911ef15dfd8744acf3f220f3e9f"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/README.md",
+      "size": 9159,
+      "sha256": "9c0e35d83737a09d21272d4ca03d3503a56f39f5a709e1e2cfcfb9e528d6de2a",
+      "git_blob": "d311c41665c3cf448f8702e49e03b344d6bbb5fe"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/common.py",
+      "size": 5200,
+      "sha256": "bb8ea9a2fe91e6ce9c53e79e2e488fc7b4cebc67665c76207e6a677f0a300fb1",
+      "git_blob": "7236b012b083b2206ea49ae106ffa6050b1e6eee"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/dense.py",
+      "size": 15346,
+      "sha256": "d4e2414d0bbbb7e03139345dd16f603f3f3658e52293bc3a92f69863b2e22752",
+      "git_blob": "c547648bfed516251cb9074be352f7485d746098"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/dense_manifest.json",
+      "size": 41202,
+      "sha256": "3685b83e5a5922affa6dcb3091225f6ecbf3f19f70e5ed59944d21f6bc88a6df",
+      "git_blob": "a4045722a64654ba2acf6236b3d8d3dfb0179f89"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/input_manifest.json",
+      "size": 338968,
+      "sha256": "23824e8d6f9a6ab923dc8a45bbaf5c33b9bca59cebf0a63b3e2ab82a6b7eaf48",
+      "git_blob": "d89925559d77ef8c13252bce27ecbc2650d7d86c"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/inventory.py",
+      "size": 1445,
+      "sha256": "37f25f12dd28d5b8461721f6d632a70fee5b690f7ee995af6354a00941287c99",
+      "git_blob": "f76ce7db31d5d99d073d18877483936a3b8cea47"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/pilot.py",
+      "size": 18541,
+      "sha256": "1cae16982d56e6e3c06968e754357c4070be3e531a7ef2ddcd17e1d2a3f055a9",
+      "git_blob": "9cf56ef50de22662d0d37d075c3e382fdfd77ded"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/pilot_manifest.json",
+      "size": 2694,
+      "sha256": "4ad2a916465e79a5495fdf766cdbaef23e8d7635ebdc17bb9a0e36f0aaae9808",
+      "git_blob": "afe2d1f8880515f670d76f06359b712f706d3793"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/run_dense.sh",
+      "size": 1213,
+      "sha256": "8005a3192ba67f62dba29006d337f02a807d992ef675aa9d02a84c2debc59cdd",
+      "git_blob": "80e5ae44310655c79b05b8bf8cfb54e9e1187b72"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/run_sparse_test.sh",
+      "size": 600,
+      "sha256": "97c5429be3a0c61df90d23a046269b4fa2a14c808a694946f941319160507101",
+      "git_blob": "42dfee394e35e50765d52e1bf2991241411b2f4e"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/setup_tracker.sh",
+      "size": 1113,
+      "sha256": "3201b9df64274eec51c7987f4f2ef6c7622ff3b888d46e910016e585df723cc5",
+      "git_blob": "6110a5eb1596be732c2f8b6eb222d2c99834a396"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/spatial.py",
+      "size": 10630,
+      "sha256": "daf26b1800cc2aefc1fa6623ed16dbe532fc8ec10a62140f19b7e603170d09a6",
+      "git_blob": "0fddf296fcf29022163b277618b0d8a17ebfa6e6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_dense.py",
+      "size": 2038,
+      "sha256": "26d8af1c67d12310120c8dd563b7a0e9681a115af6a5b6ca93f5c29074ca41cc",
+      "git_blob": "7eb00314804a86ce52965b5bb8ad0205520e3dfc"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_local.py",
+      "size": 2914,
+      "sha256": "b8673b49f92b81449f268f84665a6c6bcaea7354d47cc193e8d2c705bf8510a7",
+      "git_blob": "be35beb0f6c958b77867c6a43cf2f4f023b5080a"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/build_manifest.py",
+      "size": 2854,
+      "sha256": "ccdc1cabdbbf5885e7409039593d25eb192b9a003c1922c30fc639c4d260bac8",
+      "git_blob": "6ee22df7fbd8715675e3d2c65e5f69cf15a2dfe0"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/common.py",
+      "size": 5195,
+      "sha256": "8416f4f323f7f011cc6359b57e7fed71602ee99224a7cdebaf8d9af7d207740f",
+      "git_blob": "3c2290115c139346f671b980d3e91886df194cbb"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/coverage.py",
+      "size": 1676,
+      "sha256": "f698765725004a6a7be769c4963ddb185f9d032825c1e5417dbd88ef8fc579dd",
+      "git_blob": "e4fb92bb3593d035af85c191ee487bc04029d3f6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/image_metadata.json",
+      "size": 41475,
+      "sha256": "4205015fa96b0136b24738639050e65d5e839e56521b4a9429dd89c4b449dfea",
+      "git_blob": "ff7e092fee17d1d1982b324750fdc3badb620616"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/preflight.py",
+      "size": 1377,
+      "sha256": "8e4cb6f9dd4919370a83a9e9143a71c0a95bc3f1031928b547aa624726b6c074",
+      "git_blob": "180435c8cc4b5d262897194f9e4ff5977a581fcf"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/run.sh",
+      "size": 1655,
+      "sha256": "2c643c20aaca9ef1712bc8a04a6bb18dea11eb3bdb9e79292bf70790f5727fba",
+      "git_blob": "fcc8d23582c208c90f3ec632a3bfa68ec52409c8"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/spatial.py",
+      "size": 10649,
+      "sha256": "edde2c81c8b9da72286535c78eb941f658705ecc32fc0285fbc859fd9d80809b",
+      "git_blob": "136c66ea4dad30e0b3cf8721284aee7eb3966075"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/stage_assets.sh",
+      "size": 682,
+      "sha256": "d3543bd945ae6b24afdda6ba9d89c03c91cc0e417fa2e60bb76eed10bfc91164",
+      "git_blob": "623b6547a1abff20dff8eeeabe9a992f1f9f6f5a"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/test_sparse/temporal.py",
+      "size": 10692,
+      "sha256": "8d0c2b25cba27dad84022e5056daa19065259bbcef16abe02af2687d5a4b7b00",
+      "git_blob": "cb319743ffc947ba097fbdd6308b4927a183a9b4"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/dense_v1/verify.py",
+      "size": 3751,
+      "sha256": "3d804735b58cb26cb6a14c8a1aa5c036d551e9a3da47d18412e5c3b60b62b076",
+      "git_blob": "33d1cab6458ce217cf0fd5b6fccdf6d3326aec98"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/README.md",
+      "size": 12661,
+      "sha256": "851e98a34e33ff937bc817bcfe9ca235f093d46dd7612ca06c068779be5e72ee",
+      "git_blob": "10de94d07b55af929a7f15a24d72f16531539c0b"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/assets_full.txt",
+      "size": 62993,
+      "sha256": "e3106791ca4bb1bb25b26e060eebdce3147a6cd1c7e7b11151990dccb8505a0a",
+      "git_blob": "ad5dfcefbd034ee398339d8d53bb0f79e8c71c4e"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/assets_smoke.txt",
+      "size": 628,
+      "sha256": "92368cdbd893dfcac9947f4386b4d3a805eb4a6919820996a60b28264def3513",
+      "git_blob": "5364a686df97e177bd83f302bbb9bc13422edab0"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/common.py",
+      "size": 5200,
+      "sha256": "bb8ea9a2fe91e6ce9c53e79e2e488fc7b4cebc67665c76207e6a677f0a300fb1",
+      "git_blob": "7236b012b083b2206ea49ae106ffa6050b1e6eee"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/coverage.py",
+      "size": 1676,
+      "sha256": "f698765725004a6a7be769c4963ddb185f9d032825c1e5417dbd88ef8fc579dd",
+      "git_blob": "e4fb92bb3593d035af85c191ee487bc04029d3f6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/input_manifest.json",
+      "size": 338968,
+      "sha256": "23824e8d6f9a6ab923dc8a45bbaf5c33b9bca59cebf0a63b3e2ab82a6b7eaf48",
+      "git_blob": "d89925559d77ef8c13252bce27ecbc2650d7d86c"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/preflight.py",
+      "size": 1377,
+      "sha256": "8e4cb6f9dd4919370a83a9e9143a71c0a95bc3f1031928b547aa624726b6c074",
+      "git_blob": "180435c8cc4b5d262897194f9e4ff5977a581fcf"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/run.sh",
+      "size": 1655,
+      "sha256": "2c643c20aaca9ef1712bc8a04a6bb18dea11eb3bdb9e79292bf70790f5727fba",
+      "git_blob": "fcc8d23582c208c90f3ec632a3bfa68ec52409c8"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/setup_env.sh",
+      "size": 3851,
+      "sha256": "667fd9b963381a38ecfb53e9344fa8e7ca23ae2c4dc6bea07c4d264ff503e068",
+      "git_blob": "8bf9f0cf8a027feafd5375ba91e73361cf6f0e3b"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/spatial.py",
+      "size": 10630,
+      "sha256": "daf26b1800cc2aefc1fa6623ed16dbe532fc8ec10a62140f19b7e603170d09a6",
+      "git_blob": "0fddf296fcf29022163b277618b0d8a17ebfa6e6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/stage_assets.sh",
+      "size": 682,
+      "sha256": "d3543bd945ae6b24afdda6ba9d89c03c91cc0e417fa2e60bb76eed10bfc91164",
+      "git_blob": "623b6547a1abff20dff8eeeabe9a992f1f9f6f5a"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/temporal.py",
+      "size": 10696,
+      "sha256": "0f0be8d1c41c3dbd3ad6a733f9fca7e10e42ec1eac8fdb0a5a4489de7d4c3e68",
+      "git_blob": "550d620cb60453484b6f246b52f6c288e8b8feeb"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/sparse_v1_1/test_local.py",
+      "size": 4716,
+      "sha256": "24f1984aff5d4a9d97c0f63af5497ebe07e4671774464c35affa3fc2457096f5",
+      "git_blob": "3547ac6a07873d3bb154ada7791f7df43255ceb2"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/README.md",
+      "size": 5798,
+      "sha256": "b055521fa86ba0722a4d9348750bf3339cb8b96605010e49528034c14e501821",
+      "git_blob": "9487148cf28a4ded2a54acfb8fcc3340a6f8ace3"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/common.py",
+      "size": 5200,
+      "sha256": "bb8ea9a2fe91e6ce9c53e79e2e488fc7b4cebc67665c76207e6a677f0a300fb1",
+      "git_blob": "7236b012b083b2206ea49ae106ffa6050b1e6eee"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/input_manifest.json",
+      "size": 338968,
+      "sha256": "23824e8d6f9a6ab923dc8a45bbaf5c33b9bca59cebf0a63b3e2ab82a6b7eaf48",
+      "git_blob": "d89925559d77ef8c13252bce27ecbc2650d7d86c"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/pilot.py",
+      "size": 18541,
+      "sha256": "1cae16982d56e6e3c06968e754357c4070be3e531a7ef2ddcd17e1d2a3f055a9",
+      "git_blob": "9cf56ef50de22662d0d37d075c3e382fdfd77ded"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/pilot_manifest.json",
+      "size": 2694,
+      "sha256": "4ad2a916465e79a5495fdf766cdbaef23e8d7635ebdc17bb9a0e36f0aaae9808",
+      "git_blob": "afe2d1f8880515f670d76f06359b712f706d3793"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/run.sh",
+      "size": 1438,
+      "sha256": "dc4f1ab0cf8aa7e4553d16c9c973e9668d3951a70c7d08c6a6a04867fe3ffb97",
+      "git_blob": "5aa4f29fc3863a915968563cec7710d70a0c89fb"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/setup_tracker.sh",
+      "size": 1113,
+      "sha256": "3201b9df64274eec51c7987f4f2ef6c7622ff3b888d46e910016e585df723cc5",
+      "git_blob": "6110a5eb1596be732c2f8b6eb222d2c99834a396"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/spatial.py",
+      "size": 10630,
+      "sha256": "daf26b1800cc2aefc1fa6623ed16dbe532fc8ec10a62140f19b7e603170d09a6",
+      "git_blob": "0fddf296fcf29022163b277618b0d8a17ebfa6e6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/stage.sh",
+      "size": 717,
+      "sha256": "6d9b3de3a131038f450e137f567de8163062d2719d64242b0c4eca61affc144d",
+      "git_blob": "bd8dedb13e8cfe7e205025a8b8e6e4386acc5071"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/test_local.py",
+      "size": 2914,
+      "sha256": "b8673b49f92b81449f268f84665a6c6bcaea7354d47cc193e8d2c705bf8510a7",
+      "git_blob": "be35beb0f6c958b77867c6a43cf2f4f023b5080a"
+    },
+    {
+      "path": "scripts/labcv_pipeline/cv/spatial_pilot_v1/videos.txt",
+      "size": 98,
+      "sha256": "45fd3dca2758d80914e205e4d0449f7af08e28f882055c51b4cb0f8731021421",
+      "git_blob": "ac337c05bdf73534b4a64483467c5d8ab4cdd9f2"
+    },
+    {
+      "path": "scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md",
+      "size": 5710,
+      "sha256": "a7a26826e528485d249318b22418f3486c4c56d98ca6423c120be24f15177fb9",
+      "git_blob": "1ce77cbd48b4a3bf3a18470a7433a94d3131efbc"
+    },
+    {
+      "path": "scripts/labcv_pipeline/docs/design_v3_snapshot.md",
+      "size": 35520,
+      "sha256": "1dfd222f83f22829370ff19c653b503f0542a9ae58b6264bd637efeef2a6eea4",
+      "git_blob": "9610f9b3dba05dc41db06aad856751296cc0ed3f"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/README.md",
+      "size": 13448,
+      "sha256": "6cd3732f3d8124245d62e6e46611664f05dd4595b72f0d1c72747238b06f06ef",
+      "git_blob": "92bbeac9965ac8c3b27e781c6950b8bfe4373696"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/build.py",
+      "size": 37890,
+      "sha256": "fc9c690400961d1a07904594e52b6bbe7cb7557f430df9d1b19eae3d76e31e20",
+      "git_blob": "7c151d3886e17945971ef2caf85a23d069977298"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/config.json",
+      "size": 996,
+      "sha256": "823ff1b0121080b2e67380630ba64620ffb19cee211f31b82ab5b389c2944087",
+      "git_blob": "52efa4a675b86fdfa84a873a02ec648c2414c30f"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/data.py",
+      "size": 12984,
+      "sha256": "7dc57b924b72433392158526a5f78a087d6ae115e838c605dfca9992695a9f08",
+      "git_blob": "01be9557d7c14e0d6a09c3961d3b5c6e6de28c07"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/evaluate.py",
+      "size": 17285,
+      "sha256": "8c620ae5e06691576da9fb3a952b2b57a99aeed0c9f4d71d9b193d9e2ac3eab6",
+      "git_blob": "67869255b0779be51e37f1f69975f78085d38a83"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/implementation_hashes.json",
+      "size": 2288,
+      "sha256": "31d8befc3e57e1dbb437d9ee48c4da8413640343a01330c03968090f89251a88",
+      "git_blob": "620b9c40f2fbb1db5b6abe666d643075845c3a95"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/infer.py",
+      "size": 6595,
+      "sha256": "b6eb5934a903962d937dc9c6aebb6040a1693c884b70e486775967a68de90849",
+      "git_blob": "f018435066c077c2ceb26e0d13c93d69af16a174"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/materialize_preview.py",
+      "size": 4313,
+      "sha256": "ed4622c298f8308e262240ef553f71740b473dc9565621a49556d4653029745f",
+      "git_blob": "c3abcb3fb074eac306282544e18ac07a1a32ebbb"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/modeling.py",
+      "size": 5495,
+      "sha256": "afd024f6140d6189945a22ecbeb883de5711f5c328be558195080666cafa4e57",
+      "git_blob": "f23632a921d65a7bf869234b4169bb02c9dc5003"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/p0_inspection_ids.json",
+      "size": 183,
+      "sha256": "e4c52e665708fc88c1e06e9f43608797848f338edf9f6e7194f3e116c1be6358",
+      "git_blob": "d20fa4ed2277d9a761d8f294ff364aea0ed66a7b"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/pilot_README.md",
+      "size": 12823,
+      "sha256": "cc138d1570140c31ecf9c6bea478382bd2f64b9ffad7ebdfc8a845d92e161f46",
+      "git_blob": "d3044f42940419316f9355a2d7948d6e7421623b"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/plan_validation.py",
+      "size": 3630,
+      "sha256": "b00aa2d9b1ee167d99ed5b73294443d551c0fd4ade3e2dc6823ffef695b38711",
+      "git_blob": "4009707dd8af7d60e416307ee155e9cd10633545"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/previous_README.md",
+      "size": 10479,
+      "sha256": "643ef0186693768fd19d37c78ee76e352e54acf85e74a9fbd50ba6d67793dd0b",
+      "git_blob": "9b40ea64d0320672adada73f368be759eb6d4704"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/probe_processor.py",
+      "size": 2553,
+      "sha256": "9322a7590b41b4d5b8df8bc0fcbfd6850cc6491fa261ab3dec51f633d031edfd",
+      "git_blob": "9a52cabac0f535aabae8b5e318ee38f5ec2d481d"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/render_examples.py",
+      "size": 4273,
+      "sha256": "e46b698e2519301ce679a9044beed7ac524a8eb57065cf71af7f57fdd9cf5b55",
+      "git_blob": "eb284cdf099756923b0deeee0c46d27329c03acd"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/reports/test_previous.txt",
+      "size": 654,
+      "sha256": "421904e6c0dc6c98d11464cfd3db33d737a136cba8f1e6f4707e1e03eaf69db7",
+      "git_blob": "d7161a8614eef72c406488465cf624e990a17d76"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/reports/test_runner.txt",
+      "size": 643,
+      "sha256": "a6d88c14e157098fd025c3dc004e8ae9fcb8c9872281c690f5a53a7bc60ebf52",
+      "git_blob": "36bd53ea5957b3c031521d203451af0d8ebb7382"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/requirements-cpu.txt",
+      "size": 133,
+      "sha256": "17900a665a88855c0acd36ed381806a5eb9a205cff964d70a318af216069325a",
+      "git_blob": "65287aec8573da1a0629b3b1d22907c4640ef5e6"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/requirements-gpu.txt",
+      "size": 256,
+      "sha256": "6aad7affe10e0a39f91f80a22ffec1a713078a79a7a77aa127e08d7749190024",
+      "git_blob": "3cb4262c55ba9c930fc14eae774ad46d97836bbc"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/requirements-processor.txt",
+      "size": 219,
+      "sha256": "abd5dce21375008d0730c253060b0ecf5aff546b2029400b5379ae0bbd2729c1",
+      "git_blob": "cb935411b755cdb2c159baeaf49a5cc4fd193344"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/schemas/evidence_record.schema.json",
+      "size": 12937,
+      "sha256": "2da9cbd6555a3f4adef5b4691889dd62bfbe3799daf0ab68e746980844df6471",
+      "git_blob": "96aca14b10da7e0c12fba4cffbd1f75c81b3c736"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/schemas/example.schema.json",
+      "size": 2272,
+      "sha256": "1c9c3160ae034bbd116ea313f02831e7f8debcf561f21f1f6d1b00653c3cec44",
+      "git_blob": "eb56abcc022e177eb62de37f22b81a95afac32b8"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/schemas/output.schema.json",
+      "size": 12473,
+      "sha256": "1d8a3103e1bebbccc7930324c0508827f58025e276d98efca1844f203daa012c",
+      "git_blob": "7ebd5bd056884a59b8c85a25a05f6825f649f849"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/test_local.py",
+      "size": 5979,
+      "sha256": "4f35573f45bc0159b1ea6c160a7b2f796adf67fa8005c4d2f6a174da48124bcb",
+      "git_blob": "0e8ffe7789a45076e5355b2322c2bbe9468029ab"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/test_next.py",
+      "size": 3639,
+      "sha256": "c069d5909c5908f149a75f74f8b8dd0abceff72b882d4e67ccfb3ca3f78d6b3d",
+      "git_blob": "2bf0c396e0271c9f1b523e298942c55688ed7e07"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/test_runner.py",
+      "size": 5028,
+      "sha256": "fbf208bf2eb3065c5b2c3d58b0cf1c515736a72cd89b43278c5970e0f500865c",
+      "git_blob": "17715cb9c4ce2d037817ecabc644244cc11269de"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/train.py",
+      "size": 10581,
+      "sha256": "3f40522bd26b9822e0b569d0cbf37324f10275bfec903c5c06f3fb69da139fa6",
+      "git_blob": "39885149ca0626d30823e53c055c917705aab94d"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/train_config.json",
+      "size": 402,
+      "sha256": "2593718c9fd73bbae4d95241df76b5bd399538bdd9531bbf52fbce85257fea13",
+      "git_blob": "e47a785172e29baa646744d1a0e4b37455d0e1e3"
+    },
+    {
+      "path": "scripts/labcv_pipeline/qwen/validation_plan_74.json",
+      "size": 21052,
+      "sha256": "f7018380f59e4e60134c424e1b88905ffcce09e4d455bc2ba596f077eb55143c",
+      "git_blob": "dae51192709b9174b0175bd3e87b87eceaea0dcf"
+    },
+    {
+      "path": "scripts/labcv_pipeline/reference/finebio_protocols_v1.json",
+      "size": 21195,
+      "sha256": "57ce950c85f1e680c5606924c76dd100f69ec65eadf9665f9991de14b3bf04ae",
+      "git_blob": "42cf98e8b959a93db3bc7905fde764daaadafbf7"
+    },
+    {
+      "path": "scripts/labcv_pipeline/reference/finebio_vocabulary_v1.json",
+      "size": 81856,
+      "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+      "git_blob": "0e0e88d33f540f2eb178e3598f4f1030e68d55dc"
+    },
+    {
+      "path": "scripts/labcv_pipeline/reference/protocol_step_mapping.json",
+      "size": 89609,
+      "sha256": "d746ea0c02f22575d8f5ee97e32f677e11e4b9b9b4253fd14f900c3559f92953",
+      "git_blob": "3eeb1e223caf7a52f92ec6c79050f0bcbe7700e7"
+    }
+  ]
+}

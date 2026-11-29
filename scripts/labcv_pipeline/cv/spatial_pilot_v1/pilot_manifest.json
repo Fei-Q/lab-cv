@@ -1,0 +1,100 @@
+{
+  "split": "train",
+  "sampling_fps": 8,
+  "detector_short_edges": [
+    800,
+    600,
+    480
+  ],
+  "tracking_fps": [
+    2,
+    4,
+    8
+  ],
+  "clips": [
+    {
+      "clip_id": "P02_01_02_000_030",
+      "video_id": "P02_01_02",
+      "protocol": "01",
+      "start_s": 0,
+      "duration_s": 30,
+      "expected_video_frames": 3438,
+      "expected_fps": "30000/1001",
+      "selection_note": "pipette/plate/tube transitions"
+    },
+    {
+      "clip_id": "P06_02_01_000_030",
+      "video_id": "P06_02_01",
+      "protocol": "02",
+      "start_s": 0,
+      "duration_s": 30,
+      "expected_video_frames": 7291,
+      "expected_fps": "30000/1001",
+      "selection_note": "opposite-hand manipulation and lid handling"
+    },
+    {
+      "clip_id": "P22_03_01_008_038",
+      "video_id": "P22_03_01",
+      "protocol": "03",
+      "start_s": 8,
+      "duration_s": 30,
+      "expected_video_frames": 10349,
+      "expected_fps": "30000/1001",
+      "selection_note": "rapid pipette presses and similar tubes"
+    },
+    {
+      "clip_id": "P02_04_01_012_042",
+      "video_id": "P02_04_01",
+      "protocol": "04",
+      "start_s": 12,
+      "duration_s": 30,
+      "expected_video_frames": 7946,
+      "expected_fps": "30000/1001",
+      "selection_note": "pipetting to vortex/spindown transitions"
+    },
+    {
+      "clip_id": "P01_05_01_008_038",
+      "video_id": "P01_05_01",
+      "protocol": "05",
+      "start_s": 8,
+      "duration_s": 30,
+      "expected_video_frames": 9726,
+      "expected_fps": "30000/1001",
+      "selection_note": "handoffs, PCR strip lid and pipetting"
+    },
+    {
+      "clip_id": "P26_06_01_048_078",
+      "video_id": "P26_06_01",
+      "protocol": "06",
+      "start_s": 48,
+      "duration_s": 30,
+      "expected_video_frames": 9588,
+      "expected_fps": "30000/1001",
+      "selection_note": "vortex, centrifuge and transfers"
+    },
+    {
+      "clip_id": "P27_07_01_030_060",
+      "video_id": "P27_07_01",
+      "protocol": "07",
+      "start_s": 30,
+      "duration_s": 30,
+      "expected_video_frames": 7937,
+      "expected_fps": "30000/1001",
+      "selection_note": "instrument transitions and tube handoffs"
+    }
+  ],
+  "tracker_settings": {
+    "track_high_thresh": 0.3,
+    "track_low_thresh": 0.05,
+    "new_track_thresh": 0.3,
+    "track_buffer": 30,
+    "match_thresh": 0.8,
+    "fuse_score": true,
+    "gmc_method": "sparseOptFlow",
+    "proximity_thresh": 0.5,
+    "appearance_thresh": 0.25,
+    "with_reid": false
+  },
+  "review_score": 0.3,
+  "note": "Purposive training clips selected from existing action annotations, not random sample. No labels used as detector/tracker inputs. Thresholds diagnostic, not calibrated."
+}

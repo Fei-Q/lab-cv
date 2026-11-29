@@ -1,0 +1,17 @@
+{
+  "schema_version": "labcv.dataset.v3.0-pilot.1",
+  "seed": 42,
+  "recordings": ["P02_01_02", "P06_02_01", "P22_03_01", "P02_04_01", "P01_05_01", "P26_06_01", "P27_07_01"],
+  "visual": {
+    "A": {"width": 1280, "height": 960},
+    "B": {"seconds": 4, "fps": 8, "width": 768, "height": 576},
+    "C": {"seconds": 8, "fps": 4, "width": 768, "height": 576},
+    "D": {"seconds": 6, "fps": 4, "width": 768, "height": 576},
+    "E": {"seconds": 16, "fps": 4, "width": 768, "height": 576},
+    "F_local": {"seconds": 60, "fps": 2, "width": 640, "height": 480},
+    "F_global": {"max_frames": 96, "width": 640, "height": 480}
+  },
+  "evidence": {"detr_score_min": 0.3, "spatial_snapshots_max": 8, "objects_per_snapshot_max": 16, "af_score_min": 0.2, "af_candidates_local_max": 48, "af_candidates_global_max": 96},
+  "verification": {"retain_min_tiou": 0.7, "query_score_min": 0.3},
+  "pilot": {"local_smoke_recording": "P02_01_02", "local_smoke_end_s": 30, "reviewed_targets_required_for_D": true}
+}

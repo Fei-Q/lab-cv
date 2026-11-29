@@ -6,6 +6,8 @@
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
+**Implementation update (2026-11-29):** Implementation snapshot (2026-11-29): the train-only builder has produced 49 unreleased inspection examples; canonical schemas, multimodal adapter, core window-level scorer, frozen-model inference and QLoRA runner are implemented and CPU-tested. The 74-slot validation plan is not a released dataset. Completed dense cache coverage, actual processor/GPU integration, scalable dataset allocation, reviewed targets, validation materialization, remaining evaluation extensions and training still require verification. See [current pipeline source and guide](../scripts/labcv_pipeline/README.md). This is a status update to the active v2.10 decision, not a new research direction.
+
 **Supersedes:** [Pre-literature roadmap](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md) and [Four-task FineBio audit and integration roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md).
 
 ## Revision history

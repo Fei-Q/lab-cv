@@ -1,0 +1,2945 @@
+{
+  "schema_version": "finebio_protocol_step_mapping_v1.0",
+  "status": "source-checked semantic crosswalk; sampled training annotation corroboration, not exhaustive or human-adjudicated",
+  "sources": {
+    "protocol_master": {
+      "drive_id": "18vcFKxPX8Uyno9k9EFD1JzlfbCaSNNzK",
+      "sha256": "57ce950c85f1e680c5606924c76dd100f69ec65eadf9665f9991de14b3bf04ae",
+      "source": {
+        "title": "FineBio: A Fine-Grained Video Dataset of Biological Experiments with Hierarchical Annotation Supplementary Materials",
+        "authors": "Yagi et al.",
+        "filename": "11263_2025_2523_MOESM1_ESM.pdf",
+        "sha256": "58c4679ccdbccdd0836b048ceff7880723547b3392613298ccc178f54638dec7",
+        "tables": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "pdf_pages": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "vocabulary": {
+      "drive_id": "1i0gWYu2iy1I5kxBZYzOgIcXeD_1ka6S6",
+      "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db"
+    },
+    "native_mapping": {
+      "drive_id": "1bonwB44oql66ECvtObvf-uWGu2gTl1Y6",
+      "git_blob": "043201572f9e719bd9dbdec399ca74cdff61b586",
+      "labels": {
+        "remove_culture_medium": 0,
+        "add_pbs": 1,
+        "shake_plate": 2,
+        "aspirate_pbs": 3,
+        "add_cell_lystate": 4,
+        "transfer_cell_lystate_to_tube": 5,
+        "spindown": 6,
+        "aspirate_supernatant": 7,
+        "add_magnetic_beads": 8,
+        "pipetting": 9,
+        "vortex": 10,
+        "place_in_magnetic_rack": 11,
+        "add_wash_buffer": 12,
+        "add_70pct_ethanol": 13,
+        "add_sterile_water": 14,
+        "transfer_supernatant_to_empty_tube": 15,
+        "transfer_sample_to_8_tube_stripes": 16,
+        "transfer_pcrmix_to_8_tube_stripes": 17,
+        "transfer_forward_primer_to_8_tube_stripes": 18,
+        "transfer_reverse_primer_to_8_tube_stripes": 19,
+        "transfer_template_dna_to_8_tube_stripes": 20,
+        "transfer_water_to_8_tube_stripes": 21,
+        "close_8_tube_stripes_lid": 22,
+        "vortex_8_tube_stripes": 23,
+        "spindown_8_tube_stripes": 24,
+        "load_8_tube_stripes_to_pcr_machine": 25,
+        "add_binding_buffer": 26,
+        "transfer_sample_tube_to_spin_column_tube": 27,
+        "dispense_solution": 28,
+        "detach_spin_column_and_insert_to_new_tube": 29,
+        "add_extract": 30,
+        "dispense_spin_column": 31,
+        "background": 32
+      }
+    },
+    "train_manifest": {
+      "drive_id": "179t6o2-XaYSIGdxeA83tUscES474rtTj",
+      "sha256": "8847e9ec553374b4331cdbaa7f897e1fbbd27f187209b71a85f71071ae1aa70c",
+      "count": 161
+    }
+  },
+  "semantics": {
+    "expected_steps_are_not_observations": true,
+    "background_id": 32,
+    "background_is_not_expected_step": true,
+    "sequence_projection": "Expected native runs collapse adjacent identical class IDs for a compatibility check only. Never collapse the expected instance sequence. Observed runs can split on background or merge neighboring same-class steps. A matching run is not evidence that both instances occurred.",
+    "recording_id_pattern": "P<participant_id>_<protocol_id>_<take_id>",
+    "annotation_check": "Training only. Original task rows and prepared runs were read separately; comparison is exact sequence equality, not temporal matching or visual verification."
+  },
+  "protocols": [
+    {
+      "protocol_id": "protocol_01",
+      "name": "Lysis and recovery of cultured cells (1)",
+      "source_table": 3,
+      "source_pdf_page": 5,
+      "steps": [
+        {
+          "step_id": "P01_S01",
+          "step_number": 1,
+          "description": "Remove culture medium",
+          "native_id": 0,
+          "native_label": "remove_culture_medium",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R01"
+        },
+        {
+          "step_id": "P01_S02",
+          "step_number": 2,
+          "description": "Add 1mL of PBS",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R02"
+        },
+        {
+          "step_id": "P01_S03",
+          "step_number": 3,
+          "description": "Gently shake the plate by hand",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R03"
+        },
+        {
+          "step_id": "P01_S04",
+          "step_number": 4,
+          "description": "Aspirate 1mL of PBS",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R04"
+        },
+        {
+          "step_id": "P01_S05",
+          "step_number": 5,
+          "description": "Add cell lystate",
+          "native_id": 4,
+          "native_label": "add_cell_lystate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R05"
+        },
+        {
+          "step_id": "P01_S06",
+          "step_number": 6,
+          "description": "Gently shake the plate by hand",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R06"
+        },
+        {
+          "step_id": "P01_S07",
+          "step_number": 7,
+          "description": "Transfer the cell lysate to a 1.5mL tube",
+          "native_id": 5,
+          "native_label": "transfer_cell_lystate_to_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R07"
+        },
+        {
+          "step_id": "P01_S08",
+          "step_number": 8,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R08"
+        },
+        {
+          "step_id": "P01_S09",
+          "step_number": 9,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_01_R09"
+        }
+      ],
+      "expected_instance_class_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        5,
+        6,
+        7
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_01_R01",
+          "native_id": 0,
+          "native_label": "remove_culture_medium",
+          "expected_step_ids": [
+            "P01_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R02",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "expected_step_ids": [
+            "P01_S02"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R03",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "expected_step_ids": [
+            "P01_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R04",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "expected_step_ids": [
+            "P01_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R05",
+          "native_id": 4,
+          "native_label": "add_cell_lystate",
+          "expected_step_ids": [
+            "P01_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R06",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "expected_step_ids": [
+            "P01_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R07",
+          "native_id": 5,
+          "native_label": "transfer_cell_lystate_to_tube",
+          "expected_step_ids": [
+            "P01_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R08",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P01_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_01_R09",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P01_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P26_01_01",
+          "drive_id": "1EIXW1LP3ox9JT9ESrY588Qt88YbHbdVk",
+          "class_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            2,
+            5,
+            6,
+            7
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P23_01_01",
+          "drive_id": "1JvB7Ba_2CLH4W-keogbi868cg420hc84",
+          "class_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            2,
+            5,
+            6,
+            7
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_02",
+      "name": "Lysis and recovery of cultured cells (2)",
+      "source_table": 3,
+      "source_pdf_page": 5,
+      "steps": [
+        {
+          "step_id": "P02_S01",
+          "step_number": 1,
+          "description": "Remove culture medium",
+          "native_id": 0,
+          "native_label": "remove_culture_medium",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R01"
+        },
+        {
+          "step_id": "P02_S02",
+          "step_number": 2,
+          "description": "Add 1mL of PBS",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R02"
+        },
+        {
+          "step_id": "P02_S03",
+          "step_number": 3,
+          "description": "Gently shake the plate by hand",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R03"
+        },
+        {
+          "step_id": "P02_S04",
+          "step_number": 4,
+          "description": "Aspirate 1mL of PBS",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R04"
+        },
+        {
+          "step_id": "P02_S05",
+          "step_number": 5,
+          "description": "Add 1mL of PBS",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R05"
+        },
+        {
+          "step_id": "P02_S06",
+          "step_number": 6,
+          "description": "Gently shake the plate by hand",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R06"
+        },
+        {
+          "step_id": "P02_S07",
+          "step_number": 7,
+          "description": "Aspirate 1mL of PBS",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R07"
+        },
+        {
+          "step_id": "P02_S08",
+          "step_number": 8,
+          "description": "Add cell lystate",
+          "native_id": 4,
+          "native_label": "add_cell_lystate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R08"
+        },
+        {
+          "step_id": "P02_S09",
+          "step_number": 9,
+          "description": "Gently shake the plate by hand",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R09"
+        },
+        {
+          "step_id": "P02_S10",
+          "step_number": 10,
+          "description": "Transfer the cell lysate to a 1.5mL tube",
+          "native_id": 5,
+          "native_label": "transfer_cell_lystate_to_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R10"
+        },
+        {
+          "step_id": "P02_S11",
+          "step_number": 11,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R11"
+        },
+        {
+          "step_id": "P02_S12",
+          "step_number": 12,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_02_R12"
+        }
+      ],
+      "expected_instance_class_ids": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        4,
+        2,
+        5,
+        6,
+        7
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_02_R01",
+          "native_id": 0,
+          "native_label": "remove_culture_medium",
+          "expected_step_ids": [
+            "P02_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R02",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "expected_step_ids": [
+            "P02_S02"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R03",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "expected_step_ids": [
+            "P02_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R04",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "expected_step_ids": [
+            "P02_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R05",
+          "native_id": 1,
+          "native_label": "add_pbs",
+          "expected_step_ids": [
+            "P02_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R06",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "expected_step_ids": [
+            "P02_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R07",
+          "native_id": 3,
+          "native_label": "aspirate_pbs",
+          "expected_step_ids": [
+            "P02_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R08",
+          "native_id": 4,
+          "native_label": "add_cell_lystate",
+          "expected_step_ids": [
+            "P02_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R09",
+          "native_id": 2,
+          "native_label": "shake_plate",
+          "expected_step_ids": [
+            "P02_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R10",
+          "native_id": 5,
+          "native_label": "transfer_cell_lystate_to_tube",
+          "expected_step_ids": [
+            "P02_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R11",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P02_S11"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_02_R12",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P02_S12"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P23_02_01",
+          "drive_id": "1hU0sdbQQimrkWVSr-g7Sg5qYScJsHARu",
+          "class_ids": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            4,
+            2,
+            5,
+            6,
+            7
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P23_02_01",
+          "drive_id": "1I2kpYQXJbDJlsUGvkw1QrVFnQXxhaxbV",
+          "class_ids": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            4,
+            2,
+            5,
+            6,
+            7
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_03",
+      "name": "DNA extraction with magnetic beads (1)",
+      "source_table": 4,
+      "source_pdf_page": 6,
+      "steps": [
+        {
+          "step_id": "P03_S01",
+          "step_number": 1,
+          "description": "Dispense magnetic beads into sample tube",
+          "native_id": 8,
+          "native_label": "add_magnetic_beads",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R01"
+        },
+        {
+          "step_id": "P03_S02",
+          "step_number": 2,
+          "description": "Pipetting (when aspirating magnetic beads)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R02",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P03_S03",
+          "step_number": 3,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R02",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P03_S04",
+          "step_number": 4,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R03"
+        },
+        {
+          "step_id": "P03_S05",
+          "step_number": 5,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R04"
+        },
+        {
+          "step_id": "P03_S06",
+          "step_number": 6,
+          "description": "Place micro tube in magnetic rack (for 1 s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R05"
+        },
+        {
+          "step_id": "P03_S07",
+          "step_number": 7,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R06"
+        },
+        {
+          "step_id": "P03_S08",
+          "step_number": 8,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R07"
+        },
+        {
+          "step_id": "P03_S09",
+          "step_number": 9,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R08",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P03_S10",
+          "step_number": 10,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R09"
+        },
+        {
+          "step_id": "P03_S11",
+          "step_number": 11,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R10"
+        },
+        {
+          "step_id": "P03_S12",
+          "step_number": 12,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R11"
+        },
+        {
+          "step_id": "P03_S13",
+          "step_number": 13,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R12"
+        },
+        {
+          "step_id": "P03_S14",
+          "step_number": 14,
+          "description": "Dispense 70% ethanol into sample tube",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R13",
+          "mapping_note": "Spin-column protocol says ethanol solution without concentration; native class add_70pct_ethanol is shared with the magnetic-bead protocols. Do not infer concentration from this crosswalk."
+        },
+        {
+          "step_id": "P03_S15",
+          "step_number": 15,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R14",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P03_S16",
+          "step_number": 16,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R15"
+        },
+        {
+          "step_id": "P03_S17",
+          "step_number": 17,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R16"
+        },
+        {
+          "step_id": "P03_S18",
+          "step_number": 18,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R17"
+        },
+        {
+          "step_id": "P03_S19",
+          "step_number": 19,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R18"
+        },
+        {
+          "step_id": "P03_S20",
+          "step_number": 20,
+          "description": "Dispense sterile water into sample tube",
+          "native_id": 14,
+          "native_label": "add_sterile_water",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R19"
+        },
+        {
+          "step_id": "P03_S21",
+          "step_number": 21,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R20",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P03_S22",
+          "step_number": 22,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R21"
+        },
+        {
+          "step_id": "P03_S23",
+          "step_number": 23,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R22"
+        },
+        {
+          "step_id": "P03_S24",
+          "step_number": 24,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R23"
+        },
+        {
+          "step_id": "P03_S25",
+          "step_number": 25,
+          "description": "Transfer supernatant to empty tube",
+          "native_id": 15,
+          "native_label": "transfer_supernatant_to_empty_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_03_R24"
+        }
+      ],
+      "expected_instance_class_ids": [
+        8,
+        9,
+        9,
+        10,
+        6,
+        11,
+        7,
+        12,
+        9,
+        10,
+        6,
+        11,
+        7,
+        13,
+        9,
+        10,
+        6,
+        11,
+        7,
+        14,
+        9,
+        10,
+        6,
+        11,
+        15
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_03_R01",
+          "native_id": 8,
+          "native_label": "add_magnetic_beads",
+          "expected_step_ids": [
+            "P03_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R02",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P03_S02",
+            "P03_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": true
+        },
+        {
+          "group_id": "protocol_03_R03",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P03_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R04",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P03_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R05",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P03_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R06",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P03_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R07",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P03_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R08",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P03_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R09",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P03_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R10",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P03_S11"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R11",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P03_S12"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R12",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P03_S13"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R13",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "expected_step_ids": [
+            "P03_S14"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R14",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P03_S15"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R15",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P03_S16"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R16",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P03_S17"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R17",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P03_S18"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R18",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P03_S19"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R19",
+          "native_id": 14,
+          "native_label": "add_sterile_water",
+          "expected_step_ids": [
+            "P03_S20"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R20",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P03_S21"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R21",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P03_S22"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R22",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P03_S23"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R23",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P03_S24"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_03_R24",
+          "native_id": 15,
+          "native_label": "transfer_supernatant_to_empty_tube",
+          "expected_step_ids": [
+            "P03_S25"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P23_03_01",
+          "drive_id": "1Dlfh0LCDaLM7fiPVkJZQVVVKdLSm79CQ",
+          "class_ids": [
+            8,
+            9,
+            9,
+            10,
+            6,
+            11,
+            7,
+            12,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            14,
+            9,
+            10,
+            6,
+            11,
+            15
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P23_03_01",
+          "drive_id": "1qZB-H0Fy0fJTcWX0ITu2qrEv9_vnObyv",
+          "class_ids": [
+            8,
+            9,
+            10,
+            6,
+            11,
+            7,
+            12,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            14,
+            9,
+            10,
+            6,
+            11,
+            15
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_04",
+      "name": "DNA extraction with magnetic beads (2)",
+      "source_table": 4,
+      "source_pdf_page": 6,
+      "steps": [
+        {
+          "step_id": "P04_S01",
+          "step_number": 1,
+          "description": "Dispense magnetic beads into sample tube",
+          "native_id": 8,
+          "native_label": "add_magnetic_beads",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R01"
+        },
+        {
+          "step_id": "P04_S02",
+          "step_number": 2,
+          "description": "Pipetting (when aspirating magnetic beads)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R02",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S03",
+          "step_number": 3,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R02",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S04",
+          "step_number": 4,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R03"
+        },
+        {
+          "step_id": "P04_S05",
+          "step_number": 5,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R04"
+        },
+        {
+          "step_id": "P04_S06",
+          "step_number": 6,
+          "description": "Place micro tube in magnetic rack (for 1 s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R05"
+        },
+        {
+          "step_id": "P04_S07",
+          "step_number": 7,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R06"
+        },
+        {
+          "step_id": "P04_S08",
+          "step_number": 8,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R07"
+        },
+        {
+          "step_id": "P04_S09",
+          "step_number": 9,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R08",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S10",
+          "step_number": 10,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R09"
+        },
+        {
+          "step_id": "P04_S11",
+          "step_number": 11,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R10"
+        },
+        {
+          "step_id": "P04_S12",
+          "step_number": 12,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R11"
+        },
+        {
+          "step_id": "P04_S13",
+          "step_number": 13,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R12"
+        },
+        {
+          "step_id": "P04_S14",
+          "step_number": 14,
+          "description": "Dispense 70% ethanol into sample tube",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R13",
+          "mapping_note": "Spin-column protocol says ethanol solution without concentration; native class add_70pct_ethanol is shared with the magnetic-bead protocols. Do not infer concentration from this crosswalk."
+        },
+        {
+          "step_id": "P04_S15",
+          "step_number": 15,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R14",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S16",
+          "step_number": 16,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R15"
+        },
+        {
+          "step_id": "P04_S17",
+          "step_number": 17,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R16"
+        },
+        {
+          "step_id": "P04_S18",
+          "step_number": 18,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R17"
+        },
+        {
+          "step_id": "P04_S19",
+          "step_number": 19,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R18"
+        },
+        {
+          "step_id": "P04_S20",
+          "step_number": 20,
+          "description": "Dispense 70% ethanol into sample tube",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R19",
+          "mapping_note": "Spin-column protocol says ethanol solution without concentration; native class add_70pct_ethanol is shared with the magnetic-bead protocols. Do not infer concentration from this crosswalk."
+        },
+        {
+          "step_id": "P04_S21",
+          "step_number": 21,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R20",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S22",
+          "step_number": 22,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R21"
+        },
+        {
+          "step_id": "P04_S23",
+          "step_number": 23,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R22"
+        },
+        {
+          "step_id": "P04_S24",
+          "step_number": 24,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R23"
+        },
+        {
+          "step_id": "P04_S25",
+          "step_number": 25,
+          "description": "Aspirate supernatant",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R24"
+        },
+        {
+          "step_id": "P04_S26",
+          "step_number": 26,
+          "description": "Dispense sterile water into sample tube",
+          "native_id": 14,
+          "native_label": "add_sterile_water",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R25"
+        },
+        {
+          "step_id": "P04_S27",
+          "step_number": 27,
+          "description": "Pipetting (on dispensing)",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R26",
+          "mapping_note": "Native class does not distinguish aspiration-phase from dispensing-phase pipetting."
+        },
+        {
+          "step_id": "P04_S28",
+          "step_number": 28,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R27"
+        },
+        {
+          "step_id": "P04_S29",
+          "step_number": 29,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R28"
+        },
+        {
+          "step_id": "P04_S30",
+          "step_number": 30,
+          "description": "Place micro tube in magnetic rack (for 1s)",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R29"
+        },
+        {
+          "step_id": "P04_S31",
+          "step_number": 31,
+          "description": "Transfer supernatant to empty tube",
+          "native_id": 15,
+          "native_label": "transfer_supernatant_to_empty_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_04_R30"
+        }
+      ],
+      "expected_instance_class_ids": [
+        8,
+        9,
+        9,
+        10,
+        6,
+        11,
+        7,
+        12,
+        9,
+        10,
+        6,
+        11,
+        7,
+        13,
+        9,
+        10,
+        6,
+        11,
+        7,
+        13,
+        9,
+        10,
+        6,
+        11,
+        7,
+        14,
+        9,
+        10,
+        6,
+        11,
+        15
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_04_R01",
+          "native_id": 8,
+          "native_label": "add_magnetic_beads",
+          "expected_step_ids": [
+            "P04_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R02",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P04_S02",
+            "P04_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": true
+        },
+        {
+          "group_id": "protocol_04_R03",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P04_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R04",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P04_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R05",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P04_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R06",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P04_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R07",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P04_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R08",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P04_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R09",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P04_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R10",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P04_S11"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R11",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P04_S12"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R12",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P04_S13"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R13",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "expected_step_ids": [
+            "P04_S14"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R14",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P04_S15"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R15",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P04_S16"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R16",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P04_S17"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R17",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P04_S18"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R18",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P04_S19"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R19",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "expected_step_ids": [
+            "P04_S20"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R20",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P04_S21"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R21",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P04_S22"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R22",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P04_S23"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R23",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P04_S24"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R24",
+          "native_id": 7,
+          "native_label": "aspirate_supernatant",
+          "expected_step_ids": [
+            "P04_S25"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R25",
+          "native_id": 14,
+          "native_label": "add_sterile_water",
+          "expected_step_ids": [
+            "P04_S26"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R26",
+          "native_id": 9,
+          "native_label": "pipetting",
+          "expected_step_ids": [
+            "P04_S27"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R27",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P04_S28"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R28",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P04_S29"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R29",
+          "native_id": 11,
+          "native_label": "place_in_magnetic_rack",
+          "expected_step_ids": [
+            "P04_S30"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_04_R30",
+          "native_id": 15,
+          "native_label": "transfer_supernatant_to_empty_tube",
+          "expected_step_ids": [
+            "P04_S31"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P23_04_01",
+          "drive_id": "1fB4I0uomqdtaWlw2YkLTTUeIW1Sxq5gR",
+          "class_ids": [
+            8,
+            9,
+            9,
+            10,
+            6,
+            11,
+            7,
+            12,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            14,
+            9,
+            10,
+            6,
+            11,
+            15
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P23_04_01",
+          "drive_id": "1Q6LIQstxWVjmmbYEgp9Rq_mkFV1qoYZC",
+          "class_ids": [
+            8,
+            9,
+            10,
+            6,
+            11,
+            7,
+            12,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            13,
+            9,
+            10,
+            6,
+            11,
+            7,
+            14,
+            9,
+            10,
+            6,
+            11,
+            15
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_05",
+      "name": "Polymerase chain reaction (PCR)",
+      "source_table": 5,
+      "source_pdf_page": 7,
+      "steps": [
+        {
+          "step_id": "P05_S01",
+          "step_number": 1,
+          "description": "Dispense 20 µL of sample from a 1.5mL tube into a 0.2mL 8-stripe tube",
+          "native_id": 16,
+          "native_label": "transfer_sample_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R01"
+        },
+        {
+          "step_id": "P05_S02",
+          "step_number": 2,
+          "description": "Dispense reagent (PCR mix) from a 0.2mL 8-stripe tube into another 8-stripe tube containing a sample using an 8-channel pipette",
+          "native_id": 17,
+          "native_label": "transfer_pcrmix_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R02"
+        },
+        {
+          "step_id": "P05_S03",
+          "step_number": 3,
+          "description": "Dispense reagent (forward primer) from a 0.2mL 8-stripe tube into the 8-stripe tube containing the sample using an 8-channel pipette",
+          "native_id": 18,
+          "native_label": "transfer_forward_primer_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R03"
+        },
+        {
+          "step_id": "P05_S04",
+          "step_number": 4,
+          "description": "Dispense reagent (reverse primer) from a 0.2mL 8-stripe tube into 8-stripe tube containing the sample using an 8-channel pipette",
+          "native_id": 19,
+          "native_label": "transfer_reverse_primer_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R04"
+        },
+        {
+          "step_id": "P05_S05",
+          "step_number": 5,
+          "description": "Dispense reagent (template dna) from a 0.2mL 8-stripe tube into 8-stripe tube containing the sample using an 8-channel pipette",
+          "native_id": 20,
+          "native_label": "transfer_template_dna_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R05"
+        },
+        {
+          "step_id": "P05_S06",
+          "step_number": 6,
+          "description": "Dispense water from a 0.2mL 8-stripe tube into 8-stripe tube containing the sample using an 8-channel pipette",
+          "native_id": 21,
+          "native_label": "transfer_water_to_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R06"
+        },
+        {
+          "step_id": "P05_S07",
+          "step_number": 7,
+          "description": "Cover the 8-stripe tube",
+          "native_id": 22,
+          "native_label": "close_8_tube_stripes_lid",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R07"
+        },
+        {
+          "step_id": "P05_S08",
+          "step_number": 8,
+          "description": "Vortex the 8-stripe tube",
+          "native_id": 23,
+          "native_label": "vortex_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R08"
+        },
+        {
+          "step_id": "P05_S09",
+          "step_number": 9,
+          "description": "Spin down the 8-stripe tube",
+          "native_id": 24,
+          "native_label": "spindown_8_tube_stripes",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R09"
+        },
+        {
+          "step_id": "P05_S10",
+          "step_number": 10,
+          "description": "Load the 8-stripe tube into the PCR machine",
+          "native_id": 25,
+          "native_label": "load_8_tube_stripes_to_pcr_machine",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_05_R10"
+        }
+      ],
+      "expected_instance_class_ids": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_05_R01",
+          "native_id": 16,
+          "native_label": "transfer_sample_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R02",
+          "native_id": 17,
+          "native_label": "transfer_pcrmix_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S02"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R03",
+          "native_id": 18,
+          "native_label": "transfer_forward_primer_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R04",
+          "native_id": 19,
+          "native_label": "transfer_reverse_primer_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R05",
+          "native_id": 20,
+          "native_label": "transfer_template_dna_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R06",
+          "native_id": 21,
+          "native_label": "transfer_water_to_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R07",
+          "native_id": 22,
+          "native_label": "close_8_tube_stripes_lid",
+          "expected_step_ids": [
+            "P05_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R08",
+          "native_id": 23,
+          "native_label": "vortex_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R09",
+          "native_id": 24,
+          "native_label": "spindown_8_tube_stripes",
+          "expected_step_ids": [
+            "P05_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_05_R10",
+          "native_id": 25,
+          "native_label": "load_8_tube_stripes_to_pcr_machine",
+          "expected_step_ids": [
+            "P05_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P23_05_01",
+          "drive_id": "1Bm6BOTwnt1X0V6xs5y2qe0a8vd7LARkr",
+          "class_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P23_05_01",
+          "drive_id": "11TxlHosKYx0Rkwm7EDNd2dDROU5CQYnQ",
+          "class_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_06",
+      "name": "DNA extraction with spin columns (1)",
+      "source_table": 6,
+      "source_pdf_page": 8,
+      "steps": [
+        {
+          "step_id": "P06_S01",
+          "step_number": 1,
+          "description": "Dispense binding buffer into sample tube",
+          "native_id": 26,
+          "native_label": "add_binding_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R01"
+        },
+        {
+          "step_id": "P06_S02",
+          "step_number": 2,
+          "description": "Dispense ethanol solution into sample tube",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R02",
+          "mapping_note": "Spin-column protocol says ethanol solution without concentration; native class add_70pct_ethanol is shared with the magnetic-bead protocols. Do not infer concentration from this crosswalk."
+        },
+        {
+          "step_id": "P06_S03",
+          "step_number": 3,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R03"
+        },
+        {
+          "step_id": "P06_S04",
+          "step_number": 4,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R04"
+        },
+        {
+          "step_id": "P06_S05",
+          "step_number": 5,
+          "description": "Transfer the solution from sample tube into tube with spin column",
+          "native_id": 27,
+          "native_label": "transfer_sample_tube_to_spin_column_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R05"
+        },
+        {
+          "step_id": "P06_S06",
+          "step_number": 6,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R06"
+        },
+        {
+          "step_id": "P06_S07",
+          "step_number": 7,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R07",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P06_S08",
+          "step_number": 8,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R08"
+        },
+        {
+          "step_id": "P06_S09",
+          "step_number": 9,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R09"
+        },
+        {
+          "step_id": "P06_S10",
+          "step_number": 10,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R10",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P06_S11",
+          "step_number": 11,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R11"
+        },
+        {
+          "step_id": "P06_S12",
+          "step_number": 12,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R12"
+        },
+        {
+          "step_id": "P06_S13",
+          "step_number": 13,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R13",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P06_S14",
+          "step_number": 14,
+          "description": "Remove the spin column from the tube and insert it into a new 1.5mL tube",
+          "source_description": "Remove the spin column from the tubeand insert it into a new 1.5mL tube",
+          "native_id": 29,
+          "native_label": "detach_spin_column_and_insert_to_new_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R14"
+        },
+        {
+          "step_id": "P06_S15",
+          "step_number": 15,
+          "description": "Dispense the extract into the 1.5mL tube containing the spin column",
+          "native_id": 30,
+          "native_label": "add_extract",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R15"
+        },
+        {
+          "step_id": "P06_S16",
+          "step_number": 16,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R16"
+        },
+        {
+          "step_id": "P06_S17",
+          "step_number": 17,
+          "description": "Discard the spin column",
+          "native_id": 31,
+          "native_label": "dispense_spin_column",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_06_R17",
+          "mapping_note": "Native dispense_spin_column corresponds to the published discard instruction; preserve both terms."
+        }
+      ],
+      "expected_instance_class_ids": [
+        26,
+        13,
+        10,
+        6,
+        27,
+        6,
+        28,
+        12,
+        6,
+        28,
+        12,
+        6,
+        28,
+        29,
+        30,
+        6,
+        31
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_06_R01",
+          "native_id": 26,
+          "native_label": "add_binding_buffer",
+          "expected_step_ids": [
+            "P06_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R02",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "expected_step_ids": [
+            "P06_S02"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R03",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P06_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R04",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P06_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R05",
+          "native_id": 27,
+          "native_label": "transfer_sample_tube_to_spin_column_tube",
+          "expected_step_ids": [
+            "P06_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R06",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P06_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R07",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P06_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R08",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P06_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R09",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P06_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R10",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P06_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R11",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P06_S11"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R12",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P06_S12"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R13",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P06_S13"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R14",
+          "native_id": 29,
+          "native_label": "detach_spin_column_and_insert_to_new_tube",
+          "expected_step_ids": [
+            "P06_S14"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R15",
+          "native_id": 30,
+          "native_label": "add_extract",
+          "expected_step_ids": [
+            "P06_S15"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R16",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P06_S16"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_06_R17",
+          "native_id": 31,
+          "native_label": "dispense_spin_column",
+          "expected_step_ids": [
+            "P06_S17"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P27_06_01",
+          "drive_id": "1HSAePyVu5kHD8NQKHPOZSXNQ3hJGt2iX",
+          "class_ids": [
+            26,
+            13,
+            10,
+            6,
+            27,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            29,
+            30,
+            6,
+            31
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P27_06_01",
+          "drive_id": "1yhd1Sh0PW15272pGNwMkmMwt-A6x_I0b",
+          "class_ids": [
+            26,
+            13,
+            10,
+            6,
+            27,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            29,
+            30,
+            6,
+            31
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    },
+    {
+      "protocol_id": "protocol_07",
+      "name": "DNA extraction with spin columns (2)",
+      "source_table": 6,
+      "source_pdf_page": 8,
+      "steps": [
+        {
+          "step_id": "P07_S01",
+          "step_number": 1,
+          "description": "Dispense binding buffer into sample tube",
+          "native_id": 26,
+          "native_label": "add_binding_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R01"
+        },
+        {
+          "step_id": "P07_S02",
+          "step_number": 2,
+          "description": "Dispense ethanol solution into sample tube",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R02",
+          "mapping_note": "Spin-column protocol says ethanol solution without concentration; native class add_70pct_ethanol is shared with the magnetic-bead protocols. Do not infer concentration from this crosswalk."
+        },
+        {
+          "step_id": "P07_S03",
+          "step_number": 3,
+          "description": "Vortex",
+          "native_id": 10,
+          "native_label": "vortex",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R03"
+        },
+        {
+          "step_id": "P07_S04",
+          "step_number": 4,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R04"
+        },
+        {
+          "step_id": "P07_S05",
+          "step_number": 5,
+          "description": "Transfer the solution from sample tube into tube with spin column",
+          "native_id": 27,
+          "native_label": "transfer_sample_tube_to_spin_column_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R05"
+        },
+        {
+          "step_id": "P07_S06",
+          "step_number": 6,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R06"
+        },
+        {
+          "step_id": "P07_S07",
+          "step_number": 7,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R07",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P07_S08",
+          "step_number": 8,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R08"
+        },
+        {
+          "step_id": "P07_S09",
+          "step_number": 9,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R09"
+        },
+        {
+          "step_id": "P07_S10",
+          "step_number": 10,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R10",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P07_S11",
+          "step_number": 11,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R11"
+        },
+        {
+          "step_id": "P07_S12",
+          "step_number": 12,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R12"
+        },
+        {
+          "step_id": "P07_S13",
+          "step_number": 13,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R13",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P07_S14",
+          "step_number": 14,
+          "description": "Dispense washing buffer into sample tube",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R14"
+        },
+        {
+          "step_id": "P07_S15",
+          "step_number": 15,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R15"
+        },
+        {
+          "step_id": "P07_S16",
+          "step_number": 16,
+          "description": "Dispense solution that has fallen to the bottom",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R16",
+          "mapping_note": "Native label denotes dispensing the solution that fell to the bottom; not a claim about volume or composition."
+        },
+        {
+          "step_id": "P07_S17",
+          "step_number": 17,
+          "description": "Remove the spin column from the tube and insert it into a new 1.5mL tube",
+          "source_description": "Remove the spin column from the tubeand insert it into a new 1.5mL tube",
+          "native_id": 29,
+          "native_label": "detach_spin_column_and_insert_to_new_tube",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R17"
+        },
+        {
+          "step_id": "P07_S18",
+          "step_number": 18,
+          "description": "Dispense the extract into the 1.5mL tube containing the spin column",
+          "native_id": 30,
+          "native_label": "add_extract",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R18"
+        },
+        {
+          "step_id": "P07_S19",
+          "step_number": 19,
+          "description": "Spindown",
+          "native_id": 6,
+          "native_label": "spindown",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R19"
+        },
+        {
+          "step_id": "P07_S20",
+          "step_number": 20,
+          "description": "Discard the spin column",
+          "native_id": 31,
+          "native_label": "dispense_spin_column",
+          "mapping_status": "mapped",
+          "native_run_group_id": "protocol_07_R20",
+          "mapping_note": "Native dispense_spin_column corresponds to the published discard instruction; preserve both terms."
+        }
+      ],
+      "expected_instance_class_ids": [
+        26,
+        13,
+        10,
+        6,
+        27,
+        6,
+        28,
+        12,
+        6,
+        28,
+        12,
+        6,
+        28,
+        12,
+        6,
+        28,
+        29,
+        30,
+        6,
+        31
+      ],
+      "expected_class_run_projection": [
+        {
+          "group_id": "protocol_07_R01",
+          "native_id": 26,
+          "native_label": "add_binding_buffer",
+          "expected_step_ids": [
+            "P07_S01"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R02",
+          "native_id": 13,
+          "native_label": "add_70pct_ethanol",
+          "expected_step_ids": [
+            "P07_S02"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R03",
+          "native_id": 10,
+          "native_label": "vortex",
+          "expected_step_ids": [
+            "P07_S03"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R04",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S04"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R05",
+          "native_id": 27,
+          "native_label": "transfer_sample_tube_to_spin_column_tube",
+          "expected_step_ids": [
+            "P07_S05"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R06",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S06"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R07",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P07_S07"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R08",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P07_S08"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R09",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S09"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R10",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P07_S10"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R11",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P07_S11"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R12",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S12"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R13",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P07_S13"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R14",
+          "native_id": 12,
+          "native_label": "add_wash_buffer",
+          "expected_step_ids": [
+            "P07_S14"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R15",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S15"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R16",
+          "native_id": 28,
+          "native_label": "dispense_solution",
+          "expected_step_ids": [
+            "P07_S16"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R17",
+          "native_id": 29,
+          "native_label": "detach_spin_column_and_insert_to_new_tube",
+          "expected_step_ids": [
+            "P07_S17"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R18",
+          "native_id": 30,
+          "native_label": "add_extract",
+          "expected_step_ids": [
+            "P07_S18"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R19",
+          "native_id": 6,
+          "native_label": "spindown",
+          "expected_step_ids": [
+            "P07_S19"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        },
+        {
+          "group_id": "protocol_07_R20",
+          "native_id": 31,
+          "native_label": "dispense_spin_column",
+          "expected_step_ids": [
+            "P07_S20"
+          ],
+          "instance_boundary_ambiguous_from_class_only": false
+        }
+      ],
+      "validation": {
+        "original_training_task_rows": {
+          "recording_id": "P27_07_01",
+          "drive_id": "18i685dQBEfD2i0wqqP0gchBXFGo_s3tX",
+          "class_ids": [
+            26,
+            13,
+            10,
+            6,
+            27,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            29,
+            30,
+            6,
+            31
+          ],
+          "matches_expected_instance_sequence": true
+        },
+        "prepared_training_nonbackground_runs": {
+          "recording_id": "P27_07_01",
+          "drive_id": "1rBAeDYnRkpEAb--YQbgUK_CWku4vRcum",
+          "class_ids": [
+            26,
+            13,
+            10,
+            6,
+            27,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            12,
+            6,
+            28,
+            29,
+            30,
+            6,
+            31
+          ],
+          "matches_projected_sequence": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "protocols": 7,
+    "expected_step_instances": 124,
+    "mapped_instances": 124,
+    "distinct_foreground_labels": 32,
+    "expected_class_runs": 122,
+    "ambiguous_adjacent_same_class_groups": 2,
+    "original_train_sequences_exact": 7,
+    "prepared_train_run_sequences_exact": 7,
+    "unique_train_recordings_checked": 8,
+    "validation_test_annotations_used": false
+  },
+  "boundary_examples": [
+    {
+      "recording_id": "P23_03_01",
+      "native_label": "pipetting",
+      "original_intervals_s": [
+        [
+          13.265,
+          18.08
+        ],
+        [
+          18.09,
+          31.75
+        ]
+      ],
+      "prepared_nonbackground_runs_for_pair": 1
+    },
+    {
+      "recording_id": "P23_04_01",
+      "native_label": "pipetting",
+      "original_intervals_s": [
+        [
+          11.11,
+          17.5
+        ],
+        [
+          17.5,
+          24.63
+        ]
+      ],
+      "prepared_nonbackground_runs_for_pair": 1
+    }
+  ],
+  "limitations": [
+    "Only one original and one prepared training sequence per protocol were compared; six recordings overlap between checks. No held-out labels inspected for this audit.",
+    "Sequence agreement is not an empirical rate of protocol compliance, model accuracy, or visual recoverability.",
+    "No temporal offset, frame indexing, annotation completeness, or binary video integrity audit performed.",
+    "All mappings are single native classes per published instance; many distinct instances can share a native class. No inferred atomic requirements or mandatory visual evidence added."
+  ]
+}
