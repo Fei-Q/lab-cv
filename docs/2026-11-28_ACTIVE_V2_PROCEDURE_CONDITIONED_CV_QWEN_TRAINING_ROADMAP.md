@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29 (ET)
 
-**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, BoT-SORT recommended at 8 FPS initially (flexible <= 8 FPS, camera-motion compensation on, ReID off). Seven-clip spatial pilot and sampled visual review complete per supplied reports; full-recording cache remains pending. Training strategy, six task families (A–F covering T1–T10), event reconstruction as the primary objective, and one shared QLoRA adapter with generative SFT are agreed (section 16.1). Provisional example allocation: 10/15/15/15/30/15%. Input architecture agreed (section 16.2): focused plus joint reconstruction examples, one joint Qwen invocation per inference window, native full-frame video, independent CV candidates and full compact protocol, no deliberate evidence dropout initially. Provisional Qwen visual settings subject to training feasibility. Output design agreed (section 16.3): hierarchical graph-compatible JSON, hybrid vocabulary, referenced multi-level records, clip-relative intervals, separate verification and evidential status, compact annotation-supported targets. Supervision and training-example construction proposal documented (section 16.4): programmatic annotation-grounded builder, hybrid sampling, targeted review, target projections and provisional staged counts. Confirm construction policy; next design topic evaluation and ablations (section 16.6), in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
+**Revision:** v2.9 (ACTIVE v2). Baseline remains MS-TCN++, ActionFormer and Deformable DETR under Approach B. Agreed detector cache: original checkpoint resolution (~1067 x 800), 8 FPS, low-confidence candidates retained; tracking optional, BoT-SORT recommended at 8 FPS initially (flexible <= 8 FPS, camera-motion compensation on, ReID off). Seven-clip spatial pilot and sampled visual review complete per supplied reports; full-recording cache remains pending. Training strategy, six task families (A–F covering T1–T10), event reconstruction as the primary objective, and one shared QLoRA adapter with generative SFT are agreed (section 16.1). Provisional example allocation: 10/15/15/15/30/15%. Input architecture agreed (section 16.2): focused plus joint reconstruction examples, one joint Qwen invocation per inference window, native full-frame video, independent CV candidates and full compact protocol, no deliberate evidence dropout initially. Provisional Qwen visual settings subject to training feasibility. Output design agreed (section 16.3): hierarchical graph-compatible JSON, hybrid vocabulary, referenced multi-level records, clip-relative intervals, separate verification and evidential status, compact annotation-supported targets. Supervision and training-example construction proposal documented (section 16.4): programmatic annotation-grounded builder, hybrid sampling, targeted review, target projections and provisional staged counts. Evaluation proposal documented (section 16.6): hierarchical and temporal metrics, joint reconstruction primary, B0/B1/B2/M1 comparisons, human-reviewed evidence and provisional 74-example validation pilot. Confirm construction/evaluation policies; next design topic exact fine-tuning configuration (section 16.5), in parallel with spatial-cache preparation. See [revision history](#revision-history), section 9.13 and [Training design](#16-training-design-living-decision-register).
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
@@ -23,7 +23,7 @@ Dates are ET. Each revision supersedes the previous active document's current-st
 | v2.6 | Nov 29 | Completed five-specialist train inference and archive audit (3,172 records); agreed minimal preprocessing (Approach B); bounded remaining diagnostic audit to approximately 20 minutes total. | [051920d](https://github.com/Fei-Q/lab-cv/commit/051920dd12b53030b21b427e1a97f8cc360331e1); blob `efc6b22bff7426fb3ca5980cd70444dc042ff097` |
 | v2.7 | Nov 29 | Completed diagnostic audit (budget overrun disclosed); selected MS-TCN++, ActionFormer (fused head primary), Deformable DETR. DINO and modified DINO deferred; relationship specialist improvement retained. | [f207812](https://github.com/Fei-Q/lab-cv/commit/f207812ec8894af4ecaeffea9d1700dc5f5ec853); blob `5bdd8bd1b6b9eda1e519a6720700be75e2d3f0d7` |
 | v2.8 | Nov 29 | Sampled-video spatial evidence extension; resolution/rate pilot and optional tracking plan; conditional future DETR/YOLO comparison. Reorganized revision history. | [e0dbfd4](https://github.com/Fei-Q/lab-cv/commit/e0dbfd4a94e475a782c9b8957c3a0bf672cd4e7d); blob `f66e1d5d8c42feddf542201ca5316fa97817cf19` |
-| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Added dedicated living training-design register with six decision areas. Subsequent §16.1 update (same v2.9): agreed hybrid multitask strategy, four understanding levels plus cross-level verification, six task families, provisional example allocations, and shared generative SFT. Subsequent §16.2 update (same v2.9): Option C focused + joint training and joint inference; native video and revised multiscale-duration input defaults; independent textual CV candidates, full protocol, independent windows, no initial dropout, canonical evidence records; output design next. Subsequent §9.13.6–9.13.7 update: full seven-clip DETR/resolution/tracking pilot and 42-scene qualitative review complete; original-resolution 8 FPS cache reaffirmed, BoT-SORT at 8 FPS recommended, spatial pilot closed. Subsequent §16.3 update: agreed canonical hierarchical graph-compatible JSON, hybrid vocabulary, spatial/temporal conventions, separate candidate assessment and evidential status, focused/joint target projections and supervision-dependent implementation scope. Subsequent §16.4 update: documented supervision sources, task-wise construction, hybrid sampling, actual specialist errors, target projections, review, split safeguards and provisional staged dataset sizes; confirmation and evaluation design next. | This document; §16.3 snapshot at [f8485de](https://github.com/Fei-Q/lab-cv/commit/f8485dedd48e0fbcfea3712d8e34451554573fe1); spatial pilot snapshot at [fdb3f66](https://github.com/Fei-Q/lab-cv/commit/fdb3f66a62cbaaaeb78d23548a766265e63d1048); §16.2 snapshot at [b28806e](https://github.com/Fei-Q/lab-cv/commit/b28806e7380538c272c9a55266d8a2383b647eb7); §16.1 snapshot at [a4898ea](https://github.com/Fei-Q/lab-cv/commit/a4898ead42d1ea076ac1d3e072d39a24b739fd97); initial v2.9 register at [f26900a](https://github.com/Fei-Q/lab-cv/commit/f26900ab5e5fbe3a201797f20f3092050ef9c2db) |
+| **v2.9** | **Nov 29** | **Current:** one-clip smoke test results; agreed original-resolution 8 FPS reusable DETR cache; provisional BoT-SORT and flexible tracking rate. Added dedicated living training-design register with six decision areas. Subsequent §16.1 update (same v2.9): agreed hybrid multitask strategy, four understanding levels plus cross-level verification, six task families, provisional example allocations, and shared generative SFT. Subsequent §16.2 update (same v2.9): Option C focused + joint training and joint inference; native video and revised multiscale-duration input defaults; independent textual CV candidates, full protocol, independent windows, no initial dropout, canonical evidence records; output design next. Subsequent §9.13.6–9.13.7 update: full seven-clip DETR/resolution/tracking pilot and 42-scene qualitative review complete; original-resolution 8 FPS cache reaffirmed, BoT-SORT at 8 FPS recommended, spatial pilot closed. Subsequent §16.3 update: agreed canonical hierarchical graph-compatible JSON, hybrid vocabulary, spatial/temporal conventions, separate candidate assessment and evidential status, focused/joint target projections and supervision-dependent implementation scope. Subsequent §16.4 update: documented supervision sources, task-wise construction, hybrid sampling, actual specialist errors, target projections, review, split safeguards and provisional staged dataset sizes; confirmation pending. Subsequent §16.6 update: documented evaluation layers, benchmark/review references, hierarchical and temporal metrics, one-to-one matching, procedural and evidence verification, B0/B1/B2/M1, provisional 74-example validation pilot, deferred ablations and efficiency/validity reporting; exact training configuration next after confirmation. | This document; §16.4 snapshot at [bd50d10](https://github.com/Fei-Q/lab-cv/commit/bd50d106900fc96751b1a467528d8c032374d148); §16.3 snapshot at [f8485de](https://github.com/Fei-Q/lab-cv/commit/f8485dedd48e0fbcfea3712d8e34451554573fe1); spatial pilot snapshot at [fdb3f66](https://github.com/Fei-Q/lab-cv/commit/fdb3f66a62cbaaaeb78d23548a766265e63d1048); §16.2 snapshot at [b28806e](https://github.com/Fei-Q/lab-cv/commit/b28806e7380538c272c9a55266d8a2383b647eb7); §16.1 snapshot at [a4898ea](https://github.com/Fei-Q/lab-cv/commit/a4898ead42d1ea076ac1d3e072d39a24b739fd97); initial v2.9 register at [f26900a](https://github.com/Fei-Q/lab-cv/commit/f26900ab5e5fbe3a201797f20f3092050ef9c2db) |
 
 Published results are author-reported unless explicitly identified as our measurements. Prior audit results are recorded with their verification scope in section 9; a new document revision does not imply a new binary-integrity audit, inference run or experimental validation. The architecture, original T1–T12 capability inventory, M1/M2 comparisons and literature review remain in scope. The initial five-objective selection has been expanded and consolidated into six task families covering T1–T10 (section 16.1); T11/T12 are deferred.
 
@@ -980,7 +980,7 @@ Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, chec
 
 Agreed: original-resolution DETR at 8 FPS with reusable raw cache, optional provisional BoT-SORT at <= 8 FPS (section 9.13.7); provisional 4B, three frozen specialists for initial training (MS-TCN++, hand-agnostic ActionFormer with fused head primary, Deformable DETR), independent protocol context, initial Approach B minimal preprocessing with uniform sampling and Qwen semantic synthesis, no mandatory two-pass or generated graph, six task families covering T1–T10 with event reconstruction primary, four understanding levels and cross-level verification, one shared QLoRA adapter with standard generative SFT/token cross-entropy initially (section 16.1). Provisional sample allocation A/B/C/D/E/F = 10/15/15/15/30/15%; exact ratios remain open. Dedicated T11/T12 training deferred. Input architecture now agreed (section 16.2): Option C focused + joint examples, one joint Qwen invocation per window, native full-frame video with task-dependent uniform sampling, independent textual specialist evidence, full compact protocol, independent windows with optional surrounding specialist context; one initial video + CV + protocol condition, no deliberate dropout. Visual settings provisional. Output design agreed (section 16.3): hierarchical graph-compatible JSON with FineBio-aligned core vocabulary and optional open descriptions, output-local references, normalized XYXY boxes, clip-relative intervals with truncation, concurrent actions, actual step occurrences separate from expected steps, categorical assessment and evidential status, and compact targets with unavailable supervision omitted/masked. Human-readable logs and graphs derived downstream. Discrepancy-driven selective inspection, extensive preliminary association and state-update machinery remain longer-term research options rather than initial training gates. The diagnostic audit is closed; record the approximately 20-minute budget and disclosed overrun (sections 9.11–9.12). Defer DINO and modified DINO; retain potential later training/fine-tuning or replacement of a relationship specialist subject to evidence and approval. Preserve anatomical left/right in Qwen targets and canonical actor fields; permit incomplete CV evidence, maintain source provenance, and defer specialist laterality retraining until downstream benefit warrants it.
 
-Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR seven-clip pilot and 42-scene qualitative review are complete per reports (section 9.13.6); detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained; BoT-SORT at 8 FPS with camera-motion compensation on and ReID off is the recommended tracking baseline; flexible tracking rate, thresholds and exact model-facing serialization remain open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Input architecture is agreed in section 16.2; exact numeric settings, serialization, timing and optional track provenance require operational verification. Output representation principles are agreed in section 16.3; exact schema and supervision construction remain to operationalize. The construction proposal is documented (§16.4); confirm it, then discuss evaluation/ablations (§16.6). Exact executable schema, selection rules and review budget remain open.
+Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent protocol transcription, recording-ID mapping, native step-instance mapping and core vocabulary audit are complete. Documented execution-error metadata inventory is complete and timebase conventions audited; remaining empirical synchronization/coordinate checks deferred to extraction. Preliminary protocol/recording distributions and specialist implementation review are complete; actual step frequencies/durations, atomic constraints, candidate-association rules, supervision masks, training mixture and hyperparameters require review. Training-split specialist inference is complete and native archives passed reported integrity checks. Bounded diagnostic checks are complete. The sampled-video DETR seven-clip pilot and 42-scene qualitative review are complete per reports (section 9.13.6); detector resolution/rate and storage are agreed (section 9.13.7). Detector-only is retained; BoT-SORT at 8 FPS with camera-motion compensation on and ReID off is the recommended tracking baseline; flexible tracking rate, thresholds and exact model-facing serialization remain open. Full-recording cache preparation and completion verification remain pending. Optional future DETR/YOLO comparison does not replace the current baseline. Input architecture is agreed in section 16.2; exact numeric settings, serialization, timing and optional track provenance require operational verification. Output representation principles are agreed in section 16.3; exact schema and supervision construction remain to operationalize. The construction and evaluation proposals are documented (§16.4, §16.6); confirm them, then decide fine-tuning hyperparameters (§16.5). Exact schema, selection/matching rules, fixed validation membership and review budget remain open.
 
 Deferred: specialist replacement/training and comprehensive error propagation; confidence calibration; learned feature fusion; graph encoders; further heads/adapters; adaptive routing; external adaptation and streaming. Preserve scope and empirical history. This roadmap authorizes no new experiments or compute.
 
@@ -1263,7 +1263,7 @@ Preserve the five original objectives T2/T3/T5/T10/T6 within the agreed six-fami
 
 Priority reading for implementation: TimeRefine (sections 3.2.3, 3.3, 4.4.3); VideoMind (sections 3.2–3.5); TRACE (event representation/decoding); instruction-conditioned mistake detection (sections 3–5); LabOS (adaptation and monitoring); FineBio supplement (Tables 3–6); TimeExpert (section 3); LENS (budgeted spatiotemporal selection); VideoAgent (memory); PREGO (recognition/anticipation). Other references above remain relevant supporting material.
 
-Next work: confirm the documented supervision and training-example construction proposal (§16.4), then discuss evaluation metrics and controlled comparisons (§16.6), followed by exact training settings and implementation. Exact schema, sampling, supervision rules and real extracted examples remain to be finalized. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); the completed pilot recommends optional BoT-SORT at 8 FPS initially; no further spatial pilot is needed. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
+Next work: confirm the documented supervision/construction and evaluation proposals (§16.4, §16.6), then discuss exact training configuration and hyperparameters (§16.5), followed by approved implementation. Exact schema, sampling, supervision rules and real extracted examples remain to be finalized. In parallel, adapt the runner and prepare/verify the agreed original-resolution 8 FPS DETR cache (section 9.13.7); the completed pilot recommends optional BoT-SORT at 8 FPS initially; no further spatial pilot is needed. Finalize compact Approach B input and supervision contracts before constructing the small T0/M1 pilot dataset. The original diagnostic audit and initial model selection are complete (section 9.12); modified DINO and DINO are deferred, with future relationship-specialist improvement explicitly retained. All five original frozen specialist training-split runs and reported archive integrity audit are complete (section 9.10), but the spatial runs cover annotated JPEGs only. New sampled-frame DETR inference is the separate v2.8 extension; no temporal specialist rerun or specialist retraining required. Optional YOLO comparison is deferred pending downstream and throughput evidence. Preliminary distributions and specialist implementation/runtime review are complete (sections 9.8–9.9); actual procedural frequency/duration analysis is deferred to dataset construction. Protocol mapping and error metadata inventory complete; dedicated deviation supervision deferred for initial M1/M2; synchronization remains partial with empirical checks at extraction (sections 9.2.1, 9.6–9.7). Finalize shared training records, supervision contract and fixed validation references. T2/T3 can advance in parallel where their source checks permit. Verify Qwen training-compatible checkpoint/processor, bounded T0/T1 configuration and auxiliary-head target availability/loss specification before training. No further frozen-model screening or specialist laterality retraining is required as a prerequisite.
 
 This review does not establish novelty, guarantee 4B sufficiency, validate the exact software environment or reproduce external metrics. It does not authorize new GPU work, training, specialist inference or data edits. Preserve the pre-review snapshot and earlier raw results; update this roadmap only after explicit decisions.
 
@@ -2146,7 +2146,7 @@ The extended schema remains within the research design; it is not a mandatory ex
 
 ### 16.4 Supervision and training-example construction
 
-**Status: DETAILED PROPOSAL documented; confirmation and operational settings pending.** Annotation-grounded programmatic construction, deterministic derived supervision and selective human review; task-dependent hybrid sampling; actual cached specialist errors; explicit target projection; shared canonical records and staged pilot datasets. Retain the full-evidence initial condition (§16.2) and canonical output design (§16.3). The final source summary asks for approval and explicitly leaves counts/proportions provisional. This documentation request does not itself authorize dataset construction or training. Next design topic after confirmation: evaluation and controlled comparisons (§16.6), then hyperparameters and implementation (§16.5).
+**Status: DETAILED PROPOSAL documented; confirmation and operational settings pending.** Annotation-grounded programmatic construction, deterministic derived supervision and selective human review; task-dependent hybrid sampling; actual cached specialist errors; explicit target projection; shared canonical records and staged pilot datasets. Retain the full-evidence initial condition (§16.2) and canonical output design (§16.3). The final source summary asks for approval and explicitly leaves counts/proportions provisional. This documentation request does not itself authorize dataset construction or training. The subsequent evaluation proposal is documented in §16.6; next major design topic after confirmation of both proposals is hyperparameters and implementation (§16.5).
 
 **Provenance:** `Continue Project Context (2)(3).pdf` (13 pp., detailed discussion) and `Continue Project Context (3)(3).pdf` (2 pp., consolidated proposal, review effort and allocation). Both supplied conversation exports were read. The P02_01_02 examples are transcribed from the reported original annotations, not independently rechecked against source annotations or footage in this revision. No new experiments or datasets generated.
 
@@ -2469,11 +2469,11 @@ Aim for deterministic configurable construction rather than separate bespoke dat
 
 Deferred: model-generated pseudo-labels, synthetic specialist corruption, modality dropout, out-of-fold specialist retraining, large-scale manual annotation, comprehensive persistent object identities and semantic-event annotation. Dedicated T11/T12 and auxiliary-head experiments retain their existing status; preserve broader research scope.
 
-Unresolved practical dependencies: full-recording DETR cache, spatial frame synchronization, amount of human annotation. Exact sampling ratios/counts, matching rules, schema, review budget, token budgets and fixed validation reference sets still require agreement. No exhaustive synchronization gate for unrelated examples. The final supplied summary recommends the scheme and explicitly requests approval, rather than documenting final consensus. **After confirmation, next discuss evaluation metrics and controlled comparisons (§16.6), followed by training hyperparameters/implementation (§16.5).** No dataset builder, dataset, annotations or training run initiated in this documentation revision.
+Unresolved practical dependencies: full-recording DETR cache, spatial frame synchronization, amount of human annotation. Exact sampling ratios/counts, matching rules, schema, review budget, token budgets and fixed validation reference sets still require agreement. No exhaustive synchronization gate for unrelated examples. The final supplied summary recommends the scheme and explicitly requests approval, rather than documenting final consensus. **The subsequent evaluation metrics and controlled comparisons proposal is documented in §16.6. After confirming both proposals, next discuss training hyperparameters/implementation (§16.5).** No dataset builder, dataset, annotations or training run initiated in this documentation revision.
 
 ### 16.5 Fine-tuning methodology
 
-**Status: initial generative SFT with one shared QLoRA adapter across A–F agreed (section 16.1.6); staged budgets provisional; hyperparameters and auxiliary implementation open.**
+**Status: NEXT major design topic after confirming §16.4 and §16.6.** Initial generative SFT with one shared QLoRA adapter across A–F agreed (section 16.1.6); staged budgets provisional; hyperparameters and auxiliary implementation open. The proposed initial evaluation compares B0/B1/B2/M1 with only M1 as a new SFT configuration beyond T0 (§16.6.10).
 
 | Stage | Provisional method / size | Scientific purpose |
 |---|---|---|
@@ -2486,19 +2486,276 @@ All counts provisional, not fixed resource budgets. Auxiliary heads and separate
 
 ### 16.6 Evaluation and ablations
 
-**Status: NEXT DESIGN TOPIC after confirmation of §16.4.** Candidate comparisons and metric dimensions identified; exact benchmark, controlled comparisons and scoring contract open.
+**Status: DETAILED PROPOSAL documented; consensus and operational metric definitions pending.** Primary evaluation is joint event reconstruction, using original FineBio references plus a smaller independently human-reviewed subset. Proposed primary automated atomic metric: complete-operation F1 at temporal IoU >= 0.5, accompanied by hierarchical semantic/temporal metrics, procedural segmentation, evidence verification, semantic reliability and system efficiency. Initial proposed configurations B0/B1/B2/M1 require only one new initial SFT configuration (M1, in addition to the T0 training sanity check); no factorial ablation program. Proposed fixed validation pilot: 74 examples. Exact counts, matching rules, metric priorities and review budget remain provisional. After confirmation, next major design decision is training configuration/hyperparameters (§16.5).
 
-| Configuration | Question |
+**Provenance:** `Continue Project Context (4)(1).pdf` (10 pp., evaluation-design discussion, diagrams, examples and consolidated recommendation). Source read directly. This is an evaluation proposal, not a report of new empirical results or approval to execute experiments. Earlier comparison candidates in §10 and prior revisions remain useful for later studies; this section narrows the proposed initial comparison schedule, not the research scope. Existing §16.5 remains fine-tuning methodology; §16.6 is the dedicated evaluation section.
+
+#### 16.6.1 Scientific objectives and levels of evaluation
+
+Evaluate whether the system improves actual laboratory video understanding rather than merely reproducing FineBio annotation conventions or generating parseable JSON. Earlier frozen Qwen experiments showed that strict matching, incomplete references and limited observability can complicate interpretation. Separate three complementary layers:
+
+| Evaluation layer | Research question |
 |---|---|
-| Frozen Qwen, video only | Native video-understanding baseline |
-| Frozen Qwen, video + CV | Effect of specialist evidence without adaptation |
-| Fine-tuned Qwen, video only | Effect of domain-specific training |
-| Fine-tuned Qwen, video + CV | Effect of learned specialist integration |
-| Fine-tuned Qwen, video + CV + protocol | Incremental benefit of procedural context |
-| With versus without tracking | Benefit of predicted object-instance continuity with matched evidence |
-| M1 vs M2a vs M2b | Effects of auxiliary training supervision and auxiliary inference outputs |
+| Capability-level | Does Qwen improve individual perception, action recognition, localization and reasoning capabilities? |
+| Integrated reconstruction | Does Qwen combine visual, specialist and procedural evidence into an accurate execution record? |
+| System-level | Does the pipeline improve on constituent models at a reasonable computational cost? |
 
-Retain specialist-only baselines where appropriate (section 10). These are comparison candidates, not a finalized factorial design or approved run list. Define which checkpoints are trained with which evidence, matched video/context and optimization conditions, metrics for semantic action and role correctness, spatial grounding, temporal intervals, procedural reconstruction, evidence support/omissions, uncertainty, hallucination, schema validity and compute/latency/memory. Distinguish annotation agreement from actual execution correctness and actor/category/instance-level evaluation. Establish fixed validation references and human review where needed; untouched official test only after model/threshold selection. No finalized metric weights or thresholds.
+Integrated reconstruction is the primary evaluation because the system must discover both what occurred and when, rather than receive reference identities or intervals as queries. Targeted task evaluations diagnose component failures; end-to-end evaluation also includes aggregation and representation failures. No single benchmark is assumed to measure the entire scientific objective.
+
+#### 16.6.2 Reference sources and annotation limitations
+
+| Reference approach | Advantages | Limitations / proposed use |
+|---|---|---|
+| FineBio benchmark | Automated, reproducible, comparable with published methods | Limited annotation scope; primary quantitative reference |
+| Independently human-reviewed visual evidence | Semantic correctness, visible unannotated events, ambiguity, actual execution | Cost and subjectivity; complementary smaller subset |
+| Model-based evaluation | Scalable open-ended semantic assessment | Evaluator bias and shared hallucinations; possible review assistance, not sole factual authority |
+
+Retain compatibility with FineBio object detection, atomic operation detection, manipulated/affected object detection and procedural step segmentation benchmarks where possible. The source attributes benchmark conventions to FineBio publication/repository; this documentation update does not independently inspect or validate their exact official evaluator implementations. Before claiming direct published comparability, verify matching criteria, confidence ranking, aggregation, label maps, background handling, timebase and metric definitions against official code. Our unranked Qwen event metrics need not equal confidence-ranked AP/mAP.
+
+Distinguish reference agreement from actual correctness: annotation absence does not establish an event did not occur, and annotation presence does not establish visibility in supplied samples. Maintain original references and version reviewed augmentations separately. Human review should assess original video and the actual sampled model input separately. Do not use LLM judges as sole arbiters of factual support without validating them.
+
+#### 16.6.3 L1: scene, object grounding and relationships
+
+| Capability | Proposed metrics |
+|---|---|
+| Object recognition | Precision, recall, F1 by class |
+| Spatial localization | Bounding-box IoU, localization recall |
+| Hand-object relationships | Relationship precision, recall, F1 |
+| Instance association | Correct object-instance association rate on verified examples |
+| Scene descriptions | Semantic correctness, coverage, unsupported claims |
+
+Spatial IoU is intersection area divided by union area of predicted and reference boxes. The p. 2 illustration displaces a same-size predicted box, yielding IoU 0.538 despite possible class correctness; class recognition and localization must be scored separately. Prioritize precision/recall at specified IoU thresholds for Qwen-generated boxes rather than confidence-ranked AP, since numerical Qwen confidence prediction is deferred (§16.3.8). Conventional AP remains useful for DETR's separate specialist benchmark. Exact spatial thresholds and matching/aggregation policies remain open. Evaluate boxes only on verified matching frames and valid reference geometry (§9.6, §16.4.4); no dense tracking truth implied by predicted track IDs. Relationship and instance metrics require adequate reference support; unverified cases remain unavailable rather than false. General scene descriptions need claim-level review (§16.6.9).
+
+#### 16.6.4 L2: hierarchical atomic action correctness
+
+The previous strict all-field matching approach is insufficient as the sole diagnostic. Hypothetical example (p. 2):
+
+| Field | Reference | Qwen prediction | Correct? |
+|---|---|---|---|
+| Hand | Right | Right | Yes |
+| Verb | Insert | Insert | Yes |
+| Manipulated object | Yellow pipette | Yellow pipette | Yes |
+| Affected object | Microtube | Microtube rack | No |
+
+The prediction demonstrates some interaction understanding despite an incorrect affected role. Report precision, recall and F1 at each nested semantic criterion:
+
+| Hierarchy criterion | What is established | Example above |
+|---|---|---|
+| Verb | Correct action category | Pass |
+| Hand + verb | Correct actor and action | Pass |
+| Hand + verb + manipulated object | Correct direct interaction | Pass |
+| Hand + verb + manipulated + affected object | Complete atomic operation | Fail |
+
+Retain exact complete-operation matching as a stringent primary metric, alongside role-specific accuracy and hierarchical metrics. These distinguish gains in verbs, acting hand, manipulated-object recognition and affected-object reasoning. Preserve anatomical laterality even though ActionFormer does not predict it. Semantic hierarchy metrics are not an arbitrary weighted partial-credit score. Exact denominator/matching policy for separate role accuracy, missing fields, known none versus unknown and repeated instances remains open. For focused B/C queries, distinguish supplied information from genuinely predicted fields; a hand stated in the question does not independently test hand recognition (§16.4.5).
+
+#### 16.6.5 L2–L3: temporal grounding and observability
+
+Evaluate temporal localization separately from semantic recognition. For predicted interval P and reference interval G:
+
+```text
+tIoU(P,G) = duration(P ∩ G) / duration(P ∪ G)
+```
+
+The p. 3 example uses reference [1,4] s and prediction [1.5,4.5] s: overlap 2.5 s, union 3.5 s, tIoU ≈ 0.71, start and end absolute errors 0.5 s each. This is illustrative, not measured model performance.
+
+| Metric | Interpretation |
+|---|---|
+| Mean tIoU | Temporal overlap |
+| Recall at tIoU >= 0.3, 0.5, 0.7 | Localization success at different strictness levels |
+| Start/end mean absolute error (seconds) | Boundary accuracy |
+| Missed-event rate | Failure to localize queried event(s) |
+
+The source notes FineBio atomic detection uses temporal IoU thresholds from 0.3 to 0.7. Proposed thresholds above are compatible in range, not a claim that our metrics reproduce official mAP. Define whether mean tIoU and boundary MAE condition on valid matched predictions, and report misses/coverage separately so localization quality cannot be inflated by selective omission. For truncated events evaluate the observable interval and do not score unavailable true endpoints as known. Use verified clip-relative to recording-relative time transforms. At 4 FPS sampling interval is 250 ms; sparse frames may not directly support exact annotated timing. Inspect whether a failure reflects model temporal reasoning, semantic misrecognition, missing sampled evidence or ambiguous annotation. Numerical timestamp precision is not necessarily visual accuracy.
+
+#### 16.6.6 Primary integrated event reconstruction
+
+Unlike focused recognition/grounding, the model is not supplied reference event identities or intervals. Evaluate joint semantic and temporal correctness, completeness, concurrence and ordering.
+
+**Matching proposal:** one-to-one bipartite matching between predicted and reference events, restricted to compatible semantic fields at the relevant hierarchy level and sufficient temporal overlap at the chosen tIoU threshold. Prefer maximum cardinality, then use tIoU to resolve competing matches. This prevents a duplicate prediction from being credited multiple times for the same reference. The matching objective is lexicographic in number of matches then temporal overlap; exact tie-breaking, edge compatibility and handling of missing labels/invalid intervals remain to specify and test. Recompute compatible matching for each hierarchy/threshold under a fixed policy, rather than silently change criteria between models. Precision = matched predictions / eligible predictions; recall = matched references / eligible references; F1 = harmonic mean. Exact zero-denominator rules, exclusion/invalid-output handling and micro/macro aggregation remain to agree.
+
+The p. 4 six-second diagram illustrates:
+
+| Reference events | Predicted events |
+|---|---|
+| Take pipette | Take pipette |
+| Open tube | — |
+| Insert pipette | Insert pipette |
+| Press plunger | Press plunger |
+| — | Close tube |
+
+Three matched, one missed and one unmatched prediction under the illustrated criterion. The unmatched close-tube prediction needs visual review before being called a hallucination. Automated reference disagreement is not necessarily visual falsity.
+
+| Metric | Meaning |
+|---|---|
+| Complete-operation F1 | Joint actor/verb/roles and temporal correctness |
+| Hierarchical component F1 | Partial recognition correctness at nested criteria |
+| Event recall | Reference reconstruction completeness |
+| Unmatched prediction rate | Potential unsupported or unannotated events, not hallucination rate |
+| Duplicate prediction rate | Redundant reconstruction |
+| Concurrent-action recall | Recognition of simultaneous operations |
+| Event-order accuracy | Ordering of non-overlapping matched events |
+
+**Proposed primary automated atomic metric: complete-operation F1 at tIoU >= 0.5**, supported by precision/recall/F1 at all hierarchy levels and tIoU thresholds, role-specific accuracy and event recall. Define duplicate criteria, concurrent-reference subsets and order denominators before running comparisons. Do not force genuine overlap into strict order or assume one action per hand. Use the same windows, target semantics and scoring policy across models where capabilities match.
+
+Evaluate at two scopes: (i) window-level, isolating Qwen outputs; (ii) recording-level, after converting time coordinates, merging overlapping windows and removing duplicates. Recording-level evaluates the execution-log pipeline including aggregation errors. Full-recording evaluation requires a defensible aggregation policy; not assumed implemented. The pilot emphasizes window-level joint examples; recording-level scope remains a system objective, not a new mandatory T12 training target.
+
+#### 16.6.7 L4: procedural understanding
+
+Evaluate procedural outputs independently of atomic reconstruction. The source proposes preserving FineBio-style metrics: frame-wise accuracy, segmental edit score, segmental F1 at 10%, 25%, 50%, 75% overlap thresholds.
+
+| Metric | Interpretation |
+|---|---|
+| Frame-wise accuracy | Fraction of evaluated video time assigned correct actual step class |
+| Segmental F1 @ 0.10/0.25/0.50/0.75 | Step occurrence identification/localization |
+| Segmental edit score | Ordered step sequence correctness |
+| Step-occurrence accuracy | Correct association with specific expected step instances |
+| Action-to-step association accuracy | Correct attribution of actions to procedural steps |
+
+The p. 5 diagram illustrates reference A,B,C versus boundary displacement, repeated A,B within the sequence, and omission of B (A,C). Different metrics reveal different failures; a correct sequence can have wrong boundaries, a high frame score can hide short missed or repeated steps. MS-TCN++ is already useful at procedural segmentation (see prior results); Qwen may improve semantic interpretation but degrade boundary accuracy, which is a tradeoff rather than automatically an improvement. Exact background treatment, temporal grid, overlap handling, edit normalization, occurrence and association denominators remain open. Use instance-level supervision only when defensible; native same-class runs do not uniquely identify repeated expected steps (§9.2). Compare expected protocol compliance separately from actual executed step correctness. A perfect reproduction of prescribed instructions can miss an actual deviation. Dedicated deviation detection remains exploratory until verified references exist.
+
+#### 16.6.8 Cross-level verification and improvement over specialists
+
+Focused verification: evaluate retain/revise/reject/unresolved with confusion matrix, macro-F1 and per-class recall, using defensible assessed examples (§16.3.8, §16.4.6). Integrated reconstruction: evaluate consequences of decisions, rather than only final F1.
+
+| Outcome | Interpretation |
+|---|---|
+| Correct candidate retained | Useful specialist evidence preserved |
+| Incorrect candidate corrected | Successful correction |
+| Incorrect candidate rejected | Successful filtering |
+| Missing event recovered | Improvement beyond specialist coverage |
+| Correct candidate incorrectly modified | New Qwen error |
+| Unsupported event introduced | Potential hallucination; verify evidence |
+
+```text
+Correction success rate =
+  incorrect candidates successfully corrected / incorrect candidates requiring correction
+
+Error introduction rate =
+  initially correct candidates made incorrect / initially correct candidates
+```
+
+Restrict denominators to cases whose initial/final correctness can be established. Do not treat unmatched predictions as verified incorrect. Define candidate correspondence, field-level versus whole-event correction, rejection outcomes, recovered-event denominators, duplicate handling and uncertainty rules before scoring; report counts and unavailable cases. This analysis distinguishes preserving specialist strengths, recovering misses and introducing errors more directly than a final ActionFormer-versus-Qwen F1 difference.
+
+#### 16.6.9 Human-reviewed semantic correctness and evidence support
+
+For generated claims, distinguish factual correctness relative to available evidence from the nature of support (direct visual versus indirect context), and from the model's own predicted evidential status. Example claims (p. 6):
+
+| Claim | Possible review assessment |
+|---|---|
+| Pipette inserted into tube | Visually supported |
+| Liquid transferred into tube | Potentially inferred |
+| Liquid was wash buffer | May be contextually inferred |
+| Exactly 200 µL successfully transferred | Unsupported unless independently established |
+
+Measure supported, contradicted and indeterminate claims and distinguish direct/indirect evidence. Agreement with expected protocol alone is not full credit. Appropriate uncertainty is not itself an error; report answer coverage alongside correctness to avoid rewarding excessive abstention. Do not conflate unsupported/indeterminate claims with verified contradictions.
+
+| Review dimension | Question |
+|---|---|
+| Factual correctness | Did the described activity actually occur? |
+| Completeness | Were relevant visible activities omitted? |
+| Granularity | Were actions and objects sufficiently specific? |
+| Temporal correctness | Are ordering and timing reasonable? |
+| Procedural interpretation | Is experimental interpretation justified? |
+| Evidence grounding | Are claims supported by supplied evidence? |
+| Uncertainty | Are ambiguous claims qualified appropriately? |
+
+Prefer explicit claim-level assessment over a single subjective 1–5 quality score. Source illustration contrasts eight correct, two contradicted and one indeterminate observation with a response containing just two correct observations; the latter may be more precise yet much less complete. Establish independently reviewed references on selected validation windows before comparing outputs, blind model/configuration identity where feasible to reduce confirmation bias, and inspect original video separately from the sampled frames actually given to Qwen. This distinguishes absent visual input from failure on accessible evidence. Exact claim segmentation, relevance/coverage rules, rubric, annotator agreement/adjudication, review budget and handling of uncertain references remain open. Maintain reviewed references separately from original FineBio and keep validation/test supervision out of training.
+
+#### 16.6.10 Initial controlled comparisons
+
+Research questions: (1) Does adaptation improve Qwen's laboratory video understanding? (2) Does the integrated system improve on frozen specialists? (3) Does supplying additional CV/procedural information help?
+
+| ID | Model | Input | Purpose |
+|---|---|---|---|
+| B0 | Frozen specialists (MS-TCN++, ActionFormer, Deformable DETR) | Their original inputs; existing cached predictions | Specialist performance reference on shared capabilities |
+| B1 | Frozen Qwen3-VL-4B | Video only | Native understanding baseline |
+| B2 | Same frozen Qwen3-VL-4B | Video + CV + protocol | Joint benefit of extra evidence before adaptation |
+| M1 | Fine-tuned Qwen3-VL-4B | Video + CV + protocol | Primary integrated system |
+
+Only M1 is a new initial SFT configuration, excluding T0 sanity training. B0 reuses cached predictions where available; full-recording DETR cache remains pending and final test predictions deferred until held-out evaluation. B1/B2 use frozen inference. This preserves the agreed single full-evidence training condition (§16.2), not separate training runs for all modalities.
+
+| Contrast | What it can establish |
+|---|---|
+| B1 vs B2 | Joint effect of CV and protocol on frozen Qwen under matched visual input |
+| B2 vs M1 | Effect of SFT under matched evidence and evaluation conditions |
+| B0 vs M1 | Integrated pipeline versus specialists on genuinely shared capabilities |
+| B1 vs M1 | Overall improvement over native Qwen (combined evidence and adaptation effects) |
+
+B0 lacks some capabilities: ActionFormer has no actor laterality, and conventional specialists cannot produce open-ended descriptions. Mark unsupported metrics unavailable, not incorrect. Compare shared semantic granularity (e.g. verb or hand-agnostic fused operation) and compatible temporal/spatial scopes; do not compare ActionFormer hand-agnostic output directly against hand-specific complete-operation F1 as if tasks were identical. A specialist-only reference may consist of several separate applicable metrics rather than an artificially integrated log. B1/B2 does not independently isolate CV from protocol or individual specialist contributions. B0/M1 changes architecture and available information, not one isolated factor. Retain identical evaluation windows, actual sampled visual inputs, task definitions, generation ceilings and scoring policies across comparable Qwen conditions. Use the same exact backbone/processor revision where applicable; differences in training state/evidence are the intended interventions. Optional genuine paired video one-shot demonstration comparison for frozen models on a small subset remains useful for separating prompt improvements from adaptation; demonstrations must come from train and no new run is authorized by this proposal. Exact B0 conversion/evidence selection, prompts, generation parameters and cost remain open.
+
+#### 16.6.11 Deferred ablations and causal interpretation
+
+| Future comparison | Question |
+|---|---|
+| With vs without DETR | Spatial evidence contribution |
+| With vs without ActionFormer | Atomic candidate contribution |
+| With vs without MS-TCN++ | Procedural prediction contribution |
+| With vs without expected protocol | Independent contextual knowledge contribution |
+| With vs without tracking | Predicted instance continuity benefit |
+| With vs without modality-dropout training | Reliability with missing/imperfect sources |
+| Independent vs integrated CV inputs | Explicit cross-specialist association benefit |
+| Generative SFT vs auxiliary heads | Specialized optimization benefit (retain M2a/M2b distinction, §8) |
+
+Select after observing actual downstream failures rather than execute Cartesian product. Removing a source from the trained M1 checkpoint is an inference-time sensitivity test, potentially distribution-shifted; it does not establish whether training without that source improves the model. Controlled training-policy comparison requires matched training runs with versus without the intervention. Earlier video-only/CV-only training comparisons are retained as future options, not required initial conditions. Tracking remains optional, and no specialist retraining, YOLO comparison or additional modality-dropout training is initiated by this proposal.
+
+#### 16.6.12 Evaluation progression and fixed validation pilot
+
+| Stage | Evaluation scope | Purpose |
+|---|---|---|
+| T0 | 32–64 training examples | Intentional overfit/sanity test, not generalization evidence |
+| M1 development | Fixed validation pilot | Generalization diagnostics and B0/B1/B2/M1 comparison |
+| Expanded training | Larger validation coverage | Protocol/participant-specific performance |
+| Final evaluation | Untouched official 35-recording test split | Held-out performance after selection |
+
+Proposed M1 pilot (p. 8):
+
+| Family/subset | Provisional count |
+|---|---:|
+| A Scene understanding | 10 queries |
+| B Atomic recognition | 10 queries |
+| C Temporal grounding | 10 queries |
+| D Verification | 10 queries |
+| E Joint reconstruction | 24 windows |
+| F Procedural reasoning | 10 local/global queries |
+| Total | 74 examples |
+
+Cover all seven protocols and multiple validation participants. Some overlapping source windows reduce duplicate preprocessing and review but are not independent samples. Joint reconstruction receives greatest emphasis because it corresponds directly to the scientific objective. Include ordinary uniformly selected windows and separately report challenge cases (rare operations, overlapping interactions, small objects, specialist failures). Do not present a difficulty-enriched subset as representative of natural distribution. Fixed validation references must be defined before comparison and remain separate from training. Exact window IDs, ordinary/challenge allocation, human-reviewed subset size, task query definitions and resource budget remain provisional. Ten examples per focused task suffice for detecting conspicuous failures, not strong statistical conclusions. This pilot does not replace expanded and final evaluation.
+
+For expanded evaluation report micro- and macro-averaged performance, protocol-specific results, and paired uncertainty intervals using recording/participant-level resampling rather than treating correlated frames, events or multiple queries on one clip as independent. Use paired units across comparable models and retain group membership; exact resampling scheme, interval method, macro averaging unit and handling of limited group counts remain to agree. Preserve official train/validation/test 161/30/35 split. No test access for development.
+
+#### 16.6.13 System efficiency, output validity and recovery policy
+
+| Metric | Purpose |
+|---|---|
+| Inference latency per window | Local compute |
+| Processing time per recording | End-to-end deployment cost |
+| Peak GPU memory | Hardware feasibility |
+| Input visual/text tokens | Representation efficiency |
+| Output tokens | Generation cost |
+| JSON parsing success | Output reliability |
+| Schema validity | Structural correctness |
+| Reference integrity | Resolving object/action/step IDs |
+
+Track raw parse success, schema compliance and reference integrity separately from semantic correctness. Malformed JSON may contain a correct semantic description; valid JSON may contain false actions. Both matter for pipeline usability. Report raw parsing and semantic performance under a predefined recovery policy; do not silently repair wrong predictions. Specify parse/recovery rules, invalid output accounting, timeouts, generation truncation and denominators before comparison. Report coverage/conditional semantic metrics and end-to-end failures separately rather than exclude failed outputs invisibly. Preserve raw predictions, recovery outcomes and configs. Measure comparable hardware/settings, include specialist preprocessing and aggregation in end-to-end cost, and distinguish cached reuse from total processing time. Exact instrumentation and latency/throughput policy remain open.
+
+#### 16.6.14 Interpretation and consolidated proposed design
+
+Avoid a single arbitrary weighted overall score that conceals experimental failure modes. Report a compact multidimensional dashboard (p. 9):
+
+| Dimension | Report |
+|---|---|
+| Atomic reconstruction (primary automated) | Complete-operation F1@0.5 and hierarchical precision/recall/F1 |
+| Temporal grounding | Mean tIoU, threshold recall, boundary errors and misses |
+| Procedural reconstruction | Frame accuracy, segmental F1 and edit score |
+| Specialist improvement | Correction, missed-event recovery, introduced errors |
+| Semantic reliability | Reviewed correctness, completeness, support, uncertainty/coverage |
+| System feasibility | Latency, memory, token cost, parse/schema/reference validity |
+
+An initial success would show M1 improvement over frozen B2 with matched inputs, useful correction/additional information beyond B0 on shared capabilities, and acceptable factual reliability. Do not set arbitrary improvement thresholds before observing baselines or claim overall superiority from an isolated metric gain. Interpret tradeoffs (e.g. semantic improvement with degraded procedure boundaries), input limitations, annotation incompleteness, sample uncertainty and compute cost. Retain both raw and reviewed reference results.
+
+**Consolidated proposal:** joint reconstruction primary; original FineBio plus reviewed visual reference; hierarchy metrics and tIoU/boundary errors; complete-operation F1@0.5 primary automated atomic metric; independent procedural metrics; correction/recovery/error introduction and claim-level evidence review; B0/B1/B2/M1 with one new initial training configuration; 74-example provisional fixed validation pilot; final official held-out test; paired recording/participant-level uncertainty; no exhaustive individual ablations or weighted composite score initially.
+
+**Open:** final approval, exact sample counts and membership, matching/threshold implementation, metric priorities and denominators, review rubric and budget, reference availability and recovery/aggregation policies. Dense identity references, complete semantic-event annotations and verified deviation examples remain dataset limitations. After settling this scheme and the construction policy (§16.4), next decide exact training configuration (§16.5): QLoRA rank/trainable modules, precision, batch size, accumulation, learning rate, training duration and GPU memory management. No evaluation code, new datasets, predictions, fine-tuning or experiments created by this documentation update.
 
 ### 16.7 Decision sequence and status
 
@@ -2507,9 +2764,9 @@ Retain specialist-only baselines where appropriate (section 10). These are compa
 - [x] Agree input architecture and representation principles (16.2): focused + joint examples, native full-frame video, task-dependent uniform sampling, independent CV, full protocol, independent windows, single full-evidence training condition without deliberate dropout, canonical records. Numerical settings and exact serialization provisional.
 - [x] Agree output representation (16.3): hierarchical graph-compatible JSON, hybrid vocabulary, cross-level local references, normalized boxes, clip-relative intervals/censoring, actual/expected step distinction, separate assessment and evidential status, compact supported focused/joint targets. Exact executable schema and supervision conversion pending.
 - [ ] Confirm documented supervision and training-example construction proposal (16.4): programmatic builder, hybrid sampling, targeted review, real cached errors, explicit projections, official splits and provisional staged counts; exact operational settings open.
-- [ ] **Next design topic after confirmation:** finalize evaluation and ablations before execution (16.6).
+- [ ] Confirm documented evaluation proposal (16.6): hierarchical metrics, joint reconstruction, one-to-one matching, human review, B0/B1/B2/M1 and provisional 74-example pilot; exact metric rules and reference membership open.
 - [ ] Construct and manually inspect pilot datasets and fixed validation references.
-- [ ] Agree exact QLoRA configuration; execute T0, then M1 only with approval (16.5).
+- [ ] **Next design topic after construction/evaluation confirmation:** agree exact QLoRA configuration (16.5); execute T0, then M1 only with approval.
 - [ ] Use downstream findings to prioritize M2 and targeted refinements.
 
-Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. The spatial pilot is complete per reports; do not reopen exhaustive specialist benchmarking before Qwen training. The supervision and construction proposal is documented (§16.4); confirm it, then discuss evaluation and controlled comparisons (§16.6), followed by exact training configuration. Do not reopen independent specialist audits or settled task/input/output architecture without downstream justification.
+Full-recording DETR cache preparation can proceed in parallel after adapting the runner; do not make unsettled Qwen hyperparameters a prerequisite for caching spatial detections. The spatial pilot is complete per reports; do not reopen exhaustive specialist benchmarking before Qwen training. The supervision/construction and evaluation proposals are documented (§16.4, §16.6); confirm them, then discuss exact training configuration (§16.5). Do not reopen independent specialist audits or settled task/input/output architecture without downstream justification.
