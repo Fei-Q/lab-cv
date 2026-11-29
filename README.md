@@ -1,5 +1,8 @@
 # Lab-CV v2.10: evidence-grounded laboratory video understanding
 
+**Current implementation update:** Dataset-readiness pass (2026-11-29): split-aware materializer, explicit review/release receipts and paired cluster comparison implemented; 63/74 validation reference drafts and 27/27 training diagnostic slots materialized, 500-slot training plan generated. All 23 CPU regressions passed. None of these drafts is released; dense inputs, remaining candidate caches, actual processor/P0, full M1 materialization, verified corrections and recording-level aggregation remain pending. See the [readiness guide](scripts/labcv_pipeline/qwen/READINESS.md) and [generated artifact backup](https://drive.google.com/file/d/1uhARkLI8Vc_iC7FL0PczakzB1riQX9x8/view?usp=drivesdk).
+
+
 Research project for COMS 4991-10, Deep Learning for Computer Vision. The objective is an inspectable offline execution log reconstructed from laboratory video, with object/hand roles, atomic actions, temporal events, procedural reasoning and evidence support. FineBio is the initial benchmark, not the full definition of correctness.
 
 ## Start here

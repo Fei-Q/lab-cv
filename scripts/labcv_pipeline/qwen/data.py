@@ -97,6 +97,10 @@ class Dataset:
         if mode=='train':require(split=='train','training requires train split')
         ns=json.loads(Path(vocab).read_text())['namespaces'];self.vocab={'hands':['left_hand','right_hand'],'verbs':list(ns['verb']),'objects':list(ns['coco_category']),'affected_object_absence':'none','step_labels':[k for k in ns['step'] if k!='background']}
         self.ids=list(ids) if ids is not None else [k for k,e in self.examples.items() if e['split']==split]
+        self.release=None
+        if mode=='train':
+            from release_dataset import load_release
+            self.release=load_release(self.root,split,self.ids,vocab=vocab)
         require(len(self.ids)==len(set(self.ids)),'duplicate example ID')
         for k in self.ids:
             e=self.examples[k];r=self.records[e['record_id']];require(e['split']==r['split']==split,'split mismatch');SCHEMA.validate(e['target']);require(set(e['target'])==set(e['requested_components']),'target projection mismatch')
@@ -104,6 +108,7 @@ class Dataset:
     def __len__(self):return len(self.ids)
     def __getitem__(self,i):
         e=self.examples[self.ids[i]];r,pixels,info=decode_visual(self.records[e['record_id']],self.video_dir,self.image_dir,self.manifest)
+        if self.release:require(info['source_sha256']==self.release['source_media_sha256_by_example'][e['example_id']],'released media hash differs')
         # Renderer consumes no target fields. Preserve availability; do not synthesize missing inputs.
         prompt=render(r,e,self.vocab)
         if info['kind']=='video':

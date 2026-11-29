@@ -1,5 +1,8 @@
 # Lab-CV v2.10: data staging, interfaces and execution gates
 
+**Current implementation update:** Dataset-readiness pass (2026-11-29): split-aware materializer, explicit review/release receipts and paired cluster comparison implemented; 63/74 validation reference drafts and 27/27 training diagnostic slots materialized, 500-slot training plan generated. All 23 CPU regressions passed. None of these drafts is released; dense inputs, remaining candidate caches, actual processor/P0, full M1 materialization, verified corrections and recording-level aggregation remain pending. See the [readiness guide](../qwen/READINESS.md) and [generated artifact backup](https://drive.google.com/file/d/1uhARkLI8Vc_iC7FL0PczakzB1riQX9x8/view?usp=drivesdk).
+
+
 This guide describes the published snapshot, not a command to execute new GPU work. The module READMEs are the source of the exact command line interfaces. Keep raw data, generated outputs and secrets outside Git.
 
 ## Generated artifact backup (v2.10)
@@ -50,7 +53,7 @@ python materialize_preview.py --dataset "$DATASET" --video-dir "$VIDEO_DIR" \
   --examples P02_01_02_A_image P02_01_02_B_focused P02_01_02_E_joint
 ```
 
-The `build.py` implementation is train-only and pilot-scale. It creates `evidence_records.jsonl` and `examples.jsonl` with separate targets, plus review queue, source manifest and report. `render_examples.py` produces draft model-facing text, not processed tensors. Use `--recordings` only with official training IDs. A missing dense receipt remains pending, not an empty detection result; mismatched digest or linkage is an error. Do not reuse a smoke tracker identity across full recordings. The validation sampler `plan_validation.py` reads metadata only; the 74 planned slots need their actual inputs and targets constructed before scoring.
+The historical `build.py` implementation is train-only and pilot-scale. For current split-aware construction, use `materialize_dataset.py` as documented in the [readiness guide](../qwen/READINESS.md). It creates `evidence_records.jsonl` and `examples.jsonl` with separate targets, plus review queue, source manifest and report. `render_examples.py` produces draft model-facing text, not processed tensors. Use `--recordings` only with official training IDs. A missing dense receipt remains pending, not an empty detection result; mismatched digest or linkage is an error. Do not reuse a smoke tracker identity across full recordings. The validation sampler `plan_validation.py` reads metadata only; the 74 planned slots need their actual inputs and targets constructed before scoring.
 
 ## Tests
 

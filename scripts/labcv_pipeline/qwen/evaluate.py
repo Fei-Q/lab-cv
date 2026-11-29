@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from data import SCHEMA, require, read_rows, index
+from build import sha
 
 ROLE=('hand','verb','manipulated_object','affected_object')
 LEVELS={'verb':('verb',),'hand_verb':ROLE[:2],'hand_verb_manipulated':ROLE[:3],'complete':ROLE,'verb_manipulated_affected':ROLE[1:]}
@@ -218,7 +219,11 @@ def evaluate(dataset,predictions=None,mode='predictions',split='valid',ids=None)
             tp=conf[l,l];ref=sum(v for (a,b),v in conf.items() if a==l);pred=sum(v for (a,b),v in conf.items() if b==l);class_stats[l]=prf({'tp':tp,'pred':pred,'ref':ref})
         vals=[v['f1'] for v in class_stats.values() if v['ref']>0];stats['verification']={'confusion':[{'ref':a,'pred':b,'count':v} for (a,b),v in sorted(conf.items())],'class':class_stats,'macro_f1_reference_present':float(np.mean(vals)) if vals else None}
         return {'metrics':d,'diagnostics':stats}
-    return {'mode':mode,'split':split,'n_examples':len(rows),'n_recordings':len({r['video_id'] for r in rows}),'parsed':sum(r['parsed'] is True for r in rows) if mode!='b0' else None,'valid':sum(r['valid'] is True for r in rows) if mode!='b0' else None,'all':aggregate(rows),'by_family':{f:aggregate([r for r in rows if r['family']==f]) for f in sorted({r['family'] for r in rows})},'rows':rows,'caution':'Window-level reference agreement only. B0 uses filtered prompt candidates, not full native benchmark. Train pilot is not validation. Unmatched is not hallucination.'}
+    return {'dataset_hashes':{n:sha(dataset/n) for n in ('examples.jsonl','evidence_records.jsonl','source_manifest.json')},'mode':mode,'split':split,'n_examples':len(rows),'n_recordings':len({r['video_id'] for r in rows}),'parsed':sum(r['parsed'] is True for r in rows) if mode!='b0' else None,'valid':sum(r['valid'] is True for r in rows) if mode!='b0' else None,'all':aggregate(rows),'by_family':{f:aggregate([r for r in rows if r['family']==f]) for f in sorted({r['family'] for r in rows})},'rows':rows,'caution':'Window-level reference agreement only. B0 uses filtered prompt candidates, not full native benchmark. Train pilot is not validation. Unmatched is not hallucination.'}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--dataset',type=Path,required=True);p.add_argument('--predictions',type=Path);p.add_argument('--mode',choices=['predictions','b0'],default='predictions');p.add_argument('--split',choices=['train','valid'],default='valid');p.add_argument('--out',type=Path,required=True);p.add_argument('--ids',type=Path);a=p.parse_args();require(a.mode=='b0' or a.predictions is not None,'predictions required');report=evaluate(a.dataset,a.predictions,a.mode,a.split,json.loads(a.ids.read_text()) if a.ids else None);a.out.parent.mkdir(parents=True,exist_ok=True);require(not a.out.exists(),'refuse overwrite');a.out.write_text(json.dumps(report,indent=2,allow_nan=False));print(f"Evaluated {report['n_examples']} examples; mode={a.mode}, valid={report['valid']}")
+    p=argparse.ArgumentParser();p.add_argument('--dataset',type=Path,required=True);p.add_argument('--predictions',type=Path);p.add_argument('--mode',choices=['predictions','b0'],default='predictions');p.add_argument('--split',choices=['train','valid'],default='valid');p.add_argument('--out',type=Path,required=True);p.add_argument('--ids',type=Path);p.add_argument('--inspection',action='store_true',help='allow unreleased diagnostic evaluation; not primary validation');a=p.parse_args();require(a.mode=='b0' or a.predictions is not None,'predictions required');ids=json.loads(a.ids.read_text()) if a.ids else None
+    if a.split=='valid' and not a.inspection:
+        from release_dataset import load_release
+        load_release(a.dataset,a.split,ids or [e['example_id'] for e in read_rows(a.dataset/'examples.jsonl') if e['split']==a.split])
+    report=evaluate(a.dataset,a.predictions,a.mode,a.split,ids);report['scope']='inspection' if a.inspection or a.split=='train' else 'released_validation';a.out.parent.mkdir(parents=True,exist_ok=True);require(not a.out.exists(),'refuse overwrite');a.out.write_text(json.dumps(report,indent=2,allow_nan=False));print(f"Evaluated {report['n_examples']} examples; mode={a.mode}, valid={report['valid']}")

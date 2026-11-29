@@ -122,11 +122,12 @@ def packet(status,records=None,source=None,reason=None):
 
 class Dense:
     """Adapter to labcv_full_cv_v1 NPZ layout. Fail closed for malformed receipts/arrays."""
-    def __init__(self,root,vid,classes,metadata):
+    def __init__(self,root,vid,classes,metadata,split="train"):
+        if split not in ("train","valid"):raise ValueError("development splits only")
         self.root=Path(root);self.vid=vid;self.classes=classes;self.det=None;self.track=None
-        folder=self.root/'train'/'detections'/vid
+        folder=self.root/split/'detections'/vid
         if not (folder/'receipt.json').is_file():return
-        r,z=self.read(folder);m=r['timebase'];assert r['split']=='train' and r['video_id']==vid and m['video_id']==vid
+        r,z=self.read(folder);m=r['timebase'];assert r['split']==split and r['video_id']==vid and m['video_id']==vid
         assert m['frame_count']==metadata['frame'] and abs(m['duration_s']-metadata['duration'])<1e-4 and Fraction(m['fps'])==FPS
         assert r['n_frames']==math.ceil(Fraction(m['frame_count'],1)/FPS*8) and z['frame_offsets'][-1]==r['n_candidates']
         assert np.all((z['score_native']>=0)&(z['score_native']<=1)) and len(z['score_native'])==len(z['class_id'])
@@ -137,7 +138,7 @@ class Dense:
         if prov.is_file():
             p=load(prov);assert r['detector_fingerprint']==sha_bytes(json.dumps(p,sort_keys=True).encode()) and p['fps']==8 and p['resize_scale_wh']==[1333,800]
         self.det=(r,z);self.by_source={int(k):i for i,k in enumerate(z['source_frame_index'])}
-        folder=self.root/'train'/'tracks'/vid
+        folder=self.root/split/'tracks'/vid
         if (folder/'receipt.json').is_file():
             q,y=self.read(folder)
             assert all(q[k]==r[k] for k in ('split','video_id','timebase','source_video_sha256','detector_fingerprint')) and q['detector_data_sha256']==r['data_sha256']

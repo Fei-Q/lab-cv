@@ -41,6 +41,10 @@ def main():
     ids=ids_from(a.ids) if a.ids else None
     # B2/M1 should not be treated as full input when sources are missing. An aligned JPEG may legitimately have no temporal predictions.
     ds=BaselineDataset(a.dataset,a.vocab,a.video_dir,a.image_dir,mode='eval',split=a.split,ids=ids,condition=a.condition)
+    if not a.allow_incomplete_inspection:
+        from release_dataset import load_release
+        ds.release=load_release(a.dataset,a.split,ds.ids,a.revision,a.vocab)
+        require(ds.release['max_tokens']==a.max_tokens and ds.release['max_new_tokens']==a.max_new_tokens,'inference token budget differs from release')
     from data import safe_media
     for i in ds.ids:
         e=ds.examples[i];r=ds.records[e['record_id']];v=r['visual'];safe_media(a.video_dir if v['kind']=='video' else a.image_dir,v['source_file'])

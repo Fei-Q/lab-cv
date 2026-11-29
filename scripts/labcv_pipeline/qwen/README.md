@@ -1,5 +1,8 @@
 # Lab-CV v2.10 Qwen training and baseline runner, preparation pass 1
 
+**Current implementation update:** Dataset-readiness pass (2026-11-29): split-aware materializer, explicit review/release receipts and paired cluster comparison implemented; 63/74 validation reference drafts and 27/27 training diagnostic slots materialized, 500-slot training plan generated. All 23 CPU regressions passed. None of these drafts is released; dense inputs, remaining candidate caches, actual processor/P0, full M1 materialization, verified corrections and recording-level aggregation remain pending. See the [readiness guide](READINESS.md) and [generated artifact backup](https://drive.google.com/file/d/1uhARkLI8Vc_iC7FL0PczakzB1riQX9x8/view?usp=drivesdk).
+
+
 **Status:** implementation and CPU regression testing complete for the modules below; actual Qwen processor, GPU quantization, optimizer, and adapter restore remain P0 integration gates. No GPU work or model downloads occurred in this pass. Preserve the previous 49-example dataset and original CV caches. This is a new standalone runner directory, not an overwrite of earlier artifacts.
 
 ## Archived preparation inputs
@@ -30,6 +33,8 @@ T0 defaults to 50 optimizer updates on 32–64 released examples, repeated deter
 P0 supports an explicit `--allow-unreleased-probe` flag to test actual tensor processing, backward, nonzero gradient, weight update and temporary adapter reload on inspection examples. Such a probe is not SFT release, not training results, and retains no adapter checkpoint. The reload test compares deterministic last supervised predecessor logits on the same loaded base; not full generation parity nor a proof of full resume correctness. T0/M1 always require released examples and complete relevant evidence, and D requires human-verified supervision. Never flip readiness flags merely to bypass a gate.
 
 ## Environment and execution (pending explicit GPU execution)
+
+For new datasets, first follow the [readiness guide](READINESS.md), including immutable review, processor audit and release receipt. Earlier commands below are the historical inspection workflow; primary validation and normal training now enforce a release receipt.
 
 Create a **new** Qwen environment separate from all CV environments. Python 3.10/3.11. Proposed core versions: torch 2.8.0 / torchvision 0.23.0 CUDA 12.6 wheel pair; Transformers 4.57.3, PEFT 0.18.0, bitsandbytes 0.48.2, Accelerate 1.11.0. These are candidate pins, not an installed and validated dependency lock. Check driver compatibility on chosen GPU; actual resolved package versions recorded by model audit. FFmpeg/ffprobe required. No install was executed in this pass.
 

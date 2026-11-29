@@ -1,5 +1,8 @@
 # Lab-CV v2.10 offline pipeline: implementation snapshot, 2026-11-29
 
+**Current implementation update:** Dataset-readiness pass (2026-11-29): split-aware materializer, explicit review/release receipts and paired cluster comparison implemented; 63/74 validation reference drafts and 27/27 training diagnostic slots materialized, 500-slot training plan generated. All 23 CPU regressions passed. None of these drafts is released; dense inputs, remaining candidate caches, actual processor/P0, full M1 materialization, verified corrections and recording-level aggregation remain pending. See the [readiness guide](qwen/READINESS.md) and [generated artifact backup](https://drive.google.com/file/d/1uhARkLI8Vc_iC7FL0PczakzB1riQX9x8/view?usp=drivesdk).
+
+
 **Status:** Approved research design; source and preliminary CPU implementation available. Not an SFT dataset release, not an end-to-end validated training pipeline. No execution is implied by committing these files. Start with the [active v2.10 research plan](../../docs/decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md), which defines objectives, supervision, comparisons, and deferred work. The project and current implementation both use **v2.10**. The earlier proposed v3.0 designation was superseded by v2.10, not retained as a separate active implementation version. Historical archive filenames, schema identifiers, cache paths and hashes are preserved for reproducibility. The [superseded draft](docs/design_v3_snapshot.md) is retained only as provenance.
 
 ## Source layout

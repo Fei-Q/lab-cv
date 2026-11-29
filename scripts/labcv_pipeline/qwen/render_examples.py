@@ -15,7 +15,7 @@ def render(record,example,vocabulary):
         rules.append(base+('}.' if example['family']=='B' else ',id,start_s,end_s,start_truncated,end_truncated}. Use unique IDs within the output.'))
     if 'intervals' in fields:rules.append('intervals: list of {start_s,end_s,start_truncated,end_truncated}.')
     if 'steps' in fields:rules.append('steps: list of {id,label,start_s,end_s,start_truncated,end_truncated}.'+(' Include temporal_action_links:[{action_ref,overlap_fraction}] for overlapping actions only.' if 'actions' in fields else ''))
-    if 'verification' in fields:rules.append('verification: list of {candidate_ref,assessment}; assessment is retain, revise, reject or unresolved. A revise assessment may additionally return corrected records if requested in a future task variant.')
+    if 'verification' in fields:rules.append('verification: list of {candidate_ref,assessment}; assessment is retain, revise, reject or unresolved. A revise assessment must reference the corrected action when actions are requested; otherwise return no correction records.')
     # Labels are independent vocabulary, not window-specific reference answers.
     sections=[example['question'],'OUTPUT CONTRACT: only '+', '.join(fields)+'. '+' '.join(rules),
               'VOCABULARY: '+compact(vocabulary)]

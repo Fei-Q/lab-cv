@@ -1,0 +1,3871 @@
+{
+  "status": "sampling_plan_not_materialized",
+  "split": "train",
+  "seed": 42,
+  "e_atomic_fraction": 0.0,
+  "counts": {
+    "A": 50,
+    "B": 75,
+    "C": 75,
+    "D": 75,
+    "E": 150,
+    "F": 75
+  },
+  "n_slots": 500,
+  "slots": [
+    {
+      "slot_id": "TA0001",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P22_04_01",
+      "seed": "42:A:0:P22_04_01",
+      "image_file": "P22_04_01_009562.jpg"
+    },
+    {
+      "slot_id": "TA0002",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P27_01_01",
+      "seed": "42:A:1:P27_01_01",
+      "image_file": "P27_01_01_003358.jpg"
+    },
+    {
+      "slot_id": "TA0003",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P19_06_01",
+      "seed": "42:A:2:P19_06_01",
+      "image_file": "P19_06_01_001798.jpg"
+    },
+    {
+      "slot_id": "TA0004",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P04_03_02",
+      "seed": "42:A:3:P04_03_02",
+      "image_file": "P04_03_02_000801.jpg"
+    },
+    {
+      "slot_id": "TA0005",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P01_02_02",
+      "seed": "42:A:4:P01_02_02",
+      "image_file": "P01_02_02_002258.jpg"
+    },
+    {
+      "slot_id": "TA0006",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P21_07_01",
+      "seed": "42:A:5:P21_07_01",
+      "image_file": "P21_07_01_007144.jpg"
+    },
+    {
+      "slot_id": "TA0007",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P12_05_01",
+      "seed": "42:A:6:P12_05_01",
+      "image_file": "P12_05_01_007271.jpg"
+    },
+    {
+      "slot_id": "TA0008",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P16_04_01",
+      "seed": "42:A:7:P16_04_01",
+      "image_file": "P16_04_01_003523.jpg"
+    },
+    {
+      "slot_id": "TA0009",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P26_01_01",
+      "seed": "42:A:8:P26_01_01",
+      "image_file": "P26_01_01_003311.jpg"
+    },
+    {
+      "slot_id": "TA0010",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P14_07_01",
+      "seed": "42:A:9:P14_07_01",
+      "image_file": "P14_07_01_001247.jpg"
+    },
+    {
+      "slot_id": "TA0011",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P11_02_01",
+      "seed": "42:A:10:P11_02_01",
+      "image_file": "P11_02_01_000760.jpg"
+    },
+    {
+      "slot_id": "TA0012",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P31_06_01",
+      "seed": "42:A:11:P31_06_01",
+      "image_file": "P31_06_01_004056.jpg"
+    },
+    {
+      "slot_id": "TA0013",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P07_05_01",
+      "seed": "42:A:12:P07_05_01",
+      "image_file": "P07_05_01_002516.jpg"
+    },
+    {
+      "slot_id": "TA0014",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P18_03_01",
+      "seed": "42:A:13:P18_03_01",
+      "image_file": "P18_03_01_007975.jpg"
+    },
+    {
+      "slot_id": "TA0015",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P06_04_02",
+      "seed": "42:A:14:P06_04_02",
+      "image_file": "P06_04_02_007755.jpg"
+    },
+    {
+      "slot_id": "TA0016",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P25_01_01",
+      "seed": "42:A:15:P25_01_01",
+      "image_file": "P25_01_01_000323.jpg"
+    },
+    {
+      "slot_id": "TA0017",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P10_06_01",
+      "seed": "42:A:16:P10_06_01",
+      "image_file": "P10_06_01_005256.jpg"
+    },
+    {
+      "slot_id": "TA0018",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P23_05_01",
+      "seed": "42:A:17:P23_05_01",
+      "image_file": "P23_05_01_003615.jpg"
+    },
+    {
+      "slot_id": "TA0019",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P02_03_01",
+      "seed": "42:A:18:P02_03_01",
+      "image_file": "P02_03_01_005826.jpg"
+    },
+    {
+      "slot_id": "TA0020",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P29_07_01",
+      "seed": "42:A:19:P29_07_01",
+      "image_file": "P29_07_01_003018.jpg"
+    },
+    {
+      "slot_id": "TA0021",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P17_02_01",
+      "seed": "42:A:20:P17_02_01",
+      "image_file": "P17_02_01_004013.jpg"
+    },
+    {
+      "slot_id": "TA0022",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P30_05_01",
+      "seed": "42:A:21:P30_05_01",
+      "image_file": "P30_05_01_001711.jpg"
+    },
+    {
+      "slot_id": "TA0023",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P11_01_01",
+      "seed": "42:A:22:P11_01_01",
+      "image_file": "P11_01_01_000872.jpg"
+    },
+    {
+      "slot_id": "TA0024",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P14_06_01",
+      "seed": "42:A:23:P14_06_01",
+      "image_file": "P14_06_01_004016.jpg"
+    },
+    {
+      "slot_id": "TA0025",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P16_02_01",
+      "seed": "42:A:24:P16_02_01",
+      "image_file": "P16_02_01_002982.jpg"
+    },
+    {
+      "slot_id": "TA0026",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P26_07_01",
+      "seed": "42:A:25:P26_07_01",
+      "image_file": "P26_07_01_004084.jpg"
+    },
+    {
+      "slot_id": "TA0027",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P23_04_01",
+      "seed": "42:A:26:P23_04_01",
+      "image_file": "P23_04_01_003433.jpg"
+    },
+    {
+      "slot_id": "TA0028",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P01_03_01",
+      "seed": "42:A:27:P01_03_01",
+      "image_file": "P01_03_01_000171.jpg"
+    },
+    {
+      "slot_id": "TA0029",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P18_01_02",
+      "seed": "42:A:28:P18_01_02",
+      "image_file": "P18_01_02_002289.jpg"
+    },
+    {
+      "slot_id": "TA0030",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P21_06_01",
+      "seed": "42:A:29:P21_06_01",
+      "image_file": "P21_06_01_003051.jpg"
+    },
+    {
+      "slot_id": "TA0031",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P27_07_01",
+      "seed": "42:A:30:P27_07_01",
+      "image_file": "P27_07_01_000631.jpg"
+    },
+    {
+      "slot_id": "TA0032",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P25_05_01",
+      "seed": "42:A:31:P25_05_01",
+      "image_file": "P25_05_01_004050.jpg"
+    },
+    {
+      "slot_id": "TA0033",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P04_03_01",
+      "seed": "42:A:32:P04_03_01",
+      "image_file": "P04_03_01_007402.jpg"
+    },
+    {
+      "slot_id": "TA0034",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P06_02_01",
+      "seed": "42:A:33:P06_02_01",
+      "image_file": "P06_02_01_004881.jpg"
+    },
+    {
+      "slot_id": "TA0035",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P07_04_01",
+      "seed": "42:A:34:P07_04_01",
+      "image_file": "P07_04_01_000324.jpg"
+    },
+    {
+      "slot_id": "TA0036",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P12_06_01",
+      "seed": "42:A:35:P12_06_01",
+      "image_file": "P12_06_01_005064.jpg"
+    },
+    {
+      "slot_id": "TA0037",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P19_07_01",
+      "seed": "42:A:36:P19_07_01",
+      "image_file": "P19_07_01_004919.jpg"
+    },
+    {
+      "slot_id": "TA0038",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P22_01_02",
+      "seed": "42:A:37:P22_01_02",
+      "image_file": "P22_01_02_002561.jpg"
+    },
+    {
+      "slot_id": "TA0039",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P10_05_01",
+      "seed": "42:A:38:P10_05_01",
+      "image_file": "P10_05_01_003944.jpg"
+    },
+    {
+      "slot_id": "TA0040",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P02_02_02",
+      "seed": "42:A:39:P02_02_02",
+      "image_file": "P02_02_02_000102.jpg"
+    },
+    {
+      "slot_id": "TA0041",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P17_04_01",
+      "seed": "42:A:40:P17_04_01",
+      "image_file": "P17_04_01_000785.jpg"
+    },
+    {
+      "slot_id": "TA0042",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P14_03_01",
+      "seed": "42:A:41:P14_03_01",
+      "image_file": "P14_03_01_005981.jpg"
+    },
+    {
+      "slot_id": "TA0043",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P31_07_01",
+      "seed": "42:A:42:P31_07_01",
+      "image_file": "P31_07_01_004602.jpg"
+    },
+    {
+      "slot_id": "TA0044",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P30_01_01",
+      "seed": "42:A:43:P30_01_01",
+      "image_file": "P30_01_01_001574.jpg"
+    },
+    {
+      "slot_id": "TA0045",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P29_02_01",
+      "seed": "42:A:44:P29_02_01",
+      "image_file": "P29_02_01_001268.jpg"
+    },
+    {
+      "slot_id": "TA0046",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P22_06_01",
+      "seed": "42:A:45:P22_06_01",
+      "image_file": "P22_06_01_007088.jpg"
+    },
+    {
+      "slot_id": "TA0047",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P26_04_01",
+      "seed": "42:A:46:P26_04_01",
+      "image_file": "P26_04_01_001799.jpg"
+    },
+    {
+      "slot_id": "TA0048",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P01_05_01",
+      "seed": "42:A:47:P01_05_01",
+      "image_file": "P01_05_01_003808.jpg"
+    },
+    {
+      "slot_id": "TA0049",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P06_03_01",
+      "seed": "42:A:48:P06_03_01",
+      "image_file": "P06_03_01_008320.jpg"
+    },
+    {
+      "slot_id": "TA0050",
+      "family": "A",
+      "variant": "image",
+      "video_id": "P23_02_01",
+      "seed": "42:A:49:P23_02_01",
+      "image_file": "P23_02_01_000227.jpg"
+    },
+    {
+      "slot_id": "TB0001",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P14_07_01",
+      "seed": "42:B:0:P14_07_01"
+    },
+    {
+      "slot_id": "TB0002",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P04_04_02",
+      "seed": "42:B:1:P04_04_02"
+    },
+    {
+      "slot_id": "TB0003",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P23_02_01",
+      "seed": "42:B:2:P23_02_01"
+    },
+    {
+      "slot_id": "TB0004",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P18_03_01",
+      "seed": "42:B:3:P18_03_01"
+    },
+    {
+      "slot_id": "TB0005",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P26_01_01",
+      "seed": "42:B:4:P26_01_01"
+    },
+    {
+      "slot_id": "TB0006",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P27_06_01",
+      "seed": "42:B:5:P27_06_01"
+    },
+    {
+      "slot_id": "TB0007",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P30_05_01",
+      "seed": "42:B:6:P30_05_01"
+    },
+    {
+      "slot_id": "TB0008",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P02_04_02",
+      "seed": "42:B:7:P02_04_02"
+    },
+    {
+      "slot_id": "TB0009",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P06_02_02",
+      "seed": "42:B:8:P06_02_02"
+    },
+    {
+      "slot_id": "TB0010",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P16_01_01",
+      "seed": "42:B:9:P16_01_01"
+    },
+    {
+      "slot_id": "TB0011",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P10_07_01",
+      "seed": "42:B:10:P10_07_01"
+    },
+    {
+      "slot_id": "TB0012",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P22_06_01",
+      "seed": "42:B:11:P22_06_01"
+    },
+    {
+      "slot_id": "TB0013",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P21_05_01",
+      "seed": "42:B:12:P21_05_01"
+    },
+    {
+      "slot_id": "TB0014",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P25_03_01",
+      "seed": "42:B:13:P25_03_01"
+    },
+    {
+      "slot_id": "TB0015",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P31_02_01",
+      "seed": "42:B:14:P31_02_01"
+    },
+    {
+      "slot_id": "TB0016",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P01_04_02",
+      "seed": "42:B:15:P01_04_02"
+    },
+    {
+      "slot_id": "TB0017",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P17_05_02",
+      "seed": "42:B:16:P17_05_02"
+    },
+    {
+      "slot_id": "TB0018",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P12_01_01",
+      "seed": "42:B:17:P12_01_01"
+    },
+    {
+      "slot_id": "TB0019",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P19_07_01",
+      "seed": "42:B:18:P19_07_01"
+    },
+    {
+      "slot_id": "TB0020",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P11_03_01",
+      "seed": "42:B:19:P11_03_01"
+    },
+    {
+      "slot_id": "TB0021",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P29_06_01",
+      "seed": "42:B:20:P29_06_01"
+    },
+    {
+      "slot_id": "TB0022",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P07_02_01",
+      "seed": "42:B:21:P07_02_01"
+    },
+    {
+      "slot_id": "TB0023",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P14_04_01",
+      "seed": "42:B:22:P14_04_01"
+    },
+    {
+      "slot_id": "TB0024",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P22_06_02",
+      "seed": "42:B:23:P22_06_02"
+    },
+    {
+      "slot_id": "TB0025",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P26_07_01",
+      "seed": "42:B:24:P26_07_01"
+    },
+    {
+      "slot_id": "TB0026",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P02_01_01",
+      "seed": "42:B:25:P02_01_01"
+    },
+    {
+      "slot_id": "TB0027",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P04_03_02",
+      "seed": "42:B:26:P04_03_02"
+    },
+    {
+      "slot_id": "TB0028",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P18_05_01",
+      "seed": "42:B:27:P18_05_01"
+    },
+    {
+      "slot_id": "TB0029",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P16_02_01",
+      "seed": "42:B:28:P16_02_01"
+    },
+    {
+      "slot_id": "TB0030",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P10_06_01",
+      "seed": "42:B:29:P10_06_01"
+    },
+    {
+      "slot_id": "TB0031",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P23_03_01",
+      "seed": "42:B:30:P23_03_01"
+    },
+    {
+      "slot_id": "TB0032",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P25_04_01",
+      "seed": "42:B:31:P25_04_01"
+    },
+    {
+      "slot_id": "TB0033",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P07_05_01",
+      "seed": "42:B:32:P07_05_01"
+    },
+    {
+      "slot_id": "TB0034",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P01_01_02",
+      "seed": "42:B:33:P01_01_02"
+    },
+    {
+      "slot_id": "TB0035",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P17_07_01",
+      "seed": "42:B:34:P17_07_01"
+    },
+    {
+      "slot_id": "TB0036",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P06_02_01",
+      "seed": "42:B:35:P06_02_01"
+    },
+    {
+      "slot_id": "TB0037",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P19_06_01",
+      "seed": "42:B:36:P19_06_01"
+    },
+    {
+      "slot_id": "TB0038",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P31_05_01",
+      "seed": "42:B:37:P31_05_01"
+    },
+    {
+      "slot_id": "TB0039",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P30_01_01",
+      "seed": "42:B:38:P30_01_01"
+    },
+    {
+      "slot_id": "TB0040",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P11_04_01",
+      "seed": "42:B:39:P11_04_01"
+    },
+    {
+      "slot_id": "TB0041",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P27_07_01",
+      "seed": "42:B:40:P27_07_01"
+    },
+    {
+      "slot_id": "TB0042",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P14_03_01",
+      "seed": "42:B:41:P14_03_01"
+    },
+    {
+      "slot_id": "TB0043",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P21_01_01",
+      "seed": "42:B:42:P21_01_01"
+    },
+    {
+      "slot_id": "TB0044",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P12_05_01",
+      "seed": "42:B:43:P12_05_01"
+    },
+    {
+      "slot_id": "TB0045",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P29_02_01",
+      "seed": "42:B:44:P29_02_01"
+    },
+    {
+      "slot_id": "TB0046",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P04_04_01",
+      "seed": "42:B:45:P04_04_01"
+    },
+    {
+      "slot_id": "TB0047",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P26_06_01",
+      "seed": "42:B:46:P26_06_01"
+    },
+    {
+      "slot_id": "TB0048",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P02_03_01",
+      "seed": "42:B:47:P02_03_01"
+    },
+    {
+      "slot_id": "TB0049",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P18_07_01",
+      "seed": "42:B:48:P18_07_01"
+    },
+    {
+      "slot_id": "TB0050",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P22_04_01",
+      "seed": "42:B:49:P22_04_01"
+    },
+    {
+      "slot_id": "TB0051",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P10_02_01",
+      "seed": "42:B:50:P10_02_01"
+    },
+    {
+      "slot_id": "TB0052",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P07_01_01",
+      "seed": "42:B:51:P07_01_01"
+    },
+    {
+      "slot_id": "TB0053",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P06_05_02",
+      "seed": "42:B:52:P06_05_02"
+    },
+    {
+      "slot_id": "TB0054",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P01_03_02",
+      "seed": "42:B:53:P01_03_02"
+    },
+    {
+      "slot_id": "TB0055",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P30_06_01",
+      "seed": "42:B:54:P30_06_01"
+    },
+    {
+      "slot_id": "TB0056",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P31_07_01",
+      "seed": "42:B:55:P31_07_01"
+    },
+    {
+      "slot_id": "TB0057",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P25_02_01",
+      "seed": "42:B:56:P25_02_01"
+    },
+    {
+      "slot_id": "TB0058",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P19_01_01",
+      "seed": "42:B:57:P19_01_01"
+    },
+    {
+      "slot_id": "TB0059",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P16_03_01",
+      "seed": "42:B:58:P16_03_01"
+    },
+    {
+      "slot_id": "TB0060",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P17_04_01",
+      "seed": "42:B:59:P17_04_01"
+    },
+    {
+      "slot_id": "TB0061",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P11_05_01",
+      "seed": "42:B:60:P11_05_01"
+    },
+    {
+      "slot_id": "TB0062",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P12_06_01",
+      "seed": "42:B:61:P12_06_01"
+    },
+    {
+      "slot_id": "TB0063",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P21_07_01",
+      "seed": "42:B:62:P21_07_01"
+    },
+    {
+      "slot_id": "TB0064",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P29_01_01",
+      "seed": "42:B:63:P29_01_01"
+    },
+    {
+      "slot_id": "TB0065",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P27_05_01",
+      "seed": "42:B:64:P27_05_01"
+    },
+    {
+      "slot_id": "TB0066",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P23_04_01",
+      "seed": "42:B:65:P23_04_01"
+    },
+    {
+      "slot_id": "TB0067",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P14_02_01",
+      "seed": "42:B:66:P14_02_01"
+    },
+    {
+      "slot_id": "TB0068",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P01_03_01",
+      "seed": "42:B:67:P01_03_01"
+    },
+    {
+      "slot_id": "TB0069",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P31_06_01",
+      "seed": "42:B:68:P31_06_01"
+    },
+    {
+      "slot_id": "TB0070",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P11_07_01",
+      "seed": "42:B:69:P11_07_01"
+    },
+    {
+      "slot_id": "TB0071",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P04_02_02",
+      "seed": "42:B:70:P04_02_02"
+    },
+    {
+      "slot_id": "TB0072",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P02_04_01",
+      "seed": "42:B:71:P02_04_01"
+    },
+    {
+      "slot_id": "TB0073",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P22_01_02",
+      "seed": "42:B:72:P22_01_02"
+    },
+    {
+      "slot_id": "TB0074",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P25_05_01",
+      "seed": "42:B:73:P25_05_01"
+    },
+    {
+      "slot_id": "TB0075",
+      "family": "B",
+      "variant": "focused",
+      "video_id": "P07_03_01",
+      "seed": "42:B:74:P07_03_01"
+    },
+    {
+      "slot_id": "TC0001",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P19_02_01",
+      "seed": "42:C:0:P19_02_01"
+    },
+    {
+      "slot_id": "TC0002",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P17_03_01",
+      "seed": "42:C:1:P17_03_01"
+    },
+    {
+      "slot_id": "TC0003",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P11_05_01",
+      "seed": "42:C:2:P11_05_01"
+    },
+    {
+      "slot_id": "TC0004",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P22_06_01",
+      "seed": "42:C:3:P22_06_01"
+    },
+    {
+      "slot_id": "TC0005",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P07_01_01",
+      "seed": "42:C:4:P07_01_01"
+    },
+    {
+      "slot_id": "TC0006",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P30_07_01",
+      "seed": "42:C:5:P30_07_01"
+    },
+    {
+      "slot_id": "TC0007",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P06_04_02",
+      "seed": "42:C:6:P06_04_02"
+    },
+    {
+      "slot_id": "TC0008",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P02_02_02",
+      "seed": "42:C:7:P02_02_02"
+    },
+    {
+      "slot_id": "TC0009",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P26_01_01",
+      "seed": "42:C:8:P26_01_01"
+    },
+    {
+      "slot_id": "TC0010",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P10_07_01",
+      "seed": "42:C:9:P10_07_01"
+    },
+    {
+      "slot_id": "TC0011",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P31_05_01",
+      "seed": "42:C:10:P31_05_01"
+    },
+    {
+      "slot_id": "TC0012",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P04_03_02",
+      "seed": "42:C:11:P04_03_02"
+    },
+    {
+      "slot_id": "TC0013",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P18_04_01",
+      "seed": "42:C:12:P18_04_01"
+    },
+    {
+      "slot_id": "TC0014",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P27_06_01",
+      "seed": "42:C:13:P27_06_01"
+    },
+    {
+      "slot_id": "TC0015",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P21_02_01",
+      "seed": "42:C:14:P21_02_01"
+    },
+    {
+      "slot_id": "TC0016",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P01_01_02",
+      "seed": "42:C:15:P01_01_02"
+    },
+    {
+      "slot_id": "TC0017",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P23_05_01",
+      "seed": "42:C:16:P23_05_01"
+    },
+    {
+      "slot_id": "TC0018",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P14_03_01",
+      "seed": "42:C:17:P14_03_01"
+    },
+    {
+      "slot_id": "TC0019",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P29_07_01",
+      "seed": "42:C:18:P29_07_01"
+    },
+    {
+      "slot_id": "TC0020",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P12_06_01",
+      "seed": "42:C:19:P12_06_01"
+    },
+    {
+      "slot_id": "TC0021",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P25_04_01",
+      "seed": "42:C:20:P25_04_01"
+    },
+    {
+      "slot_id": "TC0022",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P16_05_01",
+      "seed": "42:C:21:P16_05_01"
+    },
+    {
+      "slot_id": "TC0023",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P17_01_01",
+      "seed": "42:C:22:P17_01_01"
+    },
+    {
+      "slot_id": "TC0024",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P06_02_02",
+      "seed": "42:C:23:P06_02_02"
+    },
+    {
+      "slot_id": "TC0025",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P22_07_01",
+      "seed": "42:C:24:P22_07_01"
+    },
+    {
+      "slot_id": "TC0026",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P26_04_01",
+      "seed": "42:C:25:P26_04_01"
+    },
+    {
+      "slot_id": "TC0027",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P10_06_01",
+      "seed": "42:C:26:P10_06_01"
+    },
+    {
+      "slot_id": "TC0028",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P02_03_02",
+      "seed": "42:C:27:P02_03_02"
+    },
+    {
+      "slot_id": "TC0029",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P30_05_01",
+      "seed": "42:C:28:P30_05_01"
+    },
+    {
+      "slot_id": "TC0030",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P01_01_01",
+      "seed": "42:C:29:P01_01_01"
+    },
+    {
+      "slot_id": "TC0031",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P11_02_01",
+      "seed": "42:C:30:P11_02_01"
+    },
+    {
+      "slot_id": "TC0032",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P18_06_01",
+      "seed": "42:C:31:P18_06_01"
+    },
+    {
+      "slot_id": "TC0033",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P16_03_01",
+      "seed": "42:C:32:P16_03_01"
+    },
+    {
+      "slot_id": "TC0034",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P27_07_01",
+      "seed": "42:C:33:P27_07_01"
+    },
+    {
+      "slot_id": "TC0035",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P23_04_01",
+      "seed": "42:C:34:P23_04_01"
+    },
+    {
+      "slot_id": "TC0036",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P07_05_01",
+      "seed": "42:C:35:P07_05_01"
+    },
+    {
+      "slot_id": "TC0037",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P19_01_01",
+      "seed": "42:C:36:P19_01_01"
+    },
+    {
+      "slot_id": "TC0038",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P04_02_01",
+      "seed": "42:C:37:P04_02_01"
+    },
+    {
+      "slot_id": "TC0039",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P14_07_01",
+      "seed": "42:C:38:P14_07_01"
+    },
+    {
+      "slot_id": "TC0040",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P21_06_01",
+      "seed": "42:C:39:P21_06_01"
+    },
+    {
+      "slot_id": "TC0041",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P25_03_01",
+      "seed": "42:C:40:P25_03_01"
+    },
+    {
+      "slot_id": "TC0042",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P11_04_01",
+      "seed": "42:C:41:P11_04_01"
+    },
+    {
+      "slot_id": "TC0043",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P31_01_01",
+      "seed": "42:C:42:P31_01_01"
+    },
+    {
+      "slot_id": "TC0044",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P12_05_01",
+      "seed": "42:C:43:P12_05_01"
+    },
+    {
+      "slot_id": "TC0045",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P29_06_01",
+      "seed": "42:C:44:P29_06_01"
+    },
+    {
+      "slot_id": "TC0046",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P06_03_01",
+      "seed": "42:C:45:P06_03_01"
+    },
+    {
+      "slot_id": "TC0047",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P22_02_02",
+      "seed": "42:C:46:P22_02_02"
+    },
+    {
+      "slot_id": "TC0048",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P26_07_01",
+      "seed": "42:C:47:P26_07_01"
+    },
+    {
+      "slot_id": "TC0049",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P01_04_02",
+      "seed": "42:C:48:P01_04_02"
+    },
+    {
+      "slot_id": "TC0050",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P10_01_01",
+      "seed": "42:C:49:P10_01_01"
+    },
+    {
+      "slot_id": "TC0051",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P18_05_01",
+      "seed": "42:C:50:P18_05_01"
+    },
+    {
+      "slot_id": "TC0052",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P30_06_01",
+      "seed": "42:C:51:P30_06_01"
+    },
+    {
+      "slot_id": "TC0053",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P07_02_01",
+      "seed": "42:C:52:P07_02_01"
+    },
+    {
+      "slot_id": "TC0054",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P17_07_01",
+      "seed": "42:C:53:P17_07_01"
+    },
+    {
+      "slot_id": "TC0055",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P02_03_01",
+      "seed": "42:C:54:P02_03_01"
+    },
+    {
+      "slot_id": "TC0056",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P04_04_01",
+      "seed": "42:C:55:P04_04_01"
+    },
+    {
+      "slot_id": "TC0057",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P27_05_01",
+      "seed": "42:C:56:P27_05_01"
+    },
+    {
+      "slot_id": "TC0058",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P25_01_01",
+      "seed": "42:C:57:P25_01_01"
+    },
+    {
+      "slot_id": "TC0059",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P14_02_01",
+      "seed": "42:C:58:P14_02_01"
+    },
+    {
+      "slot_id": "TC0060",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P19_06_01",
+      "seed": "42:C:59:P19_06_01"
+    },
+    {
+      "slot_id": "TC0061",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P21_07_01",
+      "seed": "42:C:60:P21_07_01"
+    },
+    {
+      "slot_id": "TC0062",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P23_03_01",
+      "seed": "42:C:61:P23_03_01"
+    },
+    {
+      "slot_id": "TC0063",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P16_04_01",
+      "seed": "42:C:62:P16_04_01"
+    },
+    {
+      "slot_id": "TC0064",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P29_01_01",
+      "seed": "42:C:63:P29_01_01"
+    },
+    {
+      "slot_id": "TC0065",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P31_02_01",
+      "seed": "42:C:64:P31_02_01"
+    },
+    {
+      "slot_id": "TC0066",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P22_05_03",
+      "seed": "42:C:65:P22_05_03"
+    },
+    {
+      "slot_id": "TC0067",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P26_03_01",
+      "seed": "42:C:66:P26_03_01"
+    },
+    {
+      "slot_id": "TC0068",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P18_07_01",
+      "seed": "42:C:67:P18_07_01"
+    },
+    {
+      "slot_id": "TC0069",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P01_04_01",
+      "seed": "42:C:68:P01_04_01"
+    },
+    {
+      "slot_id": "TC0070",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P17_06_01",
+      "seed": "42:C:69:P17_06_01"
+    },
+    {
+      "slot_id": "TC0071",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P12_01_01",
+      "seed": "42:C:70:P12_01_01"
+    },
+    {
+      "slot_id": "TC0072",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P10_05_01",
+      "seed": "42:C:71:P10_05_01"
+    },
+    {
+      "slot_id": "TC0073",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P06_02_01",
+      "seed": "42:C:72:P06_02_01"
+    },
+    {
+      "slot_id": "TC0074",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P07_03_01",
+      "seed": "42:C:73:P07_03_01"
+    },
+    {
+      "slot_id": "TC0075",
+      "family": "C",
+      "variant": "grounding",
+      "video_id": "P11_07_01",
+      "seed": "42:C:74:P11_07_01"
+    },
+    {
+      "slot_id": "TD0001",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P18_02_02",
+      "seed": "42:D:0:P18_02_02"
+    },
+    {
+      "slot_id": "TD0002",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P22_06_02",
+      "seed": "42:D:1:P22_06_02"
+    },
+    {
+      "slot_id": "TD0003",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P06_03_01",
+      "seed": "42:D:2:P06_03_01"
+    },
+    {
+      "slot_id": "TD0004",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P04_05_02",
+      "seed": "42:D:3:P04_05_02"
+    },
+    {
+      "slot_id": "TD0005",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P21_07_01",
+      "seed": "42:D:4:P21_07_01"
+    },
+    {
+      "slot_id": "TD0006",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P02_01_02",
+      "seed": "42:D:5:P02_01_02"
+    },
+    {
+      "slot_id": "TD0007",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P16_04_01",
+      "seed": "42:D:6:P16_04_01"
+    },
+    {
+      "slot_id": "TD0008",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P31_02_01",
+      "seed": "42:D:7:P31_02_01"
+    },
+    {
+      "slot_id": "TD0009",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P27_07_01",
+      "seed": "42:D:8:P27_07_01"
+    },
+    {
+      "slot_id": "TD0010",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P11_04_01",
+      "seed": "42:D:9:P11_04_01"
+    },
+    {
+      "slot_id": "TD0011",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P01_01_01",
+      "seed": "42:D:10:P01_01_01"
+    },
+    {
+      "slot_id": "TD0012",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P12_06_01",
+      "seed": "42:D:11:P12_06_01"
+    },
+    {
+      "slot_id": "TD0013",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P14_05_02",
+      "seed": "42:D:12:P14_05_02"
+    },
+    {
+      "slot_id": "TD0014",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P23_03_01",
+      "seed": "42:D:13:P23_03_01"
+    },
+    {
+      "slot_id": "TD0015",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P10_02_01",
+      "seed": "42:D:14:P10_02_01"
+    },
+    {
+      "slot_id": "TD0016",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P07_01_01",
+      "seed": "42:D:15:P07_01_01"
+    },
+    {
+      "slot_id": "TD0017",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P30_05_01",
+      "seed": "42:D:16:P30_05_01"
+    },
+    {
+      "slot_id": "TD0018",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P29_07_01",
+      "seed": "42:D:17:P29_07_01"
+    },
+    {
+      "slot_id": "TD0019",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P17_06_01",
+      "seed": "42:D:18:P17_06_01"
+    },
+    {
+      "slot_id": "TD0020",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P25_04_01",
+      "seed": "42:D:19:P25_04_01"
+    },
+    {
+      "slot_id": "TD0021",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P26_03_01",
+      "seed": "42:D:20:P26_03_01"
+    },
+    {
+      "slot_id": "TD0022",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P19_02_01",
+      "seed": "42:D:21:P19_02_01"
+    },
+    {
+      "slot_id": "TD0023",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P22_05_01",
+      "seed": "42:D:22:P22_05_01"
+    },
+    {
+      "slot_id": "TD0024",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P02_03_02",
+      "seed": "42:D:23:P02_03_02"
+    },
+    {
+      "slot_id": "TD0025",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P04_01_01",
+      "seed": "42:D:24:P04_01_01"
+    },
+    {
+      "slot_id": "TD0026",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P14_07_01",
+      "seed": "42:D:25:P14_07_01"
+    },
+    {
+      "slot_id": "TD0027",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P27_06_01",
+      "seed": "42:D:26:P27_06_01"
+    },
+    {
+      "slot_id": "TD0028",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P01_04_01",
+      "seed": "42:D:27:P01_04_01"
+    },
+    {
+      "slot_id": "TD0029",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P26_02_01",
+      "seed": "42:D:28:P26_02_01"
+    },
+    {
+      "slot_id": "TD0030",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P31_01_01",
+      "seed": "42:D:29:P31_01_01"
+    },
+    {
+      "slot_id": "TD0031",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P18_05_01",
+      "seed": "42:D:30:P18_05_01"
+    },
+    {
+      "slot_id": "TD0032",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P10_07_01",
+      "seed": "42:D:31:P10_07_01"
+    },
+    {
+      "slot_id": "TD0033",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P11_03_01",
+      "seed": "42:D:32:P11_03_01"
+    },
+    {
+      "slot_id": "TD0034",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P29_06_01",
+      "seed": "42:D:33:P29_06_01"
+    },
+    {
+      "slot_id": "TD0035",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P17_04_01",
+      "seed": "42:D:34:P17_04_01"
+    },
+    {
+      "slot_id": "TD0036",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P21_02_01",
+      "seed": "42:D:35:P21_02_01"
+    },
+    {
+      "slot_id": "TD0037",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P06_05_01",
+      "seed": "42:D:36:P06_05_01"
+    },
+    {
+      "slot_id": "TD0038",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P12_01_01",
+      "seed": "42:D:37:P12_01_01"
+    },
+    {
+      "slot_id": "TD0039",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P25_03_01",
+      "seed": "42:D:38:P25_03_01"
+    },
+    {
+      "slot_id": "TD0040",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P19_07_01",
+      "seed": "42:D:39:P19_07_01"
+    },
+    {
+      "slot_id": "TD0041",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P07_04_01",
+      "seed": "42:D:40:P07_04_01"
+    },
+    {
+      "slot_id": "TD0042",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P30_06_01",
+      "seed": "42:D:41:P30_06_01"
+    },
+    {
+      "slot_id": "TD0043",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P23_02_01",
+      "seed": "42:D:42:P23_02_01"
+    },
+    {
+      "slot_id": "TD0044",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P16_05_01",
+      "seed": "42:D:43:P16_05_01"
+    },
+    {
+      "slot_id": "TD0045",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P22_04_01",
+      "seed": "42:D:44:P22_04_01"
+    },
+    {
+      "slot_id": "TD0046",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P14_01_01",
+      "seed": "42:D:45:P14_01_01"
+    },
+    {
+      "slot_id": "TD0047",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P01_03_01",
+      "seed": "42:D:46:P01_03_01"
+    },
+    {
+      "slot_id": "TD0048",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P18_07_01",
+      "seed": "42:D:47:P18_07_01"
+    },
+    {
+      "slot_id": "TD0049",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P26_06_01",
+      "seed": "42:D:48:P26_06_01"
+    },
+    {
+      "slot_id": "TD0050",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P02_02_01",
+      "seed": "42:D:49:P02_02_01"
+    },
+    {
+      "slot_id": "TD0051",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P04_04_02",
+      "seed": "42:D:50:P04_04_02"
+    },
+    {
+      "slot_id": "TD0052",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P31_05_01",
+      "seed": "42:D:51:P31_05_01"
+    },
+    {
+      "slot_id": "TD0053",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P17_01_02",
+      "seed": "42:D:52:P17_01_02"
+    },
+    {
+      "slot_id": "TD0054",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P07_03_01",
+      "seed": "42:D:53:P07_03_01"
+    },
+    {
+      "slot_id": "TD0055",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P10_06_01",
+      "seed": "42:D:54:P10_06_01"
+    },
+    {
+      "slot_id": "TD0056",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P11_07_01",
+      "seed": "42:D:55:P11_07_01"
+    },
+    {
+      "slot_id": "TD0057",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P25_02_01",
+      "seed": "42:D:56:P25_02_01"
+    },
+    {
+      "slot_id": "TD0058",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P06_01_02",
+      "seed": "42:D:57:P06_01_02"
+    },
+    {
+      "slot_id": "TD0059",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P21_05_01",
+      "seed": "42:D:58:P21_05_01"
+    },
+    {
+      "slot_id": "TD0060",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P16_03_01",
+      "seed": "42:D:59:P16_03_01"
+    },
+    {
+      "slot_id": "TD0061",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P19_06_01",
+      "seed": "42:D:60:P19_06_01"
+    },
+    {
+      "slot_id": "TD0062",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P30_07_01",
+      "seed": "42:D:61:P30_07_01"
+    },
+    {
+      "slot_id": "TD0063",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P23_04_01",
+      "seed": "42:D:62:P23_04_01"
+    },
+    {
+      "slot_id": "TD0064",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P27_02_01",
+      "seed": "42:D:63:P27_02_01"
+    },
+    {
+      "slot_id": "TD0065",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P29_05_01",
+      "seed": "42:D:64:P29_05_01"
+    },
+    {
+      "slot_id": "TD0066",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P22_01_02",
+      "seed": "42:D:65:P22_01_02"
+    },
+    {
+      "slot_id": "TD0067",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P02_04_02",
+      "seed": "42:D:66:P02_04_02"
+    },
+    {
+      "slot_id": "TD0068",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P14_03_01",
+      "seed": "42:D:67:P14_03_01"
+    },
+    {
+      "slot_id": "TD0069",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P26_07_01",
+      "seed": "42:D:68:P26_07_01"
+    },
+    {
+      "slot_id": "TD0070",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P18_06_01",
+      "seed": "42:D:69:P18_06_01"
+    },
+    {
+      "slot_id": "TD0071",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P12_02_01",
+      "seed": "42:D:70:P12_02_01"
+    },
+    {
+      "slot_id": "TD0072",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P10_01_01",
+      "seed": "42:D:71:P10_01_01"
+    },
+    {
+      "slot_id": "TD0073",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P25_05_01",
+      "seed": "42:D:72:P25_05_01"
+    },
+    {
+      "slot_id": "TD0074",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P04_04_01",
+      "seed": "42:D:73:P04_04_01"
+    },
+    {
+      "slot_id": "TD0075",
+      "family": "D",
+      "variant": "candidate_reviewed",
+      "video_id": "P01_03_02",
+      "seed": "42:D:74:P01_03_02"
+    },
+    {
+      "slot_id": "TE0001",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_04_01",
+      "seed": "42:E:0:P04_04_01",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0002",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_03_01",
+      "seed": "42:E:1:P11_03_01",
+      "window_start_s": 176.0,
+      "window_end_s": 192.0
+    },
+    {
+      "slot_id": "TE0003",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_02_01",
+      "seed": "42:E:2:P30_02_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0004",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P16_04_01",
+      "seed": "42:E:3:P16_04_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0005",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P25_03_01",
+      "seed": "42:E:4:P25_03_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0006",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_06_01",
+      "seed": "42:E:5:P29_06_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0007",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P31_05_01",
+      "seed": "42:E:6:P31_05_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0008",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_07_01",
+      "seed": "42:E:7:P29_07_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0009",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_01_01",
+      "seed": "42:E:8:P06_01_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0010",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_02_01",
+      "seed": "42:E:9:P01_02_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0011",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_03_02",
+      "seed": "42:E:10:P04_03_02",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0012",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P25_03_01",
+      "seed": "42:E:11:P25_03_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0013",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_03_01",
+      "seed": "42:E:12:P22_03_01",
+      "window_start_s": 272.0,
+      "window_end_s": 288.0
+    },
+    {
+      "slot_id": "TE0014",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_07_01",
+      "seed": "42:E:13:P19_07_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0015",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_06_01",
+      "seed": "42:E:14:P19_06_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0016",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_02_01",
+      "seed": "42:E:15:P22_02_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0017",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_04_01",
+      "seed": "42:E:16:P14_04_01",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0018",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P12_05_01",
+      "seed": "42:E:17:P12_05_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0019",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_06_01",
+      "seed": "42:E:18:P21_06_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0020",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_03_01",
+      "seed": "42:E:19:P06_03_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0021",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_05_02",
+      "seed": "42:E:20:P01_05_02",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0022",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_03_01",
+      "seed": "42:E:21:P11_03_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0023",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_01",
+      "seed": "42:E:22:P26_05_01",
+      "window_start_s": 400.0,
+      "window_end_s": 416.0
+    },
+    {
+      "slot_id": "TE0024",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_03_01",
+      "seed": "42:E:23:P04_03_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0025",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_05_02",
+      "seed": "42:E:24:P22_05_02",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0026",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_04_01",
+      "seed": "42:E:25:P02_04_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0027",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P10_05_01",
+      "seed": "42:E:26:P10_05_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0028",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_04_02",
+      "seed": "42:E:27:P02_04_02",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0029",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_05_01",
+      "seed": "42:E:28:P14_05_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0030",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P27_07_01",
+      "seed": "42:E:29:P27_07_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0031",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_05_02",
+      "seed": "42:E:30:P14_05_02",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0032",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_04_01",
+      "seed": "42:E:31:P14_04_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0033",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_07_01",
+      "seed": "42:E:32:P30_07_01",
+      "window_start_s": 272.0,
+      "window_end_s": 288.0
+    },
+    {
+      "slot_id": "TE0034",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_01_02",
+      "seed": "42:E:33:P01_01_02",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0035",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_02_01",
+      "seed": "42:E:34:P06_02_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0036",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_02",
+      "seed": "42:E:35:P26_05_02",
+      "window_start_s": 272.0,
+      "window_end_s": 288.0
+    },
+    {
+      "slot_id": "TE0037",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_01_02",
+      "seed": "42:E:36:P22_01_02",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0038",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_01_01",
+      "seed": "42:E:37:P11_01_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0039",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_01",
+      "seed": "42:E:38:P26_05_01",
+      "window_start_s": 272.0,
+      "window_end_s": 288.0
+    },
+    {
+      "slot_id": "TE0040",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_04_01",
+      "seed": "42:E:39:P11_04_01",
+      "window_start_s": 256.0,
+      "window_end_s": 272.0
+    },
+    {
+      "slot_id": "TE0041",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_06_01",
+      "seed": "42:E:40:P21_06_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0042",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P16_01_01",
+      "seed": "42:E:41:P16_01_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0043",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P16_05_01",
+      "seed": "42:E:42:P16_05_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0044",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P27_01_01",
+      "seed": "42:E:43:P27_01_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0045",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_04_01",
+      "seed": "42:E:44:P11_04_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0046",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P10_07_01",
+      "seed": "42:E:45:P10_07_01",
+      "window_start_s": 176.0,
+      "window_end_s": 192.0
+    },
+    {
+      "slot_id": "TE0047",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_05_01",
+      "seed": "42:E:46:P30_05_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0048",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_02_02",
+      "seed": "42:E:47:P02_02_02",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0049",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_01",
+      "seed": "42:E:48:P26_05_01",
+      "window_start_s": 304.0,
+      "window_end_s": 320.0
+    },
+    {
+      "slot_id": "TE0050",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P27_02_01",
+      "seed": "42:E:49:P27_02_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0051",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_05_02",
+      "seed": "42:E:50:P06_05_02",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0052",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_01_01",
+      "seed": "42:E:51:P04_01_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0053",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_07_01",
+      "seed": "42:E:52:P30_07_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0054",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_01_01",
+      "seed": "42:E:53:P22_01_01",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0055",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_05_01",
+      "seed": "42:E:54:P11_05_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0056",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P17_03_01",
+      "seed": "42:E:55:P17_03_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0057",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P16_04_01",
+      "seed": "42:E:56:P16_04_01",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0058",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_05_01",
+      "seed": "42:E:57:P29_05_01",
+      "window_start_s": 256.0,
+      "window_end_s": 272.0
+    },
+    {
+      "slot_id": "TE0059",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_07_01",
+      "seed": "42:E:58:P21_07_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0060",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_05_02",
+      "seed": "42:E:59:P11_05_02",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0061",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P07_04_01",
+      "seed": "42:E:60:P07_04_01",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0062",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_05_02",
+      "seed": "42:E:61:P14_05_02",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0063",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_03_01",
+      "seed": "42:E:62:P22_03_01",
+      "window_start_s": 320.0,
+      "window_end_s": 336.0
+    },
+    {
+      "slot_id": "TE0064",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_03_01",
+      "seed": "42:E:63:P01_03_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0065",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P23_04_01",
+      "seed": "42:E:64:P23_04_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0066",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_02",
+      "seed": "42:E:65:P26_05_02",
+      "window_start_s": 336.0,
+      "window_end_s": 352.0
+    },
+    {
+      "slot_id": "TE0067",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_02",
+      "seed": "42:E:66:P26_05_02",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0068",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_03_01",
+      "seed": "42:E:67:P14_03_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0069",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P07_03_01",
+      "seed": "42:E:68:P07_03_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0070",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P18_04_01",
+      "seed": "42:E:69:P18_04_01",
+      "window_start_s": 208.0,
+      "window_end_s": 224.0
+    },
+    {
+      "slot_id": "TE0071",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_02_02",
+      "seed": "42:E:70:P22_02_02",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0072",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P07_01_01",
+      "seed": "42:E:71:P07_01_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0073",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P10_06_01",
+      "seed": "42:E:72:P10_06_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0074",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_03_01",
+      "seed": "42:E:73:P02_03_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0075",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_07_01",
+      "seed": "42:E:74:P14_07_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0076",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P18_04_01",
+      "seed": "42:E:75:P18_04_01",
+      "window_start_s": 320.0,
+      "window_end_s": 336.0
+    },
+    {
+      "slot_id": "TE0077",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_01_02",
+      "seed": "42:E:76:P01_01_02",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0078",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_03_01",
+      "seed": "42:E:77:P22_03_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0079",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_03_01",
+      "seed": "42:E:78:P02_03_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0080",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_05_01",
+      "seed": "42:E:79:P19_05_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0081",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_05_01",
+      "seed": "42:E:80:P04_05_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0082",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_05_01",
+      "seed": "42:E:81:P14_05_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0083",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_05_02",
+      "seed": "42:E:82:P14_05_02",
+      "window_start_s": 208.0,
+      "window_end_s": 224.0
+    },
+    {
+      "slot_id": "TE0084",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P12_05_01",
+      "seed": "42:E:83:P12_05_01",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0085",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P07_02_01",
+      "seed": "42:E:84:P07_02_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0086",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_05_01",
+      "seed": "42:E:85:P19_05_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0087",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_05_02",
+      "seed": "42:E:86:P26_05_02",
+      "window_start_s": 288.0,
+      "window_end_s": 304.0
+    },
+    {
+      "slot_id": "TE0088",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P17_03_01",
+      "seed": "42:E:87:P17_03_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0089",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P18_04_01",
+      "seed": "42:E:88:P18_04_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0090",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_01_01",
+      "seed": "42:E:89:P14_01_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0091",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_07_01",
+      "seed": "42:E:90:P29_07_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0092",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_05_01",
+      "seed": "42:E:91:P21_05_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0093",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_04_01",
+      "seed": "42:E:92:P06_04_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0094",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_04_01",
+      "seed": "42:E:93:P22_04_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0095",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_07_01",
+      "seed": "42:E:94:P30_07_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0096",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P27_02_01",
+      "seed": "42:E:95:P27_02_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0097",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_06_01",
+      "seed": "42:E:96:P21_06_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0098",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P18_07_01",
+      "seed": "42:E:97:P18_07_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0099",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_04_01",
+      "seed": "42:E:98:P26_04_01",
+      "window_start_s": 336.0,
+      "window_end_s": 352.0
+    },
+    {
+      "slot_id": "TE0100",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P10_05_01",
+      "seed": "42:E:99:P10_05_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0101",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_04_02",
+      "seed": "42:E:100:P01_04_02",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0102",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_01_01",
+      "seed": "42:E:101:P22_01_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0103",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P11_05_02",
+      "seed": "42:E:102:P11_05_02",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0104",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P23_05_01",
+      "seed": "42:E:103:P23_05_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0105",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_05_01",
+      "seed": "42:E:104:P01_05_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0106",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_03_01",
+      "seed": "42:E:105:P14_03_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0107",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_02_02",
+      "seed": "42:E:106:P26_02_02",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0108",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_02_02",
+      "seed": "42:E:107:P04_02_02",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0109",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_07_01",
+      "seed": "42:E:108:P19_07_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0110",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P27_07_01",
+      "seed": "42:E:109:P27_07_01",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0111",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P31_01_01",
+      "seed": "42:E:110:P31_01_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0112",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_06_01",
+      "seed": "42:E:111:P29_06_01",
+      "window_start_s": 192.0,
+      "window_end_s": 208.0
+    },
+    {
+      "slot_id": "TE0113",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_03_02",
+      "seed": "42:E:112:P02_03_02",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0114",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P30_02_01",
+      "seed": "42:E:113:P30_02_01",
+      "window_start_s": 176.0,
+      "window_end_s": 192.0
+    },
+    {
+      "slot_id": "TE0115",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_04_01",
+      "seed": "42:E:114:P06_04_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0116",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_06_01",
+      "seed": "42:E:115:P22_06_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0117",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_02_02",
+      "seed": "42:E:116:P02_02_02",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0118",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_01_01",
+      "seed": "42:E:117:P19_01_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0119",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_07_01",
+      "seed": "42:E:118:P14_07_01",
+      "window_start_s": 48.0,
+      "window_end_s": 64.0
+    },
+    {
+      "slot_id": "TE0120",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_01_01",
+      "seed": "42:E:119:P26_01_01",
+      "window_start_s": 128.0,
+      "window_end_s": 144.0
+    },
+    {
+      "slot_id": "TE0121",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P25_05_01",
+      "seed": "42:E:120:P25_05_01",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0122",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P07_03_01",
+      "seed": "42:E:121:P07_03_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0123",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P12_06_01",
+      "seed": "42:E:122:P12_06_01",
+      "window_start_s": 208.0,
+      "window_end_s": 224.0
+    },
+    {
+      "slot_id": "TE0124",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_02_01",
+      "seed": "42:E:123:P06_02_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0125",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P25_01_01",
+      "seed": "42:E:124:P25_01_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0126",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_03_01",
+      "seed": "42:E:125:P06_03_01",
+      "window_start_s": 256.0,
+      "window_end_s": 272.0
+    },
+    {
+      "slot_id": "TE0127",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_04_01",
+      "seed": "42:E:126:P06_04_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0128",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_01_01",
+      "seed": "42:E:127:P22_01_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0129",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_04_02",
+      "seed": "42:E:128:P01_04_02",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0130",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_05_02",
+      "seed": "42:E:129:P04_05_02",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0131",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P21_05_01",
+      "seed": "42:E:130:P21_05_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0132",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P17_04_01",
+      "seed": "42:E:131:P17_04_01",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0133",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P19_01_01",
+      "seed": "42:E:132:P19_01_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0134",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_02_02",
+      "seed": "42:E:133:P26_02_02",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0135",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_01_02",
+      "seed": "42:E:134:P02_01_02",
+      "window_start_s": 16.0,
+      "window_end_s": 32.0
+    },
+    {
+      "slot_id": "TE0136",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P26_01_02",
+      "seed": "42:E:135:P26_01_02",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0137",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P22_07_02",
+      "seed": "42:E:136:P22_07_02",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0138",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_02_01",
+      "seed": "42:E:137:P29_02_01",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0139",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P02_05_02",
+      "seed": "42:E:138:P02_05_02",
+      "window_start_s": 0.0,
+      "window_end_s": 16.0
+    },
+    {
+      "slot_id": "TE0140",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P06_02_01",
+      "seed": "42:E:139:P06_02_01",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0141",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_07_01",
+      "seed": "42:E:140:P29_07_01",
+      "window_start_s": 272.0,
+      "window_end_s": 288.0
+    },
+    {
+      "slot_id": "TE0142",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P29_02_01",
+      "seed": "42:E:141:P29_02_01",
+      "window_start_s": 112.0,
+      "window_end_s": 128.0
+    },
+    {
+      "slot_id": "TE0143",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P04_04_01",
+      "seed": "42:E:142:P04_04_01",
+      "window_start_s": 80.0,
+      "window_end_s": 96.0
+    },
+    {
+      "slot_id": "TE0144",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P31_07_01",
+      "seed": "42:E:143:P31_07_01",
+      "window_start_s": 32.0,
+      "window_end_s": 48.0
+    },
+    {
+      "slot_id": "TE0145",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_03_02",
+      "seed": "42:E:144:P01_03_02",
+      "window_start_s": 64.0,
+      "window_end_s": 80.0
+    },
+    {
+      "slot_id": "TE0146",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P14_03_01",
+      "seed": "42:E:145:P14_03_01",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TE0147",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P12_06_01",
+      "seed": "42:E:146:P12_06_01",
+      "window_start_s": 96.0,
+      "window_end_s": 112.0
+    },
+    {
+      "slot_id": "TE0148",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P01_05_01",
+      "seed": "42:E:147:P01_05_01",
+      "window_start_s": 224.0,
+      "window_end_s": 240.0
+    },
+    {
+      "slot_id": "TE0149",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P17_05_02",
+      "seed": "42:E:148:P17_05_02",
+      "window_start_s": 144.0,
+      "window_end_s": 160.0
+    },
+    {
+      "slot_id": "TE0150",
+      "family": "E",
+      "variant": "joint",
+      "video_id": "P18_05_02",
+      "seed": "42:E:149:P18_05_02",
+      "window_start_s": 160.0,
+      "window_end_s": 176.0
+    },
+    {
+      "slot_id": "TF0001",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P06_01_01",
+      "seed": "42:F:0:P06_01_01"
+    },
+    {
+      "slot_id": "TF0002",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P04_02_02",
+      "seed": "42:F:1:P04_02_02"
+    },
+    {
+      "slot_id": "TF0003",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P10_05_01",
+      "seed": "42:F:2:P10_05_01"
+    },
+    {
+      "slot_id": "TF0004",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P01_04_02",
+      "seed": "42:F:3:P01_04_02"
+    },
+    {
+      "slot_id": "TF0005",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P22_07_02",
+      "seed": "42:F:4:P22_07_02"
+    },
+    {
+      "slot_id": "TF0006",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P17_06_01",
+      "seed": "42:F:5:P17_06_01"
+    },
+    {
+      "slot_id": "TF0007",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P25_03_01",
+      "seed": "42:F:6:P25_03_01"
+    },
+    {
+      "slot_id": "TF0008",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P29_05_01",
+      "seed": "42:F:7:P29_05_01"
+    },
+    {
+      "slot_id": "TF0009",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P18_01_01",
+      "seed": "42:F:8:P18_01_01"
+    },
+    {
+      "slot_id": "TF0010",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P26_04_01",
+      "seed": "42:F:9:P26_04_01"
+    },
+    {
+      "slot_id": "TF0011",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P14_02_01",
+      "seed": "42:F:10:P14_02_01"
+    },
+    {
+      "slot_id": "TF0012",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P31_07_01",
+      "seed": "42:F:11:P31_07_01"
+    },
+    {
+      "slot_id": "TF0013",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P30_06_01",
+      "seed": "42:F:12:P30_06_01"
+    },
+    {
+      "slot_id": "TF0014",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P02_03_02",
+      "seed": "42:F:13:P02_03_02"
+    },
+    {
+      "slot_id": "TF0015",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P21_01_01",
+      "seed": "42:F:14:P21_01_01"
+    },
+    {
+      "slot_id": "TF0016",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P12_02_01",
+      "seed": "42:F:15:P12_02_01"
+    },
+    {
+      "slot_id": "TF0017",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P23_04_01",
+      "seed": "42:F:16:P23_04_01"
+    },
+    {
+      "slot_id": "TF0018",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P11_05_01",
+      "seed": "42:F:17:P11_05_01"
+    },
+    {
+      "slot_id": "TF0019",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P27_06_01",
+      "seed": "42:F:18:P27_06_01"
+    },
+    {
+      "slot_id": "TF0020",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P16_03_01",
+      "seed": "42:F:19:P16_03_01"
+    },
+    {
+      "slot_id": "TF0021",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P19_07_01",
+      "seed": "42:F:20:P19_07_01"
+    },
+    {
+      "slot_id": "TF0022",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P07_05_01",
+      "seed": "42:F:21:P07_05_01"
+    },
+    {
+      "slot_id": "TF0023",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P25_04_01",
+      "seed": "42:F:22:P25_04_01"
+    },
+    {
+      "slot_id": "TF0024",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P22_01_01",
+      "seed": "42:F:23:P22_01_01"
+    },
+    {
+      "slot_id": "TF0025",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P30_02_01",
+      "seed": "42:F:24:P30_02_01"
+    },
+    {
+      "slot_id": "TF0026",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P04_03_01",
+      "seed": "42:F:25:P04_03_01"
+    },
+    {
+      "slot_id": "TF0027",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P29_06_01",
+      "seed": "42:F:26:P29_06_01"
+    },
+    {
+      "slot_id": "TF0028",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P14_07_01",
+      "seed": "42:F:27:P14_07_01"
+    },
+    {
+      "slot_id": "TF0029",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P01_05_02",
+      "seed": "42:F:28:P01_05_02"
+    },
+    {
+      "slot_id": "TF0030",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P31_01_01",
+      "seed": "42:F:29:P31_01_01"
+    },
+    {
+      "slot_id": "TF0031",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P02_02_02",
+      "seed": "42:F:30:P02_02_02"
+    },
+    {
+      "slot_id": "TF0032",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P18_03_01",
+      "seed": "42:F:31:P18_03_01"
+    },
+    {
+      "slot_id": "TF0033",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P06_04_01",
+      "seed": "42:F:32:P06_04_01"
+    },
+    {
+      "slot_id": "TF0034",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P10_07_01",
+      "seed": "42:F:33:P10_07_01"
+    },
+    {
+      "slot_id": "TF0035",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P12_06_01",
+      "seed": "42:F:34:P12_06_01"
+    },
+    {
+      "slot_id": "TF0036",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P17_01_01",
+      "seed": "42:F:35:P17_01_01"
+    },
+    {
+      "slot_id": "TF0037",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P26_05_01",
+      "seed": "42:F:36:P26_05_01"
+    },
+    {
+      "slot_id": "TF0038",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P16_02_01",
+      "seed": "42:F:37:P16_02_01"
+    },
+    {
+      "slot_id": "TF0039",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P19_06_01",
+      "seed": "42:F:38:P19_06_01"
+    },
+    {
+      "slot_id": "TF0040",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P11_03_01",
+      "seed": "42:F:39:P11_03_01"
+    },
+    {
+      "slot_id": "TF0041",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P27_07_01",
+      "seed": "42:F:40:P27_07_01"
+    },
+    {
+      "slot_id": "TF0042",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P07_04_01",
+      "seed": "42:F:41:P07_04_01"
+    },
+    {
+      "slot_id": "TF0043",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P21_05_01",
+      "seed": "42:F:42:P21_05_01"
+    },
+    {
+      "slot_id": "TF0044",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P23_01_01",
+      "seed": "42:F:43:P23_01_01"
+    },
+    {
+      "slot_id": "TF0045",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P01_04_01",
+      "seed": "42:F:44:P01_04_01"
+    },
+    {
+      "slot_id": "TF0046",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P10_02_01",
+      "seed": "42:F:45:P10_02_01"
+    },
+    {
+      "slot_id": "TF0047",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P06_03_01",
+      "seed": "42:F:46:P06_03_01"
+    },
+    {
+      "slot_id": "TF0048",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P14_06_01",
+      "seed": "42:F:47:P14_06_01"
+    },
+    {
+      "slot_id": "TF0049",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P30_07_01",
+      "seed": "42:F:48:P30_07_01"
+    },
+    {
+      "slot_id": "TF0050",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P22_05_02",
+      "seed": "42:F:49:P22_05_02"
+    },
+    {
+      "slot_id": "TF0051",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P12_01_01",
+      "seed": "42:F:50:P12_01_01"
+    },
+    {
+      "slot_id": "TF0052",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P02_04_01",
+      "seed": "42:F:51:P02_04_01"
+    },
+    {
+      "slot_id": "TF0053",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P19_02_01",
+      "seed": "42:F:52:P19_02_01"
+    },
+    {
+      "slot_id": "TF0054",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P18_07_01",
+      "seed": "42:F:53:P18_07_01"
+    },
+    {
+      "slot_id": "TF0055",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P26_06_01",
+      "seed": "42:F:54:P26_06_01"
+    },
+    {
+      "slot_id": "TF0056",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P04_03_02",
+      "seed": "42:F:55:P04_03_02"
+    },
+    {
+      "slot_id": "TF0057",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P17_05_02",
+      "seed": "42:F:56:P17_05_02"
+    },
+    {
+      "slot_id": "TF0058",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P25_02_01",
+      "seed": "42:F:57:P25_02_01"
+    },
+    {
+      "slot_id": "TF0059",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P16_01_01",
+      "seed": "42:F:58:P16_01_01"
+    },
+    {
+      "slot_id": "TF0060",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P21_06_01",
+      "seed": "42:F:59:P21_06_01"
+    },
+    {
+      "slot_id": "TF0061",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P23_03_01",
+      "seed": "42:F:60:P23_03_01"
+    },
+    {
+      "slot_id": "TF0062",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P11_04_01",
+      "seed": "42:F:61:P11_04_01"
+    },
+    {
+      "slot_id": "TF0063",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P29_07_01",
+      "seed": "42:F:62:P29_07_01"
+    },
+    {
+      "slot_id": "TF0064",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P31_05_01",
+      "seed": "42:F:63:P31_05_01"
+    },
+    {
+      "slot_id": "TF0065",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P27_01_01",
+      "seed": "42:F:64:P27_01_01"
+    },
+    {
+      "slot_id": "TF0066",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P07_02_01",
+      "seed": "42:F:65:P07_02_01"
+    },
+    {
+      "slot_id": "TF0067",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P14_04_01",
+      "seed": "42:F:66:P14_04_01"
+    },
+    {
+      "slot_id": "TF0068",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P22_06_01",
+      "seed": "42:F:67:P22_06_01"
+    },
+    {
+      "slot_id": "TF0069",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P01_03_01",
+      "seed": "42:F:68:P01_03_01"
+    },
+    {
+      "slot_id": "TF0070",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P17_07_01",
+      "seed": "42:F:69:P17_07_01"
+    },
+    {
+      "slot_id": "TF0071",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P02_05_01",
+      "seed": "42:F:70:P02_05_01"
+    },
+    {
+      "slot_id": "TF0072",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P04_01_01",
+      "seed": "42:F:71:P04_01_01"
+    },
+    {
+      "slot_id": "TF0073",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P06_04_02",
+      "seed": "42:F:72:P06_04_02"
+    },
+    {
+      "slot_id": "TF0074",
+      "family": "F",
+      "variant": "global",
+      "video_id": "P31_02_01",
+      "seed": "42:F:73:P31_02_01"
+    },
+    {
+      "slot_id": "TF0075",
+      "family": "F",
+      "variant": "local",
+      "video_id": "P18_06_01",
+      "seed": "42:F:74:P18_06_01"
+    }
+  ],
+  "notes": [
+    "Provisional focused-family allocation prioritizes diversity across recordings, protocols and participants. E uniformly samples 16s windows; atomic-only fraction configurable, all joint by default. No annotation or model performance-based window selection for E.",
+    "Slots can be blocked by unavailable source, duplicate query or review; no silent replacements."
+  ]
+}

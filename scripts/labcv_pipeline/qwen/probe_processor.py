@@ -3,6 +3,7 @@
 import argparse, json, re, time
 from pathlib import Path
 from data import Dataset, Collator, require
+from build import sha
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--dataset',type=Path,required=True);p.add_argument('--vocab',type=Path,required=True);p.add_argument('--video-dir',type=Path,required=True);p.add_argument('--image-dir',type=Path,required=True);p.add_argument('--examples',nargs='+',required=True);p.add_argument('--model',default='Qwen/Qwen3-VL-4B-Instruct');p.add_argument('--revision',required=True,help='immutable model commit (or local directory with separate manifest)');p.add_argument('--split',choices=['train','valid'],default='train');p.add_argument('--max-tokens',type=int,default=32768);p.add_argument('--local-files-only',action='store_true');p.add_argument('--out',type=Path,required=True);a=p.parse_args()
@@ -19,5 +20,5 @@ def main():
         require(int(batch['labels'][0,-1])==proc.tokenizer.convert_tokens_to_ids('<|im_end|>'),'EOS not supervised')
         report.append(dict(r,seconds=time.perf_counter()-start,sft_ready=item['sft_ready']));print(item['example_id'],r['visual_tokens'],r['input_tokens'],r['supervised_tokens'],flush=True)
         del item,batch
-    a.out.write_text(json.dumps({'model':a.model,'revision':a.revision,'transformers':transformers.__version__,'torch':torch.__version__,'results':report,'scope':'processor only, not a forward/backward or training release'},indent=2,allow_nan=False))
+    a.out.write_text(json.dumps({'model':a.model,'revision':a.revision,'transformers':transformers.__version__,'torch':torch.__version__,'results':report,'dataset_hashes':{n:sha(a.dataset/n) for n in ('examples.jsonl','evidence_records.jsonl','source_manifest.json')},'vocab_sha256':sha(a.vocab),'max_tokens':a.max_tokens,'scope':'processor only, not a forward/backward or training release'},indent=2,allow_nan=False))
 if __name__=='__main__':main()

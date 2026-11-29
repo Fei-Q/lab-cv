@@ -1,0 +1,12 @@
+test_baseline_projection (__main__.TestRunner.test_baseline_projection) ... ok
+test_eval_subset (__main__.TestRunner.test_eval_subset) ... ok
+test_global_token_weighted_gradient (__main__.TestRunner.test_global_token_weighted_gradient) ... ok
+test_p0_release_gate (__main__.TestRunner.test_p0_release_gate) ... ok
+test_schedule (__main__.TestRunner.test_schedule) ... ok
+test_selective_logits_equals_full_ce (__main__.TestRunner.test_selective_logits_equals_full_ce) ... ok
+test_validation_plan (__main__.TestRunner.test_validation_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.167s
+
+OK

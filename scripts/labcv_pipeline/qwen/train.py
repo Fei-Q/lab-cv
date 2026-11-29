@@ -70,6 +70,9 @@ def main():
             require(r['evidence']['spatial']['status'] in ('available','empty') and r['evidence']['protocol']['status']=='available',f'{k}: incomplete specialist/protocol input')
             if v['kind']=='video':require(all(r['evidence'][name]['status'] in ('available','empty') for name in ('actionformer','mstcn')),f'{k}: missing temporal evidence')
             if ds.examples[k]['family']=='D':require(ds.examples[k]['supervision']['status']=='human_verified',f'{k}: verification supervision not reviewed')
+    if not a.allow_unreleased_probe:
+        from release_dataset import load_release
+        require(load_release(a.dataset,'train',ids,a.revision,a.vocab)['max_tokens']==cfg['max_tokens'],'training token budget differs from release')
     if a.resume:require(json.loads((a.resume/'run_manifest.json').read_text())==mf,'resume manifest mismatch')
     require(not a.out.exists(),'new run output directory required (even for resume)');a.out.mkdir(parents=True);dump(a.out/'run_manifest.json',mf)
     import torch, bitsandbytes as bnb
