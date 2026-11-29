@@ -1,10 +1,12 @@
 # [ACTIVE v2] SteMy Lab-CV: Procedure-Conditioned CV-Qwen Architecture and Training
 
-**Date:** 2026-11-28
+**Date:** 2026-11-28; literature-informed revision, 22:08 ET.
+
+**Revision:** v2.1 (status remains ACTIVE v2). This revision incorporates the November 28 targeted literature review and supersedes the [pre-review snapshot](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md). Sections 3–10 are updated in place; sections 13–15 explain the evidence, design changes and remaining uncertainty. Published results are author-reported unless explicitly identified as our measurements.
 
 **Status:** Agreed research direction; exact implementation, training configurations and compute require separate approval.
 
-**Supersedes:** [Four-task FineBio audit and integration roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md).
+**Supersedes:** [Pre-literature roadmap](2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md) and [Four-task FineBio audit and integration roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md).
 
 ## 1. Research objective
 
@@ -51,10 +53,12 @@ flowchart TD
  X --> Q[Qwen3-VL-4B with adapter]
  N --> Q
  P --> Q
+ J[Compact prior execution history] --> Q
  Q --> U[Joint semantic synthesis and corrections]
  U --> M[Validate and merge event records]
  K --> M
  M --> L[Chronological execution history]
+ M -. earlier accepted events only .-> J
  L -. optional .-> G[Derived graph or timeline]
 ```
 
@@ -62,7 +66,7 @@ This is a logical architecture, not a mandatory series of VLM invocations. Use o
 
 ## 4. Procedure-conditioned selective sampling
 
-Independent expected procedures specify operations, roles, ordering, optional branches, repetitions and dependencies where actually available. Audit FineBio protocol sources and granularity first. Target-recording execution annotations cannot be used as the expected procedure or inference-time sampling oracle. If only coarse independent descriptions exist, use those or mask the affected task. Protocol expectations are not observed events.
+Independent expected procedures specify operations, roles, ordering, optional branches, repetitions and dependencies where actually available. FineBio's published supplementary material, Tables 3–6, provides independent procedural step sequences for seven protocols. The source has been located; exact transcription and recording-to-protocol mapping still require validation (section 13). Target-recording execution annotations cannot be used as the expected procedure or inference-time sampling oracle. If only coarse independent descriptions exist, use those or mask the affected task. Protocol expectations are not observed events.
 
 Preliminary alignment flags missing expected candidates, contradictory labels/roles, duplicates, unexpected operations and uncertain boundaries. Missing candidates may indicate perception failures, actual deviations or inadequate visibility. For P05, an illustrative expected transfer sequence includes retrieval/opening, insertion, press, detachment, closure and ejection. ActionFormer missed retrieval/opening and predicted release around the annotated press. Discrepancy-driven inspection could prioritize those neighborhoods, rather than inspecting every candidate boundary. This expected sequence is illustrative, not an independently verified SOP.
 
@@ -71,6 +75,12 @@ Select relevant times and one appropriate spatial view per selected observation 
 Retain limited discovery coverage in gaps and unexplained activity using sparse context, motion or hand-state changes. Candidate-only sampling cannot recover events outside observed intervals. Budget actual visual tokens and total cost including CV inference, preprocessing and all VLM calls.
 
 Consistent candidates may eventually bypass further VLM processing, with CV-supported provenance. Agreement with a protocol is not proof an operation occurred. Calibrated bypass, audit of skipped intervals, thresholds and specialist error propagation are deferred; no efficiency claim until measured.
+
+### 4.1 Protocol granularity and execution history (literature-informed revision)
+
+Distinguish required published steps, explicitly curated preconditions/dependencies, and typical but variable atomic implementations. Atomic actions may be simultaneous, optional, repeated or completed before the current window. A missing typical action is not a protocol violation. For example, opening a tube is not required within every transfer window if the tube is already open. Preserve possible parallel orders and repeated wash/centrifugation counts. Use protocol definitions independent of target annotations; protocol ID must be available from a legitimate experimental input, not inferred from the target labels.
+
+LabOS and instruction-conditioned procedural monitoring motivate supplying compact prior execution history alongside the protocol and current candidates. History includes earlier event IDs, object identities with uncertainty, state changes and pending expected steps, not a ground-truth history at deployment. For offline processing, record whether later observations were available; for causal processing, use only earlier available evidence. Training with oracle history is an explicitly labeled teacher-forcing condition; evaluate with predicted history to measure exposure mismatch. Do not finalize a missing step merely because it has not yet occurred; omission assessment depends on completion, ordering constraints and available evidence. Keep history bounded and relevant to prevent context growth.
 
 ## 5. Integration contract
 
@@ -119,7 +129,7 @@ Broader tasks retained for later: T1 object recognition, T4 unguided event disco
 flowchart TD
  X[Task instruction and selected visuals] --> Q[Qwen 4B frozen quantized backbone + LoRA]
  C[Optional CV candidates] --> Q
- P[Optional protocol] --> Q
+ P[Optional protocol and prior history] --> Q
  Q --> LM[Native LM head]
  LM --> T2[T2 interaction]
  LM --> T3[T3 intervals]
@@ -140,11 +150,11 @@ Standard SFT is the least invasive trainable baseline. Mask prompts and padding;
 
 ```mermaid
 flowchart TD
- X[Visual evidence + CV candidates + optional protocol] --> Q[Shared Qwen 4B + LoRA]
+ X[Visual evidence + CV candidates + protocol + prior history] --> Q[Shared Qwen 4B + LoRA]
  Q --> LM[Native LM head]
  Q --> H[Candidate-specific hidden states]
  H --> V[Shared candidate assessment classifier]
- H -. later .-> T[Temporal regression head]
+ H -. candidate auxiliary .-> T[Temporal regression head]
  H -. later .-> E[Entity pointer or action classifier]
  LM --> G[Open-ended events and revisions]
  V --> R[Retain revise reject unresolved]
@@ -152,6 +162,8 @@ flowchart TD
  R --> M
  LM --> L1[Token cross-entropy]
  V --> L2[Masked classification loss]
+ T -. when enabled .-> L3[Masked temporal regression loss]
+ L3 -.-> J
  L1 --> J[Weighted joint loss]
  L2 --> J
  J -. gradients .-> Q
@@ -159,17 +171,28 @@ flowchart TD
 
 Multihead and multitask are compatible. M2 retains generative capability and introduces direct discriminative supervision. Candidate-specific query/marker tokens appear after the context in Qwen's causal decoder; extract their hidden states and apply shared head weights per candidate. Explicit candidate mappings, masks and variable counts are needed. A pooled snippet state cannot independently identify arbitrary concurrent events. If adding tokens, verify embeddings, trainability and serialization; existing delimiters are another option.
 
-Start with candidate assessment, not redundant object classification. Temporal regression (normalized boundaries, Smooth L1/tIoU with censoring) is a later option. Entity pointers need variable candidate sets and unknown/none options. Closed candidate heads cannot discover arbitrary missing events; keep the LM head for open vocabulary discovery and synthesis.
+Candidate assessment remains central to cross-source synthesis. Temporal regression now has equally strong priority for design review because TimeRefine and VideoMind supply direct precedents and FineBio intervals offer relatively straightforward supervision. The first head to implement remains conditional on target availability and engineering feasibility: temporal regression may be simpler to validate than candidate assessment. Do not treat both heads as mandatory prerequisites. Temporal targets use normalized boundaries, with Smooth L1/L1 or tIoU and explicit censoring; preserve queried-event identity. Entity pointers need variable candidate sets and unknown/none options. Closed candidate heads cannot discover arbitrary missing events; keep the LM head for open vocabulary discovery and synthesis.
 
-Initial M2 loss = LM token loss + lambda times masked assessment cross-entropy. Later heads introduce weighted losses. Declare normalization, weights and missing-label masks; evaluate gradient competition and head disagreement. Heads add few parameters relative to the backbone but require custom forward, collator, losses and checkpoint handling. Visual prefill costs remain; only constrained predictions can avoid autoregressive generation. Heads and LM use the shared representation in the same invocation, not a second call conditioned on head outputs. Code combines outputs using declared conflict rules.
+Initial M2 loss = LM token loss + lambda_v times masked assessment cross-entropy + lambda_t times masked temporal regression loss, enabling only the heads under study. Normalize each loss over its valid supervised examples/candidates; if none are valid, omit that term. With normalized endpoints s/T and e/T, an L1 temporal loss measures magnitude of endpoint error directly. Parameterize or constrain endpoints to satisfy 0 <= start <= end <= 1; distinguish clipped/censored boundaries from observed endpoints. GradNorm is a later option if fixed weighting yields task imbalance, not an initial requirement. Declare normalization, weights and missing-label masks; evaluate gradient competition and head disagreement. Heads add few parameters relative to the backbone but require custom forward, collator, losses and checkpoint handling. Visual prefill costs remain; only constrained predictions can avoid autoregressive generation. Heads and LM use the shared representation in the same invocation, not a second call conditioned on head outputs. Code combines outputs using declared conflict rules.
 
-M1 is the reference for M2. Use identical training examples, inputs, checkpoint, splits and comparable optimization budget; both receive assessment targets, M2 additionally receives direct classification supervision. Compare quality, generation length, latency and memory. Design M2 alongside M1, but verify the supervised baseline first; neither is implemented yet.
+### M2 variants: auxiliary supervision versus deployment use
+
+| Variant | Training | Inference | Question |
+|---|---|---|---|
+| M1 | Generative SFT | Native LM head | Does ordinary multitask adaptation help? |
+| M2a | LM + one or more auxiliary losses | LM only; ignore auxiliary output | Does extra supervision improve generative representation? |
+| M2b | Same M2 checkpoint | LM + relevant head outputs | Does direct head prediction improve quality or efficiency? |
+| M2c | Specialized interleaved decoding | Task-specific output pathways | Later option inspired by TRACE/TimeExpert; greater complexity |
+
+M2a and M2b should reuse the same checkpoint and matched evaluation inputs, rather than require separate training. A training-only auxiliary head can be omitted from deployment, as motivated by TimeRefine; this does not establish that our auxiliary loss will improve generation. M2b can save decoding for tasks that use the discriminative output instead of text, but not if all tokens are still generated. M2c is deferred. For a candidate marker, place all information it needs before its causal position; check that no target answer tokens leak into that representation. For temporal query heads, distinguish an existing candidate from a novel-event query. Preserve head/LM conflicts with explicit precedence or abstention rules. Verify Transformers hidden-state access and PEFT saving of trainable head modules (e.g. modules_to_save), exact checkpoint and library compatibility, and L4 training memory empirically.
+
+M1 is the reference for M2. Use identical training examples, inputs, checkpoint, splits and comparable optimization budget; both receive assessment targets, M2 additionally receives direct classification supervision. Compare quality, generation length, latency and memory. Design M2 alongside M1, but verify the supervised baseline first; neither is implemented yet. Include M2a vs M2b inference comparison and per-task metrics. Standard M1 and M2 must share target information; if auxiliary labels provide extra supervision unavailable to M1, describe that as a separate factor.
 
 ## 9. Data and evaluation
 
 Preserve FineBio official 161/30/35 train/validation/test recordings. Train and demonstrations use train; development uses validation; untouched test for frozen final assessment. Group recordings/participants; prevent overlapping source frames across split-derived data. Inventory actual training-split specialist outputs, since validation outputs cannot train Qwen. Sparse spatial anchors may require authorized new inference. Pretrained specialist exposure to train recordings may yield cleaner training candidates; disclose distribution shift, defer out-of-fold inference and systematic error propagation analysis. Do not replace real predictions with oracle ground truth.
 
-Version manifests for frame IDs, timestamps, crops, protocol source/version, task prompts, native records and supervision. Preserve original annotations and independently version visual corrections. Mask unavailable supervision, do not invent visual evidence from annotation timestamps. Declare task mixture, sample counts, resolution, token budget, adapter rank/targets, optimizer, learning rate, batch/accumulation, epochs, seed, precision and GPU budget before execution.
+Version manifests for frame IDs, timestamps, crops, protocol source/version, history provenance, task prompts, native records and supervision. Verify Qwen3-VL processor handling of native video versus individually timestamped images, especially irregular sampling and actual elapsed time. Do not assume ordered images carry physical timestamps. Keep exact source times, frame indices and processor metadata; if the native video pathway assumes uniform FPS, use an explicitly verified timestamp mechanism or retain individually timestamped images. This is a collator correctness check, not another frozen-model screening requirement. Preserve original annotations and independently version visual corrections. Mask unavailable supervision, do not invent visual evidence from annotation timestamps. Declare task mixture, sample counts, resolution, token budget, adapter rank/targets, optimizer, learning rate, batch/accumulation, epochs, seed, precision and GPU budget before execution.
 
 Broader fixed validation sample with multiple recordings, procedures, small objects, occlusion, concurrency, ambiguity and non-anchor windows. Earlier 24-clip proposal is provisional. Existing two clips remain diagnostic. Baselines: CV-only log, frozen 4B video-only, frozen matched CV-assisted 4B; trained M1 with/without guidance and procedure, M2 matched, later selective-vs-uniform and bypass comparisons. Keep 8B as reference where useful.
 
@@ -186,8 +209,8 @@ flowchart TD
  T0 --> T1[Small M1 supervised pilot]
  B --> T1
  T1 --> E[Evaluate learning and failure modes]
- P --> M2[Design candidate assessment head]
- E --> H[Bounded M2 comparison]
+ P --> M2[Design assessment or temporal auxiliary head]
+ E --> H[Bounded M2a and M2b comparison]
  M2 --> H
  H --> T2[Expanded training and diagnosed refinements]
  T2 --> L[Offline execution-log demonstration]
@@ -200,7 +223,7 @@ Provisional T0 32–64 examples: verify preprocessing, loss, gradient flow, chec
 
 Agreed: provisional 4B, frozen specialists, independent protocol context, discrepancy-driven selective inspection with discovery, code for preliminary association and state updates, Qwen for semantic synthesis, no mandatory two-pass or generated graph, five initial objectives, move to supervised learning.
 
-Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison, first assessment head then optional temporal regression, stable ROI and sampling budget, bypass policy. Exact protocol availability, candidate-association rules, task supervision, training mixture and hyperparameters require review.
+Proposed: compatibility/sequence alignment, revision-based output, candidate query tokens, M1/M2 matched comparison with M2a/M2b inference variants, candidate assessment and temporal regression as prioritized auxiliary options (order to agree), compact prior execution history, stable ROI and sampling budget, bypass policy. Independent step-level protocol tables have been located; exact transcription, protocol ID mapping, atomic constraints, candidate-association rules, task supervision, training mixture and hyperparameters require review.
 
 Deferred: specialist replacement/training and comprehensive error propagation; confidence calibration; learned feature fusion; graph encoders; further heads/adapters; adaptive routing; external adaptation and streaming. Preserve scope and empirical history. This roadmap authorizes no new experiments or compute.
 
