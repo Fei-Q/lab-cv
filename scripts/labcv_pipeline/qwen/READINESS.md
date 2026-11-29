@@ -151,3 +151,19 @@ Actual inspection results (no model generation):
 These are annotation-agreement counts, not visual truth, not evidence of generalization by themselves, and not Qwen results. Train and validation windows have different sampling and participant compositions. No verified candidate judgments exist yet, so correction rates are unavailable. The validation draft still uses two unapproved image replacements (unrelated to E). Eight tests passed, including synthetic correction fixtures and a real validation-draft oracle/missing-output integration test; oracle outputs are test fixtures only, not model predictions. Reports: [train](reports/specialist_coverage_train500_inspection.json), [validation](reports/specialist_coverage_valid74_inspection.json), [test log](reports/test_specialist.txt).
 
 Remaining implementation: recording-level aggregation/deduplication and sampled-media review packets; dense cache integration, human review, release and processor/P0 remain pending.
+
+## Recording-level aggregation (2026-11-29)
+
+[aggregate_recording.py](aggregate_recording.py) produces recording-time observation logs from E joint/atomic and F procedural predictions. B/C/D outputs answer narrower questions and are not complete event lists. Sparse global F steps are maintained separately from local/joint step occurrences. All IDs and original window-level rows are retained in source provenance; output IDs are recording-stream-local.
+
+Provisional deterministic postprocessing: convert clip-relative intervals to recording time; require equal known role signatures (hand included for Qwen, excluded for B0), overlap in the common observation window with projected tIoU >= 0.5, complete-link consistency across cluster members, and unambiguous one-to-one cross-window association. Never merge same-window events, unknown roles, disjoint intervals or ambiguously repeated events. Prefer a fully bounded observation, then longest visible interval, as representative; do not union truncated intervals or fabricate continuity. Distinct step occurrences remain distinct unless the same cross-window matching criteria hold. Retain original links/statuses and recompute geometric action-step overlaps only. No GT-dependent merging. Conflicting signatures remain separate hypotheses; temporal matching is not identity proof. This heuristic requires later dense overlapping-window evaluation and is not a trained component.
+
+```bash
+python aggregate_recording.py --dataset "$VALID_DRAFT" --split valid --mode b0 --inspection --out b0_recording_logs.json
+python aggregate_recording.py --dataset "$VALID_RELEASED" --split valid --predictions "$QWEN_PREDICTIONS" --out qwen_recording_logs.json
+LABCV_VALID_FULL_DRAFT="$VALID_DRAFT" python test_aggregation.py
+```
+
+Actual B0 inspection on the boundary-corrected versions of the same 500/74-slot drafts (see subsequent frame-plan correction entry): 122 train / 23 valid recordings, 225 / 34 E/F windows. Atomic rows 5830 / 858, no cross-window merges because the E windows do not overlap. Local/joint step rows 480 -> 462 / 75 -> 71; global step rows 766 / 76 unchanged. All 8 regression tests passed (including overlapping synthetic clips, truncation, simultaneous hands, ambiguity, transitive chains and failed/missing predictions). [Train summary](reports/recording_train_b0_inspection.json), [valid summary](reports/recording_valid_b0_inspection.json), [test log](reports/test_aggregation.txt).
+
+Only successful-window coverage is counted. Global step coverage is nominal temporal span, not dense atomic observation. Missing/invalid/generation-limit responses create explicit uncovered regions; duration comes from FineBio metadata, not verified decoded duration. These outputs are not full-recording accuracy or actual Qwen results. Recording-level quantitative evaluation requires dense predefined windows, unique full-recording reference occurrences, and reviewed matching rules; current fixed pilot stays unchanged.
