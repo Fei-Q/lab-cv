@@ -1,0 +1,71 @@
+{
+  "schema_version": "labcv.sampled_review.v1",
+  "split": "train",
+  "dataset_hashes": {
+    "examples.jsonl": "dae24d25c058492f72ad5dc4e319184b83765044e2f4bc7fccf31381b8f80842",
+    "evidence_records.jsonl": "8bab3ee7704e7906c192cbc45191e425c4506c64f7ced26c59aebfefc460c22a",
+    "source_manifest.json": "791590838d80df2eaa7330b9b49856faa6e7e4af4258d41f4a5d4e52ca2afeed"
+  },
+  "vocab_sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+  "n_requested": 7,
+  "n_decoded": 6,
+  "n_frames": 209,
+  "n_reviewed": 0,
+  "results": [
+    {
+      "example_id": "TD0006",
+      "status": "decoded_not_reviewed",
+      "n_frames": 24,
+      "source_sha256": "cbad6e0c1e69d9706e12f594438b285faa9df098491f8d43c02bbbe8f93e9483",
+      "input_digest": "6d10e96fbe36f7c3239160fff675c0878c0146bcfa2676225b1c4df480d6da84",
+      "media_manifest_sha256": "0a3496f0fd059664c896c2ed5f5c32d44431ba616676915f2b9420288a7d006c"
+    },
+    {
+      "example_id": "TE0135",
+      "status": "decoded_not_reviewed",
+      "n_frames": 64,
+      "source_sha256": "cbad6e0c1e69d9706e12f594438b285faa9df098491f8d43c02bbbe8f93e9483",
+      "input_digest": "90f19bfaeee85d5becc24fc54c5d6e5aa18b394955c2e8a4c8b25c15fa5d5329",
+      "media_manifest_sha256": "b831b31bf25831d85990ea7e979c084800e88296834696827a4085cd78f74948"
+    },
+    {
+      "example_id": "TA0038",
+      "status": "decoded_not_reviewed",
+      "n_frames": 1,
+      "source_sha256": "1e6b62fc2c5dcb061e256c68a80c813d0c7f6aa4d82208e0d43f6b3fddf9f015",
+      "input_digest": "68c94e47d8a6884f739d93e73755dc290cbaa1b820ab48e674484cf8dafa23f9",
+      "media_manifest_sha256": "d946caca9452d420d0ea1d422112f83e33cd07560b971dafba3a9b4227ea0c65"
+    },
+    {
+      "example_id": "TB0073",
+      "status": "decoded_not_reviewed",
+      "n_frames": 32,
+      "source_sha256": "474c9658ef1f6d6dff5e9d6738ad15f7e1eb9f0a59cd56efe647fb412036019a",
+      "input_digest": "752339872e006b23af34c15865d401c594e462cedb4370cc173af67a4b513b23",
+      "media_manifest_sha256": "7853284abff3debedb8a3a94e3194df234dad42942fd1f44fe369dc63745350f"
+    },
+    {
+      "example_id": "TD0066",
+      "status": "decoded_not_reviewed",
+      "n_frames": 24,
+      "source_sha256": "474c9658ef1f6d6dff5e9d6738ad15f7e1eb9f0a59cd56efe647fb412036019a",
+      "input_digest": "b6bba2767f81756f6897311dbfdffcbdc8a0d0ba7de875986308a31e07512ec4",
+      "media_manifest_sha256": "6dc001d2e529beada9ef2d6941d2f0b1aecf5969fbf6adbba976b2a0719bb98b"
+    },
+    {
+      "example_id": "TE0037",
+      "status": "decoded_not_reviewed",
+      "n_frames": 64,
+      "source_sha256": "474c9658ef1f6d6dff5e9d6738ad15f7e1eb9f0a59cd56efe647fb412036019a",
+      "input_digest": "6c859d53d7a464f9b386ca6a063e4ac724c36d7ed8073d017b379b90b82af955",
+      "media_manifest_sha256": "ce791e4c329e07881d6a6787f9e8f84daf770ac6b87ce0255fb57f3579f84e93"
+    },
+    {
+      "example_id": "TC0030",
+      "status": "blocked",
+      "reason": "missing/invalid media /mnt/data/P01_01_01.mp4",
+      "input_digest": "64c34b15a425902da8bb95ef4ae8f5973627cfdd0b3357286046478ddef90ae6"
+    }
+  ],
+  "caution": "Combined successful exporter runs and one blocked media test. No human review or processor audit; regenerate after dense evidence integration."
+}
