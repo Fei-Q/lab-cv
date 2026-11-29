@@ -1,0 +1,46 @@
+{
+  "split": "valid",
+  "scope": "inspection",
+  "tiou": 0.5,
+  "dataset_hashes": {
+    "examples.jsonl": "70340c81065b02cc75e7652f157319c2caf2a06d7607d756e026e6141a145091",
+    "evidence_records.jsonl": "d158273dd814b382b161baad072f3c591525539897a5a48725010a51987c4e8b",
+    "source_manifest.json": "bbe30ea63b7e5dbcd5cacdc3808a8e1193af14bc915c9d71f20480892120540e"
+  },
+  "predictions_sha256": null,
+  "coverage_by_reference_status": {
+    "all": {
+      "n_windows": 24,
+      "baseline_reference_coverage": {
+        "numerator": 227,
+        "denominator": 336,
+        "rate": 0.6755952380952381
+      },
+      "baseline_missed": 109,
+      "baseline_candidates": 858,
+      "baseline_unmatched_candidates": 631,
+      "baseline_ambiguous_reference_events": 32
+    },
+    "annotation_grounded_not_visually_reviewed": {
+      "n_windows": 24,
+      "baseline_reference_coverage": {
+        "numerator": 227,
+        "denominator": 336,
+        "rate": 0.6755952380952381
+      },
+      "baseline_missed": 109,
+      "baseline_candidates": 858,
+      "baseline_unmatched_candidates": 631,
+      "baseline_ambiguous_reference_events": 32
+    }
+  },
+  "candidate_correction": null,
+  "excluded": {},
+  "limitations": [
+    "Handless shared projection, not full atomic operation recognition.",
+    "Reference recovery is assignment-dependent annotation/review agreement, not proof of visual completeness.",
+    "Unmatched outputs are not hallucinations. Incorrect decisions on retain include missing/invalid responses; not all are introduced false events.",
+    "Window-level counts can repeat physical events across overlapping windows. No recording-level claim.",
+    "Only human-verified D targets enter correction denominators. No synthetic correctness labels."
+  ]
+}
