@@ -1,5 +1,23 @@
 # Lab-CV v2.10 dataset readiness pass (2026-11-29)
 
+## Latest preparation status: 2026-11-29 (full M1 and validation inspection drafts)
+
+**Current stage: materialized drafts, not released datasets.** The historical readiness tests below remain valid for their original subsets. The following runs supersede the earlier draft counts; no change to v2.10 methodology, model configuration, or approved split.
+
+| Split | Slots materialized | Family counts A/B/C/D/E/F | Dense spatial pending | Explicit visual-review queue | Released |
+|---|---:|---|---:|---:|---:|
+| Train (M1) | 500/500 | 50/75/75/75/150/75 | 450 | 75 | 0 |
+| Validation (inspection) | 74/74 | 10/10/10/10/24/10 | 64 | 10 | 0 |
+
+- M1: staged the 149 required native training action/step TXT annotations, using the official train split and the existing fixed seed-42 manifest. The builder consumed the existing train ActionFormer, MS-TCN++ and sparse DETR archives. All 500 slots passed schema and reference-integrity validation, with no blocked slots or substitutions. 152 recordings, 22 participants, all seven protocols; all 150 E examples joint under the existing provisional default; 44 global and 31 local F examples. All 450 video examples have both temporal specialist sources; all 50 annotated images have sparse DETR evidence. Only one image has verified temporal alignment. All 500 have protocol evidence.
+- M1 review: 38 unique-reference-agreement D slots, 37 other-candidate slots. All 75 require human visual review; remaining 425 are annotation-grounded, not approved. Seven source annotation issues are preserved in the source manifest. Local media present for only 5 video examples and 1 image example during construction; media availability and content hashes must be checked again on the training host.
+- Validation: 23 recording-level cache pairs (ActionFormer + MS-TCN++), 10 exact annotated-image DETR caches. All 64 video examples have temporal evidence; all 10 image examples have spatial candidates. A05 and A08 use the **proposed, unapproved** same-protocol replacements in the inspection draft only; original primary plan is unchanged. All 24 E windows unchanged. Ten D slots (5 reference agreement, 5 other) await review.
+- Both drafts include the fixed plan, example/evidence JSONL, review packets and queue, source manifest, slot report and file checksums. Do not put raw media or large specialist caches into Git. Download the generated drafts from Columbia Drive:
+  - [M1 train500 draft](https://drive.google.com/file/d/1dkyNEKB_t3TRifGY9hHPbtxlSf_pShW-/view?usp=drivesdk) (1,415,425 bytes; SHA256 `8302cedaaabb1dfb22d99b2d7f78c3a23dfdb5e41fc909ed4383c70d31515b30`). ZIP integrity, manifest checksums, exact slot coverage and evidence statuses checked locally; uploaded size verified.
+  - [Validation74 inspection draft](https://drive.google.com/file/d/1jyP6JlcZvzgYVQskoSNqob5skyIymBpG/view?usp=drivesdk) (6,060,706 bytes; includes staged validation temporal/image caches).
+- Reproduce M1 using the train materialization command below and the committed `train_plan_500.json`; omit `--dense-root` to reproduce this incomplete inspection draft. Run `python release_dataset.py export --dataset "$TRAIN_DRAFT" --out "$TRAIN_DRAFT/review_packets.jsonl"`. Re-materialize in a new directory with dense receipts when ready. Review packets are bound to evidence hashes; regenerate them after evidence updates.
+- Remaining gates: completed dense DETR cache integration for train/validation, optional BoT-SORT, media staging/identity, approval of validation image substitutions, supervision decisions, genuine pinned Qwen processor audit, P0/T0/M1. No processor receipts, released examples, GPU experiments, or model scores were produced during this pass. No held-out test annotation content was read during this pass.
+
 ## Purpose and scientific boundary
 
 This pass operationalizes the approved v2.10 dataset construction and validation plan. It does not change the backbone, specialists, SFT objective, task-family allocation, or evaluation split. `build.py` remains the original historical train-only pilot builder; `materialize_dataset.py` is the new split-aware entry point. No GPU execution, processor/model download, manual visual verification or training release occurred. Missing caches are pending, not empty predictions. Reference agreement is not visual truth.
