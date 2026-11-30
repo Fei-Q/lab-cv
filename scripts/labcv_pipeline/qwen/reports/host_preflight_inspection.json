@@ -1,0 +1,114 @@
+{
+  "status": "inspection_only",
+  "archive_source": "dense_audit_20261129_114945.tar.gz",
+  "scope": "one completed training recording only; test prediction arrays not extracted or scored",
+  "train_draft": {
+    "n_examples": 500,
+    "n_video_recordings": 149,
+    "detector_status_counts": {
+      "missing": 148,
+      "verified": 1
+    },
+    "tracker_status_counts": {
+      "missing": 148,
+      "verified": 1
+    },
+    "input_verified_examples": 1,
+    "blocker_counts": {
+      "spatial_evidence_incomplete": 450,
+      "dense_cache_missing": 448,
+      "video_media_missing": 445,
+      "draft_not_dense_materialized": 450,
+      "image_media_missing": 49,
+      "video_media_hashed": 3
+    }
+  },
+  "valid_draft": {
+    "n_examples": 74,
+    "n_video_recordings": 23,
+    "detector_status_counts": {
+      "missing": 23
+    },
+    "tracker_status_counts": {
+      "missing": 23
+    },
+    "input_verified_examples": 0,
+    "blocker_counts": {
+      "image_media_missing": 10,
+      "spatial_evidence_incomplete": 64,
+      "dense_cache_missing": 64,
+      "video_media_missing": 64,
+      "draft_not_dense_materialized": 64
+    }
+  },
+  "smoke": {
+    "n_examples": 2,
+    "n_video_recordings": 1,
+    "detector_status_counts": {
+      "verified": 1
+    },
+    "tracker_status_counts": {
+      "verified": 1
+    },
+    "input_verified_examples": 2,
+    "blocker_counts": {},
+    "recordings": {
+      "P02_01_02": {
+        "detector": "verified",
+        "tracker": "verified",
+        "media": "hash_matched",
+        "frames": 918,
+        "candidates": 91800,
+        "detector_data_sha256": "60a0894ea9a099a0c8534000d67e2b9a4219c3411d5227eb8ab8c3def4042ba2",
+        "track_observations": 31090
+      }
+    },
+    "examples": {
+      "TD0006": {
+        "family": "D",
+        "variant": "candidate_reviewed",
+        "video_id": "P02_01_02",
+        "estimated_visual_tokens": 5184,
+        "media_status": "hash_matched",
+        "blockers": [],
+        "notes": [],
+        "supervision_status": "review_required"
+      },
+      "TE0135": {
+        "family": "E",
+        "variant": "joint",
+        "video_id": "P02_01_02",
+        "estimated_visual_tokens": 13824,
+        "media_status": "hash_matched",
+        "blockers": [],
+        "notes": [],
+        "supervision_status": "annotation_grounded_not_visually_reviewed"
+      }
+    }
+  },
+  "decoded": [
+    {
+      "example_id": "TD0006",
+      "shape": [
+        24,
+        576,
+        768,
+        3
+      ],
+      "prompt_chars": 23778
+    },
+    {
+      "example_id": "TE0135",
+      "shape": [
+        64,
+        576,
+        768,
+        3
+      ],
+      "prompt_chars": 29089
+    }
+  ],
+  "processor_executed": false,
+  "gpu_execution": false,
+  "n_released": 0
+}
