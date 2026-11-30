@@ -1,6 +1,6 @@
 # Lab-CV v2.10 Qwen training and baseline runner, preparation pass 1
 
-**Current implementation update:** Dataset-readiness pass (2026-11-29): split-aware materializer, explicit review/release receipts and paired cluster comparison implemented; 63/74 validation reference drafts and 27/27 training diagnostic slots materialized, 500-slot training plan generated. All 23 CPU regressions passed. None of these drafts is released; dense inputs, remaining candidate caches, actual processor/P0, full M1 materialization, verified corrections and recording-level aggregation remain pending. See the [readiness guide](READINESS.md) and [generated artifact backup](https://drive.google.com/file/d/1uhARkLI8Vc_iC7FL0PczakzB1riQX9x8/view?usp=drivesdk).
+**Current implementation update (2026-11-29):** All 500 M1 slots and 74 validation inspection slots materialized; boundary-corrected drafts preserved. Review/release framework, window and specialist recovery metrics, paired comparison, recording aggregation and sampled-media export are implemented and CPU-tested. Dense DETR/BoT-SORT integration verified on two actual M1 examples (P02_01_02); full dense integration, visual review, processor audit, P0 and releases remain pending. See the [host preparation guide](HOST_PREP.md), [readiness guide](READINESS.md) and [latest inspection artifacts](https://drive.google.com/file/d/1Acxl9uK9CWG-tqkfXX5LDxugZNV50Y7r/view?usp=drivesdk).
 
 
 **Status:** implementation and CPU regression testing complete for the modules below; actual Qwen processor, GPU quantization, optimizer, and adapter restore remain P0 integration gates. No GPU work or model downloads occurred in this pass. Preserve the previous 49-example dataset and original CV caches. This is a new standalone runner directory, not an overwrite of earlier artifacts.
@@ -11,10 +11,13 @@
 
 ## Contents
 
+- `preflight_host.py`, `HOST_PREP.md`, `p0_host_proposal.json`: host cache/media checks, rematerialization comparison, provisional mechanical P0 selection and execution handoff.
+- `prepare_review_media.py`, `aggregate_recording.py`, `evaluate_specialist.py`, `compare_paired.py`: review export and evaluation extensions; see `READINESS.md`.
+
 - `modeling.py`: shared frozen NF4 decoder / BF16 vision loader, adapter attachment, strict module and precision audit, selective assistant-position loss.
 - `train.py`, `train_config.json`: P0 disposable feasibility, T0 sanity training, M1 training with token-weighted gradient accumulation, optimizer and scheduler, logging, resumable epoch-boundary checkpoints.
 - `infer.py`: matched B1/B2/T0/M1 generation, immutable model revision, raw responses and termination/memory/latency metadata.
-- `plan_validation.py`, `validation_plan_74.json`: reproducible 74-slot validation sampling plan on official metadata, 24 fixed 16-second joint reconstruction windows, 50 focused/procedural slots awaiting source-based query/target materialization. Not a released dataset.
+- `plan_validation.py`, `validation_plan_74.json`: reproducible 74-slot validation sampling plan on official metadata, 24 fixed 16-second joint reconstruction windows, 50 focused/procedural slots materialized in the 74-example inspection draft (two unapproved A replacements). Not a released dataset.
 - `p0_inspection_ids.json`: seven existing P02_01_02 examples, all six task families, including atomic and joint reconstruction and full-recording procedural reasoning. Only a mechanical probe on one recording; not evidence of generalization or all task/sequence variants fitting.
 - `evaluate.py`: prior evaluation engine with optional explicit example-ID subset; original metrics preserved.
 - `test_runner.py`: seven new CPU tests; `test_next.py`: nine prior regression tests. `reports/` contains actual logs.
@@ -64,7 +67,7 @@ python train.py --stage P0 --dataset "$DATASET" --vocab "$VOCAB" \
   --ids p0_inspection_ids.json --allow-unreleased-probe --out runs/p0_inspection
 ```
 
-After completed dense cache integration and release, select a more diverse 6–12-example P0 covering long/extended local windows, global and all task families. Run without the inspection override. T0/M1 use `--stage T0` or `--stage M1`, and `--ids` pointing to JSON array of released example IDs, unique, train split only. No M1/T0 manifests are supplied yet because the existing 49 examples are not released. For resume, pass `--resume runs/m1/checkpoint-00063` and a new `--out` directory with identical original run configuration. Do not reuse T0 adapter for M1.
+After completed dense cache integration and release, select a more diverse 6–12-example P0 covering long/extended local windows, global and all task families. Run without the inspection override. T0/M1 use `--stage T0` or `--stage M1`, and `--ids` pointing to JSON array of released example IDs, unique, train split only. The fixed M1 plan is materialized but not released; T0 selection must use reviewed and released examples. For resume, pass `--resume runs/m1/checkpoint-00063` and a new `--out` directory with identical original run configuration. Do not reuse T0 adapter for M1.
 
 ## Baselines and scoring
 
@@ -96,4 +99,4 @@ Greedy decoding, same model revision/quantization/processor/sampled frames, same
 
 Actual CPU tests: 7/7 new tests and 9/9 existing regressions passed. New tests: selective CE vs full masked CE including gradients; global token-weighted gradient; M1/T0 schedule and checkpoint boundaries; P0/M1 eligibility; B1 evidence projection on actual 49 pilot examples; validation-plan determinism/split/counts; evaluator explicit subset. Previous tests include exact-frame source decode, oracle outputs and schema parsing. CPU toy-model tests do not exercise Qwen or bitsandbytes. Actual model GPU loading, quantization exclusion checks, gradient checkpointing, paged optimizer, checkpoint save/reload/resume, actual processor metadata and token budgets still untested. No real training metrics exist.
 
-Outstanding: dense cache receipt integration; finalize example release and scalable M1 allocation; actual processor/P0 checks; validation source adapters and 74-example materialization; run frozen B1/B2 and raw B0; human review, correction/recovery metrics and recording-level evaluation/paired statistics. Current 49 examples remain unreleased. Do not treat this preparation pass as authorization to allocate GPU or start training. No previous files changed.
+Outstanding: full dense-cache integration, final evidence review and dataset release; actual processor/P0 checks; authorized frozen B1/B2 and B0 comparisons, T0 and M1; human-reviewed and full-recording evaluation. See the [current host preparation guide](HOST_PREP.md). No released examples or actual training metrics exist.
