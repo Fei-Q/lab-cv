@@ -1,5 +1,9 @@
 # Lab-CV v2.10 dataset readiness pass (2026-11-29)
 
+## Current host handoff (2026-11-29)
+
+Real dense-cache integration passed for TD0006 and TE0135 (P02_01_02); all 88 sampled frames decoded with matching PTS and unchanged supervision. New [host preflight](preflight_host.py) checks cache receipts, media hashes, draft invariants and proposed P0 coverage. Eight tests passed; [full host guide](HOST_PREP.md), [inspection report](reports/host_preflight_inspection.json), [provisional P0 proposal](p0_host_proposal.json), [Drive artifacts](https://drive.google.com/file/d/1Acxl9uK9CWG-tqkfXX5LDxugZNV50Y7r/view?usp=drivesdk). The 500/74 full drafts remain unreleased; the audit reflects local staging only (1/149 train and 0/23 validation video caches), not live VM progress. Actual processor/GPU tests remain pending. All earlier status sections below describe their historical passes.
+
 ## Latest preparation status: 2026-11-29 (full M1 and validation inspection drafts)
 
 **Current stage: materialized drafts, not released datasets.** The historical readiness tests below remain valid for their original subsets. The following runs supersede the earlier draft counts; no change to v2.10 methodology, model configuration, or approved split.
