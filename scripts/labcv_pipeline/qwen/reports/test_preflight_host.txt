@@ -1,0 +1,13 @@
+test_corrupted_receipt_is_blocked (__main__.TestActualDense.test_corrupted_receipt_is_blocked) ... ok
+test_missing_media_is_blocked (__main__.TestActualDense.test_missing_media_is_blocked) ... ok
+test_partial_receipt_is_blocked (__main__.TestActualDense.test_partial_receipt_is_blocked) ... ok
+test_real_receipts_and_media (__main__.TestActualDense.test_real_receipts_and_media) ... ok
+test_rematerialization_comparison (__main__.TestActualDense.test_rematerialization_comparison) ... ok
+test_no_p0_from_partial_coverage (__main__.TestPreflight.test_no_p0_from_partial_coverage) ... ok
+test_p0_not_selected_by_availability (__main__.TestPreflight.test_p0_not_selected_by_availability) ... ok
+test_visual_estimates (__main__.TestPreflight.test_visual_estimates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.736s
+
+OK
