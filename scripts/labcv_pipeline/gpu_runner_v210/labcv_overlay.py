@@ -22,7 +22,7 @@ def patch_train(s):
     s=replace(s,"counts=={'A':50,'B':75,'C':75,'D':75,'E':150,'F':75}","counts==s.get('family_counts',{'A':50,'B':75,'C':75,'D':75,'E':150,'F':75})")
     s=replace(s,"'M1 provisional 500-example allocation differs; change config/plan explicitly'","'M1 allocation differs from explicit training configuration'")
     s=replace(s,";a=p.parse_args()",";control.add_arguments(p);a=p.parse_args()")
-    s=replace(s,";mf=fingerprint(a,cfg,ids);plan=schedule(ids,cfg,a.stage)",";mf=fingerprint(a,cfg,ids);plan=schedule(ids,cfg,a.stage)\n    lineage,policy,monitor_bundle=control.prepare(a,cfg)\n    mf.update(warm_start=lineage,monitor_policy=policy,control_sha256=control.sha(Path(control.__file__)),monitor_code_hashes={n:control.sha(HERE/n) for n in ('infer.py','evaluate.py','release_dataset.py','labcv_visual_cache.py')})")
+    s=replace(s,";mf=fingerprint(a,cfg,ids);plan=schedule(ids,cfg,a.stage)",";mf=fingerprint(a,cfg,ids);plan=schedule(ids,cfg,a.stage)\n    lineage,policy,monitor_bundle=control.prepare(a,cfg)\n    mf.update(warm_start=lineage,monitor_policy=policy,control_sha256=control.sha(Path(control.__file__)),monitor_code_hashes={n:control.sha(HERE/n) for n in ('infer.py','evaluate.py','release_dataset.py','labcv_visual_cache.py','labcv_epoch_backup.py','labcv_semantic_eval.py')})")
     s=replace(s,"str(a.resume/'adapter') if a.resume else None,cfg)","str((a.resume or a.warm_start)/'adapter') if (a.resume or a.warm_start) else None,cfg)")
     s=replace(s,";dump(a.out/'model_audit.json',audit)","\n    if a.resume or a.warm_start:\n        audit['loaded_adapter_verification']=control.verify_loaded_adapter(model,a.resume or a.warm_start)\n    dump(a.out/'model_audit.json',audit)")
     s=replace(s,"require(0<=start<len(plan),'invalid resume step')","require(0<=start<len(plan),'invalid resume step');require(not a.resume or monitor_bundle is None or start==monitor_bundle[1].history[-1]['step'],'resume optimizer/monitor step mismatch')")
@@ -34,6 +34,12 @@ def patch_train(s):
                     early_stopped=control.validate_epoch(a,cfg,model,proc,monitor_bundle,policy,ep+1,i,ckpt)
                     if early_stopped:break""")
     s=replace(s,"'updates':len(plan),'probe_only'","'updates':last_step,'planned_updates':len(plan),'early_stopped':early_stopped,'best_checkpoint':monitor_bundle[1].best if monitor_bundle else None,'probe_only'")
+    # Exploratory SFT is an explicit, separate policy; never fabricates release receipts.
+    s=replace(s,"require(set(counts)==set('ABCDEF'),'all six families required')","require(set(counts)==(set('ABCEF') if cfg.get('exploratory_annotation_only') else set('ABCDEF')),'training family allocation mismatch')")
+    s=replace(s,"if stage!='P0' or not allow_probe:","if cfg.get('exploratory_annotation_only'):\n        require(stage in ('T0','M1') and all(examples[i]['family']!='D' and examples[i]['supervision']['status']=='annotation_grounded_not_visually_reviewed' for i in ids),'exploratory targets must be annotation-grounded, non-D')\n    elif stage!='P0' or not allow_probe:")
+    s=replace(s,";mode='inspect' if a.allow_unreleased_probe else 'train'\n",";require(bool(a.exploratory_annotation_only)==bool(cfg.get('exploratory_annotation_only')),'exploratory flag/config mismatch');require(not a.exploratory_annotation_only or (a.stage in ('T0','M1') and not a.resume and not a.warm_start),'exploratory SFT must start fresh');mode='inspect' if (a.allow_unreleased_probe or a.exploratory_annotation_only) else 'train'\n")
+    s=replace(s,"    if not a.allow_unreleased_probe:\n        from release_dataset import load_release","    if not a.allow_unreleased_probe and not a.exploratory_annotation_only:\n        from release_dataset import load_release")
+    s=replace(s,"mode='inspect' if a.allow_unreleased_probe else 'train');lookup=","mode='inspect' if (a.allow_unreleased_probe or a.exploratory_annotation_only) else 'train');lookup=")
     return s
 
 
@@ -73,6 +79,6 @@ def make_overlay(source, dest):
     shutil.copytree(source,dest,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     for n,fn in [('train.py',patch_train),('infer.py',patch_infer),('data.py',patch_data)]:
         p=dest/n; code=fn(p.read_text());compile(code,str(p),'exec');p.write_text(code)
-    for n in ('labcv_training_control.py','labcv_visual_cache.py'):
+    for n in ('labcv_training_control.py','labcv_visual_cache.py','labcv_epoch_backup.py','labcv_semantic_eval.py'):
         shutil.copyfile(Path(__file__).with_name(n),dest/n)
     return dest
