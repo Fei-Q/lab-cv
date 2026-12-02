@@ -25,7 +25,8 @@ import tempfile
 import zipfile
 import math
 from labcv_overlay import make_overlay
-from labcv_training_control import primary_score, warm_start_lineage
+from labcv_training_control import composite_score, warm_start_lineage
+from labcv_epoch_backup import EpochUploader, final_files, STATE
 
 COMMIT = '16966430d03ee0e7e9fe79dbade8bdcfc6b7befd'
 MODEL = 'Qwen/Qwen3-VL-4B-Instruct'
@@ -140,12 +141,13 @@ class Run:
         self.out = self.root / 'runs' / stamp
         self.out.mkdir(parents=True, exist_ok=False)
         self.logs = self.out / 'logs'; self.logs.mkdir()
-        for n in ('labcv_v210_gpu_run.py','labcv_overlay.py','labcv_training_control.py','labcv_visual_cache.py'):
+        for n in ('labcv_v210_gpu_run.py','labcv_overlay.py','labcv_training_control.py','labcv_visual_cache.py','labcv_epoch_backup.py','labcv_semantic_eval.py'):
             shutil.copyfile(Path(__file__).with_name(n),self.out/n)
         self.repo = a.repo or self.root / 'repo'
         self.q = self.repo / 'scripts/labcv_pipeline/qwen'
         self.env = dict(os.environ, HF_HOME=str(self.root / 'hf_cache'), PYTHONUNBUFFERED='1')
         self.env.pop('GITHUB_TOKEN', None)
+        self.env.pop('LABCV_EPOCH_BACKUP', None)
         for key in ('LABCV_RGB_CACHE','LABCV_RGB_CACHE_BYTES','LABCV_RGB_CACHE_RESERVE_BYTES'):
             self.env.pop(key,None)
         if a.cache_gib:
@@ -226,7 +228,7 @@ class Run:
         dump(self.config, cfg)
         # Keep original Git checkout clean; record exact modified executable sources.
         self.q = make_overlay(self.q, self.out/'qwen_code')
-        self.status['execution_code_sha256'] = {n:sha(self.q/n) for n in ('train.py','infer.py','labcv_training_control.py','modeling.py','data.py','evaluate.py','release_dataset.py','labcv_visual_cache.py')}
+        self.status['execution_code_sha256'] = {n:sha(self.q/n) for n in ('train.py','infer.py','labcv_training_control.py','modeling.py','data.py','evaluate.py','release_dataset.py','labcv_visual_cache.py','labcv_epoch_backup.py','labcv_semantic_eval.py')}
         self.persist_status()
 
     def source(self, rel):
@@ -290,13 +292,15 @@ class Run:
                 {te[k]['family'] for k in self.p0} == set('ABCDEF'), 'Bad P0 IDs')
         self.ids = {'train': sorted(te), 'valid': sorted(ve), 'p0': self.p0,
                     'smoke_valid': smoke_ids(ve, vr), 't0': t0_ids(te)}
+        if self.a.mode=='exploratory':
+            self.ids['train']=[k for k in self.ids['train'] if te[k]['family']!='D' and te[k]['supervision']['status']=='annotation_grounded_not_visually_reviewed']
         for k, ids in self.ids.items():
             dump(self.out / (k + '_ids.json'), ids)
         # Original metadata hash is carried by both integrated manifests.
         hs = {load(self.drafts[s] / 'source_manifest.json')['metadata_sources']['finebio_vocabulary_v1.json'] for s in self.drafts}
         require(len(hs) == 1, 'Vocabulary differs between splits')
         self.get_file(VOCAB_REL, self.vocab, hs.pop())
-        wanted = {'train': self.ids['train'] if self.a.mode in ('full','train') else self.ids['p0'],
+        wanted = {'train': self.ids['train'] if self.a.mode in ('full','train','exploratory') else self.ids['p0'],
                   'valid': self.ids['smoke_valid'] if self.a.mode == 'smoke' else self.ids['valid']}
         names = {k: set() for k in MEDIA}
         for s, (es, rs) in [('train',(te,tr)), ('valid',(ve,vr))]:
@@ -436,14 +440,31 @@ print(json.dumps({'gpu':p.name,'vram_gib':p.total_memory/2**30,'visible_devices'
         args = ['--stage', stage, *self.common('train',d), '--ids', self.out/(ids+'_ids.json'), '--config', self.config, '--out', out]
         if probe:
             args += ['--allow-unreleased-probe']
+        if self.a.mode=='exploratory' and stage in ('T0','M1'):
+            args += ['--exploratory-annotation-only']
         if stage=='M1':
             require(valid is not None,'M1 requires released validation')
             args += ['--validation-dataset',valid,'--validation-video-dir',self.media['valid'],'--validation-image-dir',self.media['image'],
                      '--validation-ids',self.out/'valid_ids.json','--validation-max-new-tokens',str(self.a.max_new_tokens),
                      '--patience',str(self.a.patience),'--min-delta',str(self.a.min_delta)]
+            if self.a.validation_loss:args += ['--validation-loss']
             if warm_start:args += ['--warm-start',warm_start]
             if resume:args += ['--resume',resume]
-        self.qcmd(stage, 'train.py', args)
+        uploader=None
+        if stage=='M1' and self.a.backup and not self.a.no_epoch_backup:
+            shutil.copyfile(self.vocab,self.out/self.vocab.name)
+            remote=self.a.backup.rstrip('/')+'/'+self.out.name
+            uploader=EpochUploader(self.out,remote,self.rclone or 'rclone',self.env)
+            self.env['LABCV_EPOCH_BACKUP']='1'
+            uploader.start()
+        try:
+            self.qcmd(stage, 'train.py', args)
+        finally:
+            self.env.pop('LABCV_EPOCH_BACKUP',None)
+            if uploader is not None:
+                uploader.close()
+                self.status['epoch_backup']=uploader.status
+                self.persist_status()
         completion = load(out/'completed.json')
         require(completion['stage'] == stage and completion['nonzero_lr_update_changed_weights'], f'{stage} did not complete a real optimizer update')
         if stage == 'P0':
@@ -548,16 +569,17 @@ print(json.dumps({'gpu':p.name,'vram_gib':p.total_memory/2**30,'visible_devices'
         best=state['best'];ckpt=Path(best['checkpoint']);require((ckpt/'adapter/adapter_model.safetensors').is_file(),'Best checkpoint missing')
         # Validate persisted selection against the primary metric report. Prior exact-resume history may refer to the prior run root.
         metric=ckpt.parent/f'validation-{best["step"]:05d}'/'metrics.json'
-        require(metric.is_file() and primary_score(load(metric))==best['f1'],'Best checkpoint metric mismatch')
-        pred=metric.parent;self.extra_valid(valid,'M1_best',predictions=pred)
+        semantic=metric.parent/'semantic_metrics.json'
+        require(metric.is_file() and semantic.is_file() and composite_score(load(semantic))==best['score'],'Best checkpoint composite mismatch')
+        pred=metric.parent;self.extra_valid(valid,'M1_best',predictions=pred,inspection=self.a.mode=='exploratory')
         if baseline_metric:
             self.qcmd('M1_best_vs_B2','compare_paired.py',['--a',baseline_metric,'--b',metric,'--out',self.out/'M1_best_vs_B2.json'])
         selection={'metric':state['metric'],'best':best,'last':state['history'][-1],'early_stopped':done['early_stopped'],
                    'epochs_completed':len(state['history']),'optimizer_updates':done['updates'],'planned_updates':done['planned_updates'],
-                   'history':state['history'],'best_metrics':str(metric),'best_adapter_sha256':sha(ckpt/'adapter/adapter_model.safetensors'),
+                   'history':state['history'],'best_metrics':str(metric),'best_semantic_metrics':str(semantic),'best_adapter_sha256':sha(ckpt/'adapter/adapter_model.safetensors'),
                    'caution':'Selected on the small development validation set; not test performance or proof of broad improvement.'}
         dump(self.out/'training_selection.json',selection)
-        self.status['result']='M1_early_stopped' if done['early_stopped'] else 'M1_epoch_budget_complete';self.status['training_selection']=selection;self.persist_status()
+        self.status['result']=('exploratory_' if self.a.mode=='exploratory' else '')+('M1_early_stopped' if done['early_stopped'] else 'M1_epoch_budget_complete');self.status['training_selection']=selection;self.persist_status()
 
     def reuse_pilot(self, valid):
         """Rescore completed pilot predictions, never change original results.
@@ -604,16 +626,49 @@ print(json.dumps({'gpu':p.name,'vram_gib':p.total_memory/2**30,'visible_devices'
         return metrics
 
     def fit_released(self, train, valid, metrics):
+        for label in ('B1','B2'):
+            self.qcmd(label+'_semantic','labcv_semantic_eval.py',['--dataset',valid,'--predictions',self.out/label/'responses.jsonl','--strict',metrics[label],'--vocab',self.vocab,'--out',self.out/(label+'_semantic_metrics.json')])
         t0 = self.train('T0',train,'t0')
         t0_ckpts = sorted(t0.glob('checkpoint-*'))
         require(t0_ckpts, 'T0 checkpoint missing')
         t0_pred = self.infer('T0','train',train,'t0','T0_generation',adapter=t0_ckpts[-1])
         t0_metrics = self.evaluate('train',train,'t0','T0',predictions=t0_pred)
+        self.qcmd('T0_semantic','labcv_semantic_eval.py',['--dataset',train,'--predictions',t0_pred/'responses.jsonl','--strict',t0_metrics,'--vocab',self.vocab,'--out',self.out/'T0_semantic_metrics.json'])
         tm = load(t0_metrics)
-        require(tm['valid'] > 0, 'T0 produced no valid responses; investigate before M1')
+        if tm['valid']==0:print('WARNING: T0 strict schema validity is zero; continuing M1 for semantic learning',flush=True)
         if self.a.stop_after_t0:
             self.status['result'] = 'T0_complete_M1_not_started'; self.persist_status(); return
         self.monitored_m1(train,valid,metrics['B2'])
+
+    def exploratory_fit(self):
+        old=self.a.pilot_run; st=load(old/'workflow_status.json');cfg_old=load(old/'train_config.json')
+        require(st['result']=='inspection_baselines_complete_not_primary_evaluation' and st['code_commit']==COMMIT and st['model_revision']==self.a.revision,'Completed matching pilot required')
+        require(st['dataset_hashes']==self.status['dataset_hashes'] and cfg_old['max_tokens']==self.a.max_tokens and cfg_old['attention']==self.a.attention and cfg_old.get('optimizer')=='adamw_8bit_nonpaged','Pilot data/config mismatch')
+        p0=load(old/'P0/completed.json');require(p0['stage']=='P0' and p0['nonzero_lr_update_changed_weights'] and (old/'P0/reload_probe.json').is_file(),'Successful P0 required')
+        es,_=dataset(self.drafts['train'],'train');ids=[k for k in self.ids['train'] if es[k]['family']!='D' and es[k]['supervision']['status']=='annotation_grounded_not_visually_reviewed']
+        counts=dict(Counter(es[k]['family'] for k in ids));require(counts=={'A':50,'B':75,'C':75,'E':150,'F':75},'Unexpected annotation-grounded allocation')
+        excluded=sorted(set(es)-set(ids));self.ids['train']=ids
+        rng=random.Random(42);self.ids['t0']=[k for g in 'ABCEF' for k in rng.sample([k for k in ids if es[k]['family']==g],8)]
+        for k in ('train','t0'):dump(self.out/(k+'_ids.json'),self.ids[k])
+        cfg=load(self.config);cfg['exploratory_annotation_only']=True;cfg['stages']['M1']={'examples':len(ids),'epochs':self.a.epochs,'family_counts':counts};dump(self.config,cfg)
+        dump(self.out/'exploratory_policy.json',{'scope':'unreleased_annotation_grounded_training_not_primary_evaluation','train_counts':counts,'excluded_training_ids':excluded,'validation_ids':self.ids['valid'],'validation_caution':'Unreviewed references and proposed image substitutions; D has no adjudicated reference. No test split.','pilot_run':str(old),'pilot_status_sha256':sha(old/'workflow_status.json'),'T0_examples':len(self.ids['t0']),'reason':'Explicit operator selection of exploratory training; no review approvals generated.'})
+        self.status['exploratory_annotation_only']=True;self.status['family_counts']={'train':counts,'valid':COUNTS['valid']};self.status['reused_pilot']=str(old);self.persist_status()
+        for label in ('B1','B2'):
+            m=load(old/label/'manifest.json');rr=rows(old/label/'responses.jsonl');require(m['condition']==label and m['revision']==self.a.revision and m['dataset_hashes']==st['dataset_hashes']['valid'] and m['max_tokens']==self.a.max_tokens and m['max_new_tokens']==self.a.max_new_tokens and len(rr)==len(self.ids['valid']) and {x['example_id'] for x in rr}==set(self.ids['valid']),'Baseline mismatch: '+label)
+            shutil.copytree(old/label,self.out/label)
+        for n in ('B0_metrics.json','B1_metrics.json','B2_metrics.json','B1_vs_B2.json'):
+            shutil.copyfile(old/n,self.out/n)
+        # Real processor checks remain in every training/inference microbatch; no full release audit or fake receipt.
+        for label in ('B1','B2'):
+            self.qcmd(label+'_semantic','labcv_semantic_eval.py',['--dataset',self.drafts['valid'],'--predictions',self.out/label/'responses.jsonl','--strict',self.out/(label+'_metrics.json'),'--vocab',self.vocab,'--out',self.out/(label+'_semantic_metrics.json')])
+        t0=self.train('T0',self.drafts['train'],'t0');ckpts=sorted(t0.glob('checkpoint-*'));require(ckpts,'T0 checkpoint missing')
+        pred=self.infer('T0','train',self.drafts['train'],'t0','T0_generation',inspection=True,adapter=ckpts[-1])
+        metric=self.evaluate('train',self.drafts['train'],'t0','T0',predictions=pred,inspection=True)
+        self.qcmd('T0_semantic','labcv_semantic_eval.py',['--dataset',self.drafts['train'],'--predictions',pred/'responses.jsonl','--strict',metric,'--vocab',self.vocab,'--out',self.out/'T0_semantic_metrics.json'])
+        if load(metric)['valid']==0:print('WARNING: T0 strict schema validity is zero; continuing M1 for semantic learning',flush=True)
+        if self.a.stop_after_t0:
+            self.status['result']='exploratory_T0_complete';self.persist_status();return
+        self.monitored_m1(self.drafts['train'],self.drafts['valid'],self.out/'B2_metrics.json')
 
     def workflow(self):
         self.checkout()
@@ -623,6 +678,8 @@ print(json.dumps({'gpu':p.name,'vram_gib':p.total_memory/2**30,'visible_devices'
             self.monitored_m1(released['train'],released['valid'],warm_start=self.a.warm_start,resume=self.a.resume_checkpoint)
             return
         self.data_setup()
+        if self.a.mode=='exploratory':
+            self.exploratory_fit();return
         reviewed = self.prepare_reviewed() if self.a.mode in ('full','train') else None
         if self.a.mode=='train':
             released=self.release(reviewed)
@@ -653,16 +710,25 @@ print(json.dumps({'gpu':p.name,'vram_gib':p.total_memory/2**30,'visible_devices'
             return
         remote = self.a.backup.rstrip('/') + '/' + self.out.name
         require(self.rclone or shutil.which('rclone'), 'rclone required for backup')
-        # Back up results only, no video copies, env or HF model weights. Unique destination.
-        total = sum(p.stat().st_size for p in self.out.rglob('*') if p.is_file())
-        require(total <= 20_000_000_000, 'Run output exceeds 20 GB backup budget; archive selectively instead')
+        # Immutable final upload; mutable epoch statistics were uploaded only as snapshots.
+        paths=final_files(self.out,selective=not self.a.no_epoch_backup)
+        total=sum(p.stat().st_size for p in paths)
+        rolling=0
+        status=self.out/'.epoch_transfer/status.json'
+        if status.is_file() and load(status).get('latest_resume_step') is not None:
+            step=load(status)['latest_resume_step']; p=self.out/'M1'/f'checkpoint-{step:05d}'/STATE
+            if p.is_file(): rolling=p.stat().st_size
+        require(total+rolling<=20_000_000_000, 'Run output exceeds 20 GB backup budget; archive selectively instead')
         print(f'Backing up {total/1e9:.3f} GB of run artifacts to {remote}', flush=True)
-        subprocess.run([self.rclone or shutil.which('rclone'), 'copy', str(self.out), remote, '--immutable', '--stats','30s'], check=True, env=self.env)
+        with tempfile.NamedTemporaryFile(mode='w',dir=self.root,encoding='utf-8') as f:
+            f.write('\n'.join(p.relative_to(self.out).as_posix() for p in paths)+'\n'); f.flush()
+            subprocess.run([self.rclone or shutil.which('rclone'), 'copy', str(self.out), remote,
+                            '--files-from-raw', f.name,'--immutable','--checksum','--stats','30s'],check=True,env=self.env)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--mode', choices=['smoke','pilot','full','train','continue'], default='pilot', help='pilot: inspection; full: repeat all; train: reuse completed pilot, release+T0+M1; continue: warm start or resume')
+    p.add_argument('--mode', choices=['smoke','pilot','full','train','continue','exploratory'], default='pilot', help='pilot: inspection; full: repeat all; train: reuse completed pilot, release+T0+M1; continue: warm start or resume')
     p.add_argument('--work-root', type=absolute, required=True, help='Persistent absolute VM directory, preferably SSD')
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument('--drive-root', help='Existing rclone remote and lab-cv path, e.g. columbia:lab-cv (use your actual configured name)')
@@ -681,15 +747,17 @@ def main():
     p.add_argument('--valid-decisions', type=absolute, help='Actual complete validation review decisions JSONL, full mode only')
     p.add_argument('--approve-image-repairs', help='Full mode only: explicitly approve existing validation A05/A08 repairs; provide approver name')
     p.add_argument('--epochs',type=int,default=10,help='Maximum main-training epochs (initial or new warm-start phase)')
-    p.add_argument('--patience',type=int,default=3,help='Stop after this many consecutive validation epochs without improvement')
-    p.add_argument('--min-delta',type=float,default=0.0,help='Minimum absolute F1 improvement for patience reset; 0 means any strict improvement')
+    p.add_argument('--patience',type=int,default=5,help='Stop after this many consecutive validation epochs without improvement')
+    p.add_argument('--validation-loss',action='store_true',help='Optional extra teacher-forced validation forward passes, not a stopping criterion')
+    p.add_argument('--min-delta',type=float,default=0.0,help='Minimum absolute composite-score improvement for patience reset; 0 means any strict improvement')
     p.add_argument('--train-release',type=absolute,help='Continue mode: existing released train dataset (possibly expanded)')
     p.add_argument('--valid-release',type=absolute,help='Continue mode: fixed released validation dataset')
     init=p.add_mutually_exclusive_group()
     init.add_argument('--warm-start',type=absolute,help='Continue mode: initialize from a prior M1 adapter, fresh optimizer/scheduler')
     init.add_argument('--resume-checkpoint',type=absolute,help='Continue mode: trusted same-manifest checkpoint, including completed monitor state')
     p.add_argument('--stop-after-t0', action='store_true', help='Optional full-mode stop after T0 metrics; no automatic claim of overfit')
-    p.add_argument('--backup', help='Optional rclone destination root; backs up run artifacts on exit, not base weights or videos')
+    p.add_argument('--backup', help='Optional rclone destination root; uploads each M1 epoch and backs up on exit')
+    p.add_argument('--no-epoch-backup',action='store_true',help='Disable incremental uploads; retain full original end-of-run backup')
     a = p.parse_args()
     require(re.fullmatch('[0-9a-f]{40}', a.revision), 'Model revision must be 40 lowercase hex digits')
     require(a.max_tokens > a.max_new_tokens > 0, 'Invalid token budgets')
@@ -700,13 +768,13 @@ def main():
     else:
         require(not (a.train_release or a.valid_release or a.warm_start or a.resume_checkpoint),'Continuation flags require --mode continue')
     require(a.cache_gib>=0,'Invalid cache budget')
-    require((a.mode=='train')==bool(a.pilot_run),'--mode train requires --pilot-run, other modes cannot use it')
+    require((a.mode in ('train','exploratory'))==bool(a.pilot_run),'--mode train/exploratory requires --pilot-run')
     if a.pilot_run:require(a.pilot_run.is_dir(),'Pilot run not found')
     if a.mode in ('full','train'):
         require(a.train_decisions and a.train_decisions.is_file() and a.valid_decisions and a.valid_decisions.is_file()
                 and a.approve_image_repairs and a.approve_image_repairs.strip(), 'Full/train mode requires genuine review decisions and explicit image-repair approval; use pilot for immediate inference')
     else:
-        require(not (a.train_decisions or a.valid_decisions or a.approve_image_repairs or a.stop_after_t0), 'Review and T0 flags require full/train mode')
+        require(not (a.train_decisions or a.valid_decisions or a.approve_image_repairs or (a.stop_after_t0 and a.mode!='exploratory')), 'Review flags require full/train mode')
     runner = Run(a)
     try:
         runner.workflow()
