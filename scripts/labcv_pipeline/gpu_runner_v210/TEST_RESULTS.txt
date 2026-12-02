@@ -4,7 +4,20 @@ test_last_frame (test_boundary.TestBoundary.test_last_frame) ... ok
 test_normal (test_boundary.TestBoundary.test_normal) ... ok
 test_outside_duration (test_boundary.TestBoundary.test_outside_duration) ... ok
 test_uncached_terminal (test_boundary.TestBoundary.test_uncached_terminal) ... ok
-test_actual_pinned_overlay_and_schedule (test_monitoring.MonitorTests.test_actual_pinned_overlay_and_schedule) ... skipped 'Set LABCV_PINNED_QWEN for pinned-source overlay regression'
+test_no_ready_no_transfer (test_epoch_backup.BackupTests.test_no_ready_no_transfer) ... ok
+test_retry_and_remote_completion (test_epoch_backup.BackupTests.test_retry_and_remote_completion) ... [epoch backup] epoch 1: Command 'test check' returned non-zero exit status 1.; local data retained, retry pending
+[epoch backup] epoch 1, step 63: results verified on Drive
+ok
+test_snapshot_is_frozen_and_latest_state_monotonic (test_epoch_backup.BackupTests.test_snapshot_is_frozen_and_latest_state_monotonic) ... [epoch backup] epoch 1, step 63: results verified on Drive
+[epoch backup] epoch 2, step 126: results verified on Drive
+[epoch backup] epoch 3, step 189: results verified on Drive
+ok
+test_thread_drain (test_epoch_backup.BackupTests.test_thread_drain) ... [epoch backup] epoch 1, step 63: results verified on Drive
+ok
+test_unvalidated_latest_preserved (test_epoch_backup.BackupTests.test_unvalidated_latest_preserved) ... ok
+test_actual_annotation_allocation (test_exploratory.ExploratoryTests.test_actual_annotation_allocation) ... ok
+test_dispatch_no_release_or_p0 (test_exploratory.ExploratoryTests.test_dispatch_no_release_or_p0) ... ok
+test_actual_pinned_overlay_and_schedule (test_monitoring.MonitorTests.test_actual_pinned_overlay_and_schedule) ... ok
 test_improvement_resets_patience (test_monitoring.MonitorTests.test_improvement_resets_patience) ... ok
 test_min_delta_controls_patience_not_best (test_monitoring.MonitorTests.test_min_delta_controls_patience_not_best) ... ok
 test_no_stop_during_monotonic_progress (test_monitoring.MonitorTests.test_no_stop_during_monotonic_progress) ... ok
@@ -13,6 +26,13 @@ test_patience_two (test_monitoring.MonitorTests.test_patience_two) ... ok
 test_plateau_stops_after_three_non_improving (test_monitoring.MonitorTests.test_plateau_stops_after_three_non_improving) ... ok
 test_resume_history (test_monitoring.MonitorTests.test_resume_history) ... ok
 test_warm_start_requires_matching_model_and_adapter (test_monitoring.MonitorTests.test_warm_start_requires_matching_model_and_adapter) ... ok
+test_composite_patience_ignores_strict_zero (test_semantic_eval.SemanticTests.test_composite_patience_ignores_strict_zero) ... ok
+test_full_overlay_copies_evaluator (test_semantic_eval.SemanticTests.test_full_overlay_copies_evaluator) ... ok
+test_invalid_and_duplicates (test_semantic_eval.SemanticTests.test_invalid_and_duplicates) ... ok
+test_no_guessing_missing_role_or_time (test_semantic_eval.SemanticTests.test_no_guessing_missing_role_or_time) ... ok
+test_real_baselines_and_coverage (test_semantic_eval.SemanticTests.test_real_baselines_and_coverage) ... ok
+test_recover_explicit_aliases (test_semantic_eval.SemanticTests.test_recover_explicit_aliases) ... ok
+test_recover_wrong_wrapper_and_truncation (test_semantic_eval.SemanticTests.test_recover_wrong_wrapper_and_truncation) ... ok
 test_bounded_cache (test_training_reuse_cache.CacheTests.test_bounded_cache) ... ok
 test_changed_source_invalidation (test_training_reuse_cache.CacheTests.test_changed_source_invalidation) ... ok
 test_live_release_audit_priority (test_training_reuse_cache.CacheTests.test_live_release_audit_priority) ... ok
@@ -20,6 +40,8 @@ test_lossless_and_preserve_new_evidence (test_training_reuse_cache.CacheTests.te
 test_train_mode_skips_generation_and_P0 (test_training_reuse_cache.CacheTests.test_train_mode_skips_generation_and_P0) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.935s
+Ran 34 tests in 3.087s
 
-OK (skipped=1)
+OK
+
+Actual archived validation response smoke test (CPU): 74 B1 + 74 B2, pinned vocabulary, original strict reports and fixed inspection targets. B1 composite 0.07952786784115573; B2 composite 0.16131501961231737. Strict reports unchanged. No model download, GPU launch, live Drive transfer or independent visual adjudication was performed. Test results do not establish end-to-end GPU compatibility.
