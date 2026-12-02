@@ -1,0 +1,25 @@
+test_all_archived_frame_plans (test_boundary.TestBoundary.test_all_archived_frame_plans) ... ok
+test_interior_wrong (test_boundary.TestBoundary.test_interior_wrong) ... ok
+test_last_frame (test_boundary.TestBoundary.test_last_frame) ... ok
+test_normal (test_boundary.TestBoundary.test_normal) ... ok
+test_outside_duration (test_boundary.TestBoundary.test_outside_duration) ... ok
+test_uncached_terminal (test_boundary.TestBoundary.test_uncached_terminal) ... ok
+test_actual_pinned_overlay_and_schedule (test_monitoring.MonitorTests.test_actual_pinned_overlay_and_schedule) ... skipped 'Set LABCV_PINNED_QWEN for pinned-source overlay regression'
+test_improvement_resets_patience (test_monitoring.MonitorTests.test_improvement_resets_patience) ... ok
+test_min_delta_controls_patience_not_best (test_monitoring.MonitorTests.test_min_delta_controls_patience_not_best) ... ok
+test_no_stop_during_monotonic_progress (test_monitoring.MonitorTests.test_no_stop_during_monotonic_progress) ... ok
+test_nonfinite_missing_metric_fail (test_monitoring.MonitorTests.test_nonfinite_missing_metric_fail) ... ok
+test_patience_two (test_monitoring.MonitorTests.test_patience_two) ... ok
+test_plateau_stops_after_three_non_improving (test_monitoring.MonitorTests.test_plateau_stops_after_three_non_improving) ... ok
+test_resume_history (test_monitoring.MonitorTests.test_resume_history) ... ok
+test_warm_start_requires_matching_model_and_adapter (test_monitoring.MonitorTests.test_warm_start_requires_matching_model_and_adapter) ... ok
+test_bounded_cache (test_training_reuse_cache.CacheTests.test_bounded_cache) ... ok
+test_changed_source_invalidation (test_training_reuse_cache.CacheTests.test_changed_source_invalidation) ... ok
+test_live_release_audit_priority (test_training_reuse_cache.CacheTests.test_live_release_audit_priority) ... ok
+test_lossless_and_preserve_new_evidence (test_training_reuse_cache.CacheTests.test_lossless_and_preserve_new_evidence) ... ok
+test_train_mode_skips_generation_and_P0 (test_training_reuse_cache.CacheTests.test_train_mode_skips_generation_and_P0) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.935s
+
+OK (skipped=1)
