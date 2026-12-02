@@ -158,6 +158,14 @@ class Dashboard:
         if live_stage and (run/'logs'/f'{live_stage}.txt').is_file(): log=run/'logs'/f'{live_stage}.txt'
         result=status.get('result'); lines += [f'Run: {run.name}',f'Mode: {status.get("mode","unknown")}  |  Stage: {stage}',f'Status: {result or ("active workload detected" if live_stage else "last recorded state; no active training/inference detected")}']
         if status.get('error'): lines.append('Error: '+status['error'])
+        transfers=load(run/'.epoch_transfer/status.json',{})
+        if transfers:
+            entries=transfers.get('epochs',{})
+            uploaded=sum(x.get('status')=='uploaded' for x in entries.values())
+            lines.append(f'  Drive epoch uploads: {uploaded}/{len(entries)} attempted | latest recovery step: {transfers.get("latest_resume_step") or "pending"}')
+            for step,x in sorted(entries.items(),key=lambda z:int(z[0])):
+                lines.append(f'    Epoch {x["epoch"]}: {x["status"]} (attempts={x["attempts"]})')
+            if transfers.get('resume_error'): lines.append('  Recovery upload retry pending')
         cfg=load(run/'train_config.json',{}); acc=cfg.get('accumulation',8)
         lines+=['','PHASE PROGRESS']
         if status.get('reused_pilot'):
@@ -173,7 +181,7 @@ class Dashboard:
         if cache.is_dir():
             size=sum(p.stat().st_size for p in cache.glob('*/rgb.npy') if p.is_file())
             lines.append(f'Local RGB cache: {size/2**30:.2f} GiB / {status.get("rgb_cache_gib","?")} GiB configured cap')
-        if status.get('mode') in ('pilot','full','train'):
+        if status.get('mode') in ('pilot','full','train','exploratory'):
             vids=load(run/'valid_ids.json',[]); total=2*len(vids)
             if total:
                 nn=sum(len({x.get('example_id') for x in rows(run/k/'responses.jsonl')} & set(vids)) for k in ('B2','B1'))
@@ -194,7 +202,7 @@ class Dashboard:
             if label=='B2' and status.get('mode')=='smoke': continue
             if label=='B1' and status.get('mode')=='smoke': continue
             if label in ('P0','T0','M1'):
-                if label=='P0' and status.get('mode')=='train': continue
+                if label=='P0' and status.get('mode') in ('train','exploratory'): continue
                 if label!='P0' and not out.exists() and status.get('mode') in ('pilot','smoke'): continue
                 mb=rows(out/'microbatches.jsonl'); updates=rows(out/'updates.jsonl'); spec=cfg.get('stages',{}).get(label,{})
                 if label=='P0': total=len(ids); n=len(mb); rate=mean_time(mb,['prepare_s','forward_backward_s'])
@@ -214,8 +222,9 @@ class Dashboard:
                         rr=rows(v/'responses.jsonl'); vids=load(run/'valid_ids.json',[]); lines.append(bar('  Latest validation',len(rr),len(vids),mean_time(rr,['prepare_s','generation_s'])))
                         lines.extend(family_progress(vids,rr))
                     for h in state.get('history',[]):
-                        lines.append(f'  Epoch {h["epoch"]:2d}: E F1={h["f1"]:.4f}  loss={h.get("train_loss",float("nan")):.4f}')
-                    if state.get('best'): lines.append(f'  Best F1 {state["best"]["f1"]:.4f} | plateau {state.get("epochs_without_improvement",0)}/{state.get("patience","?")}')
+                        lines.append(f'  Epoch {h["epoch"]:2d}: {state.get("metric","score")}={h.get("score",h.get("f1",0)):.4f}  strict E F1={h.get("strict_e_f1",h.get("f1",0)):.4f}  loss={h.get("train_loss",float("nan")):.4f}')
+                        if h.get("composite_dimensions"):lines.append("    "+" | ".join(f"{k}={v:.3f}" for k,v in h["composite_dimensions"].items()))
+                    if state.get('best'): lines.append(f'  Best score {state["best"].get("score",state["best"].get("f1",0)):.4f} | plateau {state.get("epochs_without_improvement",0)}/{state.get("patience","?")}')
                     lines.append('  Update ETA excludes validation/checkpoint time; early stopping may shorten run.')
             else:
                 if label=='T0_generation' and not out.exists() and status.get('mode') in ('pilot','smoke'): continue
