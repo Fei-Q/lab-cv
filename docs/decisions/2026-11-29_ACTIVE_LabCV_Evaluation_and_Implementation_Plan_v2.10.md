@@ -1,5 +1,7 @@
 # [ACTIVE v2.10] Lab-CV: Integrated Research, Evaluation and Implementation Plan
 
+> **Current direction (2026-12-05 ET):** [Phase III training and execution plan](2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md) is the current reference for the agreed, deadline-constrained protocol-conditioned execution documentation objective. All three Phase II visual-only pilots are complete; further independent perception training and the A–F multitask training plan are superseded for the immediate deliverable. Phase III uses timestamped specialist evidence, a text-only provisional sequence and inspection plan, targeted visual reconciliation, sparse step-group documentation, and at most one conditional unified-task LoRA. The earlier v2.10 design and status statements below are retained as historical records. Numerical settings and resource allocation remain provisional; this documentation update does not authorize training or GPU execution.
+
 **Version:** 2.10 (ACTIVE v2)  
 **Date:** 2026-11-29  
 **Project:** COMS 4991-10, Deep Learning for Computer Vision  
