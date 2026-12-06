@@ -1,4 +1,4 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../archive/historical_decisions/2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Literature review | November 15, 2026**  
 **Purpose:** Explain how modern video-language models (VLMs) ingest RGB video, learn and generate descriptions, associate events with timestamps, retain long context, and fail when they substitute plausible narratives for visual evidence. Assess model selection, instruction/fine-tuning methods, and reliability for SteMy's **offline video → observed steps and hand-level actions → evidence-linked experimental record**.  
-**Scope:** General video VLM architectures, temporal grounding, context/memory, parameter-efficient adaptation, video reasoning, and factuality benchmarks. Detailed temporal action detectors are in [Topic 02](./02_video_action_temporal_models.md); laboratory domain systems and FineBio/LSV are in [Topic 01](./01_laboratory_procedure_understanding.md). This is a **research reference**, not a replacement for the [active SteMy roadmap](../decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
+**Scope:** General video VLM architectures, temporal grounding, context/memory, parameter-efficient adaptation, video reasoning, and factuality benchmarks. Detailed temporal action detectors are in [Topic 02](./02_video_action_temporal_models.md); laboratory domain systems and FineBio/LSV are in [Topic 01](./01_laboratory_procedure_understanding.md). This is a **research reference**, not a replacement for the [active SteMy roadmap](../archive/historical_decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
 
 **Central distinction:** A video VLM can produce fluent procedural descriptions without correctly *observing* individual actions, their actors/objects, or their start/end times. **Good video question-answering accuracy, valid JSON, and plausible protocol order do not establish a reliable execution log.**
 

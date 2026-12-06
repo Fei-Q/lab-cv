@@ -1,4 +1,6 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md). Original status labels below are retained as historical context.
 
 ---
 
@@ -10,10 +12,10 @@
 **Purpose:** Define the next computer-vision/inference experiments for the COMS 4991-10 project while producing reusable components for SteMy.  
 **Primary scope:** Recorded laboratory video -> recognized steps and atomic operations -> reconstructed procedural execution -> evidence-linked experiment log.  
 **Later scope:** Error/mistake identification, intervention, online/causal inference, low-latency deployment, and novel equipment/protocol generalization. These remain product objectives but **are not prerequisites for a working offline system**.  
-**Historical predecessor:** [[SUPERSEDED] 2026-11-13 modular temporal research roadmap](./2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
-**Source of truth:** Historical only; see the [current November 26 VLM-first model-selection and delivery plan](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). Versioned measured experiments remain authoritative for empirical claims.
+**Historical predecessor:** [[SUPERSEDED] 2026-11-13 modular temporal research roadmap](2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
+**Source of truth:** Historical only; see the [current November 26 VLM-first model-selection and delivery plan](2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). Versioned measured experiments remain authoritative for empirical claims.
 
-> **Archive notice (2026-11-26):** This file retains its historical filename for stable links, but is **no longer active**. The current model choice, evaluation gates, training plan and optional CV policy are defined in the [November 26 roadmap](./2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). The earlier CV checkpoints are exploratory, not architecture requirements.
+> **Archive notice (2026-11-26):** This file retains its historical filename for stable links, but is **no longer active**. The current model choice, evaluation gates, training plan and optional CV policy are defined in the [November 26 roadmap](2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). The earlier CV checkpoints are exploratory, not architecture requirements.
 
 > **North star:** From footage of a laboratory experiment, recover **what actually occurred**, at what times, involving which hands/objects when observable, and with what evidential support. Align those observations with a protocol without silently inventing expected steps. Produce structured execution history and accurate, inspectable laboratory notes. Real-time assistance is an eventual extension, not the first acceptance criterion.
 

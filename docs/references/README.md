@@ -1,4 +1,4 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../archive/historical_decisions/2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
 
 ---
 
@@ -47,6 +47,6 @@ limitations; implications for SteMy, with paper/implementation links]
 
 **Writing standards:** Define technical terms at first use. Describe the actual mechanism, not vague model-family labels. Attribute each reported result to its task, dataset, model scale, split and metric. Distinguish verified results from author interpretation and SteMy hypotheses. Avoid conflating protocol expectations with events actually observed in footage; `not observed` is not proof an action did not occur. Use primary links, separate peer-reviewed studies from preprints, and avoid unnecessary repeated tables.
 
-**Research versus decisions:** Literature notes describe and evaluate what has been published. Implementation priorities remain in [`docs/decisions/`](../decisions/README.md) and its [active roadmap](../decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
+**Research versus decisions:** Literature notes describe and evaluate what has been published. Implementation priorities remain in [`docs/decisions/`](../decisions/README.md) and its [active roadmap](../archive/historical_decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
 
 **History:** The original multi-file Topic 01 review, its nested `papers/` notes and separate comparison matrix remain recoverable through Git history. The single-file review is the authoritative current version.

@@ -25,7 +25,7 @@ Qwen uses a shared QLoRA adapter, frozen vision encoder, pinned revision `b5de4d
 
 ### Input and output of executed P4
 
-Timestamped individual images (nominal 1 FPS overview, selected dense 4 FPS regions, 64-image cap, 768×576), local atomic/procedural candidates, global procedural candidates and compact independent SOP. Native V1/V2/V3 and A3 changed visual inputs only at inference, with some prompt and multi-pass differences. See [dataset implementation](decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md) and [video experiments](decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md).
+Timestamped individual images (nominal 1 FPS overview, selected dense 4 FPS regions, 64-image cap, 768×576), local atomic/procedural candidates, global procedural candidates and compact independent SOP. Native V1/V2/V3 and A3 changed visual inputs only at inference, with some prompt and multi-pass differences. See [dataset implementation](phases/04_counterfactual_training/dataset.md) and [video experiments](phases/04_counterfactual_training/visual_input_experiments.md).
 
 Output is one JSON object with `steps`; every occurrence has `step`, `time`, `objects`, `desc`, `flag`. Preserve repeated occurrences and recording-relative seconds (virtual output timeline for edited footage). Use null where unknown under the contract. Ordinary correctness is not automatically verified, and absence of a step in a local window is not proof of protocol omission. Current evaluation is window-level; a reliable end-to-end recording aggregation and review workflow still needs demonstration.
 
@@ -78,4 +78,4 @@ Operations: insert 0→1, remove 1→0, modify 1→1 (label/time/both), merge mu
 | Independent visual verification | Priority extraction notebook prepared; review pending |
 | Spatial grounding, calibrated uncertainty, streaming | In research scope, optional/deferred for this immediate run |
 
-See [correction-supervised design](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md), [evaluation methodology](evaluation/metrics.md) and [operations](operations/training_and_inference.md). Do not confuse the intended interface with validated model behavior.
+See [correction-supervised design](phases/correction_supervised/design_and_dataset.md), [evaluation methodology](evaluation/metrics.md) and [operations](operations/training_and_inference.md). Do not confuse the intended interface with validated model behavior.

@@ -1,5 +1,7 @@
 # [ACTIVE v2.10] Lab-CV / SteMy setup and research handoff
 
+> **Navigation note (2026-12-06):** Historical design or setup record; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md). Original status labels below are retained as historical context.
+
 **Date:** 2026-12-01 (ET)  
 **Purpose:** Continuation brief for the next research/setup conversation. This is a dated operational handoff, not a new research-plan version or authorization to execute experiments.
 
@@ -9,12 +11,12 @@ The project is transitioning from specialist inference and research design to pr
 
 **Read these in order (repository `Fei-Q/lab-cv`, branch `main`):**
 
-1. [AGENTS.md](../../AGENTS.md): mandatory research conduct, evidence standards, reproducibility and execution authorization.
-2. [ACTIVE v2.10 consolidated research, evaluation and implementation plan](2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md): authoritative high-level design, research questions, comparisons, provisional defaults and milestones.
-3. [Current pipeline README](../../scripts/labcv_pipeline/README.md), [host preparation](../../scripts/labcv_pipeline/qwen/HOST_PREP.md), [dataset readiness](../../scripts/labcv_pipeline/qwen/READINESS.md), [Qwen runner](../../scripts/labcv_pipeline/qwen/README.md): current executable interfaces, actual preparation artifacts and gating conditions. Read the latest status blocks before older instructions.
-4. [Dense CV runner and receipt format](../../scripts/labcv_pipeline/cv/dense_v1/README.md), [data staging](../../scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md): source/cache contracts, verification, and existing storage. Some status paragraphs are historical.
-5. [Detailed living roadmap](../2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md), especially §9 (data and specialist experiments), §16 (training decisions), and §13 (literature). Read selectively when rationale or historical details are needed; do not substitute old candidate designs for the active plan.
-6. [November 27 zero-shot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [FineBio source implementation](https://github.com/aistairc/FineBio), and [project literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0) for deeper evidence and research background.
+1. [AGENTS.md](../../../AGENTS.md): mandatory research conduct, evidence standards, reproducibility and execution authorization.
+2. [ACTIVE v2.10 consolidated research, evaluation and implementation plan](design.md): authoritative high-level design, research questions, comparisons, provisional defaults and milestones.
+3. [Current pipeline README](../../../scripts/labcv_pipeline/README.md), [host preparation](../../../scripts/labcv_pipeline/qwen/HOST_PREP.md), [dataset readiness](../../../scripts/labcv_pipeline/qwen/READINESS.md), [Qwen runner](../../../scripts/labcv_pipeline/qwen/README.md): current executable interfaces, actual preparation artifacts and gating conditions. Read the latest status blocks before older instructions.
+4. [Dense CV runner and receipt format](../../../scripts/labcv_pipeline/cv/dense_v1/README.md), [data staging](../../../scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md): source/cache contracts, verification, and existing storage. Some status paragraphs are historical.
+5. [Detailed living roadmap](../../archive/historical_decisions/2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md), especially §9 (data and specialist experiments), §16 (training decisions), and §13 (literature). Read selectively when rationale or historical details are needed; do not substitute old candidate designs for the active plan.
+6. [November 27 zero-shot findings](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [FineBio source implementation](https://github.com/aistairc/FineBio), and [project literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0) for deeper evidence and research background.
 
 **Source precedence:** latest user clarification → dated handoff and current implementation guides for progress → consolidated v2.10 design for agreed methods → detailed roadmap for history/rationale. This ordering is for resolving stale status statements, not overriding approved methods. On December 1 the implementation README and READINESS.md are more up to date than the November 29 49-example status summary in the main research documents. Inspect live code/configs and current artifacts before implementation. No actual model training, code execution, cloud provisioning, data modification or new experiments were performed for this handoff.
 
@@ -110,7 +112,7 @@ Other key data links:
 
 ## 6. Actual implementation and preparation status
 
-The code is already in [scripts/labcv_pipeline](../../scripts/labcv_pipeline/). The latest README supersedes earlier 49-example, 63/74-validation and 27-diagnostic snapshots; those remain historical. These are prior reported/tested results from the repository guides, not new tests performed in this handoff.
+The code is already in [scripts/labcv_pipeline](../../../scripts/labcv_pipeline). The latest README supersedes earlier 49-example, 63/74-validation and 27-diagnostic snapshots; those remain historical. These are prior reported/tested results from the repository guides, not new tests performed in this handoff.
 
 | Component | Status | Evidence / remaining gate |
 |---|---|---|

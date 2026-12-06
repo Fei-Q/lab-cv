@@ -26,4 +26,4 @@ Longer-term: recording-level aggregation, protocol verification, uncertainty cal
 
 ## Current versus historical direction
 
-Use [current status](CURRENT_STATUS.md), [architecture](ARCHITECTURE.md), [evaluation](evaluation/metrics.md) and the [current correction-supervised design](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md). Earlier v2.10 multitask and modular approaches remain historical evidence, not current launch instructions. The [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) documents longer-term objectives. See [research collaboration rules](../AGENTS.md).
+Use [current status](CURRENT_STATUS.md), [architecture](ARCHITECTURE.md), [evaluation](evaluation/metrics.md) and the [current correction-supervised design](phases/correction_supervised/design_and_dataset.md). Earlier v2.10 multitask and modular approaches remain historical evidence, not current launch instructions. The [broader VLM-first plan](archive/historical_decisions/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) documents longer-term objectives. See [research collaboration rules](../AGENTS.md).

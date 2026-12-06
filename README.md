@@ -9,8 +9,8 @@ Research project for COMS 4991-10, Deep Learning for Computer Vision. Reconstruc
 - [Current status and next steps](docs/CURRENT_STATUS.md)
 - [Project scope](docs/PROJECT_SCOPE.md) and [current architecture](docs/ARCHITECTURE.md)
 - [Cross-phase results](docs/evaluation/results_summary.md) and [evaluation methodology](docs/evaluation/metrics.md)
-- [Current correction-supervised training design](docs/decisions/2026-12-06_LabCV_Correction_Supervised_Training.md)
-- [Documentation index](docs/README.md), [decision history](docs/decisions/README.md) and [research collaboration rules](AGENTS.md)
+- [Current correction-supervised training design](docs/phases/correction_supervised/design_and_dataset.md)
+- [Documentation index](docs/README.md), [research phases](docs/phases/README.md), [historical archive](docs/archive/README.md) and [research collaboration rules](AGENTS.md)
 - Operations: [infrastructure](docs/operations/infrastructure.md), [training/inference](docs/operations/training_and_inference.md), [monitoring and backups](docs/operations/monitoring_and_backup.md)
 
 ## Repository and artifacts

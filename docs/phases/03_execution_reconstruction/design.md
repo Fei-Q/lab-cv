@@ -1,5 +1,7 @@
 # LabCV / SteMy: Phase III training and execution plan
 
+> **Navigation note (2026-12-06):** Historical design or setup record; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md). Original status labels below are retained as historical context.
+
 **Date:** December 5, 2026 (America/New_York)  
 **Project:** COMS 4991-10, Deep Learning for Computer Vision  
 **Status:** Agreed research direction; proposed implementation specification. Training, dataset generation, infrastructure changes and GPU expenditure have not been initiated or authorized by this document.  

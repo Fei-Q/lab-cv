@@ -1,8 +1,10 @@
 # [ACTIVE v2.10 empirical record] Lab-CV training attempt 1: status, results and failure analysis
 
+> **Navigation note (2026-12-06):** Historical empirical or preparation record; original evaluation scope retained. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md). Original status labels below are retained as historical context.
+
 **Date:** 2026-12-03 (ET; recovery and audit artifacts dated December 4 UTC).  
 **Status:** Three completed M1 epochs and matched exploratory validation, including recovered epoch-3 generation. This is a dated empirical record, not an architecture decision or authorization to train again. Research version remains v2.10.  
-**Parent:** [Consolidated v2.10 plan](2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md), [living roadmap](../2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md), [December 1 setup handoff](2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md).
+**Parent:** [Consolidated v2.10 plan](design.md), [living roadmap](../../archive/historical_decisions/2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md), [December 1 setup handoff](setup_and_specialist_baselines.md).
 
 ## 1. Current status and deviations from the original plan
 

@@ -3,7 +3,7 @@
 **Historical proposed version:** 3.0 (superseded; not an active implementation version)  
 **Date:** 2026-11-29  
 **Project:** COMS 4991-10, Deep Learning for Computer Vision  
-**Status:** Historical draft. The approved project and implementation version is [v2.10](../../../docs/decisions/2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md). This snapshot retains the earlier proposed designation for provenance only.
+**Status:** Historical draft. The approved project and implementation version is [v2.10](../../../docs/phases/01_multitask_training/design.md). This snapshot retains the earlier proposed designation for provenance only.
 
 ## 0. Scope and decision status
 

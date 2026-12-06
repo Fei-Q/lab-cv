@@ -5,7 +5,7 @@
 
 **Scientific question:** On exactly the same staged 3-second FineBio clips, does Qwen3-VL-4B-Instruct with frozen **B0 hand-state/chronological observation -> atomic operation extraction** retain more visually supported actions, better hand-object relationships or more useful intermediate evidence than its A0 direct extraction? Does it match existing archived 8B-Instruct B0 behavior at lower computational cost? The experiment measures *these output conditions*, not a model's intrinsic ceiling of scene understanding.
 
-**Related:** [4B A0 diagnostic](../a0/README.md), [frozen 8B A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), [novelty/scope roadmap](../../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Current user priority is **offline first**; streaming/AR guidance is deferred.
+**Related:** [4B A0 diagnostic](../a0/README.md), [frozen 8B A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), [novelty/scope roadmap](../../../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Current user priority is **offline first**; streaming/AR guidance is deferred.
 
 ## 1. Frozen conditions and input compatibility
 

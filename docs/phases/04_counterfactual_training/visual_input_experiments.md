@@ -1,6 +1,8 @@
 # LabCV Phase IV: native-video and targeted-inspection experiments
 
-**Date:** 2026-12-06 ET. **Status:** both inference-only experiments completed. No optimizer updates. Related: [Phase IV training results](2026-12-06_LabCV_Phase_IV_Training_Results.md) and [correction-supervised continuation](2026-12-06_LabCV_Correction_Supervised_Training.md).
+> **Navigation note (2026-12-06):** Historical empirical or preparation record; original evaluation scope retained. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md). Original status labels below are retained as historical context.
+
+**Date:** 2026-12-06 ET. **Status:** both inference-only experiments completed. No optimizer updates. Related: [Phase IV training results](results.md) and [correction-supervised continuation](../correction_supervised/design_and_dataset.md).
 
 ## Research question
 

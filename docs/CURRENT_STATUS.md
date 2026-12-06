@@ -4,21 +4,21 @@
 
 ## Current objective and next direction
 
-Build an offline laboratory-video-to-execution-log system that reconstructs actual operations from visual evidence and imperfect specialist predictions, distinguishing observation, inference and expected SOP. The immediate continuation is **correction-supervised native-video training**, still within Phase IV; no Phase V designation has been agreed. See [architecture](ARCHITECTURE.md) and the [approved correction design and preparation record](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md).
+Build an offline laboratory-video-to-execution-log system that reconstructs actual operations from visual evidence and imperfect specialist predictions, distinguishing observation, inference and expected SOP. The immediate continuation is **correction-supervised native-video training**, still within Phase IV; no Phase V designation has been agreed. See [architecture](ARCHITECTURE.md) and the [approved correction design and preparation record](phases/correction_supervised/design_and_dataset.md).
 
 ## What is completed
 
 | Stage | Actual outcome | Record |
 | --- | --- | --- |
-| Frozen model and specialist screening | Qwen pilots, pretrained temporal specialist predictions, spatial diagnostics; no general model ranking established | [Initial findings](../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [specialist handoff](decisions/2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md) |
-| Phase I | M1 multitask run, 3 epochs / 162 updates; E1 selected by composite | [Results](decisions/2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md) |
-| Phase II | Three visual-only pilots: action, object and temporal | [Results](decisions/2026-12-05_LabCV_Phase_II_Results_and_Findings.md) |
-| Phase III | Execution reconstruction, 150 training / 15 validation windows, 57 updates; E3 selected | [Results](decisions/2026-12-05_LabCV_Phase_III_Results_and_Findings.md) |
-| Phase IV dataset | 400 underlying train windows / 1,177 records, 45 validation windows / 136 records, 143/23 recordings | [Dataset](decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md) |
-| Phase IV training | p4-v1, 100 updates, 800 presentations, 621 distinct records; E2 preferred continuation, both checkpoints preserved | [Results](decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md) |
-| Visual experiments | Native-video V1/V2/V3 (149 new generations), A3 (78 passes, 52 cases); no further training | [Results](decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md) |
-| Correction dataset | Reported prepared: all historical records with 1,600 train correction proposals and evidence; 570 flagged; 1,075 detailed clip specifications | [Preparation](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md) |
-| Independent visual audit | CPU Colab extraction notebook and priority manifest prepared; extraction, review and patches not yet confirmed | [Audit design](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md) |
+| Frozen model and specialist screening | Qwen pilots, pretrained temporal specialist predictions, spatial diagnostics; no general model ranking established | [Initial findings](../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [specialist handoff](phases/01_multitask_training/setup_and_specialist_baselines.md) |
+| Phase I | M1 multitask run, 3 epochs / 162 updates; E1 selected by composite | [Results](phases/01_multitask_training/results.md) |
+| Phase II | Three visual-only pilots: action, object and temporal | [Results](phases/02_visual_only_training/results.md) |
+| Phase III | Execution reconstruction, 150 training / 15 validation windows, 57 updates; E3 selected | [Results](phases/03_execution_reconstruction/results.md) |
+| Phase IV dataset | 400 underlying train windows / 1,177 records, 45 validation windows / 136 records, 143/23 recordings | [Dataset](phases/04_counterfactual_training/dataset.md) |
+| Phase IV training | p4-v1, 100 updates, 800 presentations, 621 distinct records; E2 preferred continuation, both checkpoints preserved | [Results](phases/04_counterfactual_training/results.md) |
+| Visual experiments | Native-video V1/V2/V3 (149 new generations), A3 (78 passes, 52 cases); no further training | [Results](phases/04_counterfactual_training/visual_input_experiments.md) |
+| Correction dataset | Reported prepared: all historical records with 1,600 train correction proposals and evidence; 570 flagged; 1,075 detailed clip specifications | [Preparation](phases/correction_supervised/design_and_dataset.md) |
+| Independent visual audit | CPU Colab extraction notebook and priority manifest prepared; extraction, review and patches not yet confirmed | [Audit design](phases/correction_supervised/design_and_dataset.md) |
 
 The last two rows are preparation reports; their generated packages were not available to recheck during the documentation pass. Do not confuse prepared manifests with decoded media or executed training.
 
@@ -47,4 +47,4 @@ Longer-term scene/action understanding, adaptive scrutiny, full-recording recons
 
 ## Navigation
 
-[Project scope](PROJECT_SCOPE.md) · [Architecture](ARCHITECTURE.md) · [Evaluation](evaluation/metrics.md) · [Operations](operations/infrastructure.md) · [Decision history](decisions/README.md)
+[Project scope](PROJECT_SCOPE.md) · [Architecture](ARCHITECTURE.md) · [Evaluation](evaluation/metrics.md) · [Operations](operations/infrastructure.md) · [Research phases](phases/README.md) · [Historical archive](archive/README.md)

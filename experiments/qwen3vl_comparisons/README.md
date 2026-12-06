@@ -29,4 +29,4 @@ The initial selection findings file is a new digest grounded in its historical R
 - Original raw outputs, model revisions, manifests, archived references, and input frames remain private outside this GitHub tree. Moving source directories does **not** move old VM output paths or rewrite immutable run histories.
 - No model runs or training were launched by this repository reorganization.
 
-For current project direction, see the [offline-first, streaming-compatible architecture decision](../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).
+For current project direction, see the [offline-first, streaming-compatible architecture decision](../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).

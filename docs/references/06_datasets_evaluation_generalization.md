@@ -1,4 +1,4 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../archive/historical_decisions/2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Literature review | November 15, 2026**  
 **Purpose:** Identify which video datasets can actually train or test SteMy's core capabilities, distinguish incompatible annotation and evaluation designs, assess benchmark contamination and domain shift, and define credible evidence for recognizing **what occurred** in a recorded experiment.  
-**Scope:** Laboratory and adjacent procedural datasets; supervision granularity; ground-truth provenance; train/validation/test grouping; temporal/action and factual logging metrics; external transfer and reproducibility. Model architectures and detailed laboratory product systems are covered in [Topics 02](./02_video_action_temporal_models.md), [03](./03_video_language_models_grounding.md), and [01](./01_laboratory_procedure_understanding.md). The [active SteMy research roadmap](../decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md) determines implementation priorities.
+**Scope:** Laboratory and adjacent procedural datasets; supervision granularity; ground-truth provenance; train/validation/test grouping; temporal/action and factual logging metrics; external transfer and reproducibility. Model architectures and detailed laboratory product systems are covered in [Topics 02](./02_video_action_temporal_models.md), [03](./03_video_language_models_grounding.md), and [01](./01_laboratory_procedure_understanding.md). The [active SteMy research roadmap](../archive/historical_decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md) determines implementation priorities.
 
 **Central distinction:** **A dataset is useful only for the task its annotations actually support.** A thousand video clips labeled with a protocol name are not a thousand densely segmented execution histories. A high question-answering score does not imply exact event localization; a high event-localization score does not establish faithful experiment notes, sample identity, or correct physical outcomes. More source videos can improve domain coverage while adding label noise, leakage, unclear rights, and unreliable evaluation.
 

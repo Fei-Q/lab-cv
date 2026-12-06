@@ -1,10 +1,12 @@
 # [SUPERSEDED v2] SteMy Lab-CV: Four-Task FineBio Audit, CV-Qwen Ablations, and Evidence-Grounded Execution Logs
 
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md). Original status labels below are retained as historical context.
+
 **Date:** 2026-11-28  
 **Status:** **[SUPERSEDED v2] Historical roadmap; no longer authoritative**  
 **Project:** Columbia COMS 4991-10 Deep Learning for Computer Vision and the longer-term SteMy laboratory-video research program  
 **Supersedes:** [[SUPERSEDED predecessor] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)  
-**Historical context:** [November 27 streaming-compatible research plan](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [November 22 broader research plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
+**Historical context:** [November 27 streaming-compatible research plan](2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [November 22 broader research plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
 
 > **November 28 decision:** First audit FineBio's *remaining spatial object-detection and manipulated/affected hand-object benchmarks* alongside the already executed temporal models. Then, **after agreement on precise experiment settings**, compare raw-video Qwen against controlled combinations of step, atomic-action, object and hand-object evidence. Retain or remove CV modules based on incremental correctness, completeness, grounding and cost, not on the number of integrated models. Broader datasets (including LabOS/LSV) and targeted fine-tuning are **planned research avenues, not authorized runs**. Independently discovering visible events remains essential: no CV module or protocol label is an oracle.
 
@@ -250,7 +252,7 @@ Avoid calling an evaluation design or module necessity “approved” unless it 
 - **Immediate predecessor:** [[SUPERSEDED predecessor] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md). Its full content is retained for history and its implementation priorities are superseded by this document.
 - [FineBio dataset and all benchmark implementations](https://github.com/aistairc/FineBio); [object detection](https://github.com/aistairc/FineBio/tree/main/object_detection); [manipulated/affected hand-object detection](https://github.com/aistairc/FineBio/tree/main/manipulated_affected_object_detection/DINO_ver).
 - [LabOS LabSuperVision](https://huggingface.co/datasets/cong-lab/lsv), [LabProc](https://huggingface.co/datasets/LabProc/labproc). Verify current licensing, source data, task definitions and overlap before use.
-- [Original VLM-first project plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming-compatible architecture](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [Qwen expanded pilot](decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), [document status index](decisions/README.md), [research-agent rules](../AGENTS.md).
+- [Original VLM-first project plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming-compatible architecture](2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [Qwen expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), [document status index](../../decisions/README.md), [research-agent rules](../../../AGENTS.md).
 - The actual source of computed metrics is the saved native manifests, prediction JSON and evaluator output in Columbia Drive. Documentation is not a substitute for run artifacts. Preserve exact model checkpoints, feature files, source commits, split identities, raw frame manifests, annotations and prior results.
 
 **Change control:** Record every consequential research-direction change as a dated new document; explicitly mark the previous document superseded, update navigation pointers, and do not overwrite earlier experimental evidence.

@@ -1,6 +1,8 @@
 # LabCV: correction-supervised native-video continuation
 
-**Date:** 2026-12-06 ET. **Status:** schema and data preparation approved; targets and sampling manifests reported prepared; visual audit notebook prepared; no new model training or independent visual adjudication completed. This is a continuation of Phase IV, not an assigned Phase V designation. Related [Phase IV training results](2026-12-06_LabCV_Phase_IV_Training_Results.md) and [visual experiments](2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md).
+> **Navigation note (2026-12-06):** Current continuation record; preparation and pending work tracked in current status. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-06_LabCV_Correction_Supervised_Training.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-06_LabCV_Correction_Supervised_Training.md). Original status labels below are retained as historical context.
+
+**Date:** 2026-12-06 ET. **Status:** schema and data preparation approved; targets and sampling manifests reported prepared; visual audit notebook prepared; no new model training or independent visual adjudication completed. This is a continuation of Phase IV, not an assigned Phase V designation. Related [Phase IV training results](../04_counterfactual_training/results.md) and [visual experiments](../04_counterfactual_training/visual_input_experiments.md).
 
 ## Motivation and agreed changes
 

@@ -1,5 +1,7 @@
 > **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This file is preserved as historical documentation/index material. Any earlier claims that it is the current or authoritative implementation plan are superseded. See **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Existing historical content below remains unmodified for provenance.
 
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md). Original status labels below are retained as historical context.
+
 ---
 
 # [SUPERSEDED] SteMy Lab-CV: VLM-First Research Execution and SteMy Integration Plan
@@ -9,8 +11,8 @@
 **Status:** **Agreed working plan; methodological hypotheses and implementation choices remain subject to experiments**  
 **Project:** COMS 4991-10 Computer Vision / SteMy laboratory-video understanding  
 **Purpose:** Specify what to build and train next, why each experiment is necessary, how to compare it fairly with existing work, what could constitute a defensible research contribution, and how the resulting evidence feeds into SteMy. This is both a technical handoff and an explanation of the scientific rationale.  
-**Parent decision:** [2026-11-15 ACTIVE offline VLM protocol roadmap](decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md). This document *refines its research methodology and priority*, especially the interpretation of LoRA fine-tuning, without overriding its offline-first product goals, split restrictions, or evidence-provenance requirements. If future changes create contradictions, record an explicit new architecture decision rather than silently treating both as current.  
-**Related evidence:** [Topic 01: laboratory AI systems](references/01_laboratory_procedure_understanding.md), [02: temporal action methods](references/02_video_action_temporal_models.md), [03: video-language models](references/03_video_language_models_grounding.md), [04: hand/object perception](references/04_hand_object_perception.md), [05: procedure/error reasoning](references/05_procedural_reasoning_errors.md), [06: datasets and evaluation](references/06_datasets_evaluation_generalization.md).
+**Parent decision:** [2026-11-15 ACTIVE offline VLM protocol roadmap](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md). This document *refines its research methodology and priority*, especially the interpretation of LoRA fine-tuning, without overriding its offline-first product goals, split restrictions, or evidence-provenance requirements. If future changes create contradictions, record an explicit new architecture decision rather than silently treating both as current.  
+**Related evidence:** [Topic 01: laboratory AI systems](../../references/01_laboratory_procedure_understanding.md), [02: temporal action methods](../../references/02_video_action_temporal_models.md), [03: video-language models](../../references/03_video_language_models_grounding.md), [04: hand/object perception](../../references/04_hand_object_perception.md), [05: procedure/error reasoning](../../references/05_procedural_reasoning_errors.md), [06: datasets and evaluation](../../references/06_datasets_evaluation_generalization.md).
 
 ---
 
@@ -358,8 +360,8 @@ experiments/
 ## 13. Source links and review checkpoints
 
 **Project source of truth**
-- [Active November 15, 2026 roadmap](decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md); [source preprocessing/evaluator](../scripts/finebio_vlm_data_eval.py).
-- [Full literature library index](references/README.md), especially Topics [01](references/01_laboratory_procedure_understanding.md), [03](references/03_video_language_models_grounding.md), [05](references/05_procedural_reasoning_errors.md), [06](references/06_datasets_evaluation_generalization.md).
+- [Active November 15, 2026 roadmap](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md); [source preprocessing/evaluator](../../../scripts/finebio_vlm_data_eval.py).
+- [Full literature library index](../../references/README.md), especially Topics [01](../../references/01_laboratory_procedure_understanding.md), [03](../../references/03_video_language_models_grounding.md), [05](../../references/05_procedural_reasoning_errors.md), [06](../../references/06_datasets_evaluation_generalization.md).
 
 **Primary external work to compare before claiming novelty**
 1. [FineBio dataset and official implementation](https://github.com/aistairc/FineBio), IJCV 2025.

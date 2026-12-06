@@ -1,4 +1,6 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-11-26_ACTIVE_vlm_first_model_selection_and_delivery_roadmap.md). Original status labels below are retained as historical context.
 
 ---
 
@@ -11,7 +13,7 @@
 **Supersedes:** [2026-11-15 offline VLM roadmap](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md), which is preserved as a historical record despite its old path name.  
 **Previous historical architecture:** [2026-11-13 modular temporal roadmap](2026-11-13_SUPERSEDED_modular_temporal_roadmap.md).  
 **Current source of truth:** This document for priorities and decisions; versioned data, runnable code, checkpoints, manifests, and evaluation results for empirical claims.  
-**Revision policy:** New substantive decisions require a dated superseding document and updates to [the decision index](README.md) and [top-level pointer](../PROJECT_SCOPE_AND_ROADMAP.md).
+**Revision policy:** New substantive decisions require a dated superseding document and updates to [the decision index](../../decisions/README.md) and [top-level pointer](../../PROJECT_SCOPE_AND_ROADMAP.md).
 
 > **Historical notice (2026-11-26):** The original five-recording, 25-case screen has been completed and evaluated. Its immediate model-selection directions are superseded by the [expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), which adds reviewed 40-50-case sampling, zero-shot/one-shot and intermediate-representation comparisons, broader evaluation and explicit authorization gates. The goals and historical assumptions below are retained for provenance, not as current instructions.
 
@@ -152,7 +154,7 @@ Same source clips, frame images and their ordering, timestamp metadata, visual-t
 | **A2 Query-guided temporal grounding** | **5** | One approximately 8-s clip per recording, initially 4 FPS, plus an action query | Locate query target or mark absent/uncertain; positive tIoU and absent-target false positives |
 | **A3 Procedural-step understanding** | **5** | One approximately 24-s multi-step excerpt per recording, initially 2 FPS | Predict observed ordered step labels; step F1/edit/unsupported claims |
 
-**The current selector is implemented in** [standalone experiment scripts](../../experiments/qwen3vl_comparisons/qwen3vl_selection_20261126/README.md), separate from old code. Inspect selected video segments to verify reference labels and visible evidence. Five videos are a controlled initial *model-selection sample*, not a generalization or full-recording performance claim.
+**The current selector is implemented in** [standalone experiment scripts](../../../experiments/qwen3vl_comparisons/qwen3vl_selection_20261126/README.md), separate from old code. Inspect selected video segments to verify reference labels and visible evidence. Five videos are a controlled initial *model-selection sample*, not a generalization or full-recording performance claim.
 
 **Atomic clips:** approximately 2–4 s; use frame density adequate for fast manipulations, initially target **8 FPS** if common L4 memory limits permit. Each clip may contain more than one labeled operation. Include left/right interactions and varied objects. Negative clips must have complete label coverage under the chosen target ontology; report other visible activity as context, not assumed false ground truth.
 

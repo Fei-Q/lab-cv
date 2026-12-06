@@ -59,4 +59,4 @@ The original input/manifest must be available for further --action plan checks. 
 
 ## Broader project
 
-The next task, subject to separate agreement and authorization, is a working **offline continuous-laboratory-video to source-linked event/step execution log** pipeline using a provisional 8B backbone. See the [active architectural research plan](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Streaming and AR remain longer-term objectives, not required components of this negative pilot.
+The next task, subject to separate agreement and authorization, is a working **offline continuous-laboratory-video to source-linked event/step execution log** pipeline using a provisional 8B backbone. See the [active architectural research plan](../../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Streaming and AR remain longer-term objectives, not required components of this negative pilot.

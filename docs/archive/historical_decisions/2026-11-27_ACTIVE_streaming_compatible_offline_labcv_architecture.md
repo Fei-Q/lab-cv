@@ -1,4 +1,6 @@
-> **DOCUMENT STATUS: [DEFERRED v1] (2026-11-28).** The full streaming-compatible SteMy v1 direction is preserved for later research, but implementation is deferred while the course project builds the CV-guided offline pipeline. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+> **DOCUMENT STATUS: [DEFERRED v1] (2026-11-28).** The full streaming-compatible SteMy v1 direction is preserved for later research, but implementation is deferred while the course project builds the CV-guided offline pipeline. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md). Original status labels below are retained as historical context.
 
 ---
 
@@ -10,7 +12,7 @@
 **Owner:** COMS 4991-10 Computer Vision / SteMy laboratory video understanding  
 **Supersedes for immediate execution planning:** [2026-11-26 expanded Qwen3-VL pilot evaluation decision](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md). This does **not** invalidate its research/evidence principles or erase its completed pilot; it changes the next practical workstream from frozen-model prompt comparisons to a streaming-compatible system.  
 **Build orientation:** Offline-first deliverable, streaming-compatible data and interfaces, eventual selective real-time benchside guidance and AR-glasses integration.  
-**Primary background:** [November 22 VLM-first research execution plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [current Qwen pilot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), and verified external primary sources in Section 15.
+**Primary background:** [November 22 VLM-first research execution plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [current Qwen pilot findings](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md), [Lab-CV research literature matrix](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0), and verified external primary sources in Section 15.
 
 > **Read this first, including by future AI agents:** The user approved the offline-first, modular research direction; the three complementary evaluation tracks; the hierarchical hybrid vocabulary **direction**; keeping FineBio native annotations intact; incremental independent visual review; and a J0/H0 frozen-8B comparison as a **planned** next research milestone. The user expressly authorized **this documentation update**, not pipeline implementation, code changes, dataset annotation, GPU jobs, training, rentals, model downloads or expenditure. Exact J0/H0 sampling, model settings, budget, evaluation matching rules and review sample remain to be fixed before execution. Sections 17-25 supersede inconsistent earlier near-term implementation priorities, while preserving the overall two-speed streaming research scope. Do not optimize only FineBio F1 or treat unreviewed labels as complete video truth.
 
@@ -75,7 +77,7 @@ All selected conditions used strict FineBio ten-verb final operations and target
 
 ### 2.3 Results that motivate the pivot
 
-Refer to the [full November 27 pilot report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) for denominators, raw artifacts, visual-review qualifications and scores. Selected measurements:
+Refer to the [full November 27 pilot report](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md) for denominators, raw artifacts, visual-review qualifications and scores. Selected measurements:
 
 | Measurement | A0 Instruct | B0 Instruct | Interpretation |
 |---|---:|---:|---|
@@ -92,7 +94,7 @@ On the same first **22** cases, Thinking A0 produced **17 schema-valid** records
 
 **Scientific consequence:** The pilot exposes output repetition, omissions, object-role confusions, incomplete ontology and annotation-visibility limitations. It does **not** isolate whether visual sampling, model perception, representation, language decoding or references dominate. Further prompt A/B tuning is no longer the main development path.
 
-**Subsequent 4B diagnostic (November 27):** A separate frozen Qwen3-VL-4B-Instruct NF4 screen produced 10/10 schema-valid A0 outputs but zero atomic operations, nine entirely empty; a single B0 smoke on VC_003 also returned no observations/actions. One A0 example described visible writing. The matched archived 8B predictions had nonempty content but also schema/repetition problems. Preserve the exact [cross-run synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) and [4B findings report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). This is an exploratory test of one configuration, not a blanket model-size ranking.
+**Subsequent 4B diagnostic (November 27):** A separate frozen Qwen3-VL-4B-Instruct NF4 screen produced 10/10 schema-valid A0 outputs but zero atomic operations, nine entirely empty; a single B0 smoke on VC_003 also returned no observations/actions. One A0 example described visible writing. The matched archived 8B predictions had nonempty content but also schema/repetition problems. Preserve the exact [cross-run synthesis](../../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) and [4B findings report](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md). This is an exploratory test of one configuration, not a blanket model-size ranking.
 
 ### 2.4 Superseded immediate experimental plan, retained research principles
 
@@ -568,9 +570,9 @@ No private source/reference video or labels to public Git unless expressly clear
 **Internal project sources**
 
 - [Current literature matrix, 33 indexed primary studies](https://docs.google.com/spreadsheets/d/150qfxBD2EwCbs9snA3X1uRvSHVxIstGG5b0APVAU-Wk/edit?gid=0#gid=0): paper-specific research areas, implementations, reported outcomes, limitations and project follow-ups. The relevant entries include VideoMind, LabOS, TAG, fine-grained hand/object studies, CoTT, OpenHOUSE, ProVideLLM, EgoPER, ProTAS and task-graph/error models. This decision synthesizes, rather than duplicates, every row.
-- [November 22 research execution / SteMy plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and [prior November 26 expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md).
-- [Frozen Qwen3-VL pilot findings](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
-- [One-shot preparation status](../../experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/prompt_versions/one_shot_v1/README.md).
+- [November 22 research execution / SteMy plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and [prior November 26 expanded pilot](2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md).
+- [Frozen Qwen3-VL pilot findings](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md).
+- [One-shot preparation status](../../../experiments/qwen3vl_comparisons/qwen3vl_pilot_v2_20261126/prompt_versions/one_shot_v1/README.md).
 
 **Most directly relevant primary external sources**
 
@@ -631,7 +633,7 @@ This addendum records the subsequent user discussion and **approved conceptual p
 
 ### 17.2 Model evidence from all selection rounds
 
-The consolidated [cross-run comparison](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) is the authoritative compact experiment record. The original five-recording 8B Instruct/Thinking screen reported about 26.1% versus 27.3% hand+verb F1 on its atomic subset and about sixfold Thinking runtime. The separate 45-case 8B A0/B0 study reported about 25.88% versus 28.17% hand+verb F1 on 23 clean positive clips, while revealing A0 duplicate generations, omitted actions, invalid schema in some outputs, and Thinking truncation. The targeted ten-case 4B A0 screen produced zero atomic operations and nine totally empty responses; the one-case B0 smoke was empty. 4B did recognize writing in one out-of-ontology A0 example. **These are exploratory, selected, non-identically scored sets**, not a three-way general-understanding leaderboard.
+The consolidated [cross-run comparison](../../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) is the authoritative compact experiment record. The original five-recording 8B Instruct/Thinking screen reported about 26.1% versus 27.3% hand+verb F1 on its atomic subset and about sixfold Thinking runtime. The separate 45-case 8B A0/B0 study reported about 25.88% versus 28.17% hand+verb F1 on 23 clean positive clips, while revealing A0 duplicate generations, omitted actions, invalid schema in some outputs, and Thinking truncation. The targeted ten-case 4B A0 screen produced zero atomic operations and nine totally empty responses; the one-case B0 smoke was empty. 4B did recognize writing in one out-of-ontology A0 example. **These are exploratory, selected, non-identically scored sets**, not a three-way general-understanding leaderboard.
 
 The 4B experience illustrates why JSON-valid empty outputs, short latency, inferred model-size scaling, quantization and visual capability must be distinguished. No paired 4B-versus-8B fine-tuning throughput was measured; BF16 4B and genuinely unconstrained scene-caption prompting were not systematically evaluated. If later resources force a compact monitoring model, a bounded independent test could reconsider a small model under declared tasks; do not reflexively restart A0/B0 screening.
 
@@ -1115,9 +1117,9 @@ After offline correctness, develop the two-speed causal fast/detail paths, perio
 The new decisions were formulated from the project's earlier literature reviews and ongoing J0/H0 discussions, not from a new completed experimental comparison. Cite and inspect the **original primary source and actual evaluator code** before transferring any benchmark number or claim.
 
 **Primary internal sources:**
-- [Consolidated model-selection synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md); [expanded frozen 8B report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md); [4B A0/B0 report](../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md).
-- [Dataset, annotation and transfer literature review](../references/06_datasets_evaluation_generalization.md); [hand-object and perception review](../references/04_hand_object_perception.md); [procedural error and evidence review](../references/05_procedural_reasoning_errors.md).
-- [Broader November 22 VLM-first plan](../2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and Sections 0-16 above.
+- [Consolidated model-selection synthesis](../../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md); [expanded frozen 8B report](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md); [4B A0/B0 report](../../../experiments/qwen3vl_comparisons/findings/qwen3vl_4b_20261127/2026-11-27_4B_A0_B0_FINDINGS_AND_DECISION.md).
+- [Dataset, annotation and transfer literature review](../../references/06_datasets_evaluation_generalization.md); [hand-object and perception review](../../references/04_hand_object_perception.md); [procedural error and evidence review](../../references/05_procedural_reasoning_errors.md).
+- [Broader November 22 VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md) and Sections 0-16 above.
 
 **External work by mechanism, for future verification (not equivalent benchmark evidence):**
 

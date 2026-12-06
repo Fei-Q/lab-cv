@@ -204,4 +204,4 @@ The plan commands require the staged frame package at /workspace/pilot_v2/frames
 
 The next deliverable remains a working offline video-to-time-ordered, evidence-linked execution log. Long-term objectives include general scene comprehension, object-grounded actions, atomic temporal localization, procedural inference, explicit uncertainty and protocol comparison. FineBio's ten-verb ontology, incomplete annotations, and heavily selected development clips do not define the complete target.
 
-For the active scientific principles, see [the November 27 architecture decision](../../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [the November 22 VLM-first research plan](../../../../docs/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).
+For the active scientific principles, see [the November 27 architecture decision](../../../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [the November 22 VLM-first research plan](../../../../docs/archive/historical_decisions/2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md).

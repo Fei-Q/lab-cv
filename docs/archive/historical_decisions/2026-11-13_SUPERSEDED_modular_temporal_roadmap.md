@@ -1,4 +1,6 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28).** This historical decision is no longer an active implementation authority; its research analysis and past experiments remain preserved. The governing near-term implementation plan is **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Prior statements of ACTIVE/CURRENT status below are historical.
+
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-11-13_SUPERSEDED_modular_temporal_roadmap.md). Original status labels below are retained as historical context.
 
 ---
 
@@ -8,7 +10,7 @@
 **Original creation date:** 2026-11-13 (confirmed by first Git commit, `3aa9956`)  
 **Last revision:** 2026-11-14 (commit `ee0e743`)  
 **Archived:** 2026-11-15  
-**Superseded by:** [2026-11-15 [ACTIVE] Offline Video-to-VLM Protocol Understanding and Logging Roadmap](./2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
+**Superseded by:** [2026-11-15 [ACTIVE] Offline Video-to-VLM Protocol Understanding and Logging Roadmap](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md)
 
 > Historical decision record. The content below is preserved from `docs/PROJECT_SCOPE_AND_ROADMAP.md` without substantive edits. Its modular pipeline, FACT/ActionFormer/TriDet primary-experiment priority, and early real-time integration plan are no longer the active research roadmap. Existing baseline results remain valid within their own evaluation settings.
 

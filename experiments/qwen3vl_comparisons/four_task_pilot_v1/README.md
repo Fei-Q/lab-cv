@@ -85,6 +85,6 @@ The runner uses a 4-bit prequantized Qwen3-VL-8B-Instruct checkpoint (unsloth/Qw
 
 Compare correct observations, omissions, inaccurate hand/object roles, unsupported events, temporal ordering, and the degree to which CV labels bias Qwen's interpretations. Do not claim a model ranking from two clips.
 
-If temporal hints help, split the MS-TCN++ versus ActionFormer effects next. If full hints help more, isolate the effects of objects and hand hypotheses. Longer-window, independently sampled, human-reviewed execution logs and a video-first reconciliation pass remain required before drawing end-to-end conclusions. Refer to the [active v2 roadmap](../../../docs/2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md) for the broader goal and alternative approaches.
+If temporal hints help, split the MS-TCN++ versus ActionFormer effects next. If full hints help more, isolate the effects of objects and hand hypotheses. Longer-window, independently sampled, human-reviewed execution logs and a video-first reconciliation pass remain required before drawing end-to-end conclusions. Refer to the [active v2 roadmap](../../../docs/archive/historical_decisions/2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md) for the broader goal and alternative approaches.
 
 **No GPU inference, data rewrite, fine-tuning, or paid resource was started by adding these files.**

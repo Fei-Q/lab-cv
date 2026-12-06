@@ -30,7 +30,7 @@ This design can compare frozen **model-plus-prompt systems** under the given 3-s
 
 ### Reference plans and implementation
 
-- [Active expanded pilot/evaluation decision](../../../../docs/decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), particularly Section 7 (mandatory dimensions beyond F1).
+- [Active expanded pilot/evaluation decision](../../../../docs/archive/historical_decisions/2026-11-26_ACTIVE_expanded_qwen3vl_pilot_evaluation.md), particularly Section 7 (mandatory dimensions beyond F1).
 - [Experiment README](../../qwen3vl_pilot_v2_20261126/README.md), [frozen November 27 A0/B0 contract](../../qwen3vl_pilot_v2_20261126/prompt_versions/test_v2/README.md), and [evaluation protocol](../../qwen3vl_pilot_v2_20261126/docs/EVALUATION_PROTOCOL.md).
 - [CPU scorer](../../qwen3vl_pilot_v2_20261126/scripts/score.py), [paired comparator](../../qwen3vl_pilot_v2_20261126/scripts/compare_conditions.py), [full-run launcher](../../qwen3vl_pilot_v2_20261126/scripts/run_pilot_ab_v2.sh), [inference implementation](../../qwen3vl_pilot_v2_20261126/scripts/infer_ab_v2.py), and [prompt-test launcher](../../qwen3vl_pilot_v2_20261126/scripts/run_prompt_test_v2.sh).
 - The earlier [five-recording model screen](../../qwen3vl_selection_20261126/README.md) is historical and must not be conflated with this 45-case run.

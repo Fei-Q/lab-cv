@@ -21,7 +21,7 @@ Separate individual microbatch loss from token-weighted optimizer-update loss. T
 
 P4 run directory `/mnt/disks/labcv/phase4/runs/p4-v1` contains status.json, events.jsonl, update/microbatch logs and checkpoint/backup receipts in archived output. At update 51/100, monitor showed 409 examples including one microbatch of uncommitted work; use 408 committed for progress. At 100/100 the runner was still validating epoch 2; training completion is not whole-run completion.
 
-A3 dashboard: `bash launch.sh monitor` inside extracted LabCV_A3. Preflight status `paused (terminal)`, operation "GPU preflight complete; execute to continue", GPU ~1 MiB, old heartbeat meant no active inference. It was not stalled. The completed run had 78/78 saved passes, 52/52 cases, 74 valid passes and 2 earlier-draft fallbacks. Final `completed.json` and comparison.json corroborate completion. Monitor display is not independent verification of every metric. See [visual report](../decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md).
+A3 dashboard: `bash launch.sh monitor` inside extracted LabCV_A3. Preflight status `paused (terminal)`, operation "GPU preflight complete; execute to continue", GPU ~1 MiB, old heartbeat meant no active inference. It was not stalled. The completed run had 78/78 saved passes, 52/52 cases, 74 valid passes and 2 earlier-draft fallbacks. Final `completed.json` and comparison.json corroborate completion. Monitor display is not independent verification of every metric. See [visual report](../phases/04_counterfactual_training/visual_input_experiments.md).
 
 ## Checkpoint and remote verification
 

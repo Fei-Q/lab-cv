@@ -6,7 +6,7 @@
 
 **Not established by this test:** A general model-size ranking, full scene comprehension, natural-window event discovery, event-boundary accuracy, procedural reasoning, or a complete offline execution log. It is a deliberately small, nonrandom development diagnostic.
 
-Related decisions: [November 27 architecture](../../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [frozen 8B pilot findings](../../findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md). The user subsequently prioritized **offline only** for the next implementation phase; online streaming and AR assistance are deferred.
+Related decisions: [November 27 architecture](../../../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md) and [frozen 8B pilot findings](../../findings/qwen3vl_pilot_v2_20261126/2026-11-27_ZERO_SHOT_PILOT_FINDINGS.md). The user subsequently prioritized **offline only** for the next implementation phase; online streaming and AR assistance are deferred.
 
 ## 1. Experimental design
 

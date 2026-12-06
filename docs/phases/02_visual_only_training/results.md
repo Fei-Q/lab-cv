@@ -1,9 +1,11 @@
 # LabCV: Phase II visual-only LoRA pilots — results and findings
 
+> **Navigation note (2026-12-06):** Historical empirical or preparation record; original evaluation scope retained. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-05_LabCV_Phase_II_Results_and_Findings.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-05_LabCV_Phase_II_Results_and_Findings.md). Original status labels below are retained as historical context.
+
 **Date:** 2026-12-05 (ET)  
 **Project:** COMS 4991-10, Deep Learning for Computer Vision  
 **Status:** Completed exploratory experiments; historical empirical record. Phase III supersedes the Phase II training direction for the immediate deliverable.  
-**Related documents:** [ACTIVE v2 roadmap](../2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md) · [Phase II preparation/progress](2026-12-04_ACTIVE_LabCV_v2.10_Phase_II_Progress.md) · [M1 training results](2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md) · [Phase III plan](2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md).
+**Related documents:** [ACTIVE v2 roadmap](../../archive/historical_decisions/2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md) · [Phase II preparation/progress](preparation.md) · [M1 training results](../01_multitask_training/results.md) · [Phase III plan](../03_execution_reconstruction/design.md).
 
 ## 1. Executive findings
 
@@ -273,7 +275,7 @@ The agreed Phase III design retains Deformable DETR, ActionFormer and MS-TCN++ a
 
 Use one unified protocol-conditioned execution-documentation objective and at most one fresh LoRA, contingent on frozen performance, available supervision and the approved compute budget. No additional visual-only adapter training, no A–F multitask requirement, no mandatory full-recording visual overview, and no obligation to outperform individual specialists on their respective perception benchmarks. Initially use normally executed experiments and naturally imperfect predictions, rather than require synthetic corruption or edited-video supervision. Edited omissions/repetitions/order changes are a possible subsequent evaluation.
 
-Evaluate the complete system against specialist-only deterministic documentation and frozen Qwen under matched evidence. Prioritize useful step correspondence, temporal consistency, object involvement, factual descriptions, supported reconciliation, uncertainty and recording-level usability. FineBio step and atomic annotations support derivable targets, but do not by themselves supervise all execution descriptions or observable biochemical outcomes. Unknown results must remain unknown. See the [Phase III training and execution plan](2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md) for the agreed architecture and provisional implementation gates.
+Evaluate the complete system against specialist-only deterministic documentation and frozen Qwen under matched evidence. Prioritize useful step correspondence, temporal consistency, object involvement, factual descriptions, supported reconciliation, uncertainty and recording-level usability. FineBio step and atomic annotations support derivable targets, but do not by themselves supervise all execution descriptions or observable biochemical outcomes. Unknown results must remain unknown. See the [Phase III training and execution plan](../03_execution_reconstruction/design.md) for the agreed architecture and provisional implementation gates.
 
 ## 9. Reproducibility and source archive index
 

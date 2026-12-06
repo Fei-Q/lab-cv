@@ -1,4 +1,4 @@
-> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
+> **DOCUMENT STATUS: [SUPERSEDED] (2026-11-28) as an implementation-planning authority.** This literature review remains a usable historical research reference, **not an obsolete factual source**. Current approved architecture: **[[ACTIVE v2] CV-Guided VLM Execution Reconstruction](../archive/historical_decisions/2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md)**. Paper findings and source citations below are preserved.
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Literature review | November 15, 2026**  
 **Purpose:** Explain what video action models predict, how they learn temporal representations and event boundaries, and which findings inform SteMy's offline reconstruction of *observed laboratory steps and atomic actions*.  
-**Scope:** Video feature encoders; dense step segmentation; temporal action detection; few-shot and language-conditioned temporal localization; future online inference. Laboratory-specific application studies belong to [Topic 01](./01_laboratory_procedure_understanding.md), VLM instruction tuning and factual hallucinations to Topic 03, and protocol-state/mistake reasoning to Topic 05. This is a **literature evaluation, not a decision to build all these models**. Implementation priorities remain in the [active offline VLM roadmap](../decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
+**Scope:** Video feature encoders; dense step segmentation; temporal action detection; few-shot and language-conditioned temporal localization; future online inference. Laboratory-specific application studies belong to [Topic 01](./01_laboratory_procedure_understanding.md), VLM instruction tuning and factual hallucinations to Topic 03, and protocol-state/mistake reasoning to Topic 05. This is a **literature evaluation, not a decision to build all these models**. Implementation priorities remain in the [active offline VLM roadmap](../archive/historical_decisions/2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md).
 
 **Central distinction:** An action video encoder produces *representations*; step segmentation assigns labels across time; temporal detection emits *sets of labeled intervals* (possibly overlapping); text-conditioned grounding finds the interval described by a query. A model performing one of these tasks has not thereby solved the others, let alone reconstructed a faithful laboratory record.
 

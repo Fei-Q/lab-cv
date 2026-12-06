@@ -1,31 +1,31 @@
-# Lab-CV documentation index
+# Lab-CV documentation
 
-**Updated 2026-12-06 ET.** The [current status](CURRENT_STATUS.md) is the authoritative status pointer; the [correction-supervised design](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md) is the latest agreed next direction. Earlier ACTIVE filenames represent their historical status, not present instructions.
+**Updated 2026-12-06 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Correction-supervised training](phases/correction_supervised/design_and_dataset.md) is the latest agreed continuation; no new training has run.
 
 ## Current references
 
 | Document | Purpose |
 | --- | --- |
-| [Current status](CURRENT_STATUS.md) | Completed work, actual artifacts, pending decisions |
-| [Project scope](PROJECT_SCOPE.md) | Broader scientific objectives and validity |
-| [Architecture](ARCHITECTURE.md) | Executed system and approved next representation |
-| [Results summary](evaluation/results_summary.md) | Cross-phase metrics with matched denominators |
-| [Evaluation methodology](evaluation/metrics.md) | Scoring conventions, interpretation, future correction evaluation |
-| [Infrastructure](operations/infrastructure.md) | Environment, paths and external artifact inventory |
-| [Training/inference](operations/training_and_inference.md) | Historical commands vs pending runner |
-| [Monitoring/backups](operations/monitoring_and_backup.md) | Runtime progress, failures, checkpoint and remote verification |
+| [Current status](CURRENT_STATUS.md) | Completed work, current artifacts and next dependencies |
+| [Project scope](PROJECT_SCOPE.md) | Scientific goals and constraints |
+| [Architecture](ARCHITECTURE.md) | Executed pipeline and approved next representation |
+| [Results summary](evaluation/results_summary.md) | Cross-phase metrics, matched denominators and conclusions |
+| [Evaluation methodology](evaluation/metrics.md) | Historical scoring and proposed correction evaluation |
+| [Infrastructure](operations/infrastructure.md) | Environment, run paths and external artifacts |
+| [Training/inference](operations/training_and_inference.md) | Historical commands and pending runner |
+| [Monitoring/backups](operations/monitoring_and_backup.md) | Progress, failures, checkpoint and remote verification |
 
-## Research history
+## Research phases
 
-| Stage | Record |
-| --- | --- |
-| Initial Qwen comparison | [Frozen-pilot findings](../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md) |
-| Phase I | [M1 results](decisions/2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md) |
-| Phase II | [Visual-only results](decisions/2026-12-05_LabCV_Phase_II_Results_and_Findings.md) |
-| Phase III | [Execution plan](decisions/2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md), [results](decisions/2026-12-05_LabCV_Phase_III_Results_and_Findings.md) |
-| Phase IV | [Original plan](decisions/2026-12-05_LabCV_Phase_IV_Counterfactual_Execution_Training_Plan.md), [dataset](decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md), [training results](decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md), [visual experiments](decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md) |
-| Current continuation | [Correction-supervised training and annotation audit](decisions/2026-12-06_LabCV_Correction_Supervised_Training.md) |
+- [Model selection and frozen baselines](phases/00_model_selection/README.md)
+- [Phase I: integrated multitask training](phases/01_multitask_training/README.md)
+- [Phase II: visual-only training](phases/02_visual_only_training/README.md)
+- [Phase III: execution reconstruction](phases/03_execution_reconstruction/README.md)
+- [Phase IV: counterfactual execution training](phases/04_counterfactual_training/README.md)
+- [Correction-supervised continuation](phases/correction_supervised/README.md)
 
-Additional [historical decisions](decisions/README.md), [literature](references/README.md), [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical living roadmap](2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md), and [repository research rules](../AGENTS.md).
+## Archive and supporting materials
 
-Earlier source guides: [pipeline](../scripts/labcv_pipeline/README.md), [data and execution](../scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md), [host prep](../scripts/labcv_pipeline/qwen/HOST_PREP.md), [Qwen runner](../scripts/labcv_pipeline/qwen/README.md). These document historical v2.10 implementation, not necessarily the exact executed Phase IV runner. Research findings remain in dated locations until the approved reorganization. No experiments authorized by this index.
+[Historical decisions and roadmaps](archive/README.md) · [Relocation map](archive/migration_map.md) · [Literature](references/README.md) · [Research collaboration rules](../AGENTS.md).
+
+Earlier [pipeline](../scripts/labcv_pipeline/README.md), [data and execution](../scripts/labcv_pipeline/docs/DATA_AND_EXECUTION.md), [host prep](../scripts/labcv_pipeline/qwen/HOST_PREP.md) and [Qwen runner](../scripts/labcv_pipeline/qwen/README.md) guides remain beside their code. They describe historical v2.10 implementation, not the exact executed Phase IV runner. No experiments are authorized by these documents.

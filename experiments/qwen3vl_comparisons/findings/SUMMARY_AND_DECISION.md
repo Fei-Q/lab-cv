@@ -30,4 +30,4 @@ The three rows are **not** a single matched benchmark: the first run includes th
 
 **Status:** This synthesis documents the existing discussion decision. No additional compute, training, code implementation beyond repository organization, or new dataset labeling is authorized here.
 
-For complete methodology, case IDs and caveats, see the three run-specific findings reports linked above and the [active architecture decision](../../../docs/decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).
+For complete methodology, case IDs and caveats, see the three run-specific findings reports linked above and the [active architecture decision](../../../docs/archive/historical_decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md).

@@ -1,6 +1,8 @@
 # LabCV Phase IV: counterfactual training results and findings
 
-**Date:** 2026-12-06 ET. **Status:** completed exploratory training and development validation. Related: [dataset and implementation](2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md), [original Phase IV plan](2026-12-05_LabCV_Phase_IV_Counterfactual_Execution_Training_Plan.md), [Phase III results](2026-12-05_LabCV_Phase_III_Results_and_Findings.md), [visual-input experiments](2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md).
+> **Navigation note (2026-12-06):** Historical empirical or preparation record; original evaluation scope retained. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md). Original status labels below are retained as historical context.
+
+**Date:** 2026-12-06 ET. **Status:** completed exploratory training and development validation. Related: [dataset and implementation](dataset.md), [original Phase IV plan](design.md), [Phase III results](../03_execution_reconstruction/results.md), [visual-input experiments](visual_input_experiments.md).
 
 ## Executive findings
 

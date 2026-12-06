@@ -16,7 +16,7 @@
 | Visual experiments | Native overview and targeted scrutiny with P4 E2 | 4–6 FPS useful baseline, higher resolution/targeted detail not sufficient alone |
 | Current continuation | Explicit correction/evidence supervision | Dataset preparation reported, no new trained-model metrics |
 
-Initial sources: [model comparison synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [December 1 handoff](../decisions/2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md). Early provisional 8B choice was subsequently replaced by practical 4B selection; this is not a claim that 4B is intrinsically superior. The native specialist scores are not comparable to the generative action/step F1 below.
+Initial sources: [model comparison synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [December 1 handoff](../phases/01_multitask_training/setup_and_specialist_baselines.md). Early provisional 8B choice was subsequently replaced by practical 4B selection; this is not a claim that 4B is intrinsically superior. The native specialist scores are not comparable to the generative action/step F1 below.
 
 ## Phase I: M1, 74 development cases
 
@@ -31,7 +31,7 @@ Initial sources: [model comparison synthesis](../../experiments/qwen3vl_comparis
 | F step F1@.5 | 92.4 | 92.8 | 93.8 | 94.4 |
 | Composite v1 (%) | N/A | 61.9265 | 61.8527 | 56.7517 |
 
-E1 selected under composite. E3 joint recovered F1 falls partly from runaway duplicate generation; strict-only scoring differs. Do not infer independent visual understanding from focused recognition alone. [Full Phase I report](../decisions/2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md).
+E1 selected under composite. E3 joint recovered F1 falls partly from runaway duplicate generation; strict-only scoring differs. Do not infer independent visual understanding from focused recognition alone. [Full Phase I report](../phases/01_multitask_training/results.md).
 
 ## Phase II: distinct visual-only tasks
 
@@ -45,7 +45,7 @@ E1 selected under composite. E3 joint recovered F1 falls partly from runaway dup
 | Object class+box F1@.5 | 50 / 10 | 7.49 | 1.27 |
 | Queried temporal F1@.5 (E2) | 75 / 10 | 1.85 | 26.09 |
 
-Temporal fixed training-median prior F1@.3/.5/.7 = 43.48/17.39/17.39, compared with selected E2 26.09/26.09/8.70; learned predictions not reliably visually grounded. Selected object adapter has zero strict-valid outputs, recovered record metrics are not strict valid-generation scores. These pilots do not establish general visual incapability. [Full Phase II report](../decisions/2026-12-05_LabCV_Phase_II_Results_and_Findings.md).
+Temporal fixed training-median prior F1@.3/.5/.7 = 43.48/17.39/17.39, compared with selected E2 26.09/26.09/8.70; learned predictions not reliably visually grounded. Selected object adapter has zero strict-valid outputs, recovered record metrics are not strict valid-generation scores. These pilots do not establish general visual incapability. [Full Phase II report](../phases/02_visual_only_training/results.md).
 
 ## Phase III: execution-v1 run-v2, 15 validation windows
 
@@ -58,7 +58,7 @@ Temporal fixed training-median prior F1@.3/.5/.7 = 43.48/17.39/17.39, compared w
 | E2 | 89.52 | 87.62 | 74.29 | 69.91 | 62.21 |
 | E3 | 89.52 | 87.62 | 76.19 | 70.32 | 62.18 |
 
-E3 selected, 14/15 strict-valid; B0 still stronger primary .5 F1. Higher .7 F1 suggests partial timing improvements on this scope, not general grounding. [Full Phase III report](../decisions/2026-12-05_LabCV_Phase_III_Results_and_Findings.md).
+E3 selected, 14/15 strict-valid; B0 still stronger primary .5 F1. Higher .7 F1 suggests partial timing improvements on this scope, not general grounding. [Full Phase III report](../phases/03_execution_reconstruction/results.md).
 
 ## Phase IV: p4-v1 training and full 136-record validation
 
@@ -71,7 +71,7 @@ Expanded 400/45 unique windows (1,177/136 records), 143/23 recordings. Two epoch
 | P4 E1 | 72.51 | 59.68 | 46.63 | 54.26 | 59.21 | 75.29 | 6 | 41 | 29 | 122 |
 | P4 E2 | 73.50 | 60.04 | 46.79 | 56.14 | 61.07 | 76.71 | 7 | 35 | 28 | 122 |
 
-All scores in first six metric columns are %. Correction rate E3 7.28%, E1 12.67%, E2 11.32%; E2 retention 90.73%, E3 75.50%. E2 has 29 newly unmatched predictions vs E1 35. E1 rejects more false candidates; E2 recovers one more reference and improves object and description agreement. All models 0/18 repeat flag recall, 0/12 exact contrast pair success. B0 retains all its own correct candidates by definition. E2 is the preferred continuation, not uniformly superior. [Training screen (35), previously unevaluated 101, per-condition results and scoring](../decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md).
+All scores in first six metric columns are %. Correction rate E3 7.28%, E1 12.67%, E2 11.32%; E2 retention 90.73%, E3 75.50%. E2 has 29 newly unmatched predictions vs E1 35. E1 rejects more false candidates; E2 recovers one more reference and improves object and description agreement. All models 0/18 repeat flag recall, 0/12 exact contrast pair success. B0 retains all its own correct candidates by definition. E2 is the preferred continuation, not uniformly superior. [Training screen (35), previously unevaluated 101, per-condition results and scoring](../phases/04_counterfactual_training/results.md).
 
 ## Native video and inspection with frozen P4 E2
 
@@ -97,10 +97,10 @@ V3 excludes one over-context case. V1/V2/V3 mean generation seconds 18.52/22.67/
 | V2 | 62.78 | 56.21 | 6 | 14 | 6 | 47 |
 | A3 4 FPS + 12–16 FPS detail | 59.83 | 56.44 | 1 | 14 | 6 | 49 |
 
-A3's full 52-case scope adds two missing-label examples; neither recovered. 78 passes, 74 valid complete, two earlier-draft fallbacks; no training. Targeted scrutiny improved 24/58 matched boundaries vs 22/58 V1/V2, but no recovery of the 12 locally absent-label targets vs V2 3/12. Boundary improvement includes tiny changes. Sequential revision does not explain the entire failure. Possible reasons: input/training mismatch, action-to-procedure association, visual recognition or reliance on text; not isolated. [Complete visual-input report](../decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md).
+A3's full 52-case scope adds two missing-label examples; neither recovered. 78 passes, 74 valid complete, two earlier-draft fallbacks; no training. Targeted scrutiny improved 24/58 matched boundaries vs 22/58 V1/V2, but no recovery of the 12 locally absent-label targets vs V2 3/12. Boundary improvement includes tiny changes. Sequential revision does not explain the entire failure. Possible reasons: input/training mismatch, action-to-procedure association, visual recognition or reliance on text; not isolated. [Complete visual-input report](../phases/04_counterfactual_training/visual_input_experiments.md).
 
 ## Current unresolved capability
 
-Explicit correction supervision is the next intervention: reported 1,600 correction proposals across all 1,177 train records; 570 flagged for caution, 108 priority errors awaiting visual adjudication. No metrics yet. [Design and preparation](../decisions/2026-12-06_LabCV_Correction_Supervised_Training.md).
+Explicit correction supervision is the next intervention: reported 1,600 correction proposals across all 1,177 train records; 570 flagged for caution, 108 priority errors awaiting visual adjudication. No metrics yet. [Design and preparation](../phases/correction_supervised/design_and_dataset.md).
 
 Report source-specific uncertainty: results above transcribe existing dated records; those records identify archival provenance and limitations. No new raw result recomputation for this synthesis. Descriptive comparisons across correlated windows are exploratory; no statistical significance, independent visual adjudication, held-out test performance or production reliability claim.

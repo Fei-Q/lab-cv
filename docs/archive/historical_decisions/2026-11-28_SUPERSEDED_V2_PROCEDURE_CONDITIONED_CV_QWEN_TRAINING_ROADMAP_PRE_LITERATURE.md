@@ -1,5 +1,7 @@
 # [SUPERSEDED v2] SteMy Lab-CV: Procedure-Conditioned CV-Qwen Architecture and Training
 
+> **Navigation note (2026-12-06):** Historical roadmap or decision; superseded for immediate implementation. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md). Original status labels below are retained as historical context.
+
 **Date:** 2026-11-28
 
 **Status:** SUPERSEDED v2. Historical pre-literature-review snapshot; no longer authoritative.
@@ -210,4 +212,4 @@ Deferred: specialist replacement/training and comprehensive error propagation; c
 
 - [FineBio implementation](https://github.com/aistairc/FineBio), [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [4B Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct), [4-bit inference checkpoint](https://huggingface.co/unsloth/Qwen3-VL-4B-Instruct-bnb-4bit), [LoRA](https://arxiv.org/abs/2106.09685), [QLoRA](https://arxiv.org/abs/2305.14314). VideoMind role specialization is conceptual inspiration, not an implemented architecture.
 - [Audit archive](https://drive.google.com/drive/folders/1whTwXErtped1YijEMXWuFv2onRCFN-YX), [F0 results](https://drive.google.com/file/d/1ia9arysGfO186BOSSI1gj059jo5vgzLt/view), [C results](https://drive.google.com/file/d/1XDFR-laYdPj66wukeiBRhMGwaOk-E6ev/view), [reference v0.2](https://drive.google.com/file/d/1t_R7HoyNiPTllGSnQSEH_fES0q-ghso3/view).
-- [Previous roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming plan](decisions/2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [decision history](decisions/README.md), [agent rules](../AGENTS.md).
+- [Previous roadmap](2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md), [broader VLM-first plan](2026-11-22_VLM_FIRST_RESEARCH_EXECUTION_AND_STEMY_INTEGRATION_PLAN.md), [historical streaming plan](2026-11-27_ACTIVE_streaming_compatible_offline_labcv_architecture.md), [decision history](../../decisions/README.md), [agent rules](../../../AGENTS.md).

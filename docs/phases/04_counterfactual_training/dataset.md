@@ -1,6 +1,8 @@
 # LabCV Phase IV: dataset construction and executed implementation
 
-**Date:** 2026-12-06 ET. **Status:** completed historical preparation for p4-v1, not an instruction to rerun. The original [Phase IV design](2026-12-05_LabCV_Phase_IV_Counterfactual_Execution_Training_Plan.md) is preserved. Actual training is documented in [training results](2026-12-06_LabCV_Phase_IV_Training_Results.md), subsequent video experiments in [visual-input experiments](2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md), and the current continuation in [correction-supervised training](2026-12-06_LabCV_Correction_Supervised_Training.md).
+> **Navigation note (2026-12-06):** Historical empirical or preparation record; original evaluation scope retained. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md). Original status labels below are retained as historical context.
+
+**Date:** 2026-12-06 ET. **Status:** completed historical preparation for p4-v1, not an instruction to rerun. The original [Phase IV design](design.md) is preserved. Actual training is documented in [training results](results.md), subsequent video experiments in [visual-input experiments](visual_input_experiments.md), and the current continuation in [correction-supervised training](../correction_supervised/design_and_dataset.md).
 
 ## Objective and design evolution
 

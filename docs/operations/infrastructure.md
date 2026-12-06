@@ -37,7 +37,7 @@ Keep original source annotations and candidate caches read-only. Every new run m
 
 ## External artifact inventory
 
-[Columbia Drive generated-artifact backup](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm) (previously documented location). Recorded rclone remote roots: `columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/execution/run-v2` and `columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4/p4-v1`. Actual remote availability and authorization are not checked here. The [December 1 setup handoff](../decisions/2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md) links historical dense/spatial archives and separate held-out specialist assets; do not fetch test data for current training.
+[Columbia Drive generated-artifact backup](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm) (previously documented location). Recorded rclone remote roots: `columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/execution/run-v2` and `columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4/p4-v1`. Actual remote availability and authorization are not checked here. The [December 1 setup handoff](../phases/01_multitask_training/setup_and_specialist_baselines.md) links historical dense/spatial archives and separate held-out specialist assets; do not fetch test data for current training.
 
 | Export/package | Purpose |
 | --- | --- |
@@ -49,7 +49,7 @@ Keep original source annotations and candidate caches read-only. Every new run m
 | LabCV_Correction_Data.zip | Prepared correction targets/plans, generator, CPU verification |
 | LabCV_Priority_Visual_Audit_CPU.ipynb | Training-only CPU visual-review extraction |
 
-Exact source hashes for verified run exports in [Phase IV results](../decisions/2026-12-06_LabCV_Phase_IV_Training_Results.md), [dataset](../decisions/2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md) and [visual report](../decisions/2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md). The correction data package and notebook were reported prepared; their availability and Colab processing are not independently confirmed here. Source recordings remain external; code/weights/media are not implied by GitHub documentation.
+Exact source hashes for verified run exports in [Phase IV results](../phases/04_counterfactual_training/results.md), [dataset](../phases/04_counterfactual_training/dataset.md) and [visual report](../phases/04_counterfactual_training/visual_input_experiments.md). The correction data package and notebook were reported prepared; their availability and Colab processing are not independently confirmed here. Source recordings remain external; code/weights/media are not implied by GitHub documentation.
 
 ## Resource policy
 
