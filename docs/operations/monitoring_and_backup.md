@@ -27,7 +27,7 @@ A3 dashboard: `bash launch.sh monitor` inside extracted LabCV_A3. Preflight stat
 
 Persist model adapter and, for continued same-run training, optimizer/scheduler, step and RNG state, config and sample order. A warm start in a new run is distinct from exact resume. Save atomically; verify local files before marking successful. Remote transfer completion is not verified backup: compare expected file hashes or the run's explicit verification receipts. Track local saved update vs verified remote update. Never claim remote success from a local checkpoint alone.
 
-Phase III receipts recorded verified updates 19/38/57; P4 receipts recorded step-00050/step-00100 and report-epoch-2. Current remote bytes were not independently checked. A3 had no automatic verified remote backup. Preserve all local and remote historical results. New-run automatic save/backup is a requested design requirement; actual verification must be implemented and observed before claiming completion.
+Phase III receipts recorded verified updates 19/38/57; P4 receipts recorded step-00050/step-00100 and report-epoch-2. Current remote bytes were not independently checked. A3 had no automatic verified remote backup. Preserve all local and remote historical results. The correction runner implements scheduled saves and backup attempts with verification receipts. Latest supplied monitor at step 28 reported local checkpoint step-00028 and Latest backup: none; no remote success established.
 
 ## Export example (historical A3, completed)
 
@@ -40,3 +40,7 @@ ls -lh ~/Phase_IV_A3_Results.tar.gz
 Download the archive through browser SSH. Excluding reproducible media cache preserves disk/network resources, but the archive is not self-contained for visual verification; original MP4s and weights remain separate. Keep manifests, exact code, input/target snapshots, raw responses, all pass logs, metrics, completion/error records and receipts. Check archive integrity and record SHA-256. No automatic VM shutdown or file deletion implied.
 
 Before a full future run, check monitor against simulated progress, actual smoke, failed process, stale heartbeat, save and completion. Integrate preflight in normal launch, with optional preflight-only diagnostic flag. Do not wait for manual continuation on successful normal preflight.
+
+## Current correction runner
+
+Use bash launch.sh monitor (or monitor --once) in the installed package. Pause via the run directory PAUSE marker, not killing the worker. After step 50/100 the runner validates, attempts verified backup, and continues automatically. The last supplied worker snapshot was during gpu_speed_profile at step 28. Prior timings in rolling ETA persist until new updates accumulate. The CPU patch changes prepare_s to exposed preparation wait plus transfer; cpu_prepare_s is total CPU work, prefetch_wait_s exposed wait, transfer_s device transfer; prefetch and gpu_speed_patch identify newer rows. Inspect gpu_optimization_profile.json and runtime revision receipts before claiming GPU speedup. See [current instructions and read-only intermediate export](training_and_inference.md).

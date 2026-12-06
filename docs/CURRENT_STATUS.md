@@ -17,10 +17,11 @@ Build an offline laboratory-video-to-execution-log system that reconstructs actu
 | Phase IV dataset | 400 underlying train windows / 1,177 records, 45 validation windows / 136 records, 143/23 recordings | [Dataset](phases/04_counterfactual_training/dataset.md) |
 | Phase IV training | p4-v1, 100 updates, 800 presentations, 621 distinct records; E2 preferred continuation, both checkpoints preserved | [Results](phases/04_counterfactual_training/results.md) |
 | Visual experiments | Native-video V1/V2/V3 (149 new generations), A3 (78 passes, 52 cases); no further training | [Results](phases/04_counterfactual_training/visual_input_experiments.md) |
-| Correction dataset | Reported prepared: all historical records with 1,600 train correction proposals and evidence; 570 flagged; 1,075 detailed clip specifications | [Preparation](phases/correction_supervised/design_and_dataset.md) |
-| Independent visual audit | CPU Colab extraction notebook and priority manifest prepared; extraction, review and patches not yet confirmed | [Audit design](phases/correction_supervised/design_and_dataset.md) |
+| Correction dataset | Finalized 1,177 records, 1,600 correction proposals; 1,059 enabled, 541 masked; 708 detailed examples | [Implementation](phases/correction_supervised/implementation_and_run.md) |
+| Training-only visual audit | 86 clips, 108 priority corrections, 29 mask promotions; 79 priority proposals remain flagged | [Audit and limitations](phases/correction_supervised/implementation_and_run.md) |
+| Correction-supervised training | Implemented and started; user reported step 28/148 and 224/1,177 committed presentations, GPU speed profile active | [Run record](phases/correction_supervised/implementation_and_run.md) |
 
-The last two rows are preparation reports; their generated packages were not available to recheck during the documentation pass. Do not confuse prepared manifests with decoded media or executed training.
+The correction source packages, aggregate summaries and audit metadata were reopened for this publication. The latest VM state is user-reported, not independently live-verified. No learned correction-supervised validation metrics have been received.
 
 ## Empirical position
 
@@ -30,18 +31,17 @@ See the [cross-phase results](evaluation/results_summary.md) for scope-specific 
 
 ## Current artifacts and implementation boundary
 
-- Preferred starting adapter: `/mnt/disks/labcv/phase4/runs/p4-v1/checkpoints/step-00100/adapter`. Preserve Phase III E3, P4 E1 and P4 E2. Remote verification is recorded in run receipts, not independently rechecked here.
-- Current dataset lineage: original Phase IV snapshot, plus reported correction-target and native-video plan package. No training data changes are authorized by documentation alone.
-- Current repository source under `scripts/labcv_pipeline/` primarily represents earlier v2.10 implementation. Later executed sources are in external run exports/packages; their documentation is now in this repository, but that is not a claim that the latest runner is present in the Git tree.
-- Proposed next training: one complete pass over all 1,177 eligible records; native 4 FPS overview + optional 12–16 FPS detail at 768×576; one shared QLoRA adapter; corrections then steps. Hyperparameters, exact token limits and loss handling still require confirmation/implementation.
+- Starting adapter: /mnt/disks/labcv/phase4/runs/p4-v1/checkpoints/step-00100/adapter. Preserve Phase III E3, P4 E1/E2 and earlier results.
+- Finalized correction inputs, versioned mask patch, exact base trainer and ordered CPU/GPU optimization patches are documented in [implementation and run](phases/correction_supervised/implementation_and_run.md). The [source snapshots](../scripts/labcv_pipeline/phase4/README.md) and hashes are now in Git; full generated datasets and actual run-local checkpoint/runtime state remain external.
+- Current run: /mnt/disks/labcv/phase4/runs/p4-correction-v1, one pass through 1,177 examples, 148 updates, native 4 FPS overview plus 12/16 FPS detail, 768×576, unchanged specialist predictions and SOP, corrections then steps.
+- Latest reported runtime: step 28, GPU profile in progress. CPU prefetch and 110 GiB frame-cache cap applied; boot disk expanded to 350 GB. No confirmed final GPU profile selection or correction-model validation result yet.
 
-## Next work (in order of dependency)
+## Next work
 
-1. Run the CPU Colab priority extraction, independently describe visible actions, adjudicate 108 consequential flagged correction proposals across 86 distinct intervals, version patches separately, retain uncertain cases. Do not edit validation or test references for training refinement.
-2. Decide treatment of ambiguous supervision, regenerate affected targets and sampling manifests, audit coverage and provenance. Preserve full execution-log supervision where justified.
-3. Implement efficient native-video media loading, exact processor/token checks, correction-aware SFT/evaluator, resume and monitoring. Avoid ~90.5 GiB raw training cache; validate output generation cap and worst-case training memory. No new architecture exploration.
-4. Agree final training/resource configuration before GPU work. One normal launch should automatically preflight and continue on success; retain optional diagnostic-only mode. Record actual progress and verified backups.
-5. Evaluate matched overview cases and separately labeled evaluator-guided inspection cases, select checkpoint, assess full validation. Reserve official test for final frozen evaluation.
+1. Inspect the completed GPU profile and measured post-patch throughput; retain original-path fallback if profiling rejects candidates.
+2. At step 50, collect completed 52-case screen predictions, correction and execution metrics and verified backup receipt while training continues. Assess missing-operation recovery, misclassification, rejection and retention rather than training loss alone.
+3. Decide whether to continue, pause or stop early given actual validation performance and compute constraints. Remaining scheduled screens at 100/148, selected checkpoint full 136 overview validation. Keep the official test untouched until the system and evaluation are frozen.
+4. Preserve raw logs, input/code/runtime revisions, optimizer/checkpoints, and verified remote backup status. No new data, replay or architecture changes implied.
 
 Longer-term scene/action understanding, adaptive scrutiny, full-recording reconstruction, procedural verification and generalization remain in scope, not prerequisites to the immediate trial.
 

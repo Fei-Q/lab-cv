@@ -14,7 +14,7 @@
 | Phase III | Simplified execution reconstruction | Much better structured generation, mostly reproduces procedural candidates. Expand and train on correction/deviation examples |
 | Phase IV | Counterfactual training + larger validation | Better description/object agreement and rejection relative to E3, limited recovery, B0 remains stronger on step F1 |
 | Visual experiments | Native overview and targeted scrutiny with P4 E2 | 4–6 FPS useful baseline, higher resolution/targeted detail not sufficient alone |
-| Current continuation | Explicit correction/evidence supervision | Dataset preparation reported, no new trained-model metrics |
+| Current continuation | Explicit correction/evidence supervision | Training-only audit and masks finalized; correction run started, no learned validation metrics yet |
 
 Initial sources: [model comparison synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [December 1 handoff](../phases/01_multitask_training/setup_and_specialist_baselines.md). Early provisional 8B choice was subsequently replaced by practical 4B selection; this is not a claim that 4B is intrinsically superior. The native specialist scores are not comparable to the generative action/step F1 below.
 
@@ -104,3 +104,7 @@ A3's full 52-case scope adds two missing-label examples; neither recovered. 78 p
 Explicit correction supervision is the next intervention: reported 1,600 correction proposals across all 1,177 train records; 570 flagged for caution, 108 priority errors awaiting visual adjudication. No metrics yet. [Design and preparation](../phases/correction_supervised/design_and_dataset.md).
 
 Report source-specific uncertainty: results above transcribe existing dated records; those records identify archival provenance and limitations. No new raw result recomputation for this synthesis. Descriptive comparisons across correlated windows are exploratory; no statistical significance, independent visual adjudication, held-out test performance or production reliability claim.
+
+## Current correction-supervised status (2026-12-06)
+
+[Implementation and audit](../phases/correction_supervised/implementation_and_run.md) records 29 visual corroboration mask promotions and 1,059 enabled/541 masked training corrections. This is data-audit evidence, not model accuracy. User reported checkpoint step 28/148 during GPU optimization profiling; learned validation results and actual selected profile are pending. Do not update the historical metric tables with training loss or extrapolated results.

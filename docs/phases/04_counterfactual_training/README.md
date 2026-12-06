@@ -7,5 +7,6 @@ Completed expansion, two training epochs, full development validation and native
 - [Training results](results.md)
 - [Visual input experiments](visual_input_experiments.md)
 - [Current correction-supervised continuation](../correction_supervised/README.md)
+- [Phase IV source snapshots](../../../scripts/labcv_pipeline/phase4/README.md)
 
 [All phases](../README.md) · [Current status](../../CURRENT_STATUS.md) · [Cross-phase results](../../evaluation/results_summary.md)

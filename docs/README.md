@@ -1,6 +1,6 @@
 # Lab-CV documentation
 
-**Updated 2026-12-06 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Correction-supervised training](phases/correction_supervised/design_and_dataset.md) is the latest agreed continuation; no new training has run.
+**Updated 2026-12-06 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Correction-supervised training](phases/correction_supervised/implementation_and_run.md) is the active continuation; training is underway, learned validation results pending.
 
 ## Current references
 
@@ -10,9 +10,9 @@
 | [Project scope](PROJECT_SCOPE.md) | Scientific goals and constraints |
 | [Architecture](ARCHITECTURE.md) | Executed pipeline and approved next representation |
 | [Results summary](evaluation/results_summary.md) | Cross-phase metrics, matched denominators and conclusions |
-| [Evaluation methodology](evaluation/metrics.md) | Historical scoring and proposed correction evaluation |
+| [Evaluation methodology](evaluation/metrics.md) | Historical scoring and implemented correction evaluation |
 | [Infrastructure](operations/infrastructure.md) | Environment, run paths and external artifacts |
-| [Training/inference](operations/training_and_inference.md) | Historical commands and pending runner |
+| [Training/inference](operations/training_and_inference.md) | Historical commands and current resume workflow |
 | [Monitoring/backups](operations/monitoring_and_backup.md) | Progress, failures, checkpoint and remote verification |
 
 ## Research phases

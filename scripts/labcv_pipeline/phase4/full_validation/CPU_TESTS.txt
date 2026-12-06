@@ -1,0 +1,1 @@
+PASS: snapshot hashes, 136 rows/45 bases/23 recordings, 12 pairs, 105 case scores, 3 original-screen aggregates, full B0, tampered-score rejection, generation plan, evaluation monitor

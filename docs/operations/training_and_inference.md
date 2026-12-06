@@ -1,12 +1,12 @@
 # Training and inference execution guide
 
-**2026-12-06 ET.** This guide separates actual historical commands from the pending correction runner. Run only after explicit authorization. Repository scripts for the older v2.10 pipeline are not drop-in replacements for run-local Phase IV sources.
+**2026-12-06 ET.** This guide separates actual historical commands from the implemented correction runner. Run only after explicit authorization. Repository scripts for the older v2.10 pipeline are not drop-in replacements for run-local Phase IV sources.
 
 ## Workflow
 
 1. Identify run, immutable dataset, package source, starting adapter and planned config. Verify source manifest, IDs/splits, video hashes, exact timeline mapping, adapter hash, pinned environment and storage.
 2. Prepare/reuse exact media; keep reference-only fields out of model inputs. Count actual processor and supervised target tokens. For native videos verify frame indices, geometry, temporal grouping and timestamp order; no silent frame dropping or context truncation.
-3. Normal future launch automatically performs worst-case representative preflight, including actual training forward/backward when training, then immediately continues if checks pass. Optional preflight-only flag is for debugging. This is an approved workflow requirement, not a claim that the new runner is complete.
+3. Normal correction-run launch automatically performs worst-case representative preflight, including actual training forward/backward when training, then immediately continues if checks pass. Optional preflight-only flag is for debugging. The implemented runner uses this workflow; GPU checks must pass in the actual environment.
 4. Run in separate terminal/tmux, monitor real progress, preserve checkpoint/optimizer/scheduler/RNG state for reproducible continuation, validate at agreed boundaries, distinguish local and verified remote saves.
 5. Export raw logs, source/config snapshots, predictions and scores. Preserve invalid/truncated outputs and any fallback policy; no unapproved change to hyperparameters or dataset to force completion.
 
@@ -28,24 +28,50 @@ bash launch.sh monitor
 
 The historical two-command workflow paused after preflight. The execute path reused completed passes; the user explicitly requested one automatic preflight-and-continue workflow in future. The recorded A3 run completed, so these commands are reference only. Budget is a run ceiling, not VM shutdown. See [A3 results](../phases/04_counterfactual_training/visual_input_experiments.md). Its sequential revision is inference-only; later training will initially fit the full log in a single call.
 
-## Current correction-data review (CPU only; pending)
+## Current correction training (started)
 
-Recover LabCV_Correction_Data.zip and LabCV_Priority_Visual_Audit_CPU.ipynb from the delivered artifacts. Run the notebook in CPU Colab with Drive account access. Default BATCHES=[] processes all priority clips; BATCHES=[1] processes first batch. Download blind review archives; review visible evidence before evaluator-only proposals, map supported observations back to each variant, keep unresolved uncertainty. No validation/test changes.
+The training-only CPU Colab audit has completed; see [finalized data and run record](../phases/correction_supervised/implementation_and_run.md). The runner is the complete delivered LabCV_Correction_Training_Run.zip; the Git source-only snapshots do not contain its generated inputs. The base launch performs automatic preflight, then trains; do not rerun an existing directory as fresh. The current VM has both ordered resume patches applied. Original run manifest and checkpoint hashes must remain intact.
 
-The delivered correction package included a CPU-only exact token verification command:
+### Monitor and pause
+
+In a separate VM SSH session:
 
 ```bash
-cd ~/LabCV_Correction_Data
-bash verify_tokens.sh
+cd ~/LabCV_Correction_Training_Run
+bash launch.sh monitor
+# One snapshot:
+bash launch.sh monitor --once
+# Request graceful pause only when needed:
+touch /mnt/disks/labcv/phase4/runs/p4-correction-v1/PAUSE
 ```
 
-This checks the pinned processor/context, does not train or decode footage. Actual VM verification remains pending. Incorporate the check into the normal future launcher instead of a separate manual gate. Recheck package availability and contents; it is not a training launcher.
+The monitor is read-only. Ctrl+C exits it, not the training worker. Before resuming or applying a patch, confirm the worker is no longer live and stage paused. Install only the exact ordered patch packages using their provided apply.sh; both require an existing paused run and verify predecessor hashes and locks. The GPU patch follows the CPU prefetch patch. Do not use a fresh clone as a substitute for the run-local package.
 
-## Proposed next training (pending implementation and approval of remaining details)
+### Resume (already-patched current run)
 
-- Warm start P4 E2 adapter; one shared decoder QLoRA, rank 16/alpha 32/dropout .05, frozen vision, NF4, fresh AdamW8bit, proposed peak LR 2e-5 and cosine with 5% warmup, accumulation 8.
-- All 1,177 eligible examples once, approximately 148 updates including correctly weighted final partial group; previously unused 556 first, then 621 previously seen. This order and numerical settings were proposed, not an executed config.
-- Always native 4 FPS overview at 768×576; optional 12/16 FPS clips; approved five-op corrections/evidence plus existing steps. Exact target cap, loss masking for flagged entries and media cache implementation pending. Do not train on uncertain labels indiscriminately; do not treat a partial correction list as exhaustive. Preserve full steps supervision when justified.
-- Proposed evaluations near 400, 800 and 1,177 presentations, with full 136 overview records at selected checkpoint and optional separate 52 detail screen. No new control runs authorized. [Design record](../phases/correction_supervised/design_and_dataset.md).
+Use a new or stopped tmux session on the VM; do not start a second worker. From within tmux:
 
-No new training command is supplied until the implementation exists. Avoid inventing launch flags or paths. Check the exact run-local code and manifest first.
+```bash
+cd ~/LabCV_Correction_Training_Run
+rm -f /mnt/disks/labcv/phase4/runs/p4-correction-v1/PAUSE
+bash launch.sh --execute --resume --cache-gib 110 --feature-cache-gib 16 \
+  --budget-minutes 720 \
+  --remote columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4
+```
+
+The GPU patch performs real-device profiling and then automatically resumes, reusing a compatible completed profile when possible. Optional --gpu-profile-only, --reprofile, --feature-cache-gib 0, and --disable-gpu-optimizations are documented in the [exact patch guide](../../scripts/labcv_pipeline/phase4/correction_supervised/patches/gpu_speed/README.md). The latter is a fallback to continuous CPU prefetch and original GPU computation; no silent reduction of data or frame quality. Cache expansion is allowed by the explicit patch; other experimental settings remain strict. The original base runner is documented [here](../../scripts/labcv_pipeline/phase4/correction_supervised/base/README.md). The 720-minute cooperative budget does not stop the VM or guarantee all work finishes.
+
+Training checkpoints every five updates (and graceful pauses), 52-case annotation-guided screens at 50/100/148, verified backup attempts, continuation automatically after intermediate screens, then full 136-case overview evaluation of selected checkpoint. Latest reported step 28 while profiling; inspect actual status and outputs before claiming progress or selecting additional work.
+
+### Export while training continues
+
+After step-50 evaluation completes, in another SSH session:
+
+```bash
+RUN=/mnt/disks/labcv/phase4/runs/p4-correction-v1
+tar -czf ~/LabCV_Step50_Results.tar.gz -C "$RUN" \
+  validation/B0 validation/screen-step-00050 \
+  updates.jsonl microbatches.jsonl gpu_optimization_profile.json
+```
+
+Confirm paths exist and screen completion first; if a profile report is absent, omit it and record that limitation. Logs may grow during read-only export; completed predictions are stable. Download via browser SSH. This does not include large checkpoint or media caches. See [monitoring and backups](monitoring_and_backup.md).

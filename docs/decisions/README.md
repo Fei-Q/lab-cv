@@ -4,7 +4,8 @@ Dated records have been reorganized by research phase or archived if they are su
 
 - [Current status](../CURRENT_STATUS.md)
 - [Research phases](../phases/README.md)
-- [Current correction-supervised direction](../phases/correction_supervised/design_and_dataset.md)
+- [Current correction-supervised direction](../phases/correction_supervised/implementation_and_run.md)
+- [2026-12-06 execution and runtime decisions](2026-12-06_phase4_correction_training_execution.md)
 - [Historical decisions and roadmaps](../archive/README.md)
 - [Original-to-new file mapping](../archive/migration_map.md)
 - [Cross-phase results](../evaluation/results_summary.md)

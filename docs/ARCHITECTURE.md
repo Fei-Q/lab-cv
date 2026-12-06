@@ -1,6 +1,6 @@
 # Current architecture and interface contracts
 
-**2026-12-06 ET.** Distinguish the executed Phase IV pipeline from the approved next representation. No new backbone, adapter family or GPU execution authorized here.
+**2026-12-06 ET.** Distinguish the original executed Phase IV pipeline from the implemented correction-supervised continuation currently training. No new backbone, adapter family or GPU execution authorized here.
 
 ## Executed pipeline
 
@@ -21,7 +21,7 @@ flowchart TD
 
 MS-TCN++ provides local and recording-wide step hypotheses; ActionFormer supplies candidate atomic actions and object roles, not ground truth. Align to the requested recording-relative timeline, with uncalibrated scores. Preserve source IDs and edited timeline mappings externally. The expected SOP specifies what should happen; never infer reagent identity, transfer success or a locally missing expected step solely from it. B0 is a deterministic baseline, not a Qwen model.
 
-Qwen uses a shared QLoRA adapter, frozen vision encoder, pinned revision `b5de4d4fe33c25175f7c795d8926a4915d264377`. Phase III E3 warm-started P4; P4 E2 is the preferred next initialization. Dense DETR/BoT-SORT and broader spatial evidence exist as earlier optional research assets, but were not supplied in the executed Phase IV dataset. Do not make them mandatory or claim current results depend on them.
+Qwen uses a shared QLoRA adapter, frozen vision encoder, pinned revision `b5de4d4fe33c25175f7c795d8926a4915d264377`. Phase III E3 warm-started P4; P4 E2 initializes the current correction-supervised run. Dense DETR/BoT-SORT and broader spatial evidence exist as earlier optional research assets, but were not supplied in the executed Phase IV dataset. Do not make them mandatory or claim current results depend on them.
 
 ### Input and output of executed P4
 
@@ -29,7 +29,7 @@ Timestamped individual images (nominal 1 FPS overview, selected dense 4 FPS regi
 
 Output is one JSON object with `steps`; every occurrence has `step`, `time`, `objects`, `desc`, `flag`. Preserve repeated occurrences and recording-relative seconds (virtual output timeline for edited footage). Use null where unknown under the contract. Ordinary correctness is not automatically verified, and absence of a step in a local window is not proof of protocol omission. Current evaluation is window-level; a reliable end-to-end recording aggregation and review workflow still needs demonstration.
 
-## Approved next representation (not yet trained)
+## Current correction-supervised representation (training underway)
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
     L --> E
 ```
 
-Use native videos with 768×576 geometry. Select detail intervals adaptively by operation duration and context budget during data preparation. Do not tell the model why an interval was selected. The planned data mix contains overview-only, error inspection and confirmation clips; shared-evidence counterfactual pairs remain overview-only. The reported manifest has 705 detailed and 472 overview-only examples; 860 error and 215 confirmation clips. Exact token lengths, memory and visual-review changes remain pending.
+Use native videos with 768×576 geometry. Select detail intervals adaptively by operation duration and context budget during data preparation. Do not tell the model why an interval was selected. The finalized data mix contains 708 detailed and 469 overview-only examples; 865 error-focused and 216 confirmation clips. Shared-evidence counterfactual pairs remain overview-only. The runner implements exact token/context checks, native-video loading and direct loss masking for 541 flagged corrections. See [current implementation](phases/correction_supervised/implementation_and_run.md).
 
 Target schema (illustrative):
 
@@ -71,11 +71,11 @@ Operations: insert 0→1, remove 1→0, modify 1→1 (label/time/both), merge mu
 | --- | --- |
 | Video and specialist temporal alignment | Executed on Phase IV snapshot; native multi-video inference demonstrated |
 | Corruption and virtual omission/repetition | Executed deterministic preparation; simulated deviations, no genuine new specialist inference |
-| Explicit correction and evidence targets | Reported prepared; ambiguity audit and training loss policy pending |
-| Native-video SFT with detailed clips | Pending runner, exact context and training memory verification |
+| Explicit correction and evidence targets | Finalized: 1,059 enabled and 541 directly masked correction entries; steps supervised |
+| Native-video SFT with detailed clips | Implemented and training begun; GPU optimization profile pending |
 | Adaptive inspection selector | Deferred; A3 intervals supplied by evaluator |
 | Cross-window reconciliation | Longer-term product requirement, not established by window metrics |
-| Independent visual verification | Priority extraction notebook prepared; review pending |
+| Independent visual verification | Training-only AI-assisted frame-sequence audit: 108 proposals, 29 mask promotions, unresolved uncertainty retained |
 | Spatial grounding, calibrated uncertainty, streaming | In research scope, optional/deferred for this immediate run |
 
 See [correction-supervised design](phases/correction_supervised/design_and_dataset.md), [evaluation methodology](evaluation/metrics.md) and [operations](operations/training_and_inference.md). Do not confuse the intended interface with validated model behavior.

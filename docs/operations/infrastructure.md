@@ -32,6 +32,8 @@ The original Phase IV launch hit OfflineModeIsEnabled during tokenizer model-inf
 | Native video experiment | /mnt/disks/labcv/phase4/runs/p4-visual-exp1 |
 | Targeted inspection | /mnt/disks/labcv/phase4/runs/p4-a3 |
 | Optional correction token verification output | /mnt/disks/labcv/phase4/correction-data-verification |
+| Current correction run | /mnt/disks/labcv/phase4/runs/p4-correction-v1 |
+| Installed correction package | ~/LabCV_Correction_Training_Run |
 
 Keep original source annotations and candidate caches read-only. Every new run must use a separate output root with immutable consumed dataset snapshot, source/code hashes and checkpoint lineage. Verify source media against recorded receipts; annotation and video timeline mapping must be consistent. Do not use held-out predictions in development.
 
@@ -48,9 +50,18 @@ Keep original source annotations and candidate caches read-only. Every new run m
 | Phase_IV_A3_Results.tar.gz | Detailed inspection, per-pass outputs |
 | LabCV_Correction_Data.zip | Prepared correction targets/plans, generator, CPU verification |
 | LabCV_Priority_Visual_Audit_CPU.ipynb | Training-only CPU visual-review extraction |
+| LabCV_Priority_Visual_Audit_v1.zip | Visual review decisions and mask patch |
+| LabCV_Correction_Training_Inputs.zip | Finalized inputs and exact order |
+| LabCV_Correction_Training_Run.zip | Full base trainer plus finalized inputs |
+| LabCV_Correction_Speed_Patch.zip | CPU prefetch and cache-cap resume compatibility |
+| LabCV_Correction_GPU_Patch.zip | GPU profiling, batched attention, selective checkpointing, optional RAM feature cache |
 
-Exact source hashes for verified run exports in [Phase IV results](../phases/04_counterfactual_training/results.md), [dataset](../phases/04_counterfactual_training/dataset.md) and [visual report](../phases/04_counterfactual_training/visual_input_experiments.md). The correction data package and notebook were reported prepared; their availability and Colab processing are not independently confirmed here. Source recordings remain external; code/weights/media are not implied by GitHub documentation.
+Exact source hashes for verified run exports in [Phase IV results](../phases/04_counterfactual_training/results.md), [dataset](../phases/04_counterfactual_training/dataset.md) and [visual report](../phases/04_counterfactual_training/visual_input_experiments.md). The correction packages were reopened for the source publication; [Phase IV source inventory](../../scripts/labcv_pipeline/phase4/SOURCE_INVENTORY.json) records package and source hashes. The user supplied [ten Colab review batches](https://drive.google.com/drive/u/3/folders/1qPEKjqiQiYQ1kTX5evNucMz9NU6ao1VQ), and the audit was completed as described in the [run record](../phases/correction_supervised/implementation_and_run.md). Full generated data, weights and recordings remain external.
 
 ## Resource policy
 
 Use CPU for preparation, inventory, annotation derivation and exact tokenizer counts where possible; GPU for authorized model forward/backward/inference. Preserve current caches, check actual disk usage and available VRAM before work. Correction plan estimates ~90.5 GiB raw RGB for training alone and ~6.09 GiB validation overview (reported preparation figures); use bounded or compressed cache with exact frame reconstruction rather than unbounded raw RGB. No infrastructure purchase, VM restart, deletion, training or auto-shutdown authorization is implied. See [execution](training_and_inference.md) and [monitoring](monitoring_and_backup.md).
+
+## Reported current VM storage (December 6)
+
+Project lab-cv-515508, blackstone-20261202-161431, us-central1-b, Flex-start. User expanded the Hyperdisk Balanced boot disk from 250 to 350 GB and online-resized the ext4 root filesystem; df reported 340 GiB usable, 158 used, 182 available. The current frame cache limit is 110 GiB; optional feature cache is 16 GiB RAM if GPU profiling selects it. Storage and worker state are snapshots, not guaranteed availability. Boot disk Keep disk was observed in console; remote checkpoint verification still matters. No new storage purchase or VM action authorized here.

@@ -1,0 +1,28 @@
+test_all_pipeline (test_cpu.TestCore.test_all_pipeline) ... ok
+test_cross_cut (test_cpu.TestCore.test_cross_cut) ... ok
+test_evidence (test_cpu.TestCore.test_evidence) ... ok
+test_frames (test_cpu.TestCore.test_frames) ... ok
+test_leakage (test_cpu.TestCore.test_leakage) ... ok
+test_omit (test_cpu.TestCore.test_omit) ... ok
+test_repeat (test_cpu.TestCore.test_repeat) ... ok
+test_selection (test_cpu.TestCore.test_selection) ... ok
+test_shift (test_cpu.TestCore.test_shift) ... ok
+test_correction (test_training_cpu.Tests.test_correction) ... ok
+test_legacy (test_training_cpu.Tests.test_legacy) ... ok
+test_parse (test_training_cpu.Tests.test_parse) ... ok
+test_preparation_to_runner (test_training_cpu.Tests.test_preparation_to_runner) ... ok
+test_repeats (test_training_cpu.Tests.test_repeats) ... ok
+test_schedule (test_training_cpu.Tests.test_schedule) ... ok
+test_checkpoint_backup_and_completion (test_monitor.Tests.test_checkpoint_backup_and_completion) ... ok
+test_launch_failure_before_status (test_monitor.Tests.test_launch_failure_before_status) ... ok
+test_live_process_pause_and_unexpected_death (test_monitor.Tests.test_live_process_pause_and_unexpected_death) ... ok
+test_metrics_unknowns (test_monitor.Tests.test_metrics_unknowns) ... ok
+test_not_started_and_failure (test_monitor.Tests.test_not_started_and_failure) ... ok
+test_partial_logs_resume_and_read_only (test_monitor.Tests.test_partial_logs_resume_and_read_only) ... ok
+test_pid_reuse_stall (test_monitor.Tests.test_pid_reuse_stall) ... ok
+test_preparation_live_integration (test_monitor.Tests.test_preparation_live_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 19.568s
+
+OK
