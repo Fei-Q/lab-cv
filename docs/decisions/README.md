@@ -1,15 +1,29 @@
 # Lab-CV decision and roadmap history
 
-**Current authoritative roadmap (2026-11-29):** **[ACTIVE v2.10 integrated research, evaluation and implementation plan](2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md)**; [implementation guide](../../scripts/labcv_pipeline/README.md).
+**Updated 2026-12-06 ET.** Current direction: [correction-supervised training](2026-12-06_LabCV_Correction_Supervised_Training.md); authoritative status: [CURRENT_STATUS.md](../CURRENT_STATUS.md). Earlier ACTIVE labels refer to status when written. Preserve dated records, original empirical scores and implementation provenance; later records supersede conflicting immediate plans, not historical evidence.
 
-Dated filenames in older records can contain the word `ACTIVE` because that was their status when written. Their *current* standing is determined by the explicit status and supersession below. Preserve historic files and empirical outputs rather than rewriting them to match new hypotheses.
+## Recent decisions and results
+
+| Status | Date | Record | Role |
+| --- | --- | --- | --- |
+| Current direction / preparation reported | 2026-12-06 | [Correction-supervised training](2026-12-06_LabCV_Correction_Supervised_Training.md) | Agreed schema, native video, dataset and audit; new training pending |
+| Completed results | 2026-12-06 | [Visual experiments](2026-12-06_LabCV_Phase_IV_Visual_Input_Experiments.md) | Native-video and A3 results |
+| Completed results | 2026-12-06 | [Phase IV training](2026-12-06_LabCV_Phase_IV_Training_Results.md) | p4-v1 and full validation |
+| Completed preparation | 2026-12-06 | [Phase IV dataset](2026-12-06_LabCV_Phase_IV_Dataset_and_Implementation.md) | Actual expansion and implementation |
+| Historical design | 2026-12-05 | [Phase IV plan](2026-12-05_LabCV_Phase_IV_Counterfactual_Execution_Training_Plan.md) | Initial agreed design, implemented and revised |
+| Completed results | 2026-12-05 | [Phase III findings](2026-12-05_LabCV_Phase_III_Results_and_Findings.md) | Selected E3, execution reconstruction |
+| Historical design | 2026-12-05 | [Phase III plan](2026-12-05_LabCV_Phase_III_Training_and_Execution_Plan.md) | Original execution design |
+| Completed results | 2026-12-05 | [Phase II findings](2026-12-05_LabCV_Phase_II_Results_and_Findings.md) | Action, object and temporal LoRAs |
+| Historical setup | 2026-12-01 | [Setup handoff](2026-12-01_ACTIVE_LabCV_v2.10_Setup_Handoff.md) | Specialist baselines and earlier environment |
+
+## Earlier history
 
 | Current status | Date | Record | Role |
 | --- | --- | --- | --- |
-| **[ACTIVE progress record]** | 2026-12-04 | [Phase II: visual-only action adapter preparation](2026-12-04_ACTIVE_LabCV_v2.10_Phase_II_Progress.md) | Current exploratory implementation and pending results; broader redesign remains proposed |
-| **[ACTIVE empirical record]** | 2026-12-03 | [Training attempt 1: results and failure analysis](2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md) | Latest exploratory run status and findings; no new architecture decision |
-| **[ACTIVE v2.10]** | 2026-11-29 | [Consolidated research, evaluation and implementation plan](2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md) | Current authoritative plan |
-| **[ACTIVE living register]** | 2026-11-28–29 | [Procedure-conditioned architecture and training](../2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md) | Detailed revisions v2.0–v2.10 and empirical history |
+| **[HISTORICAL]** | 2026-12-04 | [Phase II: visual-only action adapter preparation](2026-12-04_ACTIVE_LabCV_v2.10_Phase_II_Progress.md) | Historical preparation; completed Phase II findings above |
+| **[HISTORICAL]** | 2026-12-03 | [Training attempt 1: results and failure analysis](2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md) | Phase I empirical record |
+| **[HISTORICAL]** | 2026-11-29 | [Consolidated research, evaluation and implementation plan](2026-11-29_ACTIVE_LabCV_Evaluation_and_Implementation_Plan_v2.10.md) | Historical integrated design, superseded for immediate implementation |
+| **[HISTORICAL]** | 2026-11-28–29 | [Procedure-conditioned architecture and training](../2026-11-28_ACTIVE_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP.md) | Historical revisions and empirical history |
 | **[SUPERSEDED v2]** | 2026-11-28, pre-review | [Procedure-conditioned architecture and training snapshot](../2026-11-28_SUPERSEDED_V2_PROCEDURE_CONDITIONED_CV_QWEN_TRAINING_ROADMAP_PRE_LITERATURE.md) | Preserved pre-literature decisions |
 | **[SUPERSEDED v2]** | 2026-11-28 | [Four-task CV audit and Qwen integration](../2026-11-28_ACTIVE_V2_FOUR_TASK_FINEBIO_AUDIT_AND_CV_QWEN_INTEGRATION_ROADMAP.md) | Historical audit and frozen-model plan |
 | **[SUPERSEDED predecessor]** | 2026-11-28 | [Earlier CV-guided frozen-Qwen execution plan](../2026-11-28_ACTIVE_V2_CV_GUIDED_VLM_EXECUTION_LOG_IMPLEMENTATION.md) | Historical priority: MS-TCN++/ActionFormer first and optional spatial CV; now revised |
@@ -21,12 +35,4 @@ Dated filenames in older records can contain the word `ACTIVE` because that was 
 | **[SUPERSEDED]** | 2026-11-15 | [Offline VLM protocol understanding](2026-11-15_ACTIVE_offline_vlm_protocol_roadmap.md) | Earlier VLM-first phase |
 | **[SUPERSEDED]** | 2026-11-13 | [Modular temporal/object-grounded roadmap](2026-11-13_SUPERSEDED_modular_temporal_roadmap.md) | Early conventional-CV planning |
 
-**Current decision in brief:** One shared Qwen3-VL-4B-Instruct decoder-only QLoRA adapter, trained with focused and joint reconstruction examples across six task families (A–F), using native full-frame video, independent frozen MS-TCN++/ActionFormer/Deformable DETR candidates, optional BoT-SORT associations, and independent expected protocol. Dense DETR is configured at the original checkpoint resize (~1067 × 800), 8 FPS. Initial SFT uses assistant-only token cross-entropy and full inputs; modality dropout, mandatory cross-specialist association, auxiliary heads and multistage Qwen inference are deferred. Compare B0/B1/B2/M1 with matched inputs and human-reviewed evidence. P0 → T0 → fresh M1 are preparation/validation stages, not authorization to execute.
-
-**Phase II progress (2026-12-04 ET):** [Standalone Phase II record](2026-12-04_ACTIVE_LabCV_v2.10_Phase_II_Progress.md): after M1 and reported Phase I diagnostics, a fresh visual-only action LoRA v1 is prepared (75 B + 30 action-only E train; 34 B/E validation, fixed 22-case epoch screen; abbreviated named JSON, 3 epochs/42 updates default). The supplied package reports 13 passing CPU tests; VM preflight, GPU smoke, matched M0 and training results remain pending verification. Broader P/T/V/R adapter architecture remains proposed; this focused pilot does not replace the original v2.10 baseline or authorize further work.
-
-**Current empirical status (2026-12-03 ET):** [Training attempt 1 results and diagnostic record](2026-12-03_ACTIVE_LabCV_v2.10_Training_Attempt_1_Results.md): three exploratory M1 epochs completed (425 annotation-grounded examples/epoch, D excluded; 54/108/162 updates; 74 unreleased validation cases). Epoch 3 validation recovered with 71 preserved + 3 new responses, no optimizer updates. Composite 0.619265/0.618527/0.567517; recovered joint complete-action F1@0.5 42.96/39.37/25.61%. Epoch 1 is the current composite selection; retain all three. Focused recognition/grounding improve, while object generation, joint reconstruction and verification expose reliability failures. No formal release, held-out test result or approved redesign. Prior preparation snapshots below remain historical; run-local code differs from GitHub preparation code.
-
-**Historical implementation status:** Implementation snapshot (2026-11-29): the train-only builder has produced 49 unreleased inspection examples; canonical schemas, multimodal adapter, core window-level scorer, frozen-model inference and QLoRA runner are implemented and CPU-tested. The 74-slot validation plan is not a released dataset. Completed dense cache coverage, actual processor/GPU integration, scalable dataset allocation, reviewed targets, validation materialization, remaining evaluation extensions and training still require verification.
-
-**Change protocol:** For material shifts, create a dated decision record, mark the former active roadmap superseded *in its body*, update this index and the top-level scope/index pointers. A research plan does not authorize executing experiments, modifying datasets, training, paying for compute or changing existing results.
+For compact comparison see [results summary](../evaluation/results_summary.md). For current operational instructions see [operations](../operations/training_and_inference.md). No dated record constitutes authorization for new runs or costs. Major accepted changes require a dated decision, explicit supersession, current status and navigation updates. Physical archive/reorganization remains a separate pass.
