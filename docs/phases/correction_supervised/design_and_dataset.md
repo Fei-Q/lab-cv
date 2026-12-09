@@ -1,5 +1,7 @@
 # LabCV: correction-supervised native-video continuation
 
+> **December 9 update:** [Completed epochs 1–5](completed_epochs_1_5.md) supersedes provisional training/status decisions. Preserve this design snapshot for methodological provenance; no new training is authorized.
+
 > **Supersession note:** The [implementation and run record](implementation_and_run.md) now documents completed visual audit, final supervision masks, revised video allocation and interleaved training order, implemented trainer and performance patches, and training in progress. The provisional/pending statements below are the earlier design snapshot, not current operating instructions.
 
 > **Navigation note (2026-12-06):** Current continuation record; preparation and pending work tracked in current status. See [current status](../../CURRENT_STATUS.md). Original dated file: [`docs/decisions/2026-12-06_LabCV_Correction_Supervised_Training.md`](https://github.com/Fei-Q/lab-cv/blob/4743d3627478e852dd88bae10aa9f3f7e8e74fbb/docs/decisions/2026-12-06_LabCV_Correction_Supervised_Training.md). Original status labels below are retained as historical context.
