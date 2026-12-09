@@ -1,5 +1,7 @@
 # Correction-supervised Phase IV: implementation, data audit and live-run handoff
 
+> **Superseded live status (December 9):** Five correction-supervised epochs completed through checkpoint 644. [Completed epochs 1–5](completed_epochs_1_5.md) contains the actual training trajectory, metrics, continuation settings, archive hashes and backup evidence. This December 6 implementation/audit record remains valuable historical provenance; its launch and pending-status language is not current.
+
 **2026-12-06 ET.** This record supersedes the pending-implementation statements and provisional sampling/order in [design and dataset](design_and_dataset.md). It preserves the agreed scientific objective, architecture and schema. This is not a separate Phase V. Source and aggregate metadata were reopened for this publication; live VM progress below is user-reported telemetry, not an independent live connection. No new learned validation metrics or held-out results are available at publication.
 
 ## 1. Dataset and supervision
