@@ -1,6 +1,6 @@
 # Cross-phase empirical results
 
-**2026-12-06 ET.** Synthesis of existing repository reports, not a new evaluation or reanalysis of raw archives. All percentages and denominators below retain their original evaluation scopes. Compare rows only within a matched scope and metric. No held-out test or cross-lab accuracy established.
+**Updated 2026-12-09 ET.** The December 6 historical synthesis below is retained; [completed correction-supervised results](../phases/correction_supervised/completed_epochs_1_5.md) supersede its provisional correction-run status. Synthesis of existing repository reports, not a new evaluation or reanalysis of raw archives. All percentages and denominators below retain their original evaluation scopes. Compare rows only within a matched scope and metric. No held-out test or cross-lab accuracy established.
 
 ## Research trajectory
 
@@ -14,7 +14,7 @@
 | Phase III | Simplified execution reconstruction | Much better structured generation, mostly reproduces procedural candidates. Expand and train on correction/deviation examples |
 | Phase IV | Counterfactual training + larger validation | Better description/object agreement and rejection relative to E3, limited recovery, B0 remains stronger on step F1 |
 | Visual experiments | Native overview and targeted scrutiny with P4 E2 | 4–6 FPS useful baseline, higher resolution/targeted detail not sufficient alone |
-| Current continuation | Explicit correction/evidence supervision | Training-only audit and masks finalized; correction run started, no learned validation metrics yet |
+| Current continuation | Explicit correction/evidence supervision | Training-only audit and masks finalized; five correction epochs completed. See the dedicated results record. |
 
 Initial sources: [model comparison synthesis](../../experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md), [December 1 handoff](../phases/01_multitask_training/setup_and_specialist_baselines.md). Early provisional 8B choice was subsequently replaced by practical 4B selection; this is not a claim that 4B is intrinsically superior. The native specialist scores are not comparable to the generative action/step F1 below.
 
@@ -105,6 +105,22 @@ Explicit correction supervision is the next intervention: reported 1,600 correct
 
 Report source-specific uncertainty: results above transcribe existing dated records; those records identify archival provenance and limitations. No new raw result recomputation for this synthesis. Descriptive comparisons across correlated windows are exploratory; no statistical significance, independent visual adjudication, held-out test performance or production reliability claim.
 
-## Current correction-supervised status (2026-12-06)
+## Historical correction-supervised status (2026-12-06; superseded)
 
 [Implementation and audit](../phases/correction_supervised/implementation_and_run.md) records 29 visual corroboration mask promotions and 1,059 enabled/541 masked training corrections. This is data-audit evidence, not model accuracy. User reported checkpoint step 28/148 during GPU optimization profiling; learned validation results and actual selected profile are pending. Do not update the historical metric tables with training loss or extrapolated results.
+
+
+## Completed correction-supervised training (December 8)
+
+See [complete results and provenance](../phases/correction_supervised/completed_epochs_1_5.md). Five epochs / 644 updates / 5,137 presentations / 40.82 hours of logged optimizer-update durations. Full matched 136-case development overview:
+
+| Metric | B0 | Correction E3 | E4 | E5 |
+| --- | ---: | ---: | ---: | ---: |
+| Step F1@.5 (%) | 61.95 | 59.34 | 60.25 | 60.66 |
+| Step F1@.7 (%) | 47.59 | 45.64 | 47.34 | 47.95 |
+| Object F1 (%) | 50.11 | 56.17 | 57.62 | 58.22 |
+| Description token F1 (%) | 47.99 | 61.49 | 63.90 | 64.39 |
+| Enabled correction F1 (%) | N/A | 13.41 | 10.18 | 8.13 |
+| Valid step logs /136 | 136 | 130 | 133 | 136 |
+
+Explicit reporting regresses while final-log agreement and preservation improve; neither independent visual verification nor generalization is established. Retain earlier checkpoints and evaluate capabilities separately. No further training approved.
