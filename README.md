@@ -2,9 +2,12 @@
 
 Research project for COMS 4991-10, Deep Learning for Computer Vision. Reconstruct actual laboratory operations from recorded video, including object/hand interactions, temporal events, procedural steps and evidence-backed execution logs. FineBio is the initial benchmark, not the full definition of correctness.
 
-**Current status (2026-12-06):** Phase IV counterfactual training and native-video experiments are complete. The correction-supervised continuation from P4 E2 is implemented and training has begun. Training-only visual audit and loss masks are finalized; the last reported checkpoint is step 28/148 during GPU optimization profiling. Learned validation results are still pending. See [current status](docs/CURRENT_STATUS.md) for exact dependencies and source limitations.
+**Current status (2026-12-09 ET):** Five correction-supervised epochs are complete (checkpoint 644, 5,137 example presentations, 40.82 logged training GPU hours). Both development evaluations and the final report backup are verified in the run receipts. See [completed training and results](docs/phases/correction_supervised/completed_epochs_1_5.md). Current priority is documenting the completed research and preparing reproducible inference, qualitative examples and the course submission; no epoch 6 or architectural change is approved.
 
 ## Start here
+
+- [Completed correction-supervised training, metrics and limitations](docs/phases/correction_supervised/completed_epochs_1_5.md)
+- [Submission and reproducibility plan](docs/COURSE_SUBMISSION.md) (proposed remaining work, not a claim of implemented features)
 
 - [Current status and next steps](docs/CURRENT_STATUS.md)
 - [Project scope](docs/PROJECT_SCOPE.md) and [current architecture](docs/ARCHITECTURE.md)
