@@ -1,6 +1,6 @@
 # Current architecture and interface contracts
 
-**2026-12-06 ET.** Distinguish the original executed Phase IV pipeline from the implemented correction-supervised continuation currently training. No new backbone, adapter family or GPU execution authorized here.
+**Updated 2026-12-09 ET.** Distinguish the original executed Phase IV pipeline from the completed five-epoch correction-supervised continuation. Architecture unchanged; [completed results](phases/correction_supervised/completed_epochs_1_5.md). No new backbone, adapter family or GPU execution authorized here.
 
 ## Executed pipeline
 
@@ -29,7 +29,7 @@ Timestamped individual images (nominal 1 FPS overview, selected dense 4 FPS regi
 
 Output is one JSON object with `steps`; every occurrence has `step`, `time`, `objects`, `desc`, `flag`. Preserve repeated occurrences and recording-relative seconds (virtual output timeline for edited footage). Use null where unknown under the contract. Ordinary correctness is not automatically verified, and absence of a step in a local window is not proof of protocol omission. Current evaluation is window-level; a reliable end-to-end recording aggregation and review workflow still needs demonstration.
 
-## Current correction-supervised representation (training underway)
+## Correction-supervised representation (five epochs completed)
 
 ```mermaid
 flowchart TD
@@ -72,10 +72,15 @@ Operations: insert 0→1, remove 1→0, modify 1→1 (label/time/both), merge mu
 | Video and specialist temporal alignment | Executed on Phase IV snapshot; native multi-video inference demonstrated |
 | Corruption and virtual omission/repetition | Executed deterministic preparation; simulated deviations, no genuine new specialist inference |
 | Explicit correction and evidence targets | Finalized: 1,059 enabled and 541 directly masked correction entries; steps supervised |
-| Native-video SFT with detailed clips | Implemented and training begun; GPU optimization profile pending |
+| Native-video SFT with detailed clips | Completed through checkpoint 644; see archived manifests and results |
 | Adaptive inspection selector | Deferred; A3 intervals supplied by evaluator |
 | Cross-window reconciliation | Longer-term product requirement, not established by window metrics |
 | Independent visual verification | Training-only AI-assisted frame-sequence audit: 108 proposals, 29 mask promotions, unresolved uncertainty retained |
 | Spatial grounding, calibrated uncertainty, streaming | In research scope, optional/deferred for this immediate run |
 
 See [correction-supervised design](phases/correction_supervised/design_and_dataset.md), [evaluation methodology](evaluation/metrics.md) and [operations](operations/training_and_inference.md). Do not confuse the intended interface with validated model behavior.
+
+
+## Submission inference boundary (December 9)
+
+The validated pipeline reconstructs prepared windows from native video, cached specialist hypotheses and SOP context. Standalone fresh-video specialist extraction and cross-window reconciliation have not been verified. E5 overview inference is the proposed demo candidate; annotation-guided detail is diagnostic, not autonomous selection. No new architecture is approved. See [submission plan](COURSE_SUBMISSION.md).
