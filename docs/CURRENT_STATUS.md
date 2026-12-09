@@ -1,5 +1,44 @@
 # Current project status
 
+**As of 2026-12-09 ET.** Authoritative status and navigation. Earlier dated records remain historical; see [completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) for archive provenance and exact metrics. This document does not authorize execution or costs.
+
+## Current objective and decision boundary
+
+Reconstruct actual laboratory execution from recorded video, fallible temporal specialist evidence and independent SOP context. Preserve the broader SteMy research scope. Five correction-supervised epochs are complete; the course submission is the immediate priority. The user prefers no major architecture or training change before the deadline. E6 is not approved. Limited diagnostic inference, held-out evaluation or demonstration implementation require separate approval. Continue longer-term research after submission.
+
+## Current evidence
+
+| Item | Status |
+| --- | --- |
+| Correction training | Completed E1–E5, 644 updates, 5,137 example presentations, 40.82 logged update hours |
+| Model | Shared Qwen3-VL-4B-Instruct decoder QLoRA, initialized from Phase IV E2, native video and existing specialists |
+| E3/E4/E5 checkpoints | 396/520/644; all preserved with recorded verified backup receipts |
+| Evaluation | Seven 52-case screens; full 136-case overview at E3/E4/E5, plus deterministic B0 |
+| E5 execution metrics | Step F1@.5 60.66%, @.7 47.95%, object F1 58.22%, description token F1 64.39%; 136/136 valid step logs, 131/136 full-schema-valid |
+| B0 reference | Step F1@.5 61.95%, @.7 47.59%, object F1 50.11%, description token F1 47.99% |
+| Explicit correction | Full enabled F1 E3 13.41%, E4 10.18%, E5 8.13%; both precision and recall decline |
+| Missing-event recovery and preservation | E5 recovers 11/191, rejects 37/180 unmatched specialist candidates, retains 285/302 matched candidates |
+| Contrast pairs | 0/12 both sequences correct at E3/E4/E5 and B0 |
+| Final test | Not evaluated; no verified cross-laboratory or autonomous full-recording result |
+
+Training loss is token-weighted over microbatch records: .126948/.108011/.097376/.094258/.090731. E1 uses 1,177 variants, E2–E5 the retained 990. This is not 5,137 independent videos. Semantic reference agreement and valid structured output improve; explicit correction reporting remains a bottleneck. E5 is a useful reconstruction checkpoint; E3 has stronger full-overview explicit correction. No single universally best model selected.
+
+## Remaining submission work
+
+See [submission and reproducibility plan](COURSE_SUBMISSION.md). Verify a runnable inference path, preserve external dependencies and provenance, review footage and demonstrate actual input-to-output behavior with clear disclosure of precomputation. Distinguish window-level reconstruction from unestablished full-recording aggregation. The repository remains a research source archive; the new demonstration entrypoint and notebook are proposed, not implemented. The user will write the course report under the course AI policy.
+
+## Key references
+
+- [Architecture](ARCHITECTURE.md)
+- [Cross-phase results](evaluation/results_summary.md)
+- [Correction design](phases/correction_supervised/design_and_dataset.md), [implementation/audit](phases/correction_supervised/implementation_and_run.md), [completed results](phases/correction_supervised/completed_epochs_1_5.md)
+- [Training and inference](operations/training_and_inference.md), [infrastructure](operations/infrastructure.md), [monitoring and backups](operations/monitoring_and_backup.md)
+- [Phase index](phases/README.md), [documentation index](README.md)
+
+## Historical status snapshot (December 6)
+
+The following earlier status is retained for provenance and must not be used as current launch instructions.
+
 **As of 2026-12-06 ET.** This is the authoritative navigation and implementation-status summary. For precise experimental settings, evidence and limitations, use the linked dated records. This document does not authorize execution or costs.
 
 ## Current objective and next direction
