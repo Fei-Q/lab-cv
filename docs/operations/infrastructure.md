@@ -1,5 +1,7 @@
 # Infrastructure and artifact locations
 
+> **December 9 update:** [Completed run and artifact provenance](../phases/correction_supervised/completed_epochs_1_5.md) records E3/E4/E5 checkpoints 396/520/644, their validation and verified report receipts. E5 run root remains `/mnt/disks/labcv/phase4/runs/p4-correction-v1`; final adapter under `checkpoints/step-00644/adapter`. The December 8 monitor reported a completed worker and idle GPU; current VM state is not independently verified. Do not provision or restart GPU solely to read results.
+
 **2026-12-06 ET.** Operational reference compiled from executed run records and earlier handoff. Historical paths are recorded, not independently checked for current VM availability. Never assume a VM is running, has free space, or a remote file still exists.
 
 ## Executed environment
