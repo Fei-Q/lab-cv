@@ -1,5 +1,7 @@
 # Training and inference execution guide
 
+> **December 9 status:** Five correction-supervised epochs completed through checkpoint 644. All training commands below are historical, not instructions to restart. The exact E4/E5 continuation scripts and manifests are in the external results archives. See [completed run](../phases/correction_supervised/completed_epochs_1_5.md) and [submission plan](../COURSE_SUBMISSION.md). Standalone inference entrypoint and clean environment reproduction remain unverified.
+
 **2026-12-06 ET.** This guide separates actual historical commands from the implemented correction runner. Run only after explicit authorization. Repository scripts for the older v2.10 pipeline are not drop-in replacements for run-local Phase IV sources.
 
 ## Workflow
@@ -28,7 +30,7 @@ bash launch.sh monitor
 
 The historical two-command workflow paused after preflight. The execute path reused completed passes; the user explicitly requested one automatic preflight-and-continue workflow in future. The recorded A3 run completed, so these commands are reference only. Budget is a run ceiling, not VM shutdown. See [A3 results](../phases/04_counterfactual_training/visual_input_experiments.md). Its sequential revision is inference-only; later training will initially fit the full log in a single call.
 
-## Current correction training (started)
+## Historical correction training (initial launch)
 
 The training-only CPU Colab audit has completed; see [finalized data and run record](../phases/correction_supervised/implementation_and_run.md). The runner is the complete delivered LabCV_Correction_Training_Run.zip; the Git source-only snapshots do not contain its generated inputs. The base launch performs automatic preflight, then trains; do not rerun an existing directory as fresh. The current VM has both ordered resume patches applied. Original run manifest and checkpoint hashes must remain intact.
 
