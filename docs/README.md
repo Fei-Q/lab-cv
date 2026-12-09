@@ -1,11 +1,13 @@
 # Lab-CV documentation
 
-**Updated 2026-12-06 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Correction-supervised training](phases/correction_supervised/implementation_and_run.md) is the active continuation; training is underway, learned validation results pending.
+**Updated 2026-12-09 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) records five completed epochs through step 644. [Submission plan](COURSE_SUBMISSION.md) describes remaining deliverables; no new runs are approved.
 
 ## Current references
 
 | Document | Purpose |
 | --- | --- |
+| [Completed correction training](phases/correction_supervised/completed_epochs_1_5.md) | Archive provenance, learning trajectory, matched metrics and limitations |
+| [Submission plan](COURSE_SUBMISSION.md) | Reproducibility, demo and course deliverable checklist |
 | [Current status](CURRENT_STATUS.md) | Completed work, current artifacts and next dependencies |
 | [Project scope](PROJECT_SCOPE.md) | Scientific goals and constraints |
 | [Architecture](ARCHITECTURE.md) | Executed pipeline and approved next representation |
