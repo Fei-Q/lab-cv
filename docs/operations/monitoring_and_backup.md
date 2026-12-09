@@ -1,5 +1,7 @@
 # Monitoring, resumption and backups
 
+> **December 9 update:** The correction worker completed all 644 updates and both E5 evaluation scopes. Archive receipts record verified checkpoints 50/100/148/272/396/520/644, full overview validations 396/520/644, and E4/E5 reports. The final monitor indicated stage completed, worker not live. This is successful completion, not a stalled run. See [archive record](../phases/correction_supervised/completed_epochs_1_5.md) for hashes and limitations; earlier snapshots below are historical.
+
 **2026-12-06 ET.** Based on the Phase IV monitoring requirements and executed run observations. A3/Phase IV package monitors were implemented and used; this is the shared operational contract for subsequent runners, not a claim every feature exists in every historical version.
 
 ## Dashboard requirements
