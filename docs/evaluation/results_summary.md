@@ -1,6 +1,20 @@
 # Cross-phase empirical results
 
-**Updated 2026-12-09 ET.** The December 6 historical synthesis below is retained; [completed correction-supervised results](../phases/correction_supervised/completed_epochs_1_5.md) supersede its provisional correction-run status. Synthesis of existing repository reports, not a new evaluation or reanalysis of raw archives. All percentages and denominators below retain their original evaluation scopes. Compare rows only within a matched scope and metric. No held-out test or cross-lab accuracy established.
+**Updated 2026-12-12 ET.** The December 6 historical synthesis below is retained; [completed correction-supervised results](../phases/correction_supervised/completed_epochs_1_5.md) supersede its provisional correction-run status. Synthesis of existing repository reports, not a new evaluation or reanalysis of raw archives. All percentages and denominators below retain their original evaluation scopes. Compare rows only within a matched scope and metric. Held-out window-level results are now available below; no cross-lab accuracy established.
+
+## Final held-out evaluation (December 12)
+
+See [complete held-out results and provenance](held_out_test_2026-12-12.md). All 35 official test recordings represented by 105 natural windows, plus 47 secondary challenge cases (39 corruption, 4 edited, 4 combined). All four VLM checkpoints completed 152 cases each; natural scope primary.
+
+| Natural metric (%) unless count | M0 | E0 | E3 | E5 |
+| --- | ---: | ---: | ---: | ---: |
+| Step F1@.5 | 14.53 | 12.61 | 85.25 | 86.09 |
+| Step F1@.7 | 12.85 | 10.21 | 74.43 | 76.60 |
+| Object F1 | 2.56 | 10.87 | 74.87 | 75.22 |
+| Description token F1 | 0.57 | 8.68 | 74.74 | 75.95 |
+| Full schema valid /105 | 2 | 1 | 100 | 103 |
+
+Independent specialist alignment: MS-TCN++ full-recording step F1@.5 92.65%, raw windows 87.87%, visible windows 88.01%; ActionFormer full-recording diagnostic mAP 33.25%, visible-window atomic tuple F1@.5 40.84%. Correct atomic evidence for 26/36 assessable missed steps, but E5 recovers only 3/38 overall. E3/E5 pooled enabled correction F1 17.36/10.31%; both 0/4 exact contrast pairs. E5 remains final reconstruction model; E3 stronger explicit correction. M0/E0 shared prompt format mismatch, small synthetic subsets, annotation limits and no causal visual dependence test constrain interpretation. No separate B0 test run. Historical development tables below are retained unchanged in scope.
 
 ## Research trajectory
 
