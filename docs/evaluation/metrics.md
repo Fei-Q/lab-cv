@@ -1,6 +1,6 @@
 # Evaluation methodology and comparability
 
-**2026-12-06 ET.** This page consolidates historical scoring conventions and proposed extensions; exact archived evaluator/configuration is authoritative for reproducing a run. Do not silently rescore old results using new rules.
+**Updated 2026-12-12 ET.** This page consolidates historical scoring conventions and proposed extensions; exact archived evaluator/configuration is authoritative for reproducing a run. Do not silently rescore old results using new rules.
 
 ## Evaluation layers
 
@@ -45,13 +45,19 @@ A recovered reference can be an existing label with changed timing, not an indep
 | Next 136 overview | Proposed normal correction-model evaluation |
 | Next 52 evaluator-guided detail | Optional separate inspection capability evaluation |
 
-Official 35-recording test split untouched. Never combine denominators across different case sets or report full-pool development metrics as held-out test performance. Correlated variants and overlapping windows make record-level counts non-independent; report unique base windows/recordings. If estimating uncertainty later, group at recording/base level as appropriate.
+The official 35-recording test split was subsequently evaluated on December 12; see the new held-out section. Never combine denominators across different case sets or report full-pool development metrics as held-out test performance. Correlated variants and overlapping windows make record-level counts non-independent; report unique base windows/recordings. If estimating uncertainty later, group at recording/base level as appropriate.
 
-## Proposed correction-supervision evaluation (pending)
+## Historical proposed correction-supervision evaluation (December 6; superseded by completed runs)
 
 Use agreed operations insert/remove/modify/merge/split and uniform from/to/evidence. Define occurrence-level matching of correction proposals before scoring: compare original candidate associations and corrected reference occurrences, allow declared temporal tolerance, preserve multiplicity. Report correction precision and recall overall/by type; separate modify label-only/time-only/both. Evaluate evidence agreement against atomic annotations and, where available, independent visual review. Do not interpret absent evidence annotations as false evidence automatically. Track correction-log consistency by comparing from/to changes with final steps, tolerating minor boundary differences per declared rule. Cases with ambiguous targets require separate accounting rather than silently labeling every unmatched prediction incorrect. Exact new matching/normalization and treatment of weak targets still need implementation and approval; no new scores exist.
 
 Measure inspection interval coverage and whether relevant detail was supplied in valid passes. Externally selected locations are privileged evaluator information and must be distinguished from autonomous selection. For long-term visual factuality evaluate actual video, supporting vs contradictory evidence, partial observability and uncertainty, not merely label agreement. Keep full-recording and streaming claims separate from offline window metrics.
+
+## Completed held-out evaluation (December 12)
+
+[Held-out results and provenance](held_out_test_2026-12-12.md) are authoritative for the 105 natural and 47 secondary challenge cases, M0/E0/E3/E5. Natural windows sampled independently of labels, with cached specialist evidence, SOP, 4 FPS native video and no oracle detail. Report natural primary and individual challenge conditions separately; pooled correlated variants are diagnostic. Do not tune on test scores. The original scorer retains its deterministic candidate-assembly recovery/rejection diagnostics even though B0 was not separately run. Enabled correction scores use the existing reliability masks and separate all versus enabled predictions; full-schema validity is distinct from accepted step records. Use matched-step object overlap and description token overlap as annotation agreement, not direct detection or visual factuality.
+
+Independent specialist CPU analysis compares full-recording, raw-window and prompt-visible predictions. MS-TCN++ step matching and ActionFormer confidence-ranked AP / fixed-operating-point event F1 are distinct tasks. Complete atomic tuple = verb, manipulated object, affected object (not hand). Reference atomic-to-step association uses unique maximum positive temporal overlap, ambiguous ties separately. Complementarity measures conditional reference coverage rather than prediction fusion; no inferred functional membership or causal integration. These diagnostic metrics are not exact official evaluator reproductions. Keep the raw exported alignments and all unmatched cases for future analysis.
 
 ## Reporting minimum
 
