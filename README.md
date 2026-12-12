@@ -2,9 +2,11 @@
 
 Research project for COMS 4991-10, Deep Learning for Computer Vision. Reconstruct actual laboratory operations from recorded video, including object/hand interactions, temporal events, procedural steps and evidence-backed execution logs. FineBio is the initial benchmark, not the full definition of correctness.
 
-**Current status (2026-12-09 ET):** Five correction-supervised epochs are complete (checkpoint 644, 5,137 example presentations, 40.82 logged training GPU hours). Both development evaluations and the final report backup are verified in the run receipts. See [completed training and results](docs/phases/correction_supervised/completed_epochs_1_5.md). Current priority is documenting the completed research and preparing reproducible inference, qualitative examples and the course submission; no epoch 6 or architectural change is approved.
+**Current status (2026-12-12 ET):** Five correction-supervised epochs and final held-out window-level evaluation are complete. E5 achieves 86.09% step F1@.5, 75.22% object F1 and 75.95% description token F1 across 105 natural windows from all 35 official test recordings. Independently aligned MS-TCN++ step F1 is 88.01%; reliable procedural correction remains unresolved. See [held-out results](docs/evaluation/held_out_test_2026-12-12.md) and [completed training](docs/phases/correction_supervised/completed_epochs_1_5.md). Current priority is the working demo, reproducibility and course submission; no further training approved.
 
 ## Start here
+
+- [Final held-out test and specialist alignment results](docs/evaluation/held_out_test_2026-12-12.md)
 
 - [Completed correction-supervised training, metrics and limitations](docs/phases/correction_supervised/completed_epochs_1_5.md)
 - [Submission and reproducibility plan](docs/COURSE_SUBMISSION.md) (proposed remaining work, not a claim of implemented features)
@@ -20,4 +22,4 @@ Research project for COMS 4991-10, Deep Learning for Computer Vision. Reconstruc
 
 `scripts/labcv_pipeline/` and `experiments/qwen3vl_comparisons/` preserve earlier code and experiments. The [Phase IV source snapshots](scripts/labcv_pipeline/phase4/README.md) now contain preparation, training, validation, visual experiments, the correction runner and its ordered performance patches. External executed run archives remain authoritative for exact run-local copies; see [infrastructure and artifact locations](docs/operations/infrastructure.md). Original media, annotations, feature caches, model weights, checkpoints, generated datasets and raw results remain external, including the [previously documented Columbia Drive backup](https://drive.google.com/drive/folders/16MhGesnoIeDvZ6u7CBJu2NMZZG2H-6Jm).
 
-Preserve the official recording splits and original results. No held-out test performance established. This repository does not itself authorize GPU execution, data changes or costs.
+Preserve the official recording splits and original results. Held-out window-level performance is established under the documented evaluation contract; autonomous full-recording reconstruction, genuine deviation detection and cross-lab generalization are not established. This repository does not itself authorize GPU execution, data changes or costs.
