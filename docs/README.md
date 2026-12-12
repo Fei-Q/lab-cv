@@ -1,11 +1,12 @@
 # Lab-CV documentation
 
-**Updated 2026-12-09 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) records five completed epochs through step 644. [Submission plan](COURSE_SUBMISSION.md) describes remaining deliverables; no new runs are approved.
+**Updated 2026-12-12 ET.** [Current status](CURRENT_STATUS.md) is the authoritative status pointer. [Completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) records five completed epochs through step 644. [Held-out results](evaluation/held_out_test_2026-12-12.md) documents completed VLM test and independent specialist evaluation. [Submission plan](COURSE_SUBMISSION.md) describes remaining deliverables; no new runs are approved.
 
 ## Current references
 
 | Document | Purpose |
 | --- | --- |
+| [Held-out test and specialist analysis](evaluation/held_out_test_2026-12-12.md) | Natural and challenge results, specialist complementarity, provenance and limitations |
 | [Completed correction training](phases/correction_supervised/completed_epochs_1_5.md) | Archive provenance, learning trajectory, matched metrics and limitations |
 | [Submission plan](COURSE_SUBMISSION.md) | Reproducibility, demo and course deliverable checklist |
 | [Current status](CURRENT_STATUS.md) | Completed work, current artifacts and next dependencies |
