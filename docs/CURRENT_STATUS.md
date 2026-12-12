@@ -1,12 +1,52 @@
 # Current project status
 
-**As of 2026-12-09 ET.** Authoritative status and navigation. Earlier dated records remain historical; see [completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) for archive provenance and exact metrics. This document does not authorize execution or costs.
+**As of 2026-12-12 ET.** Authoritative current status. See [held-out evaluation](evaluation/held_out_test_2026-12-12.md) and [completed correction-supervised development results](phases/correction_supervised/completed_epochs_1_5.md) for distinct evaluation scopes and provenance. This record does not authorize new execution or costs.
 
 ## Current objective and decision boundary
 
-Reconstruct actual laboratory execution from recorded video, fallible temporal specialist evidence and independent SOP context. Preserve the broader SteMy research scope. Five correction-supervised epochs are complete; the course submission is the immediate priority. The user prefers no major architecture or training change before the deadline. E6 is not approved. Limited diagnostic inference, held-out evaluation or demonstration implementation require separate approval. Continue longer-term research after submission.
+Reconstruct actual laboratory execution from recorded video, fallible temporal specialist evidence and independent SOP context. Five correction-supervised epochs and the final held-out window-level evaluation are complete. E5 remains the final reconstruction checkpoint; E3 is an intermediate explicit-correction comparator. No epoch 6 or architectural change approved. The immediate priority is the course report, working demonstration and reproducibility.
 
 ## Current evidence
+
+| Item | Status |
+| --- | --- |
+| Correction training | Completed E1–E5, 644 updates, 5,137 example presentations, 40.82 logged update hours |
+| Model | Shared Qwen3-VL-4B-Instruct decoder QLoRA initialized from Phase IV E2 |
+| Development | Full 136-case E5 step F1@.5 60.66%, object F1 58.22%, description F1 64.39%; enabled correction F1 8.13% |
+| Held-out scope | All 35 official test recordings, 105 natural windows, 47 secondary challenge cases; M0/E0/E3/E5 all complete |
+| Natural E5 | Step F1@.5 86.09%, @.7 76.60%, object F1 75.22%, description F1 75.95%; 104/105 valid steps, 103/105 full-schema valid |
+| Natural specialist | Model-visible MS-TCN++ step F1@.5 88.01%; AF atomic tuple F1@.5 40.84%; independently scored |
+| Natural E5 relative diagnostics | Recover 3/38, preserve 260/268, reject 3/35; no net gain in procedural matches |
+| Challenge | E3/E5 corruption step F1@.5 68.88/66.67%; both 0/4 exact contrast pairs; edited/combined each n=4 |
+| Explicit correction | All 152 cases E3/E5 enabled F1 17.36/10.31%; E3 stronger correction, E5 slightly stronger natural reconstruction |
+| Artifacts | Verified local test export and executed specialist notebook; remote backup receipt and VM shutdown not independently verified |
+
+The held-out test confirms structured reconstruction gains under the shared correction-first prompt, including format adherence, but not an isolated visual-perception gain. E0/M0 prompt mismatch and malformed outputs are material confounds. MS-TCN++ is already strong; ActionFormer supplies some correct constituent atomic evidence for 26/36 assessable missed steps, but VLM recovery remains limited. No autonomous full-recording, genuine deviation-detection or cross-laboratory result established. Do not tune on this test partition.
+
+## Remaining submission work
+
+Exact specialist/VLM alignment join and representative visual review; reproducible end-to-end demonstration with cached specialist evidence disclosed if used; final report and video. See [submission plan](COURSE_SUBMISSION.md), subject to the newer course-chat requirements confirmed by the user. The old notebook's course instructions are superseded. No additional training or specialist inference required for the current report. The demo entrypoint remains proposed unless separately implemented and verified.
+
+## Key references
+
+- [Held-out test and specialist analysis](evaluation/held_out_test_2026-12-12.md)
+- [Cross-phase results](evaluation/results_summary.md) and [evaluation methodology](evaluation/metrics.md)
+- [Architecture](ARCHITECTURE.md)
+- [Correction design](phases/correction_supervised/design_and_dataset.md), [implementation and audit](phases/correction_supervised/implementation_and_run.md), [completed results](phases/correction_supervised/completed_epochs_1_5.md)
+- [Training and inference](operations/training_and_inference.md), [infrastructure](operations/infrastructure.md), [monitoring and backups](operations/monitoring_and_backup.md)
+- [Phase index](phases/README.md), [documentation index](README.md)
+
+## Historical status snapshot (December 9; superseded)
+
+The following record is retained for provenance. Its test-pending status is historical.
+
+**As of 2026-12-09 ET.** Authoritative status and navigation. Earlier dated records remain historical; see [completed correction-supervised results](phases/correction_supervised/completed_epochs_1_5.md) for archive provenance and exact metrics. This document does not authorize execution or costs.
+
+### Current objective and decision boundary
+
+Reconstruct actual laboratory execution from recorded video, fallible temporal specialist evidence and independent SOP context. Preserve the broader SteMy research scope. Five correction-supervised epochs are complete; the course submission is the immediate priority. The user prefers no major architecture or training change before the deadline. E6 is not approved. Limited diagnostic inference, held-out evaluation or demonstration implementation require separate approval. Continue longer-term research after submission.
+
+### Current evidence
 
 | Item | Status |
 | --- | --- |
@@ -23,17 +63,18 @@ Reconstruct actual laboratory execution from recorded video, fallible temporal s
 
 Training loss is token-weighted over microbatch records: .126948/.108011/.097376/.094258/.090731. E1 uses 1,177 variants, E2–E5 the retained 990. This is not 5,137 independent videos. Semantic reference agreement and valid structured output improve; explicit correction reporting remains a bottleneck. E5 is a useful reconstruction checkpoint; E3 has stronger full-overview explicit correction. No single universally best model selected.
 
-## Remaining submission work
+### Remaining submission work
 
 See [submission and reproducibility plan](COURSE_SUBMISSION.md). Verify a runnable inference path, preserve external dependencies and provenance, review footage and demonstrate actual input-to-output behavior with clear disclosure of precomputation. Distinguish window-level reconstruction from unestablished full-recording aggregation. The repository remains a research source archive; the new demonstration entrypoint and notebook are proposed, not implemented. The user will write the course report under the course AI policy.
 
-## Key references
+### Key references
 
 - [Architecture](ARCHITECTURE.md)
 - [Cross-phase results](evaluation/results_summary.md)
 - [Correction design](phases/correction_supervised/design_and_dataset.md), [implementation/audit](phases/correction_supervised/implementation_and_run.md), [completed results](phases/correction_supervised/completed_epochs_1_5.md)
 - [Training and inference](operations/training_and_inference.md), [infrastructure](operations/infrastructure.md), [monitoring and backups](operations/monitoring_and_backup.md)
 - [Phase index](phases/README.md), [documentation index](README.md)
+
 
 ## Historical status snapshot (December 6)
 
