@@ -1,0 +1,58 @@
+{
+  "base_commit": "d4f704ad19e0e0695c59ef6abe7ed89bc992fbca",
+  "external_original_results": {
+    "LabCV_Epoch5_Results.tar.gz": {
+      "sha256": "f1d8efdd9c6ee0039a3f4a7b16f8259b3cba6df135cdced27924fd7e8e438b6d",
+      "size_bytes": 2948819
+    },
+    "LabCV_Final_Test_Results.tar.gz": {
+      "sha256": "9140a63d0739997440b441a5bb0f97451cf1583ad65f47dc5c573332b836a6c6",
+      "size_bytes": 2907535
+    }
+  },
+  "missing_or_external": {
+    "earlier_research": "Preserved in base branch, no attempt to reconstruct all historical GPU runs.",
+    "epoch2_3_original_continuation": "Exact continue_training.py (11812ac9c021f616d054a090b74744d8e59629febe73ee06f9904b842d018804) and run_monitor.py (7a0b5ffd3c1a3b983ce402737d55a52747c0a39f7e13930ea6ceb5abfe42fb1b) not in provided source packages. Common plan, launch and filtered_plan in E4/E5 match original continuation manifest.",
+    "finalized_training_inputs": "External LabCV_Correction_Training_Inputs.zip or complete LabCV_Correction_Training_Run.zip; existing source inventory and exact data hashes in training manifest; actual payload not verified.",
+    "specialist_results": "Original LabCV_Specialist_Results_20261212T085737807060Z.zip and LabCV_Specialist_Inputs.tar.gz not supplied; recorded results in existing held-out evaluation document.",
+    "weights_and_media": "External E0/E3/E5 adapters and E1/E2/E4 checkpoints where needed; raw FineBio media/annotations, I3D features and specialist weights, test specialist predictions. Access-controlled."
+  },
+  "retained_packages": {
+    "reproducibility/packages/LabCV_Correction_Epoch4.zip": {
+      "bytes": 28914,
+      "sha256": "168d0dc2711e6f6bfb49052b3553bb36ec7ce343dfdab3096d00eb1a8aada4e7"
+    },
+    "reproducibility/packages/LabCV_Correction_Epoch5.zip": {
+      "bytes": 28199,
+      "sha256": "57b4b6f2b223a86850c926ae65357bb45a8e809e3b3b1ce973d021dc40484094"
+    },
+    "reproducibility/packages/LabCV_Evaluate_Epoch3.py": {
+      "bytes": 12128,
+      "sha256": "c4f9d5f75f0a27155c6164b9d06341756df67ea50cf3076b20e1415916b1bf1d"
+    },
+    "reproducibility/packages/LabCV_Final_Test_Setup.zip": {
+      "bytes": 12795,
+      "sha256": "f7f969f083a3d96e9e807116140938477c415a1777d33de79f59b8eac4cf951b"
+    },
+    "reproducibility/packages/LabCV_Specialist_Analysis.zip": {
+      "bytes": 14718,
+      "sha256": "d39b163e1cb0c371444e77b5972e84053f107086cbc04e1d22a9d09e4a8f0187"
+    },
+    "reproducibility/results/LabCV_Final_Results_Summaries.zip": {
+      "bytes": 203351,
+      "sha256": "082c165def58b78c457cd08554384f57c46bf7bfd47bae745146a0369f657b72"
+    }
+  },
+  "verification": {
+    "epoch3_eval_script": "matches evaluation manifest",
+    "epoch4_source": "6/6 patch hashes match both archive and executed snapshot",
+    "epoch5_source": "8/8 patch hashes match both archive and executed snapshot",
+    "held_out_case_inventory": "4 models x 152 unique model-case records; 4 x 105 natural files byte-identical to same case in all scope",
+    "held_out_frozen_file_hashes": "6/6 match",
+    "held_out_runner_and_config": "both match frozen manifest",
+    "python_compile": "pass (all uploaded Python source)",
+    "specialist_unit_tests": "6/6 passed; no full data run",
+    "training_updates": "644 ordered updates; 5137 cumulative presentations",
+    "zip_crc_and_provided_checksums": "pass"
+  }
+}
