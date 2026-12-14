@@ -34,12 +34,14 @@ def stage_inputs(root, archive=None):
         override=archive or os.environ.get('LABCV_ASSETS')
         choices=[Path(override).expanduser()] if override else [root/'LabCV_demo_assets_private_v5.zip',root.parent/'LabCV_demo_assets_private_v5.zip']
         src=next((x for x in choices if x.is_file()),None)
+        if override and src is None:raise FileNotFoundError(f'Explicit asset archive does not exist: {choices[0]}')
         if src and DEMO_CASE not in available_cases(dest):
             prefix=f'examples/{DEMO_CASE}/'; target=dest/'examples'/DEMO_CASE
             if target.exists():raise FileExistsError(f'Incomplete demo case: {target}')
             with tempfile.TemporaryDirectory(prefix='.labcv-stage-',dir=root) as tmp, zipfile.ZipFile(src) as z:
                 stage=Path(tmp); manifest=json.loads(z.read('integrity.json')) if 'integrity.json' in z.namelist() else {}
                 names=[n for n in z.namelist() if n.startswith(prefix) and not n.endswith('/')]
+                if src.name.startswith('LabCV_demo_assets_private_v5') and not names:raise ValueError(f'V5 archive lacks the demo case: {src}')
                 if names:
                     if len(names)!=len(set(names)) or set(names)!={n for n in manifest if n.startswith(prefix)}:raise ValueError('Demo case inventory mismatch')
                     for n in names:
