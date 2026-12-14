@@ -20,5 +20,6 @@ The first opens the four-example HTML viewer; the second opens the notebook. CPU
 - [Methods](docs/METHODS.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md)
 - [Data access](docs/DATA_ACCESS.md)
+- [Empirical results](results/README.md)
 
 This is the temporary submission-cleanup branch. See the [approved cleanup plan](CLEANUP_PLAN.md) for status and planned directory layout. The full pre-cleanup research history and recovered experiment packages are preserved in [archive/research-history](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility). Legacy source and document paths remain during staged migration; no change to the trained models, datasets, scores or demo implementation is implied. The report is submitted separately.

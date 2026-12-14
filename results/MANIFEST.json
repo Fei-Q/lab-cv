@@ -1,0 +1,483 @@
+{
+  "schema": "labcv.results.v1",
+  "archives": {
+    "correction_validation": {
+      "filename": "LabCV_Epoch5_Results.tar(2).gz",
+      "sha256": "f1d8efdd9c6ee0039a3f4a7b16f8259b3cba6df135cdced27924fd7e8e438b6d"
+    },
+    "held_out": {
+      "filename": "LabCV_Final_Test_Results.tar(1).gz",
+      "sha256": "9140a63d0739997440b441a5bb0f97451cf1583ad65f47dc5c573332b836a6c6"
+    },
+    "specialists": {
+      "filename": "LabCV_Specialist_Results_20261212T085737807060Z.zip",
+      "sha256": "ba92aac1487f8e02710e46d688fa4f416b8fa817afa21cf51e02985f7ac463fd",
+      "url": "https://drive.google.com/file/d/1PIQNzXnoiVJf_kLOHfeOvxdYX5umCKcl/view",
+      "source_provenance": {
+        "script_sha256": "b092d7ad7c1b065fa4701516f826161776f71dcdfe9dd5fe9de3d921ab69dde5",
+        "frozen_manifest_sha256": "8d5414602b75bf0e6657de7f4c319a53ad0fdef32c0c166a6bab8a194736807e",
+        "archive_sha256": "50424cfcd84b45e1b8a87954550017235ec67b92627a52e000dba460604c2b88",
+        "metadata_sha256": "6e580bcf06639883ef7a68cb522d3ba98607fe9621995bea008f2efd7fb23098",
+        "train_split_sha256": "8847e9ec553374b4331cdbaa7f897e1fbbd27f187209b71a85f71071ae1aa70c",
+        "vocabulary_sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db"
+      },
+      "provenance_member_sha256": "fb364f7b33e664d49198148de623804d7342826a345bbb6eb2bc69db90cb438b"
+    }
+  },
+  "original_members": {
+    "validation/B0/metrics.json": {
+      "sha256": "adbfe90c32acd44e18dc70c9e7efa5b115ab451e28e193caf151e77385b964c0",
+      "archive": "correction_validation"
+    },
+    "validation/full-overview-step-00396/metrics.json": {
+      "sha256": "53740c49cef1a63c39c1d0440ddc78a543e009ecce623f01225a5aa94b17df7c",
+      "archive": "correction_validation"
+    },
+    "validation/full-overview-step-00520/metrics.json": {
+      "sha256": "5d5676689058bf3359d697b25573440917c143653dc7fd9928373de13bee34c1",
+      "archive": "correction_validation"
+    },
+    "validation/full-overview-step-00644/metrics.json": {
+      "sha256": "003c1ea0be94a621f5400ff355bebc21b49e544eff32046a388bca05ad23aaaa",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00050/metrics.json": {
+      "sha256": "319524767ee92a7ad12140a13f65686170b1b5a5594f5088fc1e981522a91111",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00100/metrics.json": {
+      "sha256": "0bbeb2b6028fc87ab4e66c1ef2dec46ef3d4e492a220945b5bb5cf8a93c3c300",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00148/metrics.json": {
+      "sha256": "91c6f1396d4bef89b3e5b0fb8c3416b68636f2f824ad9edcc9bf426198d6863d",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00272/metrics.json": {
+      "sha256": "28ca27d1d7d52767aa241d762b3bfb4d6c59dd71f280e6f252f105e9d12971b0",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00396/metrics.json": {
+      "sha256": "70035d4cfe675fdf0b452eb3d841d0fd357682b2c78681f2cc05984bc2acb185",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00520/metrics.json": {
+      "sha256": "b963e5f4a537ff74955323cf07a2c5a80c9e9e39ea3dd6520c145e61b6fd3533",
+      "archive": "correction_validation"
+    },
+    "validation/screen-step-00644/metrics.json": {
+      "sha256": "de16869f71aa726846a783aeb24580ccf5fd8e8b8e50b2a1de803712019b57ef",
+      "archive": "correction_validation"
+    },
+    "updates.jsonl": {
+      "sha256": "cc0f0570967196113a658f6813b7a117103be9a694311d3229490d4f262cb958",
+      "archive": "correction_validation"
+    },
+    "./results/natural/M0/metrics.json": {
+      "sha256": "f25166d2579f5a0873543ac47b86cc692e216d79c646f874f8f901143701d651",
+      "archive": "held_out"
+    },
+    "./results/natural/M0/metrics_by_condition.json": {
+      "sha256": "194b5ec8bf2b54e0facb56abcd6eec2439fdd26af36a4b638b68644c3345c2c3",
+      "archive": "held_out"
+    },
+    "./results/natural/E0/metrics.json": {
+      "sha256": "3d0432f709741038f3678b7b5430eb6e8db13854602dce99346d2f8514f74247",
+      "archive": "held_out"
+    },
+    "./results/natural/E0/metrics_by_condition.json": {
+      "sha256": "9d5783eaf51406e28658e4d838dc95c983b61e8b7caf1a633d758654d34bad1f",
+      "archive": "held_out"
+    },
+    "./results/natural/E3/metrics.json": {
+      "sha256": "088bdd410ebfa6bffd85010de714467fd829540640cd4980a43a71036e76faaa",
+      "archive": "held_out"
+    },
+    "./results/natural/E3/metrics_by_condition.json": {
+      "sha256": "ee05aac5d348b4eee9cb32be4d37f0645bed8fb29614904ae54b5ad0a205cbff",
+      "archive": "held_out"
+    },
+    "./results/natural/E5/metrics.json": {
+      "sha256": "90f85180dba13100d6f248803e0c407fa515b48c913edee1654a2342fd69f91d",
+      "archive": "held_out"
+    },
+    "./results/natural/E5/metrics_by_condition.json": {
+      "sha256": "2a439c1ba25689e16a3c006d99e1f88d03c7e406a0302e269bda0865df775abe",
+      "archive": "held_out"
+    },
+    "./results/all/M0/metrics.json": {
+      "sha256": "a2f0b1c4e2438d50b266e0847a13c57dd03ac7aa34fa56ae79fbd6bbdfcf8fd3",
+      "archive": "held_out"
+    },
+    "./results/all/M0/metrics_by_condition.json": {
+      "sha256": "c323ea5ddac18f75f6c480084087b79f9249535704b0cdb545087e1eb271de7e",
+      "archive": "held_out"
+    },
+    "./results/all/E0/metrics.json": {
+      "sha256": "f2c6c745e1b5506b02cb87b9b97dc1011a48502e2ba9e38e793736eacddd968e",
+      "archive": "held_out"
+    },
+    "./results/all/E0/metrics_by_condition.json": {
+      "sha256": "1e3f3debf57376fbf50c19f510d9c6dee7e31e7851bf06ac116099af5ed964b6",
+      "archive": "held_out"
+    },
+    "./results/all/E3/metrics.json": {
+      "sha256": "953f1137fc86cbf28dbdb391d5e809d8c0cf426bc069d16007610cce18b0a535",
+      "archive": "held_out"
+    },
+    "./results/all/E3/metrics_by_condition.json": {
+      "sha256": "ff43c7487df90827d6682da475960416827f895786e654c9c3731f160fa4923a",
+      "archive": "held_out"
+    },
+    "./results/all/E5/metrics.json": {
+      "sha256": "dbb80e2c6141d7806a88ca899060439a592c52689ad18cbf43f2f77d9b1abae9",
+      "archive": "held_out"
+    },
+    "./results/all/E5/metrics_by_condition.json": {
+      "sha256": "49aeb935e61c14bafeb665576bac88a718401f961cccc57ae8c8cc84f85b0c45",
+      "archive": "held_out"
+    },
+    "specialists/metrics.json": {
+      "sha256": "0a42e19d6000dcbd84246c7b5599d47f8e24fb371a748c94511aaaf025ffdff1",
+      "archive": "specialists"
+    },
+    "specialists/atomic_ap_by_class.csv": {
+      "sha256": "8938858ef3b6783a7c53585a9da3078ab4b41b1d12f73073dd17b8962cbff7d3",
+      "archive": "specialists"
+    }
+  },
+  "files": {
+    "validation/correction_metrics.json": {
+      "sha256": "626abac79058f53d077828c5ad89fc5698b63697af733c9264325832b93bafd5",
+      "bytes": 128744,
+      "source": {
+        "archive": "correction_validation",
+        "members": [
+          "validation/B0/metrics.json",
+          "validation/full-overview-step-00396/metrics.json",
+          "validation/full-overview-step-00520/metrics.json",
+          "validation/full-overview-step-00644/metrics.json",
+          "validation/screen-step-00050/metrics.json",
+          "validation/screen-step-00100/metrics.json",
+          "validation/screen-step-00148/metrics.json",
+          "validation/screen-step-00272/metrics.json",
+          "validation/screen-step-00396/metrics.json",
+          "validation/screen-step-00520/metrics.json",
+          "validation/screen-step-00644/metrics.json"
+        ],
+        "format": "combined original JSON objects; reserialized, no metric changes"
+      }
+    },
+    "validation/correction_updates.jsonl": {
+      "sha256": "cc0f0570967196113a658f6813b7a117103be9a694311d3229490d4f262cb958",
+      "bytes": 150928,
+      "source": {
+        "archive": "correction_validation",
+        "member": "updates.jsonl",
+        "byte_identical": true
+      }
+    },
+    "validation/correction_epochs.json": {
+      "sha256": "f41850c32607410af6d696b31dbaaf79838616c994fc7c835a2198c344f89a8f",
+      "bytes": 1291,
+      "source": {
+        "derived_from": "validation/correction_updates.jsonl",
+        "formula": "sum(token count * loss)/sum(token count); sum update seconds; no new model inference"
+      }
+    },
+    "test/reconstruction_natural.json": {
+      "sha256": "12f37e1e8ee8bcc1447335d5b4a21ac2741d771d8536050a994a2e2f007c563a",
+      "bytes": 42188,
+      "source": {
+        "archive": "held_out",
+        "members": [
+          "./results/natural/M0/metrics.json",
+          "./results/natural/M0/metrics_by_condition.json",
+          "./results/natural/E0/metrics.json",
+          "./results/natural/E0/metrics_by_condition.json",
+          "./results/natural/E3/metrics.json",
+          "./results/natural/E3/metrics_by_condition.json",
+          "./results/natural/E5/metrics.json",
+          "./results/natural/E5/metrics_by_condition.json"
+        ],
+        "format": "combined original JSON objects; reserialized, no metric changes"
+      }
+    },
+    "test/reconstruction_all.json": {
+      "sha256": "8672bf17861e24971ad737565bb8e140643ab5cbf7091dbca4a3fb69a102075c",
+      "bytes": 131539,
+      "source": {
+        "archive": "held_out",
+        "members": [
+          "./results/all/M0/metrics.json",
+          "./results/all/M0/metrics_by_condition.json",
+          "./results/all/E0/metrics.json",
+          "./results/all/E0/metrics_by_condition.json",
+          "./results/all/E3/metrics.json",
+          "./results/all/E3/metrics_by_condition.json",
+          "./results/all/E5/metrics.json",
+          "./results/all/E5/metrics_by_condition.json"
+        ],
+        "format": "combined original JSON objects; reserialized, no metric changes"
+      }
+    },
+    "test/specialist_metrics.json": {
+      "sha256": "0a42e19d6000dcbd84246c7b5599d47f8e24fb371a748c94511aaaf025ffdff1",
+      "bytes": 19220,
+      "source": {
+        "archive": "specialists",
+        "member": "metrics.json",
+        "byte_identical": true
+      }
+    },
+    "test/specialist_ap_by_class.csv": {
+      "sha256": "8938858ef3b6783a7c53585a9da3078ab4b41b1d12f73073dd17b8962cbff7d3",
+      "bytes": 62562,
+      "source": {
+        "archive": "specialists",
+        "member": "atomic_ap_by_class.csv",
+        "byte_identical": true
+      }
+    },
+    "development/phase3_selection.json": {
+      "sha256": "3c9ad824f4063a567fe2ba0c8afec0c1cfab72bae4301a2d1b05e924010a0322",
+      "bytes": 4902,
+      "source": {
+        "drive_url": "https://drive.google.com/file/d/1VFwcPqi9E2iIOwXImPWKXyQxj_wkLpkj/view",
+        "original_sha256": "b19707e1cdbf087e87d4dea0f22cdda2bd7c362a633af4c466fd500ef0908108",
+        "original_filename": "selection.json",
+        "scope_cases": 15,
+        "format": "original JSON object reserialized"
+      }
+    },
+    "development/phase3_updates.jsonl": {
+      "sha256": "d0c393aab12d87cb59aa4e8597fbf53142bbe6c767d5bffb34df6ddfc70ef5b8",
+      "bytes": 8661,
+      "source": {
+        "original_drive_report": "https://drive.google.com/drive/folders/1aLzSXe3bvTgOtpZLEGjkQqCOsn0lEqRa",
+        "member": "updates.jsonl",
+        "byte_identical": true
+      }
+    },
+    "development/phase4_selection.json": {
+      "sha256": "4e9e0e4b23347859d503195bc228f10f8bd83eae3df52d2bb45009e31c28a721",
+      "bytes": 42377,
+      "source": {
+        "drive_url": "https://drive.google.com/file/d/1NeaFHAtRoPO-UN9GeRDlDJm6GMZFvbW5/view",
+        "original_sha256": "bc11f87f029e92bec0d24cf77716d8d16903b1f9810559dd43dd07b3b164b41e",
+        "original_filename": "selection.json",
+        "scope_cases": 35,
+        "format": "original JSON object reserialized"
+      }
+    },
+    "development/phase4_updates.jsonl": {
+      "sha256": "f474665c912fff456846cbb1f29aab950206821effc3972a47324aae4d8b817c",
+      "bytes": 15293,
+      "source": {
+        "original_drive_report": "https://drive.google.com/drive/folders/1804sF5F5Ud33jRMsVjJiy3pGvhljzuWn",
+        "member": "updates.jsonl",
+        "byte_identical": true
+      }
+    },
+    "development/reported_tables.json": {
+      "sha256": "3a00ff3a30407c7092be938e822e428bb99d6f9dd393d549706eff2bf3c40cbf",
+      "bytes": 30040,
+      "source": {
+        "report_source_filename": "report(1).tex",
+        "report_source_sha256": "52cc67d0c5d5228cb0d8258188b3c7d12cf064ad5a516b25ec2c2c1f06c0b931",
+        "format": "displayed cells and evaluation scope notes, not independent raw-output verification"
+      }
+    }
+  },
+  "report_table_index": {
+    "tab:counterfactual_dataset": "development/reported_tables.json#tab:counterfactual_dataset; ../docs/METHODS.md",
+    "tab:test_reconstruction": "test/reconstruction_natural.json; test/reconstruction_all.json",
+    "tab:vlm_selection": "development/reported_tables.json#tab:vlm_selection",
+    "tab:spatial_selection": "development/reported_tables.json#tab:spatial_selection",
+    "tab:temporal_selection": "development/reported_tables.json#tab:temporal_selection",
+    "tab:recognition_results": "development/reported_tables.json#tab:recognition_results",
+    "tab:visual_only_results": "development/reported_tables.json#tab:visual_only_results",
+    "tab:initial_reconstruction": "development/reported_tables.json#tab:initial_reconstruction; development/phase3_selection.json",
+    "tab:initial_specialist_agreement": "development/reported_tables.json#tab:initial_specialist_agreement",
+    "tab:initial_reconstruction_subsets": "development/reported_tables.json#tab:initial_reconstruction_subsets",
+    "tab:correction_development": "development/reported_tables.json#tab:correction_development; validation/correction_metrics.json",
+    "tab:visual_resolution": "development/reported_tables.json#tab:visual_resolution",
+    "tab:targeted_inspection": "development/reported_tables.json#tab:targeted_inspection",
+    "tab:heldout_supplementary": "test/reconstruction_natural.json; test/reconstruction_all.json",
+    "tab:test_correction": "test/reconstruction_natural.json; test/reconstruction_all.json",
+    "tab:test_reconstruction_outcomes": "test/reconstruction_natural.json; test/reconstruction_all.json",
+    "tab:test_specialist_performance": "test/specialist_metrics.json",
+    "tab:specialist_complementarity": "test/specialist_metrics.json",
+    "tab:atomic_coverage": "test/specialist_metrics.json"
+  },
+  "report_source_sha256": "52cc67d0c5d5228cb0d8258188b3c7d12cf064ad5a516b25ec2c2c1f06c0b931",
+  "verification": {
+    "report_cells_checked": 159,
+    "checked_cells": [
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.5/0",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.5/1",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.5/2",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.5/3",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.7/0",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.7/1",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.7/2",
+      "tab:test_reconstruction/Unmodified inputs/Step F1@0.7/3",
+      "tab:test_reconstruction/Unmodified inputs/Object F1/0",
+      "tab:test_reconstruction/Unmodified inputs/Object F1/1",
+      "tab:test_reconstruction/Unmodified inputs/Object F1/2",
+      "tab:test_reconstruction/Unmodified inputs/Object F1/3",
+      "tab:test_reconstruction/Unmodified inputs/Description F1/0",
+      "tab:test_reconstruction/Unmodified inputs/Description F1/1",
+      "tab:test_reconstruction/Unmodified inputs/Description F1/2",
+      "tab:test_reconstruction/Unmodified inputs/Description F1/3",
+      "tab:test_reconstruction/Unmodified inputs/Sequence similarity/0",
+      "tab:test_reconstruction/Unmodified inputs/Sequence similarity/1",
+      "tab:test_reconstruction/Unmodified inputs/Sequence similarity/2",
+      "tab:test_reconstruction/Unmodified inputs/Sequence similarity/3",
+      "tab:test_reconstruction/Unmodified inputs/Valid outputs (/105)/0",
+      "tab:test_reconstruction/Unmodified inputs/Valid outputs (/105)/1",
+      "tab:test_reconstruction/Unmodified inputs/Valid outputs (/105)/2",
+      "tab:test_reconstruction/Unmodified inputs/Valid outputs (/105)/3",
+      "tab:test_reconstruction/Modified inputs/Predictions only (n=39)/0",
+      "tab:test_reconstruction/Modified inputs/Predictions only (n=39)/1",
+      "tab:test_reconstruction/Modified inputs/Predictions only (n=39)/2",
+      "tab:test_reconstruction/Modified inputs/Predictions only (n=39)/3",
+      "tab:test_reconstruction/Modified inputs/Video only (n=4)/0",
+      "tab:test_reconstruction/Modified inputs/Video only (n=4)/1",
+      "tab:test_reconstruction/Modified inputs/Video only (n=4)/2",
+      "tab:test_reconstruction/Modified inputs/Video only (n=4)/3",
+      "tab:test_reconstruction/Modified inputs/Both (n=4)/0",
+      "tab:test_reconstruction/Modified inputs/Both (n=4)/1",
+      "tab:test_reconstruction/Modified inputs/Both (n=4)/2",
+      "tab:test_reconstruction/Modified inputs/Both (n=4)/3",
+      "tab:heldout_supplementary/Unmodified inputs/Step F1@0.3 (%)/0",
+      "tab:heldout_supplementary/Unmodified inputs/Step F1@0.3 (%)/1",
+      "tab:heldout_supplementary/Unmodified inputs/Step F1@0.3 (%)/2",
+      "tab:heldout_supplementary/Unmodified inputs/Step F1@0.3 (%)/3",
+      "tab:heldout_supplementary/Unmodified inputs/Valid step records/0",
+      "tab:heldout_supplementary/Unmodified inputs/Valid step records/1",
+      "tab:heldout_supplementary/Unmodified inputs/Valid step records/2",
+      "tab:heldout_supplementary/Unmodified inputs/Valid step records/3",
+      "tab:heldout_supplementary/Unmodified inputs/Valid complete outputs/0",
+      "tab:heldout_supplementary/Unmodified inputs/Valid complete outputs/1",
+      "tab:heldout_supplementary/Unmodified inputs/Valid complete outputs/2",
+      "tab:heldout_supplementary/Unmodified inputs/Valid complete outputs/3",
+      "tab:test_correction/Unmodified inputs/Correction F1 (%)/0",
+      "tab:test_correction/Unmodified inputs/Correction F1 (%)/1",
+      "tab:test_correction/Unmodified inputs/Correction F1 (%)/2",
+      "tab:test_correction/Unmodified inputs/Correction F1 (%)/3",
+      "tab:test_correction/Unmodified inputs/Correct corrections (/152)/0",
+      "tab:test_correction/Unmodified inputs/Correct corrections (/152)/1",
+      "tab:test_correction/Unmodified inputs/Correct corrections (/152)/2",
+      "tab:test_correction/Unmodified inputs/Correct corrections (/152)/3",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.3 (%)/0",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.3 (%)/1",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.3 (%)/2",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.3 (%)/3",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.5 (%)/0",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.5 (%)/1",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.5 (%)/2",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.5 (%)/3",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.7 (%)/0",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.7 (%)/1",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.7 (%)/2",
+      "tab:heldout_supplementary/All input conditions/Step F1@0.7 (%)/3",
+      "tab:heldout_supplementary/All input conditions/Valid step records/0",
+      "tab:heldout_supplementary/All input conditions/Valid step records/1",
+      "tab:heldout_supplementary/All input conditions/Valid step records/2",
+      "tab:heldout_supplementary/All input conditions/Valid step records/3",
+      "tab:heldout_supplementary/All input conditions/Valid complete outputs/0",
+      "tab:heldout_supplementary/All input conditions/Valid complete outputs/1",
+      "tab:heldout_supplementary/All input conditions/Valid complete outputs/2",
+      "tab:heldout_supplementary/All input conditions/Valid complete outputs/3",
+      "tab:test_correction/All input conditions/Correction F1 (%)/0",
+      "tab:test_correction/All input conditions/Correction F1 (%)/1",
+      "tab:test_correction/All input conditions/Correction F1 (%)/2",
+      "tab:test_correction/All input conditions/Correction F1 (%)/3",
+      "tab:test_correction/All input conditions/Correct corrections (/224)/0",
+      "tab:test_correction/All input conditions/Correct corrections (/224)/1",
+      "tab:test_correction/All input conditions/Correct corrections (/224)/2",
+      "tab:test_correction/All input conditions/Correct corrections (/224)/3",
+      "tab:test_correction/All input conditions/Correction precision (%)/0",
+      "tab:test_correction/All input conditions/Correction precision (%)/1",
+      "tab:test_correction/All input conditions/Correction precision (%)/2",
+      "tab:test_correction/All input conditions/Correction precision (%)/3",
+      "tab:test_correction/All input conditions/Correction recall (%)/0",
+      "tab:test_correction/All input conditions/Correction recall (%)/1",
+      "tab:test_correction/All input conditions/Correction recall (%)/2",
+      "tab:test_correction/All input conditions/Correction recall (%)/3",
+      "tab:heldout_supplementary/All input conditions/Object F1 (%)/0",
+      "tab:heldout_supplementary/All input conditions/Object F1 (%)/1",
+      "tab:heldout_supplementary/All input conditions/Object F1 (%)/2",
+      "tab:heldout_supplementary/All input conditions/Object F1 (%)/3",
+      "tab:heldout_supplementary/All input conditions/Description F1 (%)/0",
+      "tab:heldout_supplementary/All input conditions/Description F1 (%)/1",
+      "tab:heldout_supplementary/All input conditions/Description F1 (%)/2",
+      "tab:heldout_supplementary/All input conditions/Description F1 (%)/3",
+      "tab:heldout_supplementary/All input conditions/Sequence similarity (%)/0",
+      "tab:heldout_supplementary/All input conditions/Sequence similarity (%)/1",
+      "tab:heldout_supplementary/All input conditions/Sequence similarity (%)/2",
+      "tab:heldout_supplementary/All input conditions/Sequence similarity (%)/3",
+      "tab:heldout_supplementary/Unmodified inputs/Boundary MAE (s)/0",
+      "tab:heldout_supplementary/Unmodified inputs/Boundary MAE (s)/1",
+      "tab:heldout_supplementary/Unmodified inputs/Boundary MAE (s)/2",
+      "tab:heldout_supplementary/Unmodified inputs/Boundary MAE (s)/3",
+      "tab:heldout_supplementary/Generation efficiency/Mean generation time (s)/0",
+      "tab:heldout_supplementary/Generation efficiency/Mean generation time (s)/1",
+      "tab:heldout_supplementary/Generation efficiency/Mean generation time (s)/2",
+      "tab:heldout_supplementary/Generation efficiency/Mean generation time (s)/3",
+      "tab:heldout_supplementary/Generation efficiency/Mean generated tokens/0",
+      "tab:heldout_supplementary/Generation efficiency/Mean generated tokens/1",
+      "tab:heldout_supplementary/Generation efficiency/Mean generated tokens/2",
+      "tab:heldout_supplementary/Generation efficiency/Mean generated tokens/3",
+      "tab:heldout_supplementary/Generation efficiency/Generation limit reached/0",
+      "tab:heldout_supplementary/Generation efficiency/Generation limit reached/1",
+      "tab:heldout_supplementary/Generation efficiency/Generation limit reached/2",
+      "tab:heldout_supplementary/Generation efficiency/Generation limit reached/3",
+      "correction_development/Step F1@0.3/B0",
+      "correction_development/Step F1@0.3/full-overview-step-00396",
+      "correction_development/Step F1@0.3/full-overview-step-00520",
+      "correction_development/Step F1@0.3/full-overview-step-00644",
+      "correction_development/Step F1@0.5/B0",
+      "correction_development/Step F1@0.5/full-overview-step-00396",
+      "correction_development/Step F1@0.5/full-overview-step-00520",
+      "correction_development/Step F1@0.5/full-overview-step-00644",
+      "correction_development/Step F1@0.7/B0",
+      "correction_development/Step F1@0.7/full-overview-step-00396",
+      "correction_development/Step F1@0.7/full-overview-step-00520",
+      "correction_development/Step F1@0.7/full-overview-step-00644",
+      "correction_development/Object F1/B0",
+      "correction_development/Object F1/full-overview-step-00396",
+      "correction_development/Object F1/full-overview-step-00520",
+      "correction_development/Object F1/full-overview-step-00644",
+      "correction_development/Description F1/B0",
+      "correction_development/Description F1/full-overview-step-00396",
+      "correction_development/Description F1/full-overview-step-00520",
+      "correction_development/Description F1/full-overview-step-00644",
+      "correction_development/Sequence similarity/B0",
+      "correction_development/Sequence similarity/full-overview-step-00396",
+      "correction_development/Sequence similarity/full-overview-step-00520",
+      "correction_development/Sequence similarity/full-overview-step-00644",
+      "tab:test_specialist_performance/MS-TCN++/Procedural step/0",
+      "tab:test_specialist_performance/MS-TCN++/Procedural step/1",
+      "tab:test_specialist_performance/MS-TCN++/Procedural step/2",
+      "tab:test_specialist_performance/ActionFormer/Verb/0",
+      "tab:test_specialist_performance/ActionFormer/Verb/1",
+      "tab:test_specialist_performance/ActionFormer/Verb/2",
+      "tab:test_specialist_performance/ActionFormer/Manipulated object/0",
+      "tab:test_specialist_performance/ActionFormer/Manipulated object/1",
+      "tab:test_specialist_performance/ActionFormer/Manipulated object/2",
+      "tab:test_specialist_performance/ActionFormer/Affected object/0",
+      "tab:test_specialist_performance/ActionFormer/Affected object/1",
+      "tab:test_specialist_performance/ActionFormer/Affected object/2",
+      "tab:test_specialist_performance/ActionFormer/Complete operation/0",
+      "tab:test_specialist_performance/ActionFormer/Complete operation/1",
+      "tab:test_specialist_performance/ActionFormer/Complete operation/2"
+    ],
+    "held_out_prior_cpu_regression": "608 unique outputs; 1028 records; 8 aggregate and 20 condition tables passed 1e-12 tolerance (Stage 2C)",
+    "specialist_complementarity": "all 3 scopes x both MS matched/missed groups: 6 count fields match original per-step CSV",
+    "training_updates": 644,
+    "training_presentations": 5137,
+    "limits": "Earlier original full validation, model selection, activity-recognition and visual-experiment archives not recovered in this stage; original displayed table transcription, not re-evaluation. No GPU or new model scoring."
+  }
+}

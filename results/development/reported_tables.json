@@ -1,0 +1,1295 @@
+{
+  "tab:vlm_selection": {
+    "caption": "Exploratory Qwen3-VL model and prompting comparisons. Each panel represents a separate evaluation subset.",
+    "rows": [
+      [
+        "Instruct vs. Thinking [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "8B-Instruct",
+        "8B-Thinking"
+      ],
+      [
+        "Evaluation samples",
+        "25",
+        "25"
+      ],
+      [
+        "Atomic recognition samples",
+        "15",
+        "15"
+      ],
+      [
+        "Hand+verb F1 (%)",
+        "26.10",
+        "27.30"
+      ],
+      [
+        "Relative inference time",
+        "1 x",
+        "~6 x"
+      ],
+      [
+        "Prompting strategy (8B-Instruct) [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Direct",
+        "Description-first"
+      ],
+      [
+        "Evaluation samples",
+        "45",
+        "45"
+      ],
+      [
+        "Hand+verb F1 (%)^{*}",
+        "25.88",
+        "28.17"
+      ],
+      [
+        "Valid outputs",
+        "44/45",
+        "41/45"
+      ],
+      [
+        "Predicted operations",
+        "244",
+        "78"
+      ],
+      [
+        "Exact duplicate records",
+        "98",
+        "1"
+      ],
+      [
+        "Model size diagnostic [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "4B-Instruct",
+        "8B-Instruct"
+      ],
+      [
+        "Valid structured outputs",
+        "8/8",
+        "8/8"
+      ],
+      [
+        "Peak allocated memory (GiB)^{dagger}",
+        "3.79",
+        "7.58"
+      ]
+    ],
+    "scope_notes": "^{*} F1 evaluated on 23 selected positive samples meeting the strict scoring criteria. Operation and duplicate counts correspond to valid outputs across the full 45-sample evaluation. ^{dagger} Model size diagnostics used two source clips. The 8B memory measurement may include cumulative peak allocation and should be interpreted as an approximate computational comparison.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/experiments/qwen3vl_comparisons/findings/SUMMARY_AND_DECISION.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:spatial_selection": {
+    "caption": "Preliminary evaluation of spatial recognition models and object tracking configurations.",
+    "rows": [
+      [
+        "Object detection [spans 3 columns]"
+      ],
+      [
+        "Model",
+        "Overall",
+        "Interaction-linked"
+      ],
+      [
+        "Deformable DETR",
+        "90.6%",
+        "91.4%"
+      ],
+      [
+        "DINO",
+        "90.3%",
+        "90.2%"
+      ],
+      [
+        "Union of detector outputs",
+        "93.0%",
+        "93.8%"
+      ],
+      [
+        "Hand--object relationship detection [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Recovered",
+        "Recall"
+      ],
+      [
+        "Interaction pairs",
+        "260/856",
+        "30.37%"
+      ],
+      [
+        "Complete interaction triplets",
+        "0/425",
+        "0.00%"
+      ],
+      [
+        "Detection agreement across resolutions [spans 3 columns]"
+      ],
+      [
+        "Object category",
+        "800 x 600",
+        "640 x 480"
+      ],
+      [
+        "All objects",
+        "95.9%",
+        "92.5%"
+      ],
+      [
+        "Yellow pipette tips",
+        "72.3%",
+        "62.1%"
+      ],
+      [
+        "Red pipette tips",
+        "36.7%",
+        "28.1%"
+      ],
+      [
+        "Object tracking at 8 FPS [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "ByteTrack",
+        "BoT-SORT"
+      ],
+      [
+        "Mean track duration (s)",
+        "1.83",
+        "3.90"
+      ],
+      [
+        "Single-frame tracks (%)",
+        "17.9",
+        "8.9"
+      ]
+    ],
+    "scope_notes": "Object detection recall was evaluated on 950 training images containing 34,226 annotated objects, including 2,006 interaction-linked objects, using a confidence threshold of 0.3 and IoU threshold of 0.5. Detector union results represent retrospective coverage across three detectors. Resolution and tracking experiments used seven 30-second clips. Resolution agreement was measured relative to original-resolution detections. Tracking metrics characterize track continuity, not independently verified identity accuracy.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/evaluation/results_summary.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:temporal_selection": {
+    "caption": "Evaluation of pretrained temporal recognition models on FineBio.",
+    "rows": [
+      [
+        "Metric",
+        "Result (%)"
+      ],
+      [
+        "Procedural segmentation (MS-TCN++) [spans 2 columns]"
+      ],
+      [
+        "Frame-level accuracy",
+        "88.90"
+      ],
+      [
+        "Segmental F1@0.5",
+        "91.66"
+      ],
+      [
+        "Atomic operation localization (ActionFormer) [spans 2 columns]"
+      ],
+      [
+        "mAP@0.3--0.7",
+        "40.62"
+      ],
+      [
+        "Joint vs. independent operation predictions [spans 2 columns]"
+      ],
+      [
+        "Joint prediction recall (s >= 0.2)",
+        "85.70"
+      ],
+      [
+        "Independent prediction recall (s >= 0.2)",
+        "75.80"
+      ],
+      [
+        "Joint prediction precision (s >= 0.2)",
+        "33.70"
+      ],
+      [
+        "Joint prediction recall (s >= 0.3)",
+        "74.70"
+      ],
+      [
+        "Independent prediction recall (s >= 0.3)",
+        "55.20"
+      ]
+    ],
+    "scope_notes": "MS-TCN++ and ActionFormer were evaluated on all 30 official validation recordings. Joint operation predictions directly specify verb, manipulated-object, and affected-object categories. Independent predictions were combined through temporal correspondence. The comparison at confidence threshold s=0.2 used seven training recordings containing 1,722 annotated operations; the comparison at s=0.3 used four training and four validation recordings. Both used a tIoU threshold of 0.5.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/01_multitask_training/setup_and_specialist_baselines.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:recognition_results": {
+    "caption": "Multitask fine-tuning results with auxiliary recognition inputs. All scores are F1 (%) unless otherwise specified.",
+    "rows": [
+      [
+        "",
+        "Specialist",
+        "Pretrained VLM [spans 2 columns]",
+        "Multitask VLM [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Only",
+        "Visual",
+        "Auxiliary",
+        "Epoch 1",
+        "Epoch 2",
+        "Epoch 3"
+      ],
+      [
+        "Spatial recognition [spans 7 columns]"
+      ],
+      [
+        "Object class",
+        "62.9",
+        "8.2",
+        "54.1",
+        "13.9",
+        "16.6",
+        "11.3"
+      ],
+      [
+        "Object localization@0.5",
+        "61.7",
+        "2.9",
+        "48.0",
+        "9.3",
+        "9.0",
+        "4.7"
+      ],
+      [
+        "Atomic action recognition [spans 7 columns]"
+      ],
+      [
+        "Focused complete action",
+        "--",
+        "0.0",
+        "2.0",
+        "45.2",
+        "48.5",
+        "55.0"
+      ],
+      [
+        "Dense verb@0.5",
+        "41.0",
+        "1.0",
+        "2.9",
+        "56.3",
+        "47.4",
+        "29.5"
+      ],
+      [
+        "Dense verb+objects@0.5",
+        "38.0",
+        "0.2",
+        "1.8",
+        "48.6",
+        "42.2",
+        "26.6"
+      ],
+      [
+        "Dense complete action@0.5",
+        "--",
+        "0.2",
+        "0.8",
+        "42.96",
+        "39.37",
+        "25.61"
+      ],
+      [
+        "Dense complete action (untimed)",
+        "--",
+        "--",
+        "--",
+        "64.0",
+        "64.2",
+        "41.7"
+      ],
+      [
+        "Temporal and procedural recognition [spans 7 columns]"
+      ],
+      [
+        "Queried temporal grounding@0.5",
+        "--",
+        "0.0",
+        "6.3",
+        "69.6",
+        "69.6",
+        "81.5"
+      ],
+      [
+        "Dense procedural steps@0.5",
+        "91.1",
+        "0.0",
+        "0.9",
+        "88.9",
+        "92.0",
+        "82.6"
+      ],
+      [
+        "Procedural interpretation@0.5",
+        "92.4",
+        "0.0",
+        "31.7",
+        "92.8",
+        "93.8",
+        "94.4"
+      ],
+      [
+        "Composite score (%)",
+        "--",
+        "7.95",
+        "16.13",
+        "61.93",
+        "61.85",
+        "56.75"
+      ],
+      [
+        "Dense action generation diagnostics [spans 7 columns]"
+      ],
+      [
+        "Predicted operations (/336 reference)",
+        "--",
+        "--",
+        "--",
+        "367",
+        "365",
+        "695"
+      ],
+      [
+        "Correct operations",
+        "--",
+        "--",
+        "--",
+        "151",
+        "138",
+        "132"
+      ],
+      [
+        "Precision (%)",
+        "--",
+        "--",
+        "--",
+        "41.1",
+        "37.8",
+        "19.0"
+      ],
+      [
+        "Recall (%)",
+        "--",
+        "--",
+        "--",
+        "44.9",
+        "41.1",
+        "39.3"
+      ],
+      [
+        "Strict-output F1@0.5 (%)",
+        "--",
+        "--",
+        "--",
+        "38.16",
+        "39.37",
+        "42.07"
+      ],
+      [
+        "Valid dense action outputs (/24)",
+        "--",
+        "--",
+        "--",
+        "21",
+        "24",
+        "20"
+      ],
+      [
+        "Overall output reliability [spans 7 columns]"
+      ],
+      [
+        "Valid outputs (/74)",
+        "--",
+        "--",
+        "--",
+        "58",
+        "55",
+        "50"
+      ]
+    ],
+    "scope_notes": "Specialist-only results represent deterministic predictions from pretrained recognition models. Pretrained VLM configurations receive either visual inputs alone or visual inputs with auxiliary recognition predictions and protocol context. The multitask adapter was trained on 425 examples and evaluated on 74 validation samples, of which 64 had evaluable reference targets. Complete action matching requires agreement in verb, hand identity, manipulated object, and affected object. Recognition metrics include recoverable records extracted from malformed outputs; strict-output F1 is reported separately. Epoch 1 was selected using the development composite score. Dashes indicate unavailable or inapplicable comparisons.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/01_multitask_training/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:visual_only_results": {
+    "caption": "Independent visual-only fine-tuning results. Scores are F1 (%) unless otherwise specified.",
+    "rows": [
+      [
+        "Metric",
+        "Pretrained",
+        "Fine-tuned"
+      ],
+      [
+        "Action recognition (epoch 3) [spans 3 columns]"
+      ],
+      [
+        "Focused verb",
+        "40.00",
+        "32.26"
+      ],
+      [
+        "Focused complete action",
+        "5.00",
+        "12.90"
+      ],
+      [
+        "Dense verb",
+        "23.95",
+        "54.01"
+      ],
+      [
+        "Dense verb+hand",
+        "20.84",
+        "43.65"
+      ],
+      [
+        "Dense verb+hand+manipulated",
+        "7.50",
+        "29.59"
+      ],
+      [
+        "Dense complete action",
+        "4.39",
+        "21.70"
+      ],
+      [
+        "Dense complete action@0.3",
+        "0.18",
+        "7.64"
+      ],
+      [
+        "Dense complete action@0.5",
+        "0.00",
+        "3.45"
+      ],
+      [
+        "Dense complete action@0.7",
+        "0.00",
+        "0.99"
+      ],
+      [
+        "Valid outputs (/34)",
+        "19",
+        "33"
+      ],
+      [
+        "Object recognition (epoch 1) [spans 3 columns]"
+      ],
+      [
+        "Object category presence",
+        "54.14",
+        "12.10"
+      ],
+      [
+        "Object class-instance",
+        "27.72",
+        "2.07"
+      ],
+      [
+        "Box localization@0.5",
+        "12.17",
+        "8.41"
+      ],
+      [
+        "Class+box localization@0.5",
+        "7.49",
+        "1.27"
+      ],
+      [
+        "Class+box localization@0.7",
+        "5.62",
+        "1.04"
+      ],
+      [
+        "Distinct predicted categories",
+        "35",
+        "6"
+      ],
+      [
+        "Predicted object records",
+        "719",
+        "1386"
+      ],
+      [
+        "Exact duplicate records",
+        "539",
+        "1193"
+      ],
+      [
+        "Valid outputs (/10)",
+        "3",
+        "0"
+      ],
+      [
+        "Temporal grounding (epoch 2) [spans 3 columns]"
+      ],
+      [
+        "Interval F1@0.3",
+        "3.70",
+        "26.09"
+      ],
+      [
+        "Interval F1@0.5",
+        "1.85",
+        "26.09"
+      ],
+      [
+        "Interval F1@0.7",
+        "1.85",
+        "8.70"
+      ],
+      [
+        "Mean tIoU (%)",
+        "16.73",
+        "20.75"
+      ],
+      [
+        "Correct intervals@0.5 (/13)",
+        "1",
+        "3"
+      ],
+      [
+        "Valid outputs (/10)",
+        "2",
+        "10"
+      ],
+      [
+        "Temporal grounding prior comparison [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Fixed prior",
+        "Fine-tuned"
+      ],
+      [
+        "Interval F1@0.3",
+        "43.48",
+        "26.09"
+      ],
+      [
+        "Interval F1@0.5",
+        "17.39",
+        "26.09"
+      ],
+      [
+        "Interval F1@0.7",
+        "17.39",
+        "8.70"
+      ],
+      [
+        "Mean tIoU (%)",
+        "24.84",
+        "20.75"
+      ],
+      [
+        "Concurrent action recognition [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Reference",
+        "Fine-tuned"
+      ],
+      [
+        "Overlapping cross-hand action pairs",
+        "60",
+        "1"
+      ],
+      [
+        "Windows containing concurrent actions",
+        "22/24",
+        "1/24"
+      ]
+    ],
+    "scope_notes": "Independent action recognition, object recognition, and temporal grounding adapters were trained on 105, 50, and 75 examples and evaluated on 34, 10, and 10 validation samples, respectively. Each adapter was trained for three epochs; results correspond to the selected checkpoint. Untimed action metrics evaluate semantic agreement without temporal matching. F1 scores include recoverable records from malformed outputs. Mean tIoU assigns zero overlap to missed reference intervals. The fixed temporal prior predicts the median interval derived from single-occurrence training targets without accessing video inputs.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/02_visual_only_training/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:initial_reconstruction": {
+    "caption": "Initial specialist-augmented execution reconstruction performance across training epochs on 15 validation clips containing 52 annotated procedural steps.",
+    "rows": [
+      [
+        "",
+        "",
+        "",
+        "Fine-tuned VLM [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "B0",
+        "M0",
+        "Epoch 1",
+        "Epoch 2",
+        "Epoch 3"
+      ],
+      [
+        "Procedural reconstruction [spans 6 columns]"
+      ],
+      [
+        "Step F1@0.3 (%)",
+        "90.57",
+        "0.00",
+        "78.00",
+        "89.52",
+        "89.52"
+      ],
+      [
+        "Step F1@0.5 (%)",
+        "88.68",
+        "0.00",
+        "76.00",
+        "87.62",
+        "87.62"
+      ],
+      [
+        "Step F1@0.7 (%)",
+        "69.81",
+        "0.00",
+        "54.00",
+        "74.29",
+        "76.19"
+      ],
+      [
+        "Sequence similarity (%)",
+        "89.29",
+        "0.00",
+        "75.44",
+        "87.50",
+        "87.50"
+      ],
+      [
+        "Boundary MAE (s)",
+        "0.821",
+        "--",
+        "1.194",
+        "0.831",
+        "0.841"
+      ],
+      [
+        "Mean tIoU (%)",
+        "74.43",
+        "0.00",
+        "57.41",
+        "73.88",
+        "74.32"
+      ],
+      [
+        "Object and description reconstruction [spans 6 columns]"
+      ],
+      [
+        "Object precision (%)",
+        "59.40",
+        "0.00",
+        "60.93",
+        "64.89",
+        "65.59"
+      ],
+      [
+        "Object recall (%)",
+        "86.34",
+        "0.00",
+        "57.14",
+        "75.78",
+        "75.78"
+      ],
+      [
+        "Object F1 (%)",
+        "70.38",
+        "0.00",
+        "58.97",
+        "69.91",
+        "70.32"
+      ],
+      [
+        "Description F1 (%)",
+        "64.70",
+        "0.00",
+        "51.86",
+        "62.21",
+        "62.18"
+      ],
+      [
+        "Output reliability [spans 6 columns]"
+      ],
+      [
+        "Valid outputs (/15)",
+        "15",
+        "0",
+        "11",
+        "14",
+        "14"
+      ],
+      [
+        "Normal termination (/15)",
+        "--",
+        "10",
+        "15",
+        "15",
+        "15"
+      ],
+      [
+        "Generation limit reached",
+        "--",
+        "5",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "scope_notes": "B0 represents deterministic assembly of specialist predictions, and M0 denotes the pretrained VLM with the same auxiliary inputs. M0's zero reconstruction scores reflect its failure to generate valid procedural records. Mean tIoU assigns zero overlap to missed reference steps. The third-epoch checkpoint was selected based on step F1@0.5, followed by object F1 and output reliability.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/03_execution_reconstruction/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:initial_specialist_agreement": {
+    "caption": "Retrospective analysis of agreement between the selected initial reconstruction model and specialist predictions.",
+    "rows": [
+      [
+        "Metric",
+        "Result"
+      ],
+      [
+        "Agreement with MS-TCN++ predictions [spans 2 columns]"
+      ],
+      [
+        "Identical B0 procedural sequences",
+        "14/15"
+      ],
+      [
+        "Same-label B0 step correspondences",
+        "53/53"
+      ],
+      [
+        "Mean temporal IoU with B0 (%)",
+        "95.08"
+      ],
+      [
+        "Median absolute endpoint difference (s)",
+        "0.0064"
+      ],
+      [
+        "Recovered steps",
+        "0"
+      ],
+      [
+        "Lost steps",
+        "1"
+      ],
+      [
+        "Agreement with ActionFormer predictions [spans 2 columns]"
+      ],
+      [
+        "Operation descriptions matching local predictions",
+        "242/247"
+      ],
+      [
+        "Operation descriptions matching overlapping predictions",
+        "221/247"
+      ]
+    ],
+    "scope_notes": "Operation descriptions were compared with standardized textual representations of ActionFormer predictions. Agreement with specialist predictions does not establish whether the VLM independently verified the corresponding activities against visual evidence.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/03_execution_reconstruction/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:initial_reconstruction_subsets": {
+    "caption": "Reconstruction performance on routine and challenge validation clips. All scores are F1 (%).",
+    "rows": [
+      [
+        "Subset",
+        "Metric",
+        "B0",
+        "Fine-tuned VLM"
+      ],
+      [
+        "Routine (n=10)",
+        "Step F1@0.5",
+        "98.46",
+        "96.88"
+      ],
+      [
+        "",
+        "Step F1@0.7",
+        "83.08",
+        "90.63"
+      ],
+      [
+        "",
+        "Object F1",
+        "73.09",
+        "74.88"
+      ],
+      [
+        "Challenge (n=5)",
+        "Step F1@0.5",
+        "73.17",
+        "73.17"
+      ],
+      [
+        "",
+        "Step F1@0.7",
+        "48.78",
+        "53.66"
+      ],
+      [
+        "",
+        "Object F1",
+        "65.75",
+        "63.24"
+      ]
+    ],
+    "scope_notes": "Challenge clips were selected based on discrepancies between specialist predictions and FineBio annotations. These subsets characterize recognition disagreement and do not necessarily reflect differences in visual recognition difficulty.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/03_execution_reconstruction/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:correction_development": {
+    "caption": "Reconstruction and correction performance across successive development stages on 136 validation samples. All scores are percentages unless otherwise specified.",
+    "rows": [
+      [
+        "Metric",
+        "B0",
+        "Initial VLM",
+        "E0",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      [
+        "Execution reconstruction [spans 7 columns]"
+      ],
+      [
+        "Step F1@0.3",
+        "75.08",
+        "64.95",
+        "73.50",
+        "71.99",
+        "72.95",
+        "73.36"
+      ],
+      [
+        "Step F1@0.5",
+        "61.95",
+        "56.31",
+        "60.04",
+        "59.34",
+        "60.25",
+        "60.66"
+      ],
+      [
+        "Step F1@0.7",
+        "47.59",
+        "43.22",
+        "46.79",
+        "45.64",
+        "47.34",
+        "47.95"
+      ],
+      [
+        "Object F1",
+        "50.11",
+        "39.58",
+        "56.14",
+        "56.17",
+        "57.62",
+        "58.22"
+      ],
+      [
+        "Description F1",
+        "47.99",
+        "32.52",
+        "61.07",
+        "61.49",
+        "63.90",
+        "64.39"
+      ],
+      [
+        "Sequence similarity",
+        "79.02",
+        "62.75",
+        "76.71",
+        "77.01",
+        "77.84",
+        "78.44"
+      ],
+      [
+        "Valid step records (/136)",
+        "136",
+        "90",
+        "122",
+        "130",
+        "133",
+        "136"
+      ],
+      [
+        "Changes to specialist predictions [spans 7 columns]"
+      ],
+      [
+        "Recovered steps (/191)",
+        "--",
+        "11",
+        "7",
+        "11",
+        "10",
+        "11"
+      ],
+      [
+        "Removed errors (/180)",
+        "--",
+        "16",
+        "35",
+        "32",
+        "30",
+        "37"
+      ],
+      [
+        "Preserved steps (/302)",
+        "--",
+        "228",
+        "274",
+        "275",
+        "284",
+        "285"
+      ],
+      [
+        "Lost steps (/302)",
+        "--",
+        "74",
+        "28",
+        "27",
+        "18",
+        "17"
+      ],
+      [
+        "Explicit correction performance [spans 7 columns]"
+      ],
+      [
+        "Precision",
+        "--",
+        "--",
+        "--",
+        "23.08",
+        "21.25",
+        "19.70"
+      ],
+      [
+        "Recall",
+        "--",
+        "--",
+        "--",
+        "9.45",
+        "6.69",
+        "5.12"
+      ],
+      [
+        "F1",
+        "--",
+        "--",
+        "--",
+        "13.41",
+        "10.18",
+        "8.13"
+      ],
+      [
+        "Correct corrections (/254)",
+        "--",
+        "--",
+        "--",
+        "24",
+        "17",
+        "13"
+      ]
+    ],
+    "scope_notes": "The initial VLM denotes the reconstruction model trained without input augmentation. E0 was obtained after two epochs of training on modified inputs. E3, E4, and E5 correspond to successive epochs of explicit correction training. Visual representations and output requirements differed across development stages; these results therefore describe successive system configurations rather than a controlled ablation study.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/04_counterfactual_training/results.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:visual_resolution": {
+    "caption": "Reconstruction performance under different visual input configurations using the same E0 checkpoint and 49 validation samples.",
+    "rows": [
+      [
+        "",
+        "Timestamped",
+        "Native video [spans 3 columns]"
+      ],
+      [
+        "Metric",
+        "Images",
+        "4 FPS",
+        "6 FPS",
+        "4 FPS"
+      ],
+      [
+        "Resolution",
+        "--",
+        "768 x 576",
+        "768 x 576",
+        "1024 x 768"
+      ],
+      [
+        "Step F1@0.3 (%)",
+        "74.20",
+        "75.80",
+        "75.92",
+        "75.14"
+      ],
+      [
+        "Step F1@0.5 (%)",
+        "62.03",
+        "62.97",
+        "63.46",
+        "61.58"
+      ],
+      [
+        "Step F1@0.7 (%)",
+        "47.54",
+        "48.40",
+        "47.59",
+        "47.46"
+      ],
+      [
+        "Object F1 (%)",
+        "58.02",
+        "58.65",
+        "56.68",
+        "57.57"
+      ],
+      [
+        "Description F1 (%)",
+        "63.47",
+        "62.92",
+        "63.41",
+        "63.04"
+      ],
+      [
+        "Sequence similarity (%)",
+        "79.68",
+        "80.54",
+        "81.15",
+        "81.25"
+      ],
+      [
+        "Recovered steps (/68)",
+        "3",
+        "4",
+        "6",
+        "3"
+      ],
+      [
+        "Removed errors (/68)",
+        "14",
+        "16",
+        "13",
+        "12"
+      ],
+      [
+        "Lost steps (/112)",
+        "8",
+        "8",
+        "6",
+        "6"
+      ],
+      [
+        "Valid outputs (/49)",
+        "44",
+        "44",
+        "46",
+        "46"
+      ],
+      [
+        "Mean generation time (s)",
+        "--",
+        "18.52",
+        "22.67",
+        "25.66"
+      ],
+      [
+        "Mean input tokens",
+        "--",
+        "27686",
+        "38667",
+        "44013"
+      ],
+      [
+        "Peak allocated memory (GiB)",
+        "--",
+        "15.24",
+        "20.36",
+        "22.30"
+      ]
+    ],
+    "scope_notes": "All reconstruction scores were computed on the same 49 samples. One additional sample was excluded because its higher-resolution input exceeded the context limit. Resource measurements summarize the respective native-video inference runs.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/04_counterfactual_training/visual_input_experiments.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:targeted_inspection": {
+    "caption": "Effect of reference-guided targeted inspection on reconstruction performance across 50 validation samples.",
+    "rows": [
+      [
+        "",
+        "Uniform sampling [spans 2 columns]",
+        "Targeted"
+      ],
+      [
+        "Metric",
+        "4 FPS",
+        "6 FPS",
+        "Inspection"
+      ],
+      [
+        "Step F1@0.3 (%)",
+        "75.43",
+        "75.56",
+        "72.58"
+      ],
+      [
+        "Step F1@0.5 (%)",
+        "62.29",
+        "62.78",
+        "59.83"
+      ],
+      [
+        "Step F1@0.7 (%)",
+        "48.00",
+        "47.22",
+        "45.43"
+      ],
+      [
+        "Object F1 (%)",
+        "58.12",
+        "56.21",
+        "56.44"
+      ],
+      [
+        "Description F1 (%)",
+        "62.32",
+        "62.82",
+        "61.85"
+      ],
+      [
+        "Sequence similarity (%)",
+        "80.42",
+        "81.03",
+        "80.41"
+      ],
+      [
+        "Recovered steps (/71)",
+        "4",
+        "6",
+        "1"
+      ],
+      [
+        "Removed errors (/70)",
+        "16",
+        "14",
+        "14"
+      ],
+      [
+        "Lost steps (/113)",
+        "8",
+        "6",
+        "6"
+      ],
+      [
+        "New errors",
+        "8",
+        "10",
+        "14"
+      ],
+      [
+        "Valid outputs (/50)",
+        "45",
+        "47",
+        "49"
+      ],
+      [
+        "Target-specific outcomes [spans 4 columns]"
+      ],
+      [
+        "Improved temporal boundaries (/58)",
+        "22",
+        "22",
+        "24"
+      ],
+      [
+        "Removed targeted false detections (/17)",
+        "6",
+        "4",
+        "7"
+      ],
+      [
+        "Recovered same-label steps (/45)",
+        "3",
+        "3",
+        "1"
+      ],
+      [
+        "Recovered locally absent labels (/12)",
+        "1",
+        "3",
+        "0"
+      ]
+    ],
+    "scope_notes": "Targeted inspection supplemented a 4 FPS overview with shorter clips sampled at 12 or 16 FPS around reference-identified recognition discrepancies. The experiment evaluated the potential benefit of additional visual detail, not autonomous detection of intervals requiring inspection.",
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/04_counterfactual_training/visual_input_experiments.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  },
+  "tab:counterfactual_dataset": {
+    "caption": "Dataset composition by input modification.",
+    "rows": [
+      [
+        "Condition",
+        "Train",
+        "Val.",
+        "Test"
+      ],
+      [
+        "Unmodified inputs",
+        "400",
+        "45",
+        "105"
+      ],
+      [
+        "Modified predictions only",
+        "516",
+        "58",
+        "39"
+      ],
+      [
+        "Modified video only",
+        "95",
+        "12",
+        "4"
+      ],
+      [
+        "Modified predictions and video",
+        "166",
+        "21",
+        "4"
+      ],
+      [
+        "Total samples",
+        "1177",
+        "136",
+        "152"
+      ]
+    ],
+    "scope_notes": null,
+    "archived_related_record": "https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/04_counterfactual_training/dataset.md",
+    "source_status": "reported_table_transcription; original raw results not necessarily recovered"
+  }
+}

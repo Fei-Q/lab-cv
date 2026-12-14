@@ -1,0 +1,52 @@
+[
+  {
+    "epoch": 1,
+    "start_update": 1,
+    "end_update": 148,
+    "presentations": 1177,
+    "cumulative_presentations": 1177,
+    "update_seconds": 35781.12881372898,
+    "token_weighted_loss": 0.1269484362617263,
+    "supervised_tokens": 550792
+  },
+  {
+    "epoch": 2,
+    "start_update": 149,
+    "end_update": 272,
+    "presentations": 990,
+    "cumulative_presentations": 2167,
+    "update_seconds": 27791.60412628606,
+    "token_weighted_loss": 0.1080106468875671,
+    "supervised_tokens": 487160
+  },
+  {
+    "epoch": 3,
+    "start_update": 273,
+    "end_update": 396,
+    "presentations": 990,
+    "cumulative_presentations": 3157,
+    "update_seconds": 27806.98508154397,
+    "token_weighted_loss": 0.09737594481984307,
+    "supervised_tokens": 487160
+  },
+  {
+    "epoch": 4,
+    "start_update": 397,
+    "end_update": 520,
+    "presentations": 990,
+    "cumulative_presentations": 4147,
+    "update_seconds": 27783.62340016501,
+    "token_weighted_loss": 0.09425774369395243,
+    "supervised_tokens": 487160
+  },
+  {
+    "epoch": 5,
+    "start_update": 521,
+    "end_update": 644,
+    "presentations": 990,
+    "cumulative_presentations": 5137,
+    "update_seconds": 27791.542826614987,
+    "token_weighted_loss": 0.09073099641340278,
+    "supervised_tokens": 487160
+  }
+]
