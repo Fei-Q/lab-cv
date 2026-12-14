@@ -1,6 +1,6 @@
 # LabCV demo
 
-Interactive demonstration of the laboratory-video execution reconstruction pipeline (Qwen3-VL-4B, final adapter checkpoint 644). The demo reuses the existing models, archived results and evaluation contract. No new model training or architectural changes are introduced here.
+Interactive demonstration of laboratory-video execution reconstruction using saved predictions or fresh GPU inference. Examples 1–3 use E5 (checkpoint 644); Example 4 uses E3 (checkpoint 396). No training is required.
 
 **Start with CPU replay.** It requires one authorized data archive and no GPU, model weights, Drive mount or cloud service. It loads genuine saved predictions from selected FineBio validation windows, recomputes annotation-agreement metrics and generates the approved interactive execution-log viewer. These examples are retrospectively selected, not representative samples. The later held-out evaluation is documented separately in the repository.
 
@@ -9,7 +9,7 @@ Interactive demonstration of the laboratory-video execution reconstruction pipel
 ### Local (recommended)
 
 1. Clone the repository, or open an existing checkout, containing this `demo/` directory. Python 3.10+ is required.
-2. Download the authorized [LabCV_demo_assets_private_v5.zip](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view) and place it in `assets/archives/` (legacy repository-root or `demo/` locations also work). V4 lacks Example 4; v5 is preferred across locations. **Do not unzip it or commit it.** The launcher stages it automatically.
+2. Download the [demo data bundle (14.4 MB ZIP)](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view) and place it in `assets/archives/` without extracting. It contains four examples' protocol descriptions, input predictions, reference annotations, saved model responses, available video previews, and 136 paired validation outputs. The code is already in GitHub. No full recordings, feature arrays or model weights are required for replay. If provided a completed four-clip bundle, use that instead. Older archive locations and v4 remain supported.
 3. From the repository root:
 
 ```bash
@@ -80,13 +80,26 @@ You may stage the separate authorized features ZIP by adding `--features /path/t
 
 GPU modes are implemented but have not been smoke-tested with the actual checkpoint. The full raw-video-to-I3D stage is not implemented. No silent fallback to replay occurs after an inference failure.
 
-## 4. Data access and submission
+## 4. Data access and example footage
 
-- **Commit source only.** The delivery archive contains the ordinary `demo/` directory; the archive itself is not part of the repository. `demo_assets/`, `demo_runs/`, `demo_viewers/`, model weights, local configuration, ZIPs and video/feature files are ignored.
-- The private data archive contains actual selected-case inputs, preview, reference annotations, B0/E5 outputs, the 272 unchanged case-level evaluation records (136 paired validation cases) and the original temporal-runner manifest. It contains no executable source code required to run the demo. All original per-file records are preserved, and the new integrity manifest checks the extracted contents.
-- FineBio is controlled access. Redistribution permission for video, annotations and derivative data is unconfirmed. Provide the data ZIP and HTML exports only to authorized recipients under the applicable terms. See [FineBio access instructions](https://github.com/aistairc/FineBio). If a TA is not authorized, the repo code alone is inspectable, but cannot replay the actual private examples. Do not claim the repo alone is data-complete.
-- Confirm that the TA has access to the repository and the permitted private archive before submission. No changes to repository visibility or Drive sharing are needed for the local workflow.
-- The later held-out test results are documented separately in [results](../results/README.md); this notebook reproduces the historical 136-case validation comparison, not that held-out test.
+The current v5 ZIP contains the original predictions, reference labels, protocol and specialist evidence for all four examples, plus compressed previews for Examples 3 and 4. The four examples are selected validation windows, not full recordings. The original 272 parsed validation records support aggregate CPU metric recomputation. The ZIP contains no required executable source code.
+
+FineBio requires approved access to videos and annotations. The ZIP and any derived HTML containing these assets should be provided only to authorized recipients; a private GitHub repository by itself does not establish permission to redistribute. See [FineBio access instructions](https://github.com/aistairc/FineBio#download) and [our data guide](../docs/DATA_ACCESS.md). Reviewers with the demo bundle do not need the full dataset for replay.
+
+### Prepare a complete four-clip bundle (project owner)
+
+The original v5 bundle is complete except for the two missing previews. Obtain the authorized recordings [P32_06_01.mp4](https://drive.google.com/file/d/1C4_I5gQw070T8uR4RlrDmPLzP9x5qDqH/view) and [P05_03_01.mp4](https://drive.google.com/file/d/1oXeH6G4CJnDLufy9zXVIbJ9iZ3xtia6o/view), and put them in one local folder. With FFmpeg/FFprobe installed, run from the repository root:
+
+```bash
+python3 demo/package_demo_assets.py \
+  --archive assets/archives/LabCV_demo_assets_private_v5.zip \
+  --media-root /path/to/authorized/recordings \
+  --output /path/to/output/LabCV_demo_assets_private_v5.zip
+```
+
+This creates a separate replay ZIP with all four short clips, preserving original inputs, outputs, references and validation records. It never includes full recordings, changes access permissions or overwrites the original archive. The internal integrity manifest is regenerated; the new ZIP has a different external checksum from the original v5 archive. Give this one ZIP to authorized reviewers for their fresh checkout. For an existing checkout that already has staged assets, run `demo/prepare_assets.py --media-root /path/to/authorized/recordings` in the demo Python environment to add missing clips without replacing predictions.
+
+The preview intervals are extracted from the original recording frame ranges; they are display clips, not the exact model input. Fresh inference needs the additional resources in [GPU_SETUP.md](GPU_SETUP.md).
 
 ## 5. Verification
 
