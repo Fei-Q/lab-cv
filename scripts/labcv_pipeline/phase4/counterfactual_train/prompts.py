@@ -1,7 +1,0 @@
-"""Strictly allowlisted model-visible content; no annotation or edit provenance."""
-import json
-SYSTEM=('Reconstruct actual laboratory execution from sampled visual observations, fallible specialist hypotheses and the independent expected SOP. Expected steps are not observations. Specialist scores are uncalibrated. Preserve order and separate repeated occurrences. Do not infer quantities, reagent identities, successful transfer, biochemical outcomes or completion solely from the SOP. Return one JSON object, no markdown.')
-def render(x):
-    payload={k:x[k] for k in ('protocol','recording_duration_s','interval','global_step_candidates','local','spatial')}
-    payload['frames']=[{'id':f['id'],'time_s':f['time_s']} for f in x['frames']]
-    return {'system':SYSTEM,'user_text':('Return {"steps":[{"step":native label,"time":[start,end],"objects":list or null,"desc":concise factual description or null,"flag":null or supported qualification}]} with exactly these five fields per occurrence. Times are recording-relative seconds clipped to the requested interval. Use separate repeated occurrences, and do not force SOP order. Use null for unknown correctness; repeat need not mean failure. Do not infer a missing required step from a local window. If no procedural occurrence is supported, steps may be empty. The atomic/step lists are hypotheses, not exhaustive observations.\nEvidence:\n'+json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))}

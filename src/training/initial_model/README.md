@@ -39,4 +39,4 @@ Stage 2B checks:
 - Both scorers pass synthetic parsing and occurrence-multiplicity checks; E0 deterministic group sampling smoke test passes.
 - The full historical Phase IV unit suite is retained but not rerun. No model loading, GPU execution, data modification or remote writes.
 
-Full validation and inspection code will be handled in Stage 2C. Earlier research remains in [archive/research-history](https://github.com/Fei-Q/lab-cv/tree/archive/research-history).
+The recovered [full validation and inspection source](../../evaluation/README.md) is retained with the evaluation implementation. Earlier research remains in [archive/research-history](https://github.com/Fei-Q/lab-cv/tree/archive/research-history).

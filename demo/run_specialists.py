@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse,json,subprocess,sys,os,time,hashlib,zipfile
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--runner',type=Path,default=Path(__file__).resolve().parent/'third_party/specialist_runner');p.add_argument('--manifest',type=Path,required=True);p.add_argument('--finebio-repo',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--inventory',type=Path,required=True);p.add_argument('--recording',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--runner',type=Path,default=Path(__file__).resolve().parents[1]/'src/specialists/native');p.add_argument('--manifest',type=Path,required=True);p.add_argument('--finebio-repo',type=Path,required=True);p.add_argument('--data',type=Path,required=True);p.add_argument('--inventory',type=Path,required=True);p.add_argument('--recording',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     runner,repo,data,inv,out=[x.resolve() for x in (a.runner,a.finebio_repo,a.data,a.inventory,a.out)]
     if out.exists():raise FileExistsError('Use a new output directory; prior inference artifacts must be preserved')
     os.environ['LABCV_SPECIALIST_MANIFEST']=str(a.manifest.expanduser().resolve())

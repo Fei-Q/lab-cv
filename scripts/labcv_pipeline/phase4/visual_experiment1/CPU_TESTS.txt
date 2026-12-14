@@ -1,9 +1,0 @@
-test_archived_predictions (__main__.Tests.test_archived_predictions) ... ok
-test_decode_and_repeat (__main__.Tests.test_decode_and_repeat) ... ok
-test_real_subset_frame_plans (__main__.Tests.test_real_subset_frame_plans) ... ok
-test_timeline (__main__.Tests.test_timeline) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 2.162s
-
-OK

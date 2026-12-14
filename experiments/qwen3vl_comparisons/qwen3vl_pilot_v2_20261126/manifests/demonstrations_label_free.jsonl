@@ -1,4 +1,0 @@
-{"case_id": "TR_010", "source_split": "train", "video_id": "P02_04_01", "start_s": 0.93, "end_s": 3.93, "clip_file": "demonstration_clips/TR_010__P02_04_01__0.93s.mp4", "fps": 8, "expected_frames": 24, "expected_height": 448}
-{"case_id": "TR_003", "source_split": "train", "video_id": "P01_01_02", "start_s": 81.34, "end_s": 84.34, "clip_file": "demonstration_clips/TR_003__P01_01_02__81.34s.mp4", "fps": 8, "expected_frames": 24, "expected_height": 448}
-{"case_id": "TR_011", "source_split": "train", "video_id": "P02_04_01", "start_s": 169.265, "end_s": 172.265, "clip_file": "demonstration_clips/TR_011__P02_04_01__169.265s.mp4", "fps": 8, "expected_frames": 24, "expected_height": 448}
-{"case_id": "TR_027", "source_split": "train", "video_id": "P31_02_01", "start_s": 167.95, "end_s": 170.95, "clip_file": "demonstration_clips/TR_027__P31_02_01__167.95s.mp4", "fps": 8, "expected_frames": 24, "expected_height": 448}

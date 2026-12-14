@@ -4,7 +4,7 @@ Operational and provenance guide for the completed project. Use [Methods](METHOD
 
 ## 1. Source of truth and repository transition
 
-The user-approved submission cleanup is tracked in [CLEANUP_PLAN.md](../CLEANUP_PLAN.md). Stage 2A now consolidates the exact E1–E5 implementation in [src/training/correction_supervised/](../src/training/correction_supervised/README.md). Stage 2B recovered the original Phase III and E0 run-local source in [src/training/initial_model/](../src/training/initial_model/README.md). Other source paths remain in their historical locations until the corresponding Stage 2 migrations. Legacy paths temporarily coexist to preserve links during migration. The original tree is preserved at d4f704ad19e0e0695c59ef6abe7ed89bc992fbca. Recovered continuation and evaluation source packages are preserved at archive commit 5be65f8577ec6f8a065c06d4c960d09c418fd8c5.
+The final submission retains the exact E1–E5 implementation in [src/training/correction_supervised/](../src/training/correction_supervised/README.md), recovered Phase III and E0 source in [src/training/initial_model/](../src/training/initial_model/README.md), and the [evaluation](../src/evaluation/README.md) and [temporal specialist](../src/specialists/README.md) implementations. The original research tree and recovered source packages remain available at [archive commit 5be65f8](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5). Historical source paths in provenance manifests identify their original archive locations, not active local dependencies.
 
 | Workflow | Current source / authoritative package |
 | --- | --- |

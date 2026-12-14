@@ -13,7 +13,7 @@ def config(root):
         'checkpoint':str(vm/'phase4/runs/p4-correction-v1/checkpoints/step-00644'),
         'hf_home':str(vm/'hf_cache'), 'hf_local_only':True,
         'specialist_python':str(home/'labcv-work/env_temporal/bin/python'),
-        'specialist_runner':str(root/'third_party/specialist_runner'),
+        'specialist_runner':str(root.parent/'src/specialists/native'),
         'finebio_repo':str(home/'labcv-work/FineBio'),
         'finebio_data':str(home/'labcv-data/FineBio_data'),
         'specialist_manifest':str(root/'demo_assets/specialist/input_manifest.json'),

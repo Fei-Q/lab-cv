@@ -1,6 +1,0 @@
-Verified locally against the extracted original training package.
-- 6/6 new CPU tests passed: batched attention independent groups; cache reconstruction/ordering; capacity/future-use; clip keys; numerical guard; manifest strictness.
-- 22/22 existing tests passed: test_runner, test_final_inputs, test_corrections.
-- Installer tested with exact prior runner hashes, mock paused step-21 checkpoint, original manifest preservation, checkpoint content preservation, backup, and idempotent reinstall.
-- Python compilation and shell syntax checks passed.
-Real CUDA and pinned Qwen model not available locally. Actual GPU profile is mandatory on first optimized resume unless explicitly disabled.

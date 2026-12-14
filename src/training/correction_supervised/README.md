@@ -51,4 +51,4 @@ Dependencies used for Stage 2A: CPU torch, NumPy, SciPy and FFmpeg, plus the bas
 | Training schedule | All 644 updates and 5,137 presentations exactly match archive |
 | E3 independent evaluation script | SHA-256 matches executed evaluation manifest |
 
-No GPU model loading, GPU training, fresh inference, or remote writes were tested. Original archive packages remain in [research history](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility). The older source paths temporarily coexist during migration; the final dependency/link audit will remove them from the submission tree.
+No GPU model loading, GPU training, fresh inference, or remote writes were tested. Original archive packages remain in [research history](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility). Historical source paths are preserved in the archive; the source snapshots in this directory retain their original file identities and package internals.

@@ -1,8 +1,0 @@
-test_nominal_boundary_matches_dense (__main__.ReviewMediaTests.test_nominal_boundary_matches_dense) ... ok
-test_padding (__main__.ReviewMediaTests.test_padding) ... ok
-test_real_packets (__main__.ReviewMediaTests.test_real_packets) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 4.301s
-
-OK
