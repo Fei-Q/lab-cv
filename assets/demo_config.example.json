@@ -1,0 +1,12 @@
+{
+  "media_root": "../assets/finebio/sample/media",
+  "trainer": "../assets/finebio/prepared/LabCV_Correction_Training_Run",
+  "checkpoint": "../assets/checkpoints/E5",
+  "hf_home": "../assets/checkpoints/hf_cache",
+  "hf_local_only": true,
+  "specialist_python": "../assets/env_temporal/bin/python",
+  "specialist_runner": "../src/specialists/native",
+  "finebio_repo": "../assets/finebio/FineBio",
+  "finebio_data": "../assets/finebio/sample/FineBio_data",
+  "specialist_manifest": "demo_assets/specialist/input_manifest.json"
+}

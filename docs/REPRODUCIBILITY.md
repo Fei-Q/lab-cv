@@ -27,6 +27,8 @@ Stage 2B: [initial model manifest](../src/training/initial_model/SOURCE_MANIFEST
 
 Stage 2D consolidates [native temporal specialists](../src/specialists/README.md) and documents the existing external-manifest adaptation. Original runner ZIP and all 13 original file Git identities matched, both original and adapted versions passed six CPU tests, four new evidence tests passed, and three available I3D feature arrays passed native validation. The original final evidence builder is referenced in the trainer, not duplicated. The test cache is external; its separate original generation driver/receipts have not been independently recovered. No fresh native inference or GPU environment install was performed.
 
+Stage 4 established the [asset manifest and staging guide](../assets/README.md). Exact E0/E3/E5 weight and MS-TCN++ bytes were verified; other adapter and native/cache identity checks are explicitly labeled as provider checksum comparisons. Complete trainer, E5 results, held-out results and replay ZIP now have persistent private Drive access. Run the read-only verifier before staging; original hash-dependent workflows still require their own paths and checks. No GPU reproduction, reviewer permission changes or full data audit.
+
 ## 2. Environment
 
 | Component | Executed configuration |

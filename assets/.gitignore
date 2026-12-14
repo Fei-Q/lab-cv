@@ -1,0 +1,16 @@
+# No data, weights, cache, environments or private archives in Git.
+/archives/
+/checkpoints/
+/finebio/
+/env_temporal/
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.npy
+*.npz
+*.pt
+*.pth
+*.safetensors
+*.model
+**/__pycache__/
