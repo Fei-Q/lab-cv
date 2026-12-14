@@ -1,0 +1,67 @@
+# Submission cleanup plan (approved December 14, 2026)
+
+Scope: final report's implemented methods and empirical evidence, with emphasis on E0–E5 source/data lineage, held-out evaluation, independent specialist analysis and the working demo. The final report is submitted separately. No new model experiments, training, GPU allocation, dataset edits or architectural changes are authorized by this plan.
+
+Branches:
+- main: working demo, initial commit d4f704ad19e0e0695c59ef6abe7ed89bc992fbca.
+- archive/research-history: complete original tree + recovered exact source packages and aggregate provenance, verified at 5be65f8577ec6f8a065c06d4c960d09c418fd8c5. No cleanup of archive.
+- submission-cleanup: incremental changes; merge only after verification and user review.
+
+Target layout:
+```text
+README.md
+.gitignore
+docs/
+  METHODS.md
+  REPRODUCIBILITY.md
+  DATA_ACCESS.md
+src/
+  specialists/
+  training/
+    initial_model/
+    correction_supervised/
+  evaluation/
+    reconstruction/
+    specialists/
+assets/
+  finebio/
+  checkpoints/
+  manifest.json
+results/
+  development/
+  validation/
+  test/
+demo/
+```
+Configurations and tests stay with associated implementations. Preserve original hash-pinned package internals and working-directory assumptions; do not consolidate distinct historical versions by rewriting algorithms. Keep restricted data and large weights external. No separate report, configs, tests or experiments top-level tree needed.
+
+## Progress and gates
+
+- [x] Preserve research history and recovered packages. Archive commit 5be65f8577ec6f8a065c06d4c960d09c418fd8c5.
+- [x] Stage 1: synthesize canonical methods, reproducibility and data access guides; update navigation and record plan. Historical paths retained during migration to avoid breaking old source-linked documentation. They are not active operating guidance.
+- [ ] Stage 2A: correction-supervised E1–E5. Preserve original base, ordered patches, E2–E3 continuation, E4/E5 packages and E3 evaluator. Extract source-only files without data/targets; verify original hashes and CPU tests. Use recovered complete trainer externally.
+- [ ] Stage 2B: initial reconstruction/E0. Trace Phase III step 57 -> p4-v1 step 100. Retain essential executed/source preparation and training, verify archived run-local source where available. Earlier exploratory attempts stay archival unless essential; mark any source gap.
+- [ ] Stage 2C: evaluation. Incorporate held-out runner/frozen config, original correction scorer and specialist analysis notebook/script/tests. Distinguish original evaluator from lightweight demo scorer. Verify source hashes and applicable CPU tests; no fresh test inference.
+- [ ] Stage 2D: specialists. Retain MS-TCN++/ActionFormer inference and normalization/evidence integration, external I3D feature dependency. No new spatial/tracking path. Check all imports/call sites before removing obsolete trees.
+- [ ] Stage 3: results. Use original aggregate JSON/CSV and logs for validation/test; synthesize earlier report-related results only when originals unavailable, mark source/scope and verification. Keep 15/35/49/50/52/74/136/105/152-case scopes distinct. Preserve counts, hashes and provenance. No new scoring claims from transcribed tables.
+- [ ] Stage 4: assets. Establish local layout/manifest, exact filenames, hashes, authorized locations, external dependencies and staging. Verify available E0/E3/E5 adapter and specialist weight identity and reviewer access where possible. Keep raw data, derived prompts/targets, private videos and weights untracked unless permitted. Ensure original complete trainer and raw result archives have persistent authorized access.
+- [ ] Stage 5: demo. Preserve approved viewer and notebook; reconcile paths only. Test clean and existing v4-to-v5 staging, four cases, all 272 archived B0/E5 evaluation records, HTML export, notebook CPU replay. Distinguish GPU modes from verified replay; do not claim unexecuted GPU/Colab tests.
+- [ ] Stage 6: final README, removal and merge. Remove superseded docs and source trees from submission branch after replacements and link/dependency audit. Confirm code hashes, tests, asset access, ignored data, scope and final README. Verify archive unchanged. Remove this temporary plan from final submission tree (retain via Git history). Merge without force-push.
+
+## Stage 1 disposition map
+
+The original docs directory is preserved in the [immutable archive](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs). Stage 1 establishes the three canonical documents rather than deleting old paths while legacy implementation READMEs still refer to them. Final deletion is explicitly Stage 6 after Stage 2–5 migrations. Review basis: original repository inventory, current architecture, executed phase-specific records and evaluation methodology, archived source packages and manifest, the supplied report's methods/results/appendix scope, and demo code documentation. Earlier roadmaps and literature reviews are classified by scope/status rather than re-adjudicated as new research.
+
+| Original group | Destination or reason to archive |
+| --- | --- |
+| ARCHITECTURE, PROJECT_SCOPE, PROJECT_SCOPE_AND_ROADMAP, CURRENT_STATUS | METHODS + REPRODUCIBILITY; superseded progress/roadmaps archived |
+| COURSE_SUBMISSION | Report submitted separately; demo and access instructions in REPRODUCIBILITY/DATA_ACCESS; old AI policy superseded by user's TA clarification |
+| docs/evaluation | METHODS scoring; REPRODUCIBILITY provenance; exact results retained for Stage 3 |
+| docs/operations | REPRODUCIBILITY execution and environment; DATA_ACCESS inventory; live monitoring/backup history archived |
+| phases/00–02 | METHODS development trajectory; original results for Stage 3, not early implementation recovery |
+| phases/03–04 | METHODS executed dataset/configuration and E0 lineage; REPRODUCIBILITY original source/run archive; exact results for Stage 3 |
+| phases/correction_supervised | METHODS finalized supervision/model/metrics; REPRODUCIBILITY exact E1–E5 execution and verification; Stage 3 metrics |
+| docs/archive, docs/decisions, docs/references | Archive branch only after final link audit; no duplication of speculative plans or literature in final submission |
+| Old root README and AGENTS | Interim navigation and research safeguards replaced; final README in Stage 6 |
+
+Stage 1 does not certify all historical docs as individually scientifically revalidated. All original records remain byte-preserved in the archive. New guides reconcile actual final data and run hashes, current held-out evaluation status, final v5 demo, and archive verification. Exact historical metrics remain in original records pending Stage 3. External file access, E0 exact run-local code recovery and specialist input/result recovery remain open. No changes to model/data/scoring/implementation or main during Stage 1.

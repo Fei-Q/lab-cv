@@ -1,0 +1,133 @@
+# Reproducibility
+
+Operational and provenance guide for the completed project. Use [Methods](METHODS.md) for task/data/scoring definitions and [Data access](DATA_ACCESS.md) for external inputs. The exact executed run archives and manifests take precedence over earlier design documents and source-only snapshots. This is not a command to rerun training or allocate GPU resources.
+
+## 1. Source of truth and repository transition
+
+The user-approved submission cleanup is tracked in [CLEANUP_PLAN.md](../CLEANUP_PLAN.md). Current cleanup checkout retains the old source paths until Stage 2. Do not use proposed src/ paths as if they already exist. The original tree is preserved at d4f704ad19e0e0695c59ef6abe7ed89bc992fbca. Recovered continuation and evaluation source packages are preserved at archive commit 5be65f8577ec6f8a065c06d4c960d09c418fd8c5.
+
+| Workflow | Current source / authoritative package |
+| --- | --- |
+| Phase III initialization | [Phase III executed run record](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/03_execution_reconstruction/results.md); Execution_v2_results.tar.gz, run-local code. Exact execution source not yet imported into the submission tree. |
+| Phase IV E0 preparation/training | [Phase IV source snapshots](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4); Phase_IV_Results.tar.gz, code and dataset_snapshot are authoritative. The historical launch.sh differs from the archived executed launcher; do not equate all preparation copies with executed source. |
+| E1 base trainer and input construction | [Original base source](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/correction_supervised/base); supplied complete LabCV_Correction_Training_Run.zip with finalized data, preserved externally. |
+| E1 ordered optimization patches | [CPU prefetch](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/correction_supervised/patches/cpu_prefetch), then [GPU optimization](https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/correction_supervised/patches/gpu_speed); exact original packages. |
+| E2–E3 continuation | [LabCV_Correction_Continuation.zip](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Correction_Continuation.zip) |
+| E3 full overview evaluation | [LabCV_Evaluate_Epoch3.py](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Evaluate_Epoch3.py) |
+| E4 and E5 continuation | [E4 package](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Correction_Epoch4.zip), [E5 package](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Correction_Epoch5.zip) |
+| Final held-out evaluation | [LabCV_Final_Test_Setup.zip](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Final_Test_Setup.zip): final_test.py, frozen_config.json, stage_test_assets.sh, launch.sh |
+| Independent specialist analysis | [LabCV_Specialist_Analysis.zip](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Specialist_Analysis.zip): analyze.py, notebook, test_analysis.py |
+| Selected-window demo | [demo/README.md](../demo/README.md), [GPU_SETUP.md](../demo/GPU_SETUP.md) |
+
+Keep byte-exact package names and internal source layout. The hash-checked runner/patch chain is not a unified importable Python package; moving files into the new directory tree must not change their contents, working-directory assumptions, checked predecessors or manifests. Original staged training data and weights remain external. All recovered packages, source-file and data hashes, and verification status are in the [archive manifest](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/manifest.json) and [Phase IV source inventory](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/SOURCE_INVENTORY.json).
+
+## 2. Environment
+
+| Component | Executed configuration |
+| --- | --- |
+| GPU | NVIDIA RTX PRO 6000 Blackwell DC-2-48Q, MIG 2g.48gb (48 GB nominal) |
+| CUDA / torch | CUDA 12.8 / 2.8.0+cu128 |
+| torchvision | 0.23.0+cu128 |
+| transformers / peft | 4.57.3 / 0.18.0 |
+| bitsandbytes / accelerate | 0.48.2 / 1.11.0 |
+| Backbone | Qwen/Qwen3-VL-4B-Instruct, revision b5de4d4fe33c25175f7c795d8926a4915d264377 |
+| VLM Python | /mnt/disks/labcv/env_qwen_v210_blackwell_cu128/bin/python |
+| Hugging Face cache | /mnt/disks/labcv/hf_cache |
+| Native specialist environment | Separate Torch 2.1.0+cu121, compiled ActionFormer Soft-NMS; FineBio code pinned cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3 |
+| Demo CPU | Python 3.10+, demo/requirements-demo.txt, launcher-managed local venv |
+
+Original launchers use BASE (default /mnt/disks/labcv), PY and HF_HOME; continuation scripts also accept TRAINER pointing to the extracted original base package. Use original compatible environments where possible. Check CUDA/device availability and disk before execution; MIG physical reports and process peak allocation are different measures. The VLM loader uses local_files_only=True in the original run despite unsetting HF_HUB_OFFLINE/TRANSFORMERS_OFFLINE. No automatic backbone download or cloud provisioning is performed by replay. Colab GPU clean-install reproduction remains unverified.
+
+## 3. Checkpoint lineage and recorded schedule
+
+Phase III run-v2: fresh reconstruction adapter, seed 42, LR 1e-4 cosine, three warmup updates, 150 examples per epoch, accumulation 8, three epochs / 57 updates; selected step 57. This earlier source and the checkpoint must be obtained from the original run archive/backup for reproduction from pretrained M0.
+
+E0 = p4-v1 step 100, initialized from Phase III step 57 with fresh AdamW8bit (LR 5e-5, warmup fraction .05, seed 42, accumulation 8). Two epochs x 400 presentations, 50 updates each; 621 unique records across 800 presentations; 556 unused records. Input was timestamped images, not the final native-video format. The original P4 checkpoint selection ranked step F1@.5, object F1, strict validity, normal termination, then earlier epoch. P4 E2 selected among P4 epochs, not a universal improvement over B0 or Phase III.
+
+Correction-supervised run p4-correction-v1 starts from E0 with fresh optimizer. Finalized 1177-record pool used in full for E1. Later epochs filter only the 187 flagged-only examples, retaining 547 all-enabled + 186 mixed + 257 no-correction = 990. Input data/targets unchanged across E1–E5; exact order and schedule are retained rather than reconstructed from summary counts.
+
+| Epoch | End update | Presentations | Cumulative presentations | Peak LR / seed | Training hours | Token-weighted loss |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| E1 | 148 | 1177 | 1177 | 2e-5 / 42 | 9.9392 | .126948 |
+| E2 | 272 | 990 | 2167 | 1e-5 / 43 | 7.7199 | .108011 |
+| E3 | 396 | 990 | 3157 | same E2–E3 schedule / 44 | 7.7242 | .097376 |
+| E4 | 520 | 990 | 4147 | 5e-6 / 45 | 7.7177 | .094258 |
+| E5 | 644 | 990 | 5137 | 5e-6 / 46 | 7.7199 | .090731 |
+
+E1 cosine with warmup fraction .05; E2–E3 renew cosine at step 149, 13 warmup updates over 248 additional updates while preserving AdamW8bit state. E4/E5 each renew cosine with seven warmup updates, parent checkpoints 396/520. All later epochs end with accumulation group of six; E1 ends with one. The runner restores adapter, optimizer, scheduler and RNG states and checks log order. Original context cap 65,536; original cap policy 1024–4096 yielded actual 1408 generation cap from finalized token audit (max training target 1297). Original screen steps 50/100/148, subsequent 272/396/520/644; full 136-case overview eval at 396/520/644. Detail screen is 52 cases. E3 separate evaluation does not alter the earlier ranking/selection record. E5 remains final reconstruction checkpoint, E3 correction comparison. No selection on held-out test performance.
+
+Recorded summed update duration 40.8208 GPU hours (not total billed time; excludes setup, validation and backups). Profile selected 36 checkpointed decoder layers, no vision batching or feature caching; 110 GiB CPU frame cache, 8 GiB reserve in continuation. Optional optimization code is retained but not all profiled optimizations were enabled. Original source, runtime revision receipts and original manifest remain immutable.
+
+## 4. Original training execution procedure (historical, GPU)
+
+These commands document the executed package interfaces. They assume the complete original package, pinned source run/data/media/weights, compatible runtime and separate authorized compute budget. Never run against a live or completed authoritative run merely to test documentation. The historical defaults name the original run; to reproduce, use an isolated compatible filesystem/run root and respect hardcoded lineage checks. Clean-install full GPU reproduction has not been established.
+
+1. Recover original Phase III run code/data and then the E0 Phase IV preparation/training package and immutable source snapshot, using the [source inventory](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/SOURCE_INVENTORY.json) and [Phase IV record](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/04_counterfactual_training/results.md). Preserve exact executed launchers; do not infer a validated end-to-end E0 launch from the Git source snapshots.
+2. Extract LabCV_Correction_Training_Run.zip at ~/LabCV_Correction_Training_Run. The launcher default (without --execute) performs CPU manifest checks. Original first-epoch entry point:
+
+```bash
+cd ~/LabCV_Correction_Training_Run
+bash launch.sh                       # CPU-only manifest check
+# Historical GPU launch, only in an isolated authorized environment:
+bash launch.sh --execute --budget-minutes 720
+```
+
+The original run also supplied --remote columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4 for immutable backups; do not change its remote on resume. The normal GPU entry point performs exact token checks and up to four distinct forward/backward preflight cases before training; a preflight pass is not a guarantee all samples fit GPU memory.
+
+3. Preserve the ordered CPU speed patch followed by GPU optimization patch; each apply.sh verifies predecessor hashes and requires a paused existing run. Do not apply to the archived package itself or flatten the chain. Original runner monitor command: bash launch.sh monitor --once. PAUSE is a cooperative request at a safe boundary; wait for worker exit before resume. Backups and budgets are cooperative, not hard billing limits.
+4. Extract continuation packages to their original independent directories. Original E2–E3 entry point: cd ~/LabCV_Correction_Continuation && bash resume.sh. The runner acquires both locks, verifies original run lineage and exact input order, finishes E1 unchanged, and continues to 396. Original E3 full evaluation uses LabCV_Evaluate_Epoch3.py, verifies 396 checkpoint and continuation manifest, writes validation/full-overview-step-00396 without training.
+5. E4: cd ~/LabCV_Correction_Epoch4 && bash resume.sh. E5: cd ~/LabCV_Correction_Epoch5 && bash resume.sh. Each requires its exact predecessor checkpoint/run lineage. Do not invoke the prior continuation runner concurrently or after installing a later one.
+
+The precise command flags, remote, data hashes, source hashes, checkpoint hashes, profile and runtime choices remain in original READMEs, manifests and archived run-local source. Checkpoints every five updates and at screen boundaries, with pause/resume receipts. See [completed run record](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/phases/correction_supervised/completed_epochs_1_5.md).
+
+## 5. Final evaluation
+
+The original setup package has stage_test_assets.sh, launch.sh, final_test.py and frozen_config.json. Extract at a separate location with required original trainer and exact test assets. Use the existing rclone account only if authorized. stage_test_assets.sh copies only official test IDs and checks the specialist archive; remote availability is not asserted. Prepare with original metadata, train split, annotations, specialist cache, videos and trainer. Example interface (historical):
+
+```bash
+cd ~/LabCV_Final_Test_Setup
+bash stage_test_assets.sh
+bash launch.sh prepare
+bash launch.sh evaluate --scope natural --model E5
+bash launch.sh evaluate --scope all --model E5
+```
+
+Repeat for E0, M0 and E3 using their exact checkpoint paths as defined by frozen_config.json. The completed natural cases are reused byte-for-byte in expanded evaluation, not regenerated. No B0 model run on test; recovery/rejection relative to deterministic candidate assembly are internal scorer diagnostics. Frozen manifest hash 8d5414602b75bf0e6657de7f4c319a53ad0fdef32c0c166a6bab8a194736807e; runner and config hashes 904373d2b4bb9a5874b73fb2157bf6d40d00dfa9537519f0f68c3ce62bc7e5fb and 0e39145f550ecb640734601f460a97b2de4c9e0026a6d6cad567c591b8222ade. Retain separate natural and challenge results, original malformed outputs and the frozen inputs/references. Test data must not drive development or checkpoint selection.
+
+Independent specialist CPU analysis, from its extracted original package:
+
+```bash
+python -m unittest -v test_analysis.py
+python analyze.py \
+  --metadata /path/annotations_verb.json \
+  --train-split /path/train.split1.bundle.bin \
+  --vocab /path/finebio_vocabulary_v1.json \
+  --annotations /path/action_annotations_test \
+  --specialists /path/specialists_test_v1.tar \
+  --test-run /path/to/frozen/test/run \
+  --out /path/new-specialist-analysis
+```
+
+The original notebook executed December 12; six synthetic tests passed when the source package was recovered. The full independent input/results export has not been recovered here and real-data analysis was not rerun during cleanup. Source and recorded aggregate results are available. See [held-out record](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/evaluation/held_out_test_2026-12-12.md) and [specialist source](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/packages/LabCV_Specialist_Analysis.zip).
+
+## 6. Demo and verification
+
+Current working commands (from repository root, authorized private v5 archive required):
+
+```bash
+python3 demo/launch.py --view
+python3 demo/launch.py --example P4_VALID_0010_02
+python3 demo/launch.py --check
+python3 demo/launch.py --test
+```
+
+Use --assets /absolute/path/to/LabCV_demo_assets_private_v5.zip if the archive is elsewhere. The launcher creates a local venv and stages assets; --current-env uses an existing compatible environment. The demo recomputes selected-case metrics and aggregate paired B0/E5 validation results (272 records), not all original correction scoring or held-out evaluation. The fourth example is E3 replay-only; GPU modes use E5. Fresh VLM mode requires exact finalized trainer and source video; fresh specialists + VLM additionally requires I3D features and the native specialist environment. See [demo instructions](../demo/README.md) and [GPU setup](../demo/GPU_SETUP.md). Colab bootstrapping and fresh GPU inference are implemented but not execution-verified on a clean runtime; selecting a GPU alone is insufficient.
+
+Recovered artifact verification (December 14, archive manifest):
+- E1 full package: 30/30 finalized data hashes, 24/24 original code hashes, 2/2 reference hashes; both speed patch hashes match original packages.
+- E2–E3: 5/5 execution-pinned and 10/10 internal checksums; four applicable continuation CPU tests passed, exact first 3157 presentation schedule checked.
+- E3 evaluator matches executed manifest; E4/E5 6/6 and 8/8 execution-pinned source files match snapshots.
+- Final test runner/config and six frozen dataset hashes match; all 608 unique model-case records present; 420 natural cases byte-identically reused.
+- Specialist source synthetic tests 6/6. Source Python compilation passed in prior archive verification. No new GPU training/inference or full specialist rerun.
+
+For numerical provenance use [archived aggregate result summaries](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/results/LabCV_Final_Results_Summaries.zip), the exact full raw-result archives and [cross-phase record](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/docs/evaluation/results_summary.md). Stage 3 will place relevant machine-readable results in the submission tree; do not use values transcribed into narrative as substitute for the exact arrays/denominators. Archive manifests distinguish measured run results from retrospective diagnostics and missing dependencies.
