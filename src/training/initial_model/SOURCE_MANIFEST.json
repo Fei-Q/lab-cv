@@ -1,0 +1,332 @@
+{
+  "description": "Exact executed Phase III and Phase IV E0 source recovered from original Drive report backups. Original full data-bearing manifests and logs remain external. Code hash matching verifies the original manifest-pinned Python source; shell scripts, historical docs and references are byte copies of the backup.",
+  "files": {
+    "phase3/PLAN.md": {
+      "bytes": 3687,
+      "git_blob": "4a28c8923801e0cf98f8ba8c78092b3318ebe126",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "ea78ba8de427b1e7c8004075722e85bc0e4c837c15ce707fcec42863308d0565"
+    },
+    "phase3/TRAINING.md": {
+      "bytes": 7243,
+      "git_blob": "2b7ee2834a396e9f380edd515f6849cc10a69032",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "d2785c5994ac1f109d4cc9b401d1cac1eb5416d3935fabebd023ab79f23eb75c"
+    },
+    "phase3/build_dataset.py": {
+      "bytes": 15038,
+      "git_blob": "59476e415e7740e1fbed2b03fe3779c37f35a0d3",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "064886c91b52f8cca42eaacdd100a5504f5b000e3c8273f5c4c14ba626e3d5c8"
+    },
+    "phase3/build_evidence.py": {
+      "bytes": 6652,
+      "git_blob": "f303871bae508b064fe45b5db8ed7ec5e0875a43",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "21f927f2f8ae5ead4a4a031450b99097827ed43d32c22572ff89c2a7d64eb2d4"
+    },
+    "phase3/evaluate.py": {
+      "bytes": 6750,
+      "git_blob": "6e55d233eca92d4cb6d9b0531392b8df60289ea8",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "b090f37b7b64feea4bd46bf709c4a9cb0e8a83f1dc952b57d9b2fd231787f593"
+    },
+    "phase3/execution_data.py": {
+      "bytes": 6416,
+      "git_blob": "9dfe20b73da2bcb3cd05a352351b9e8aabf4d8df",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "04c7cdb2734428b597174d533b53bdb2b9b104a12d73804869c05715779b6a59"
+    },
+    "phase3/launch.sh": {
+      "bytes": 1275,
+      "git_blob": "484ddce9a19ad1bab287605a4109132c4d11b143",
+      "mode": "100755",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "fa21583fc9292afc54a4e74d24fba9987b92358f5eba9c2f902929c547177ae4"
+    },
+    "phase3/modeling.py": {
+      "bytes": 5505,
+      "git_blob": "bc60dd5a61e00c02603fd9f0710079a2bdf00d4b",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0"
+    },
+    "phase3/prompts.py": {
+      "bytes": 2000,
+      "git_blob": "5ff38acd881f6e460782017ff9a49ec4b524b82d",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "9718eb456576317fc81be3173862d5530409b3541443cfb354217f22216c96dc"
+    },
+    "phase3/reference/finebio_vocabulary_v1.json": {
+      "bytes": 81856,
+      "git_blob": "0e0e88d33f540f2eb178e3598f4f1030e68d55dc",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db"
+    },
+    "phase3/reference/protocols.json": {
+      "bytes": 19515,
+      "git_blob": "c19d7323a6eae5e63e95555be88a5bae3697aa59",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "5b7b219f11fd57d8e7d7422f49a77ece412a5dfd86474c90d65ee1d29ded85a9"
+    },
+    "phase3/sample_frames.py": {
+      "bytes": 4867,
+      "git_blob": "b3422b46cbd4177a23958b431c5d762ce2d33eb9",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "8f05a337bf3640fa16a9e17246b506d7e5cc57bb04a3d3161e8baa978cf048ab"
+    },
+    "phase3/train.py": {
+      "bytes": 18377,
+      "git_blob": "55780b64dd703ec2ff9ea41750dcf2a03c0088a7",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "94306c87d53992d5c1bfbafa64de42b904206c5ea7a00d5318c1998803503913"
+    },
+    "phase4/PLAN.md": {
+      "bytes": 2911,
+      "git_blob": "9606c769ab8aebf4ec38b122df62668e8276c74a",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "db270eb35020e333c83c947e6d537c7460e24874183dbfa71e56daa58f307d46"
+    },
+    "phase4/TRAINING.md": {
+      "bytes": 6745,
+      "git_blob": "7d2e30dcd5900a13ff0f2f5d32efa5574b9e0aaf",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "1eba7cac24e3adb88442c3432e6f50731c775fbb78abe03dcc5cbbcf0bb62a3c"
+    },
+    "phase4/build_evidence.py": {
+      "bytes": 6694,
+      "git_blob": "c861623d5eea6a14f1052da9b25cb7be89ed3da6",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "afdcf61e9c31c4840ee5e8e037d797b1efaee63f0704cc10650bee02a412efd4"
+    },
+    "phase4/core.py": {
+      "bytes": 20902,
+      "git_blob": "92913f61532107def17e5e28846a3cd5902b8846",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "07c3c0934f1ab699f20f333ab5560abb26fede9917aea722829fc7e29b236a93"
+    },
+    "phase4/evaluate.py": {
+      "bytes": 10242,
+      "git_blob": "da1af9e6b1f2189fac2b400822b6257fa0daa43b",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "928b5dfd73acc9caf8b0df441a5b0c5557686b05a527d650690ff5cd0b5cfb4d"
+    },
+    "phase4/execution_data.py": {
+      "bytes": 6070,
+      "git_blob": "234c2bd6105a6d82c7e5c33438b08c23217ee7cd",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "0edfdb7a84ef84a8f1a1e8ea753bac1d3fb1ff5408884b71889f7b0709a3e7b0"
+    },
+    "phase4/launch.sh": {
+      "bytes": 259,
+      "git_blob": "bbbd74c3749487b7c9be63a40f9664f9ff35b424",
+      "mode": "100755",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "6c29cbeddb693a4b12e2ca61468ea0f5b977006ab02c7f23e86264a8a7a4d937"
+    },
+    "phase4/modeling.py": {
+      "bytes": 5505,
+      "git_blob": "bc60dd5a61e00c02603fd9f0710079a2bdf00d4b",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0"
+    },
+    "phase4/prepare.py": {
+      "bytes": 23918,
+      "git_blob": "5e8fb81abc4cb7cee77b3d4d0a659b95fd729d3d",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "216c44cb405b20f722840439ee6d1b4cb99181bfbe0f02b53c26fd8b590f497c"
+    },
+    "phase4/prompts.py": {
+      "bytes": 1476,
+      "git_blob": "be47353da9f422bedd7d5e0bc602677843523dc5",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "0e3fb3861b9244adad7691115ab5c0e2f478941240f971a55cb8d4d7dd143681"
+    },
+    "phase4/reference/finebio_vocabulary_v1.json": {
+      "bytes": 81856,
+      "git_blob": "0e0e88d33f540f2eb178e3598f4f1030e68d55dc",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db"
+    },
+    "phase4/reference/protocols.json": {
+      "bytes": 19515,
+      "git_blob": "c19d7323a6eae5e63e95555be88a5bae3697aa59",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "5b7b219f11fd57d8e7d7422f49a77ece412a5dfd86474c90d65ee1d29ded85a9"
+    },
+    "phase4/sample_frames.py": {
+      "bytes": 5102,
+      "git_blob": "744c9ff99f6380381a87f4304e415e95e531a933",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "3b8a77ec1efb6c2ab6e5b1eee9a4e46f861188a2e29be4945a6ac6982a2af332"
+    },
+    "phase4/sampling.py": {
+      "bytes": 3170,
+      "git_blob": "511ad4c92b2805922c91ac248718c10e2e8b46c6",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "2dac67189ffe562d5c872ffc9506ac0a78a6dc0b8ce55a8049ddecaf791b4b91"
+    },
+    "phase4/train.py": {
+      "bytes": 21786,
+      "git_blob": "b9593eb4ad00b10b64f04c8cbdad5461a90ce85e",
+      "mode": "100644",
+      "provenance": "executed Drive report code snapshot",
+      "sha256": "c2a308eb53b7d321511c1599a3d2488196b5e10faeb2cad8139df7da4a4d70bb"
+    }
+  },
+  "stages": {
+    "phase3": {
+      "code_hashes": {
+        "build_dataset.py": "064886c91b52f8cca42eaacdd100a5504f5b000e3c8273f5c4c14ba626e3d5c8",
+        "build_evidence.py": "21f927f2f8ae5ead4a4a031450b99097827ed43d32c22572ff89c2a7d64eb2d4",
+        "evaluate.py": "b090f37b7b64feea4bd46bf709c4a9cb0e8a83f1dc952b57d9b2fd231787f593",
+        "execution_data.py": "04c7cdb2734428b597174d533b53bdb2b9b104a12d73804869c05715779b6a59",
+        "modeling.py": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0",
+        "prompts.py": "9718eb456576317fc81be3173862d5530409b3541443cfb354217f22216c96dc",
+        "sample_frames.py": "8f05a337bf3640fa16a9e17246b506d7e5cc57bb04a3d3161e8baa978cf048ab",
+        "train.py": "94306c87d53992d5c1bfbafa64de42b904206c5ea7a00d5318c1998803503913"
+      },
+      "config": {
+        "accumulation": 8,
+        "alpha": 32,
+        "attention": "sdpa",
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "cap": 1024,
+        "grad_clip": 1.0,
+        "lora_dropout": 0.05,
+        "lr": 0.0001,
+        "max_cap": 2048,
+        "max_tokens": 65536,
+        "planned_max_epochs": 3,
+        "rank": 16,
+        "seed": 42,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.01
+      },
+      "dataset_hash_count": 145,
+      "dataset_snapshot_url": "https://drive.google.com/drive/folders/1eCF90GTMnd17hfkVftTWzpcUfDZVMmrT",
+      "distinct_presented_ids": 150,
+      "microbatch_log_sha256": "9c301c83586510fa32933cf9cc9469eb63faa7f811d61b9891663004f9a1957e",
+      "original_archive_sha256": "6676f7fee07f6e14dcb3173f17dfa6ec2a14d56178c156fe9523fe57b9013d25",
+      "presentations": 450,
+      "report_backup_url": "https://drive.google.com/drive/folders/1aLzSXe3bvTgOtpZLEGjkQqCOsn0lEqRa",
+      "revision": "b5de4d4fe33c25175f7c795d8926a4915d264377",
+      "run_manifest_sha256": "2749f0ae5c82523699e1aa64e422810b75154f135e73fbfc641ef7088e3e0d0f",
+      "run_manifest_url": "https://drive.google.com/file/d/1qjyYe4jNkJ-557d5Ra-nShXJsk2zpP9w/view",
+      "update_log_sha256": "d0c393aab12d87cb59aa4e8597fbf53142bbe6c767d5bffb34df6ddfc70ef5b8",
+      "updates": 57,
+      "versions": {
+        "accelerate": "1.11.0",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.18.0",
+        "torch": "2.8.0+cu128",
+        "torchvision": "0.23.0+cu128",
+        "transformers": "4.57.3"
+      }
+    },
+    "phase4": {
+      "E0_adapter_hashes": {
+        "README.md": "6619e3df9a84b1cdac8b597f91884b8ff61b6080589fbbe9637e0873d3447b93",
+        "adapter_config.json": "0b8c9db7bc09f6af5b059c10d3681260db2fd153cc279bdb92f67f3ed4fe6f5d",
+        "adapter_model.safetensors": "f54f293803c7dba8c1fb4ad32cb26577cca474f528668424e67ab867dac5dba2"
+      },
+      "code_hashes": {
+        "build_evidence.py": "afdcf61e9c31c4840ee5e8e037d797b1efaee63f0704cc10650bee02a412efd4",
+        "core.py": "07c3c0934f1ab699f20f333ab5560abb26fede9917aea722829fc7e29b236a93",
+        "evaluate.py": "928b5dfd73acc9caf8b0df441a5b0c5557686b05a527d650690ff5cd0b5cfb4d",
+        "execution_data.py": "0edfdb7a84ef84a8f1a1e8ea753bac1d3fb1ff5408884b71889f7b0709a3e7b0",
+        "modeling.py": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0",
+        "prepare.py": "216c44cb405b20f722840439ee6d1b4cb99181bfbe0f02b53c26fd8b590f497c",
+        "prompts.py": "0e3fb3861b9244adad7691115ab5c0e2f478941240f971a55cb8d4d7dd143681",
+        "sample_frames.py": "3b8a77ec1efb6c2ab6e5b1eee9a4e46f861188a2e29be4945a6ac6982a2af332",
+        "sampling.py": "2dac67189ffe562d5c872ffc9506ac0a78a6dc0b8ce55a8049ddecaf791b4b91",
+        "train.py": "c2a308eb53b7d321511c1599a3d2488196b5e10faeb2cad8139df7da4a4d70bb"
+      },
+      "config": {
+        "accumulation": 8,
+        "alpha": 32,
+        "attention": "sdpa",
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "cap": 1024,
+        "examples_per_epoch": 400,
+        "grad_clip": 1.0,
+        "lora_dropout": 0.05,
+        "lr": 5e-05,
+        "max_cap": 2048,
+        "max_tokens": 65536,
+        "mix": [
+          0.25,
+          0.35,
+          0.25,
+          0.15
+        ],
+        "planned_max_epochs": 2,
+        "processor_cache": false,
+        "rank": 16,
+        "seed": 42,
+        "stop_on_ordinary_drop": null,
+        "text_only": false,
+        "validation_bases": 8,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.01
+      },
+      "dataset_hash_count": 178,
+      "dataset_snapshot_url": "https://drive.google.com/drive/folders/1Idm92-wN6YUGwvZN3FnEvG0_L9J5j-oX",
+      "distinct_presented_ids": 621,
+      "microbatch_log_sha256": "ddf013ce00a469a9ac0c0ce43ed95059f3daede039e2467e63209a07e6c2eaf8",
+      "original_archive_sha256": "a599371ba8cb89598919d62bec17f9d6d34ff294764e9ff91d4408fb4187de82",
+      "presentations": 800,
+      "report_backup_url": "https://drive.google.com/drive/folders/1804sF5F5Ud33jRMsVjJiy3pGvhljzuWn",
+      "revision": "b5de4d4fe33c25175f7c795d8926a4915d264377",
+      "run_manifest_sha256": "921b830011fb965d961a0243ea550b49f03277f042df6c139785331a67d95bd4",
+      "run_manifest_url": "https://drive.google.com/file/d/1rQFKYSpfFO3XL20d11p4uTZE9JZBFn5j/view",
+      "update_log_sha256": "f474665c912fff456846cbb1f29aab950206821effc3972a47324aae4d8b817c",
+      "updates": 100,
+      "versions": {
+        "accelerate": "1.11.0",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.18.0",
+        "torch": "2.8.0+cu128",
+        "torchvision": "0.23.0+cu128",
+        "transformers": "4.57.3"
+      },
+      "warm_start": "/mnt/disks/labcv/execution/run-v2/checkpoints/step-00057/adapter",
+      "warm_start_adapter_hashes": {
+        "adapter_config.json": "01ef38f0b964ff5b9f7fb4930f5a2b8772a54e92ab1f192d33bd948bc1e19a60",
+        "adapter_model.safetensors": "b52d42334c87570cf8c4b94a3cebad4d256a4707bbbe95b85d2c92213adb94ff"
+      }
+    }
+  },
+  "verification": {
+    "limits": "No GPU, complete dataset, historical package unit suite or checkpoint weight bytes independently verified in this stage. Phase III monitor.py not in recovered executed snapshot; legacy monitor subcommand unavailable.",
+    "phase3": "8/8 original code hashes, 450 ordered presentation IDs from hash-verified train inputs, 57 sequential updates, scorer smoke tests",
+    "phase4": "10/10 original code hashes, manifest matches E1-E5 source-manifest hash, 800 ordered presentation IDs match manifest and 100 sequential updates; synthetic sampling and scorer smoke tests",
+    "syntax": "all recovered Python files parsed; both shell launchers bash -n passed"
+  }
+}

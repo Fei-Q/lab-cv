@@ -1,0 +1,14 @@
+**/__pycache__/
+**/.pytest_cache/
+**/data/
+**/frames/
+**/checkpoints/
+**/dataset_snapshot/
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.npy
+*.rgb
+*.zip
+*.tar.gz
