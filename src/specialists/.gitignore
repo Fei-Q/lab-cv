@@ -1,0 +1,15 @@
+**/__pycache__/
+**/.pytest_cache/
+**/input_manifest.json
+**/assets_full.txt
+**/assets_smoke.txt
+**/outputs/
+*.npy
+*.npz
+*.pth
+*.pt
+*.model
+*.mp4
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,95 @@
+{
+  "schema": "labcv.specialists.source.v1",
+  "original_archive": {
+    "filename": "labcv_gcp_inference_v1_1.zip",
+    "bytes": 55802,
+    "sha256": "7fe3dcd0b14789269fc048ae17923ff264e900b865c1f9ffc32d051124b59d7e",
+    "url": "https://drive.google.com/file/d/1kdg8NiXAaEXNJOldOjexixYtu9GUyE36/view",
+    "verified_all_13_file_git_blobs": true,
+    "original_common_sha256": "bb8ea9a2fe91e6ce9c53e79e2e488fc7b4cebc67665c76207e6a677f0a300fb1",
+    "archive_git_reference": "https://github.com/Fei-Q/lab-cv/tree/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/cv/sparse_v1_1"
+  },
+  "finebio_commit": "cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3",
+  "files": {
+    "native/common.py": {
+      "git_blob": "99bf2a1f456cdf032f58872bc4b6b6870cb61d7e",
+      "sha256": "598450b6c57c2921fa4831f341f701b1896e0630f09224d1bf4f8946535b2997",
+      "mode": "100644",
+      "source": "demo/third_party/specialist_runner/common.py",
+      "note": "Demo-compatible source; exactly one manifest-location line differs from original."
+    },
+    "native/temporal.py": {
+      "git_blob": "550d620cb60453484b6f246b52f6c288e8b8feeb",
+      "sha256": "0f0be8d1c41c3dbd3ad6a733f9fca7e10e42ec1eac8fdb0a5a4489de7d4c3e68",
+      "mode": "100644",
+      "source": "scripts/labcv_pipeline/cv/sparse_v1_1/temporal.py",
+      "note": "Exact original temporal inference code; also identical to demo copy."
+    },
+    "native/test_local.py": {
+      "git_blob": "3547ac6a07873d3bb154ada7791f7df43255ceb2",
+      "sha256": "24f1984aff5d4a9d97c0f63af5497ebe07e4671774464c35affa3fc2457096f5",
+      "mode": "100644",
+      "source": "scripts/labcv_pipeline/cv/sparse_v1_1/test_local.py",
+      "note": "Original six CPU tests; stage authorized original manifest/asset lists in isolated temp copy."
+    }
+  },
+  "new_test": {
+    "path": "test_evidence.py",
+    "git_blob": "b0414803fc1ec91ac40f1fcac4696601f88f4a40",
+    "sha256": "c46f8af3742e6be06b73bea23268739c5b6cdf809344fd62bc3f0232992dee92"
+  },
+  "external_inputs": {
+    "input_manifest_sha256": "23824e8d6f9a6ab923dc8a45bbaf5c33b9bca59cebf0a63b3e2ab82a6b7eaf48",
+    "assets_smoke_sha256": "92368cdbd893dfcac9947f4386b4d3a805eb4a6919820996a60b28264def3513",
+    "assets_full_sha256": "e3106791ca4bb1bb25b26e060eebdce3147a6cd1c7e7b11151990dccb8505a0a",
+    "mstcn_checkpoint_sha256": "54332a08f8be319ee81f0e2e98fc04c69dc467468d58a37501499f1e6e27e6df",
+    "actionformer_checkpoint_sha256": "20498a7a50ca028439c8320af73d60525097e38d5ea1e3555b4df3a1ed397fb4",
+    "test_prediction_archive_sha256": "50424cfcd84b45e1b8a87954550017235ec67b92627a52e000dba460604c2b88"
+  },
+  "canonical_evidence": {
+    "normalization": "../training/correction_supervised/base/build_evidence.py",
+    "grouping": "../training/correction_supervised/base/core.py",
+    "vocabulary": "../training/correction_supervised/base/reference/finebio_vocabulary_v1.json",
+    "atomic_floor": 0.2,
+    "atomic_cap": 96,
+    "fused_components": 244
+  },
+  "verification": {
+    "original_cpu_tests": "6/6",
+    "demo_compatible_cpu_tests": "6/6",
+    "new_evidence_tests": "4/4",
+    "real_features": [
+      {
+        "recording": "P32_06_01",
+        "model": "actionformer",
+        "shape": [
+          2355,
+          2048
+        ],
+        "dtype": "float32",
+        "sha256": "a621867b072a8f54694bf06c2a8121620bcefcb76cbda95939f61cadda556447"
+      },
+      {
+        "recording": "P05_04_02",
+        "model": "actionformer",
+        "shape": [
+          2083,
+          2048
+        ],
+        "dtype": "float32",
+        "sha256": "f4d1d75c2e688eef894a4c300c91875fbd14dc44be8b7dd8b564621d8a90a5b0"
+      },
+      {
+        "recording": "P05_04_02",
+        "model": "mstcn",
+        "shape": [
+          8331,
+          2048
+        ],
+        "dtype": "float32",
+        "sha256": "e9fd685ccb693f0b48fc1b1a82dccee52036b0db0e4b24eac294501d04576a77"
+      }
+    ],
+    "limits": "Feature validation confirms shape, dtype, finite values, and records digests; not fresh native predictions or complete dataset identity. No model weights or CUDA runtime loaded. Original test-cache generation driver/receipts not independently recovered; held-out evaluator uses frozen cached archive. Demo code untouched until Stage 5."
+  }
+}

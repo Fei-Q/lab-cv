@@ -25,6 +25,8 @@ Stage 2A source identity and CPU test results: [source manifest](../src/training
 
 Stage 2B: [initial model manifest](../src/training/initial_model/SOURCE_MANIFEST.json). All 18 executed code hashes match. The E0 manifest matches the completed correction-supervised run's source-manifest digest. Phase III's 450 presentations/57 updates and E0's 800 presentations/100 updates agree with archived logs; Phase III order was independently regenerated from hash-verified input order. Syntax and focused CPU checks passed; full GPU reproduction was not rerun.
 
+Stage 2D consolidates [native temporal specialists](../src/specialists/README.md) and documents the existing external-manifest adaptation. Original runner ZIP and all 13 original file Git identities matched, both original and adapted versions passed six CPU tests, four new evidence tests passed, and three available I3D feature arrays passed native validation. The original final evidence builder is referenced in the trainer, not duplicated. The test cache is external; its separate original generation driver/receipts have not been independently recovered. No fresh native inference or GPU environment install was performed.
+
 ## 2. Environment
 
 | Component | Executed configuration |
