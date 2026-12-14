@@ -25,12 +25,12 @@ See [demo instructions](demo/README.md) for example selection and optional Colab
 ## Approach
 
 ```text
-Laboratory video ───────────────────────────────────────┐
-MS-TCN++ step predictions ───┐                           │
-ActionFormer atomic evidence ├── Multimodal input ──────┼── Qwen3-VL + QLoRA
-Independent protocol context ┘                           │          │
-                                                         └──────────┘
-                                                       Execution log + corrections
+Laboratory video ───────────────┐
+MS-TCN++ step predictions ──────┤
+ActionFormer atomic evidence ───┼── Qwen3-VL + QLoRA
+Independent protocol context ───┘          │
+                                          ▼
+                             Execution log + corrections
 ```
 
 The initial reconstruction adapter (E0) is followed by five correction-supervised epochs (E1–E5), with reliability-masked targets for proposed corrections. The correction-supervised run comprises 644 optimizer updates and 5,137 example presentations. FineBio's recording-level splits are preserved. Prediction corruption and edited execution provide controlled challenge conditions, distinct from naturally occurring specialist errors.
