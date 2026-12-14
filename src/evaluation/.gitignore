@@ -1,0 +1,13 @@
+**/__pycache__/
+**/.pytest_cache/
+**/inputs/
+**/results/
+**/frame_cache/
+**/media_cache/
+*.mp4
+*.npy
+*.rgb
+*.safetensors
+*.zip
+*.tar
+*.tar.gz

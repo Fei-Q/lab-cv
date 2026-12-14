@@ -1,0 +1,59 @@
+{
+  "revision": "b5de4d4fe33c25175f7c795d8926a4915d264377",
+  "versions": {
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "bitsandbytes": "0.48.2",
+    "accelerate": "1.11.0"
+  },
+  "cap": 1408,
+  "max_tokens": 65536,
+  "attention": "sdpa",
+  "seed": 42,
+  "source_hashes": {
+    "core.py": "07c3c0934f1ab699f20f333ab5560abb26fede9917aea722829fc7e29b236a93",
+    "build_evidence.py": "afdcf61e9c31c4840ee5e8e037d797b1efaee63f0704cc10650bee02a412efd4",
+    "prepare_corrections.py": "946124da9ab8130f8a8e319ef057b04bd76b3c4f6b9c8ad1fb2d4299bbed85e0",
+    "correction_eval.py": "bae100aade2e36df0b67090c2116bcbc99c1bb379df8379b4266168f32606718",
+    "evaluate.py": "928b5dfd73acc9caf8b0df441a5b0c5557686b05a527d650690ff5cd0b5cfb4d",
+    "native_train.py": "8293534b3b81ffdd02eb84a5d1397d9c56d7ced56008910e0d767afb330fde6b",
+    "visual_media.py": "09f46485d9889ae4cba8690a76b68f6134f74b3e7f5bcf6ded5d03dd2b528e5c",
+    "modeling.py": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0",
+    "execution_data.py": "0edfdb7a84ef84a8f1a1e8ea753bac1d3fb1ff5408884b71889f7b0709a3e7b0",
+    "supervision.py": "4c787b1e889c17a6264c41507bd91dd6ef18f8b7491a356bd9fc876e2d72258a",
+    "sample_frames.py": "3b8a77ec1efb6c2ab6e5b1eee9a4e46f861188a2e29be4945a6ac6982a2af332",
+    "a3_media.py": "123aa790bf3710d70265005c1a6e796643e2c1743640c229479eafa7b4859abd",
+    "reference/finebio_vocabulary_v1.json": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+    "reference/protocols.json": "5b7b219f11fd57d8e7d7422f49a77ece412a5dfd86474c90d65ee1d29ded85a9",
+    "media_cache.py": "317c338073ef27cd248faf8082299fd229d47a49566abc6655b9cacfc2e259b9"
+  },
+  "adapters": {
+    "E0": {
+      "path": "/mnt/disks/labcv/phase4/runs/p4-v1/checkpoints/step-00100/adapter",
+      "hashes": {
+        "README.md": "6619e3df9a84b1cdac8b597f91884b8ff61b6080589fbbe9637e0873d3447b93",
+        "adapter_config.json": "0b8c9db7bc09f6af5b059c10d3681260db2fd153cc279bdb92f67f3ed4fe6f5d",
+        "adapter_model.safetensors": "f54f293803c7dba8c1fb4ad32cb26577cca474f528668424e67ab867dac5dba2"
+      }
+    },
+    "E3": {
+      "path": "/mnt/disks/labcv/phase4/runs/p4-correction-v1/checkpoints/step-00396/adapter",
+      "hashes": {
+        "README.md": "6619e3df9a84b1cdac8b597f91884b8ff61b6080589fbbe9637e0873d3447b93",
+        "adapter_config.json": "5a65a5490807fb1701238577380c757f22b89847571f6adbf6932a7135f4fe57",
+        "adapter_model.safetensors": "752241506504c07de71b8a904e46ad533e70e4f9dca65ea3fa69e58e6c9975c0"
+      }
+    },
+    "E5": {
+      "path": "/mnt/disks/labcv/phase4/runs/p4-correction-v1/checkpoints/step-00644/adapter",
+      "hashes": {
+        "README.md": "6619e3df9a84b1cdac8b597f91884b8ff61b6080589fbbe9637e0873d3447b93",
+        "adapter_config.json": "aca5e0959903ea23297bf5cfea965f61c8a4e302c95ba5a2b5d45839b3c06451",
+        "adapter_model.safetensors": "cce2e481409437833e6c9a1f213b78c63f3a652c87c89e2ec1a00aa7fb8e1abd"
+      }
+    }
+  },
+  "test_specialist_archive_sha256": "50424cfcd84b45e1b8a87954550017235ec67b92627a52e000dba460604c2b88"
+}

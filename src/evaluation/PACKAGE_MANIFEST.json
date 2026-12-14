@@ -1,0 +1,115 @@
+{
+  "description": "Exact recovered held-out and specialist analysis packages; newly added read-only regression separately marked. Historical development package identities recorded separately in SOURCE_MANIFEST.json at evaluation root.",
+  "files": {
+    "reconstruction/held_out/README.md": {
+      "git_blob": "f74d3b8731950e0fd89751b4dce5819f90914429",
+      "sha256": "81b0b4d4b181d22047f6462898fb99f93fbcbaee650a367a45a4d82f0ba095ce",
+      "mode": "100644",
+      "bytes": 6207,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/SHA256SUMS": {
+      "git_blob": "9943960f98c9e0261a5e443fee1891f761b6dfc5",
+      "sha256": "83bcd48f8e380fa287ea306479528a6ee1be752551fdc442dc033b0e6c74d4b5",
+      "mode": "100644",
+      "bytes": 404,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/final_test.py": {
+      "git_blob": "01e6279f494c87cbd96e9b7e888c9f7af8ba460b",
+      "sha256": "904373d2b4bb9a5874b73fb2157bf6d40d00dfa9537519f0f68c3ce62bc7e5fb",
+      "mode": "100644",
+      "bytes": 13788,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/frozen_config.json": {
+      "git_blob": "c8fc2301942472f510fbcf53872a29f35ab0eeea",
+      "sha256": "0e39145f550ecb640734601f460a97b2de4c9e0026a6d6cad567c591b8222ade",
+      "mode": "100644",
+      "bytes": 3148,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/launch.sh": {
+      "git_blob": "ba3dd07aca590c78315045451c2fac3d37f92a5d",
+      "sha256": "4cf8a0c724e91dcfa1e6fcc7ea29adebd477fa2fda9a65420ca79b0ffd0b704b",
+      "mode": "100755",
+      "bytes": 491,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/stage_test_assets.sh": {
+      "git_blob": "853b89186f8d1d646b3f49c4dad5941ab080feea",
+      "sha256": "89b05c4b259d94c02e847b639257e96745258d9f62114c74375ea3eda7cdb714",
+      "mode": "100755",
+      "bytes": 2168,
+      "origin": "LabCV_Final_Test_Setup(1).zip"
+    },
+    "reconstruction/held_out/verify_archive.py": {
+      "git_blob": "2ea54a1f54447b6c11301dd155b65f60b1a16a9c",
+      "sha256": "722596059f413e9963045991b3d01bad9dc11eda23bf1a74b7d3b9abaa4ba8bd",
+      "mode": "100644",
+      "bytes": 4269,
+      "origin": "Stage 2C new read-only regression"
+    },
+    "specialists/README.md": {
+      "git_blob": "ef1668f274be9f28c8a33940b56a0fb7d7bea90e",
+      "sha256": "607b4fc97788d456ba93b02b14a97f83c20e96d84324bd1f242dc57ce8af9813",
+      "mode": "100644",
+      "bytes": 8593,
+      "origin": "LabCV_Specialist_Analysis(1).zip"
+    },
+    "specialists/analyze.py": {
+      "git_blob": "8dff78beaa1641fb979fd9922ed450c5aa0ea4f7",
+      "sha256": "b092d7ad7c1b065fa4701516f826161776f71dcdfe9dd5fe9de3d921ab69dde5",
+      "mode": "100644",
+      "bytes": 18229,
+      "origin": "LabCV_Specialist_Analysis(1).zip"
+    },
+    "specialists/specialist_analysis.ipynb": {
+      "git_blob": "cb4bea24f1689a9f00b4f606bdb69b55a0150fec",
+      "sha256": "be73f6b8752b79f500929eced9dc0f9daabf70b2859d3e2191d35ceb79978a2a",
+      "mode": "100644",
+      "bytes": 5290,
+      "origin": "LabCV_Specialist_Analysis(1).zip"
+    },
+    "specialists/test_analysis.py": {
+      "git_blob": "3a980dad36e41204271f96b717717911ab27d25c",
+      "sha256": "2bce6ddcbbd56ba30dd5800cdedbdc71ac952240885a3fc0fd872990c421d8ec",
+      "mode": "100644",
+      "bytes": 2459,
+      "origin": "LabCV_Specialist_Analysis(1).zip"
+    },
+    "reconstruction/held_out/VERIFICATION.json": {
+      "git_blob": "7af500e30aa536883ceb9b811a866d475616a3bd",
+      "sha256": "b966d0ee052f3a4aca36ac953ad8f0ec389a2cac188d61afc95bbac715327edd",
+      "mode": "100644",
+      "bytes": 346,
+      "origin": "Stage 2C CPU verification"
+    }
+  },
+  "archives": {
+    "LabCV_Final_Test_Setup(1).zip": "f7f969f083a3d96e9e807116140938477c415a1777d33de79f59b8eac4cf951b",
+    "LabCV_Specialist_Analysis(1).zip": "d39b163e1cb0c371444e77b5972e84053f107086cbc04e1d22a9d09e4a8f0187",
+    "LabCV_Final_Test_Results.tar(1).gz": "9140a63d0739997440b441a5bb0f97451cf1583ad65f47dc5c573332b836a6c6"
+  },
+  "verification": {
+    "frozen_manifest": "8d5414602b75bf0e6657de7f4c319a53ad0fdef32c0c166a6bab8a194736807e",
+    "trainer_source_hashes": 15,
+    "frozen_data_hashes": 6,
+    "case_records": 1028,
+    "unique_model_cases": 608,
+    "byte_identical_reused_natural": 420,
+    "aggregate_tables": 8,
+    "condition_tables": 20,
+    "numeric_tolerance": 1e-12,
+    "status": "passed"
+  },
+  "specialist_tests": {
+    "passed": 6,
+    "real_data_rerun": false
+  },
+  "limitations": [
+    "No GPU inference or training",
+    "Development validation snapshots retained from existing GitHub archival packages; not fresh execution verification",
+    "Specialist full real-data rerun requires external raw annotations and specialist archive"
+  ]
+}
