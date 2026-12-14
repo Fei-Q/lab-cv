@@ -1,0 +1,14 @@
+{
+  "train/inputs.jsonl": "e3bcec94eee894159a318964915dc6e4f7b38b31adae0ce4e4c3de190f452ffd",
+  "train/targets.jsonl": "2cf3d25fea7f50a9081f13a073794fcd09b71bb051d1bec357c9368da1617f76",
+  "train/prompts.jsonl": "c5a10e9b2a15b1b5520a4a96dbb51b2f9a398267929baf193f6e75bcb38fce38",
+  "valid/inputs.jsonl": "72d1c22237b848cb35fa6c736469a1eb7882e930282165f0acc0929620552361",
+  "valid/targets.jsonl": "c3d19ab2add00395a7ee4c0c8d325bfa0a5d0da366c0d56a157d337333e4edaa",
+  "valid/prompts.jsonl": "0a181c94b9e971d2d081454bdcabafd53625e19823ff57c469fa2e5d18ca5f3c",
+  "provenance.jsonl": "75dec460e76b00312898c490a4a55579b709c4a8a4313aaccfb55ec502cffb91",
+  "edit_manifests.jsonl": "d348f46fe07d4b45c6670a00e68f533cc79ca8e8722f8dff665e2ac93e589677",
+  "source_inventory.json": "1d9ba499dc9e637ad1ea80e514d069e7b0cf5fab5a5039b9170c9ca9bc9d5f24",
+  "base_windows.jsonl": "a5933e9dfa44c618bd2f03091f8d7117903277fdcd0abed4d61523cef13d383b",
+  "summary.json": "0bf786bdc2eb6acb08f2c6db82e5eb75c527d4ddd59444aae7468d9ffe851039",
+  "config.json": "23c51dbbc73e823ce9eb9bb602a6ca69e43f8618f24ad4b1e0cf63d842be469b"
+}

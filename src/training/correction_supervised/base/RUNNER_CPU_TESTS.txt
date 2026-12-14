@@ -1,0 +1,27 @@
+test_duplicate (test_corrections.TestCorrections.test_duplicate) ... ok
+test_evidence_is_reference_only (test_corrections.TestCorrections.test_evidence_is_reference_only) ... ok
+test_full_package (test_corrections.TestCorrections.test_full_package) ... ok
+test_insert (test_corrections.TestCorrections.test_insert) ... ok
+test_merge (test_corrections.TestCorrections.test_merge) ... ok
+test_modify_both (test_corrections.TestCorrections.test_modify_both) ... ok
+test_modify_time (test_corrections.TestCorrections.test_modify_time) ... ok
+test_remove_unsupported (test_corrections.TestCorrections.test_remove_unsupported) ... ok
+test_retention (test_corrections.TestCorrections.test_retention) ... ok
+test_split (test_corrections.TestCorrections.test_split) ... ok
+test_virtual_repeat (test_corrections.TestCorrections.test_virtual_repeat) ... ok
+test_clips_and_frames (test_final_inputs.TestFinalInputs.test_clips_and_frames) ... ok
+test_exact_order (test_final_inputs.TestFinalInputs.test_exact_order) ... ok
+test_offset_overlap (test_final_inputs.TestFinalInputs.test_offset_overlap) ... ok
+test_overlay_exact (test_final_inputs.TestFinalInputs.test_overlay_exact) ... ok
+test_serialization_and_masks (test_final_inputs.TestFinalInputs.test_serialization_and_masks) ... ok
+test_unchanged_validation (test_final_inputs.TestFinalInputs.test_unchanged_validation) ... ok
+test_all_data_hashes_and_plans (test_runner.TestRunner.test_all_data_hashes_and_plans) ... ok
+test_correction_schema_and_match (test_runner.TestRunner.test_correction_schema_and_match) ... ok
+test_final_accumulation (test_runner.TestRunner.test_final_accumulation) ... ok
+test_lossless_cfr_cache_and_edited_order (test_runner.TestRunner.test_lossless_cfr_cache_and_edited_order) ... ok
+test_mask_modes_expansion_processor (test_runner.TestRunner.test_mask_modes_expansion_processor) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 5.006s
+
+OK

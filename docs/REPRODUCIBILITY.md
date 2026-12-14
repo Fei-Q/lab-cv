@@ -4,7 +4,7 @@ Operational and provenance guide for the completed project. Use [Methods](METHOD
 
 ## 1. Source of truth and repository transition
 
-The user-approved submission cleanup is tracked in [CLEANUP_PLAN.md](../CLEANUP_PLAN.md). Current cleanup checkout retains the old source paths until Stage 2. Do not use proposed src/ paths as if they already exist. The original tree is preserved at d4f704ad19e0e0695c59ef6abe7ed89bc992fbca. Recovered continuation and evaluation source packages are preserved at archive commit 5be65f8577ec6f8a065c06d4c960d09c418fd8c5.
+The user-approved submission cleanup is tracked in [CLEANUP_PLAN.md](../CLEANUP_PLAN.md). Stage 2A now consolidates the exact E1–E5 implementation in [src/training/correction_supervised/](../src/training/correction_supervised/README.md). Other source paths remain in their historical locations until the corresponding Stage 2 migrations. Legacy paths temporarily coexist to preserve links during migration. The original tree is preserved at d4f704ad19e0e0695c59ef6abe7ed89bc992fbca. Recovered continuation and evaluation source packages are preserved at archive commit 5be65f8577ec6f8a065c06d4c960d09c418fd8c5.
 
 | Workflow | Current source / authoritative package |
 | --- | --- |
@@ -20,6 +20,8 @@ The user-approved submission cleanup is tracked in [CLEANUP_PLAN.md](../CLEANUP_
 | Selected-window demo | [demo/README.md](../demo/README.md), [GPU_SETUP.md](../demo/GPU_SETUP.md) |
 
 Keep byte-exact package names and internal source layout. The hash-checked runner/patch chain is not a unified importable Python package; moving files into the new directory tree must not change their contents, working-directory assumptions, checked predecessors or manifests. Original staged training data and weights remain external. All recovered packages, source-file and data hashes, and verification status are in the [archive manifest](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/reproducibility/manifest.json) and [Phase IV source inventory](https://github.com/Fei-Q/lab-cv/blob/5be65f8577ec6f8a065c06d4c960d09c418fd8c5/scripts/labcv_pipeline/phase4/SOURCE_INVENTORY.json).
+
+Stage 2A source identity and CPU test results: [source manifest](../src/training/correction_supervised/SOURCE_MANIFEST.json) and [training guide](../src/training/correction_supervised/README.md). All 22 original base CPU tests, six GPU-patch CPU tests and four applicable continuation tests passed. One historical prefix test was skipped; the full 644-update, 5,137-presentation schedule independently matches the completed E5 archive. GPU reproduction was not rerun.
 
 ## 2. Environment
 

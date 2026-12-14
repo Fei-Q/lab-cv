@@ -1,0 +1,10 @@
+test_actual_archive_prefix (__main__.ContinuationTests.test_actual_archive_prefix) ... ok
+test_epoch_boundaries (__main__.ContinuationTests.test_epoch_boundaries) ... ok
+test_exact_plan (__main__.ContinuationTests.test_exact_plan) ... ok
+test_filter_no_duplication (__main__.ContinuationTests.test_filter_no_duplication) ... ok
+test_scheduler_and_optimizer_resume (__main__.ContinuationTests.test_scheduler_and_optimizer_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.011s
+
+OK

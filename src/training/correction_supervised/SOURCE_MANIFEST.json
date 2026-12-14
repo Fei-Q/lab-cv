@@ -1,0 +1,591 @@
+{
+  "archive_commit": "5be65f8577ec6f8a065c06d4c960d09c418fd8c5",
+  "description": "Exact source-only training snapshots. No data-bearing training package contents are published, except existing aggregate provenance and hash-pinned continuation schedule indexes. Original package names, content and source modes are recorded; archive copies preserve original package identity.",
+  "files": {
+    "base/CPU_TESTS.txt": {
+      "bytes": 1425,
+      "git_blob": "4499a6df2e0893638d9d394d1a3b88225b9762ca",
+      "mode": "100644",
+      "sha256": "9a4eb94c823c9e4b5a69591246161f2bb7390520d05771f91d6ff6d15ed70127",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/CPU_TESTS.txt"
+    },
+    "base/INPUTS.md": {
+      "bytes": 9003,
+      "git_blob": "5a42c9d64a8c0d0b1388648a4153aaafa72be03c",
+      "mode": "100644",
+      "sha256": "181db14fbaa7cc289d1fc56367be5163c6657bc85699f8e7aa0e19087df75c4b",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/INPUTS.md"
+    },
+    "base/README.md": {
+      "bytes": 12290,
+      "git_blob": "af8e8742b31236c11f89e6df9be8a931cf0153cb",
+      "mode": "100644",
+      "sha256": "c9e8d8b650a3e393ef40d015e95adc98bef773741bb130a4a62e559bc2b34584",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/README.md"
+    },
+    "base/RUNNER_CPU_TESTS.txt": {
+      "bytes": 1959,
+      "git_blob": "f140837f0617c8178b59dd607644e7a0a48d2fb4",
+      "mode": "100644",
+      "sha256": "6ccb789aaed109f82561d1844b08b56ec29d3e48edba0720588e345602cc8a1f",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/RUNNER_CPU_TESTS.txt"
+    },
+    "base/a3_media.py": {
+      "bytes": 4914,
+      "git_blob": "34b9cba302faa8795f8297232da578b2f167da91",
+      "mode": "100644",
+      "sha256": "123aa790bf3710d70265005c1a6e796643e2c1743640c229479eafa7b4859abd",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/a3_media.py"
+    },
+    "base/audit_extra.py": {
+      "bytes": 5392,
+      "git_blob": "d5f9d6c020f966512cea92e55a410a7a26bd8382",
+      "mode": "100644",
+      "sha256": "3452d4414e1986518136bcd89a83f77e6a1382b81448aea53a9d5b59b10fdeaf",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/audit_extra.py"
+    },
+    "base/build_evidence.py": {
+      "bytes": 6694,
+      "git_blob": "c861623d5eea6a14f1052da9b25cb7be89ed3da6",
+      "mode": "100644",
+      "sha256": "afdcf61e9c31c4840ee5e8e037d797b1efaee63f0704cc10650bee02a412efd4",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/build_evidence.py"
+    },
+    "base/core.py": {
+      "bytes": 20902,
+      "git_blob": "92913f61532107def17e5e28846a3cd5902b8846",
+      "mode": "100644",
+      "sha256": "07c3c0934f1ab699f20f333ab5560abb26fede9917aea722829fc7e29b236a93",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/core.py"
+    },
+    "base/correction_eval.py": {
+      "bytes": 5544,
+      "git_blob": "3f5e8cb09739d394e8eb295f91d736227c3e0e28",
+      "mode": "100644",
+      "sha256": "bae100aade2e36df0b67090c2116bcbc99c1bb379df8379b4266168f32606718",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/correction_eval.py"
+    },
+    "base/data_file_hashes.json": {
+      "bytes": 3164,
+      "git_blob": "5f3f0605b67913c019e8ec0b085ddd3f0312e7e9",
+      "mode": "100644",
+      "sha256": "0ccb09e798bbd5834369ffac1128cc7b70cebffa65ac99515d1ccca7bcecfe5c",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/data_file_hashes.json"
+    },
+    "base/evaluate.py": {
+      "bytes": 10242,
+      "git_blob": "da1af9e6b1f2189fac2b400822b6257fa0daa43b",
+      "mode": "100644",
+      "sha256": "928b5dfd73acc9caf8b0df441a5b0c5557686b05a527d650690ff5cd0b5cfb4d",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/evaluate.py"
+    },
+    "base/execution_data.py": {
+      "bytes": 6070,
+      "git_blob": "234c2bd6105a6d82c7e5c33438b08c23217ee7cd",
+      "mode": "100644",
+      "sha256": "0edfdb7a84ef84a8f1a1e8ea753bac1d3fb1ff5408884b71889f7b0709a3e7b0",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/execution_data.py"
+    },
+    "base/finalize_inputs.py": {
+      "bytes": 10926,
+      "git_blob": "316594e628974628ee54891397196131a3c6410d",
+      "mode": "100644",
+      "sha256": "e9fcbc0a4f43929d480cf456c1223f4c9078d7ef6ffe9b8ec1c2fa667b8f2e16",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/finalize_inputs.py"
+    },
+    "base/launch.sh": {
+      "bytes": 400,
+      "git_blob": "2872ecf0d91513ea8c5236a970473dd689ddacf7",
+      "mode": "100755",
+      "sha256": "109869c944ea1fb6a634ffed4f73c18f8fd8e8740f73a67311d85cff8c0173d5",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/launch.sh"
+    },
+    "base/media_cache.py": {
+      "bytes": 4936,
+      "git_blob": "b0e28f94ab3e7fe0df5ae326a7c0dda442c605ce",
+      "mode": "100644",
+      "sha256": "317c338073ef27cd248faf8082299fd229d47a49566abc6655b9cacfc2e259b9",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/media_cache.py"
+    },
+    "base/modeling.py": {
+      "bytes": 5505,
+      "git_blob": "bc60dd5a61e00c02603fd9f0710079a2bdf00d4b",
+      "mode": "100644",
+      "sha256": "dba538637928102cd5312d02f208f5ac71a8032dce2df3d1ee55ad3e69abb0e0",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/modeling.py"
+    },
+    "base/native_train.py": {
+      "bytes": 6804,
+      "git_blob": "a4004ee0061f690156eecf28c4bd9fb0d2c2eb52",
+      "mode": "100644",
+      "sha256": "8293534b3b81ffdd02eb84a5d1397d9c56d7ced56008910e0d767afb330fde6b",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/native_train.py"
+    },
+    "base/prepare_corrections.py": {
+      "bytes": 27832,
+      "git_blob": "3fad0488367238f558a5026252ec1409185ed530",
+      "mode": "100644",
+      "sha256": "946124da9ab8130f8a8e319ef057b04bd76b3c4f6b9c8ad1fb2d4299bbed85e0",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/prepare_corrections.py"
+    },
+    "base/prompts.py": {
+      "bytes": 1476,
+      "git_blob": "be47353da9f422bedd7d5e0bc602677843523dc5",
+      "mode": "100644",
+      "sha256": "0e3fb3861b9244adad7691115ab5c0e2f478941240f971a55cb8d4d7dd143681",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/prompts.py"
+    },
+    "base/reference/finebio_vocabulary_v1.json": {
+      "bytes": 81856,
+      "git_blob": "0e0e88d33f540f2eb178e3598f4f1030e68d55dc",
+      "mode": "100644",
+      "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/reference/finebio_vocabulary_v1.json"
+    },
+    "base/reference/protocols.json": {
+      "bytes": 19515,
+      "git_blob": "c19d7323a6eae5e63e95555be88a5bae3697aa59",
+      "mode": "100644",
+      "sha256": "5b7b219f11fd57d8e7d7422f49a77ece412a5dfd86474c90d65ee1d29ded85a9",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/reference/protocols.json"
+    },
+    "base/run_monitor.py": {
+      "bytes": 4928,
+      "git_blob": "3b511aefdaa2dd4a2ed4ea0d822025bf0f203732",
+      "mode": "100644",
+      "sha256": "7d0a2ebe9f0bf05c740facdf1f6b0c3b193d7c71c0e007da95d67f6b215fecaa",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/run_monitor.py"
+    },
+    "base/run_training.py": {
+      "bytes": 25277,
+      "git_blob": "ef36799415e16460b75f6df49039c2249340fe49",
+      "mode": "100644",
+      "sha256": "69e8ddfb983670a2207d735fc3064fb7b94e06f96263aec95b326411dd287aa3",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/run_training.py"
+    },
+    "base/sample_frames.py": {
+      "bytes": 5102,
+      "git_blob": "744c9ff99f6380381a87f4304e415e95e531a933",
+      "mode": "100644",
+      "sha256": "3b8a77ec1efb6c2ab6e5b1eee9a4e46f861188a2e29be4945a6ac6982a2af332",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/sample_frames.py"
+    },
+    "base/supervision.py": {
+      "bytes": 2314,
+      "git_blob": "352738d51dca013482b30ec70ae52a8877867e6f",
+      "mode": "100644",
+      "sha256": "4c787b1e889c17a6264c41507bd91dd6ef18f8b7491a356bd9fc876e2d72258a",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/supervision.py"
+    },
+    "base/telemetry.py": {
+      "bytes": 2699,
+      "git_blob": "dc4194fb03b6a1b34e9eee4ce39874ef35b0076b",
+      "mode": "100644",
+      "sha256": "f50fd44a0d02accad498c826193b7fe9bbeeb073e881a0adee1e94a0215825e7",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/telemetry.py"
+    },
+    "base/test_corrections.py": {
+      "bytes": 4765,
+      "git_blob": "5ca52a6429b6cf777cecd979a0f0a9153ace7f38",
+      "mode": "100644",
+      "sha256": "211061c52ec28a93d54cdc3507aee4776283adc93d507e13e37640b1c178f2e0",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/test_corrections.py"
+    },
+    "base/test_final_inputs.py": {
+      "bytes": 5438,
+      "git_blob": "0b93619741d5927fff136aeb9fc41ee8060df6d5",
+      "mode": "100644",
+      "sha256": "b48fce36e9ea31437dd9d4a28b71a2706c2f923f038721129b70cc5430c5faa7",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/test_final_inputs.py"
+    },
+    "base/test_runner.py": {
+      "bytes": 5904,
+      "git_blob": "434dda62f28b3dcf1d57a0b79c3fba9dcf120535",
+      "mode": "100644",
+      "sha256": "fb445c899787fe4495ed04f9f7d23f95672bdab7303468fe25e61a77eb5dec01",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/test_runner.py"
+    },
+    "base/verify_tokens.sh": {
+      "bytes": 367,
+      "git_blob": "b7b8adcc45521cb2004b74c924f398a42d4ff23d",
+      "mode": "100755",
+      "sha256": "678ba008a2ce63058b6bd0e98603943563d2ced60f1853df16f4bc4bcf39593c",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/verify_tokens.sh"
+    },
+    "base/verify_tokens_vm.py": {
+      "bytes": 4269,
+      "git_blob": "7e1359c6dc7c0250e5606b55b661e36375e34b95",
+      "mode": "100644",
+      "sha256": "5ead68ff95fe0472421071ff7bf6421630e3ee2f5a890be140f261032b5447b9",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/verify_tokens_vm.py"
+    },
+    "base/visual_media.py": {
+      "bytes": 8050,
+      "git_blob": "ec78724e9d5300c0f7678fda90f2f7bca3537387",
+      "mode": "100644",
+      "sha256": "09f46485d9889ae4cba8690a76b68f6134f74b3e7f5bcf6ded5d03dd2b528e5c",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/visual_media.py"
+    },
+    "continuation/CPU_TESTS.txt": {
+      "bytes": 534,
+      "git_blob": "d210a5d67e09b8a6798e156064b77dd690d20770",
+      "mode": "100644",
+      "sha256": "675e4c5d7dddb19fe371490c3d6d8671927b0366293439d6c7d0e5d477eef513",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/CPU_TESTS.txt"
+    },
+    "continuation/PREFLIGHT_PREVIEW.json": {
+      "bytes": 819,
+      "git_blob": "ce949f6120d48c2dd164c076551c45172d5acab6",
+      "mode": "100644",
+      "sha256": "818cd366951cdf9500896bf43b2d40cc43a18bf788ea8fc60ea3092880dbffba",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/PREFLIGHT_PREVIEW.json"
+    },
+    "continuation/README.md": {
+      "bytes": 5251,
+      "git_blob": "f32fb8718a01bd45383361289e9c6ee2e84cc28b",
+      "mode": "100644",
+      "sha256": "656ebfa8524fee069d4a8250f0ae6c8820acb274b9e1946cc8c189132b6a1cda",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/README.md"
+    },
+    "continuation/SHA256SUMS": {
+      "bytes": 824,
+      "git_blob": "ab8ae939409521dc4af05e885e298d54fa202c11",
+      "mode": "100644",
+      "sha256": "b672082e67770a07ebce85ab2c5c2b8ce8454d8c48b1a18a3de3ac9ccdb46f4f",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/SHA256SUMS"
+    },
+    "continuation/continuation_plan.py": {
+      "bytes": 2523,
+      "git_blob": "9835016986d22a2252563be0e233decb7722789b",
+      "mode": "100644",
+      "sha256": "93b91faa13bb0e984fb99836d970598e0ed13528c234fd35726f842df05ef5cf",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/continuation_plan.py"
+    },
+    "continuation/continue_training.py": {
+      "bytes": 35145,
+      "git_blob": "59dae302563d53ae6118fd6a51173f1efe54b5c1",
+      "mode": "100644",
+      "sha256": "11812ac9c021f616d054a090b74744d8e59629febe73ee06f9904b842d018804",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/continue_training.py"
+    },
+    "continuation/filtered_plan.json": {
+      "bytes": 80259,
+      "git_blob": "3ca5d5065689cdd06bc0362bd73a671365d0ad8f",
+      "mode": "100644",
+      "sha256": "6445ec4272bec0d50c957d5fa2f703eb3f780065c48add9c154b8c3ec9d42be2",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/filtered_plan.json"
+    },
+    "continuation/launch.sh": {
+      "bytes": 461,
+      "git_blob": "e55181e462e5dcd8a6a9cf2e82704afa30b52be0",
+      "mode": "100755",
+      "sha256": "ffa3d33e4521e21816e2ff811eeb0289227c46a0d005affcb6efc14dd6358669",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/launch.sh"
+    },
+    "continuation/resume.sh": {
+      "bytes": 884,
+      "git_blob": "ecfc9a510a1fb7999f1dbdfd9b551ccdc2275971",
+      "mode": "100755",
+      "sha256": "c9fc2b0ae1e20bb397b10e69c9a0412758668659bc025fd0280663ce5b7178fc",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/resume.sh"
+    },
+    "continuation/run_monitor.py": {
+      "bytes": 5060,
+      "git_blob": "be89ee19bfebe91a61e29ba5e2ea6541073da904",
+      "mode": "100644",
+      "sha256": "7a0b5ffd3c1a3b983ce402737d55a52747c0a39f7e13930ea6ceb5abfe42fb1b",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/run_monitor.py"
+    },
+    "continuation/test_continuation.py": {
+      "bytes": 3504,
+      "git_blob": "8b0d3a8258f0fd5e6ef93e7ef88178659cfc4d7c",
+      "mode": "100644",
+      "sha256": "6e835be3f6f74f8b88886f4bfac40126fe7df98abcf6db4bf695a2d6c9c9c516",
+      "source": "LabCV_Correction_Continuation.zip:LabCV_Correction_Continuation/test_continuation.py"
+    },
+    "epoch4/README.md": {
+      "bytes": 2199,
+      "git_blob": "89e1c35edbc182e627f1ef1361450e83e11d6ffb",
+      "mode": "100644",
+      "sha256": "176175b902d9dc60c40902017f708cc00f733081cd8c301a537973fe7264d9f6",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/README.md"
+    },
+    "epoch4/SHA256SUMS": {
+      "bytes": 649,
+      "git_blob": "a38d2f2020c5044dd7121b5a99422021791d0bd7",
+      "mode": "100644",
+      "sha256": "73745846c36afd546751343353f4b6946216cae5bc79a53a7bced01bfba61012",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/SHA256SUMS"
+    },
+    "epoch4/continuation_plan.py": {
+      "bytes": 2523,
+      "git_blob": "9835016986d22a2252563be0e233decb7722789b",
+      "mode": "100644",
+      "sha256": "93b91faa13bb0e984fb99836d970598e0ed13528c234fd35726f842df05ef5cf",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/continuation_plan.py"
+    },
+    "epoch4/continue_training.py": {
+      "bytes": 36723,
+      "git_blob": "35e042171425301e29efd79a0851013320fdc10d",
+      "mode": "100644",
+      "sha256": "39655216a2d914dd9e5e85a27bee89839e9b1e2217bad83610f6dfd494e0b24b",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/continue_training.py"
+    },
+    "epoch4/epoch4_plan.py": {
+      "bytes": 846,
+      "git_blob": "7f146d4feb309050de44d73ceee3263a9f55f494",
+      "mode": "100644",
+      "sha256": "5bb6d152c7b81933795fb8d0446983b57f0df9e1727a9221b5bed085ea35c084",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/epoch4_plan.py"
+    },
+    "epoch4/filtered_plan.json": {
+      "bytes": 80259,
+      "git_blob": "3ca5d5065689cdd06bc0362bd73a671365d0ad8f",
+      "mode": "100644",
+      "sha256": "6445ec4272bec0d50c957d5fa2f703eb3f780065c48add9c154b8c3ec9d42be2",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/filtered_plan.json"
+    },
+    "epoch4/launch.sh": {
+      "bytes": 461,
+      "git_blob": "e55181e462e5dcd8a6a9cf2e82704afa30b52be0",
+      "mode": "100755",
+      "sha256": "ffa3d33e4521e21816e2ff811eeb0289227c46a0d005affcb6efc14dd6358669",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/launch.sh"
+    },
+    "epoch4/resume.sh": {
+      "bytes": 246,
+      "git_blob": "3e3c0d0fc78c44178d433a208513dfd04e1b3785",
+      "mode": "100644",
+      "sha256": "576545d559a8bf9f9cbc1b6a610ba3aa23c879175dce931accfc67ac723f404b",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/resume.sh"
+    },
+    "epoch4/run_monitor.py": {
+      "bytes": 5103,
+      "git_blob": "cc05464213ca9c43fe6579057bf350b18912f616",
+      "mode": "100644",
+      "sha256": "733aef294ced7909e13810ca3fff5cdb9a4f58feef137f407fa5580f074c1e1d",
+      "source": "LabCV_Correction_Epoch4.zip:LabCV_Correction_Epoch4/run_monitor.py"
+    },
+    "epoch5/SHA256SUMS": {
+      "bytes": 654,
+      "git_blob": "728d4e29538b955789858e1176954d6a740abce6",
+      "mode": "100644",
+      "sha256": "a4598189b0b3409a01dd3421745a8ffa67506fb8adda4816bbf00c8b030e483a",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/SHA256SUMS"
+    },
+    "epoch5/continuation_plan.py": {
+      "bytes": 2523,
+      "git_blob": "9835016986d22a2252563be0e233decb7722789b",
+      "mode": "100644",
+      "sha256": "93b91faa13bb0e984fb99836d970598e0ed13528c234fd35726f842df05ef5cf",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/continuation_plan.py"
+    },
+    "epoch5/continue_training.py": {
+      "bytes": 38614,
+      "git_blob": "417a1f308207ded175b25d5b9ecaa480f4dc6867",
+      "mode": "100644",
+      "sha256": "0c743c1d9cfb5f912f128aed642a5fb0f1e55b761ce9026dbd4122e55203ba4b",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/continue_training.py"
+    },
+    "epoch5/epoch4_plan.py": {
+      "bytes": 846,
+      "git_blob": "7f146d4feb309050de44d73ceee3263a9f55f494",
+      "mode": "100644",
+      "sha256": "5bb6d152c7b81933795fb8d0446983b57f0df9e1727a9221b5bed085ea35c084",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/epoch4_plan.py"
+    },
+    "epoch5/epoch5_plan.py": {
+      "bytes": 916,
+      "git_blob": "b5c0c9e04559e956f61c10cf8dc5b36b3a98f166",
+      "mode": "100644",
+      "sha256": "578a23f116e60a781f3080a7631ccb0795a820459ceaf8953f1b57c0154262f9",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/epoch5_plan.py"
+    },
+    "epoch5/filtered_plan.json": {
+      "bytes": 80259,
+      "git_blob": "3ca5d5065689cdd06bc0362bd73a671365d0ad8f",
+      "mode": "100644",
+      "sha256": "6445ec4272bec0d50c957d5fa2f703eb3f780065c48add9c154b8c3ec9d42be2",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/filtered_plan.json"
+    },
+    "epoch5/launch.sh": {
+      "bytes": 461,
+      "git_blob": "e55181e462e5dcd8a6a9cf2e82704afa30b52be0",
+      "mode": "100755",
+      "sha256": "ffa3d33e4521e21816e2ff811eeb0289227c46a0d005affcb6efc14dd6358669",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/launch.sh"
+    },
+    "epoch5/resume.sh": {
+      "bytes": 262,
+      "git_blob": "f1d7b1c25148d1118fa66b486c2a2dca33c7f592",
+      "mode": "100755",
+      "sha256": "c81027c3b9bbdcf4fc7533ef9add4ceeb95e3a4a99242cca9408e733c05081fe",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/resume.sh"
+    },
+    "epoch5/run_monitor.py": {
+      "bytes": 5112,
+      "git_blob": "207ec4aa411b79aa3fa90f52eef64d2dfbed7bad",
+      "mode": "100644",
+      "sha256": "786019dc24046a6240cad72dcecfe9b58afc7ed25256041bac3fa1c6d00bb3f1",
+      "source": "LabCV_Correction_Epoch5.zip:LabCV_Correction_Epoch5/run_monitor.py"
+    },
+    "evaluate_epoch3.py": {
+      "bytes": 12128,
+      "git_blob": "16c373e064efc57281e554e761ca61bf0deb3e78",
+      "mode": "100644",
+      "sha256": "c4f9d5f75f0a27155c6164b9d06341756df67ea50cf3076b20e1415916b1bf1d",
+      "source": "LabCV_Evaluate_Epoch3.py"
+    },
+    "patches/cpu_prefetch/README.md": {
+      "bytes": 3594,
+      "git_blob": "4c575d20ed00cb9ef056956e613d58334b05b329",
+      "mode": "100644",
+      "sha256": "f2ba5dbfe8774cf88fc24b50efad3391fb6719c8b9cea59e3e74891383ede640",
+      "source": "LabCV_Correction_Speed_Patch.zip:LabCV_Correction_Speed_Patch/README.md"
+    },
+    "patches/cpu_prefetch/SHA256SUMS": {
+      "bytes": 82,
+      "git_blob": "6fc1ef55e447cc350eea6b219daff62497f0f82c",
+      "mode": "100644",
+      "sha256": "bc0966d78e39b97441922890698a6647a03e65f64e2720a338bf631c9d07bb7e",
+      "source": "LabCV_Correction_Speed_Patch.zip:LabCV_Correction_Speed_Patch/SHA256SUMS"
+    },
+    "patches/cpu_prefetch/apply.sh": {
+      "bytes": 3629,
+      "git_blob": "5825d31b906cbf236d40db0e2761e60b11752f36",
+      "mode": "100755",
+      "sha256": "a9704e3ade5364359c272518fbfab7bc702c057e2bf5b9bd415feb41c8936b10",
+      "source": "LabCV_Correction_Speed_Patch.zip:LabCV_Correction_Speed_Patch/apply.sh"
+    },
+    "patches/cpu_prefetch/run_training.py": {
+      "bytes": 27846,
+      "git_blob": "2528d73de3d0bce959ed263302817ee52a933910",
+      "mode": "100644",
+      "sha256": "315287fe5d8de00e89ef2ea444a355c3b1a784102617c9d67fdbffe382dee47f",
+      "source": "LabCV_Correction_Speed_Patch.zip:LabCV_Correction_Speed_Patch/run_training.py"
+    },
+    "patches/gpu_speed/CPU_TESTS.txt": {
+      "bytes": 690,
+      "git_blob": "b2a403cf94b1d837da6eb800465f4cebcb791c6c",
+      "mode": "100644",
+      "sha256": "65f92f26857a7428fecb66739ec2f9960eb406c2f0e06d605e59b66e10735495",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/CPU_TESTS.txt"
+    },
+    "patches/gpu_speed/README.md": {
+      "bytes": 7869,
+      "git_blob": "f55a49c7750a459e5f96a11d5354d08bbd169890",
+      "mode": "100644",
+      "sha256": "8f9f4d72c3a0418030a7de326a63309b11ce417077d85c2ccfb84308c3538529",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/README.md"
+    },
+    "patches/gpu_speed/SHA256SUMS": {
+      "bytes": 236,
+      "git_blob": "df8328a8ae6af36758f0a362353a9d1b166a4d48",
+      "mode": "100644",
+      "sha256": "5ffdb30226c5eec491dcbd79a4b355b9fb0b1358e89438682a91d764582d0209",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/SHA256SUMS"
+    },
+    "patches/gpu_speed/apply.sh": {
+      "bytes": 3309,
+      "git_blob": "c113934a93b0cc6ee0e91dba522e35b0782df328",
+      "mode": "100755",
+      "sha256": "a9344f6e863bb5591bbfd5d1449b49886220a9c943b641173de65da5f2ae3b18",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/apply.sh"
+    },
+    "patches/gpu_speed/gpu_speed.py": {
+      "bytes": 22374,
+      "git_blob": "aa75dd1e02b62b393e478471c9507f6694dce11c",
+      "mode": "100644",
+      "sha256": "f2beaaaac551f2b37c5050442a7308130c6ae720bac78a4e7759966563a2a73b",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/gpu_speed.py"
+    },
+    "patches/gpu_speed/run_training.py": {
+      "bytes": 32051,
+      "git_blob": "3a27061783e27cee5322fcc2e5021b4b96eb5365",
+      "mode": "100644",
+      "sha256": "7de913600a4ed0683d097a5a62edc1da26b3d4de45994476e1242aa448cf533c",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/run_training.py"
+    },
+    "patches/gpu_speed/test_gpu_speed.py": {
+      "bytes": 5105,
+      "git_blob": "dd458d9dcf5ac04de18eeae3d03f351534044317",
+      "mode": "100644",
+      "sha256": "a6c3bbad2c03dcb18982f7176ac05c0d69eb61226b84f328dffc3bd7a1d785a5",
+      "source": "LabCV_Correction_GPU_Patch.zip:LabCV_Correction_GPU_Patch/test_gpu_speed.py"
+    },
+    "provenance/data__source_hashes.json": {
+      "bytes": 1101,
+      "git_blob": "6b0128607fa6422e64305a349efd12895a0bd2cd",
+      "mode": "100644",
+      "sha256": "859c2db7c9f173d70c9a07881bc335cdfc619cd21bfafabf8af7e56c0619eb96",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/data/source_hashes.json"
+    },
+    "provenance/data__source_manifest_sha256.json": {
+      "bytes": 67,
+      "git_blob": "bd82ab45a96903543af361becee67af8c126edc3",
+      "mode": "100644",
+      "sha256": "492c694531930d2e086106a66933e4c9f1c0623a4cc64ddc22fc9563fa48b038",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/data/source_manifest_sha256.json"
+    },
+    "provenance/data__training_input_summary.json": {
+      "bytes": 6467,
+      "git_blob": "192a950cc00217c8b437e1be8c4cf498349f9a4a",
+      "mode": "100644",
+      "sha256": "08c9e52b9c013969bfbc92e2a34a5f6af0bf891309a9c3d558dfa46ceecf9ccd",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/data/training_input_summary.json"
+    },
+    "provenance/provenance__visual_audit__summary.json": {
+      "bytes": 1331,
+      "git_blob": "0ccccd403fb0975c9b65c111155cd4de73800ab8",
+      "mode": "100644",
+      "sha256": "1cf9d17a1916579e7e1df44e04e7ef813b6675d43704bfd65dcac0d6cb67a724",
+      "source": "LabCV_Correction_Training_Run.zip:LabCV_Correction_Training_Run/provenance/visual_audit/summary.json"
+    }
+  },
+  "packages": {
+    "LabCV_Correction_Continuation.zip": {
+      "bytes": 32372,
+      "sha256": "251cf396bbe166b66f327667f0a7428b55479200063eb6c87fc6af3809af13cd"
+    },
+    "LabCV_Correction_Epoch4.zip": {
+      "bytes": 28914,
+      "sha256": "168d0dc2711e6f6bfb49052b3553bb36ec7ce343dfdab3096d00eb1a8aada4e7"
+    },
+    "LabCV_Correction_Epoch5.zip": {
+      "bytes": 28199,
+      "sha256": "57b4b6f2b223a86850c926ae65357bb45a8e809e3b3b1ce973d021dc40484094"
+    },
+    "LabCV_Correction_GPU_Patch.zip": {
+      "bytes": 26343,
+      "sha256": "2478050e2ad574dc6099f50217cacacfbcb47e789b2b287659d311e2ead56a1d"
+    },
+    "LabCV_Correction_Speed_Patch.zip": {
+      "bytes": 13866,
+      "sha256": "a8681aab055bba08d74f893aa4460f5d6cc7078919b4ea52c57358e3f1cbeff2"
+    },
+    "LabCV_Correction_Training_Run.zip": {
+      "bytes": 2259238,
+      "sha256": "62fd59e8699c663cf252f176626fa9a460f860aa487053ae53fc5f6d51384b1b"
+    }
+  },
+  "verification": {
+    "actual_archive": "LabCV_Epoch5_Results.tar.gz",
+    "archive_presentations_matched": 5137,
+    "archive_updates_matched": 644,
+    "base_cpu_tests": 22,
+    "continuation_cpu_tests_passed": 4,
+    "continuation_cpu_tests_skipped": 1,
+    "continuation_pinned_files_matched": {
+      "E2-E3": 5,
+      "E4": 6,
+      "E5": 8
+    },
+    "cpu_runtime": "Python 3.13.5; torch 2.10.0+cpu; numpy 2.3.5; scipy 1.17.0; ffmpeg available",
+    "gpu_patch_cpu_tests": 6,
+    "gpu_reexecution": "not performed",
+    "original_code_hashes_matched": 24,
+    "original_data_hashes_matched": 30,
+    "reference_hashes_matched": 2,
+    "skip_reason": "Original prefix test expects STEP100_ARCHIVE with earlier log ending <=396; full E5 sequence independently checked below."
+  }
+}

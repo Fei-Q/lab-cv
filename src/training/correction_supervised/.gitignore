@@ -1,0 +1,13 @@
+# Original training inputs and locally staged artifacts must not enter Git.
+/base/data/
+/base/provenance/
+**/__pycache__/
+**/.pytest_cache/
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.npy
+*.rgb
+*.zip
+*.tar.gz

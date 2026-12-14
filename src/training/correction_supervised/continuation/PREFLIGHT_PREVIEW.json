@@ -1,0 +1,48 @@
+{
+  "first_epoch": 1177,
+  "additional_epochs": [
+    990,
+    990
+  ],
+  "excluded": 187,
+  "updates": 396,
+  "presentations": 3157,
+  "validation": 136,
+  "screen": 52,
+  "recordings": 166,
+  "unique_source_frames": 81294,
+  "original_config": {
+    "seed": 42,
+    "rank": 16,
+    "alpha": 32,
+    "lora_dropout": 0.05,
+    "lr": 2e-05,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.05,
+    "grad_clip": 1.0,
+    "accumulation": 8,
+    "attention": "sdpa",
+    "max_tokens": 65536,
+    "cap_floor": 1024,
+    "cap_max": 4096,
+    "checkpoints_every": 5,
+    "screen_steps": [
+      50,
+      100,
+      148
+    ]
+  },
+  "continuation": {
+    "peak_lr": 1e-05,
+    "warmup_updates": 13,
+    "screen_steps": [
+      50,
+      100,
+      148,
+      272,
+      396
+    ]
+  }
+}
