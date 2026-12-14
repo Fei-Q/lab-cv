@@ -6,7 +6,15 @@ from labcv_demo.media import source_path
 
 def main():
     root=Path(__file__).resolve().parent;assets=stage_inputs(root)
-    for case in available_cases(assets):
+    staged=available_cases(assets)
+    src=find_archive(root)
+    if src:
+        with zipfile.ZipFile(src) as z:
+            # A declared v5 archive must never produce a three-example success.
+            declared={x['case_id'] for x in json.loads(z.read('asset_manifest.json'))['cases']}
+            if DEMO_CASE in declared or src.name.startswith('LabCV_demo_assets_private_v5'):
+                assert set(staged)==set(CASES)
+    for case in staged:
         p,m,x=load_example(assets,case);b,e,r=replay(p);verify_case(b);verify_case(e)
         h=render_html(m,x,b,e,r,p/'clip_preview.mp4',correction_consistency=(e['correction_score'].get('consistency') or {}).get('consistent'))
         assert '<details class="execution-log"><summary>View complete execution log' in h

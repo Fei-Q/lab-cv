@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parent
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--assets',type=Path,help='Authorized v5 or v4 data archive (otherwise auto-detect)')
+    p.add_argument('--assets',type=Path,help='Authorized v5 or v4 data archive (otherwise auto-detect in assets/archives/ or legacy locations)')
     p.add_argument('--example',default='P4_VALID_0024_01',choices=['P4_VALID_0024_01','P4_VALID_0003_01','P4_VALID_0007_03','P4_VALID_0010_02'])
     p.add_argument('--mode',default='replay',choices=['replay','vlm','specialists_vlm'])
     p.add_argument('--config',type=Path,help='Optional local GPU/asset-path configuration')

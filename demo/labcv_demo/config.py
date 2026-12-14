@@ -18,7 +18,21 @@ def config(root):
         'finebio_data':str(home/'labcv-data/FineBio_data'),
         'specialist_manifest':str(root/'demo_assets/specialist/input_manifest.json'),
     }
+    asset_root=root.parent/'assets'
+    local={
+        'media_root':asset_root/'finebio/sample/media',
+        'trainer':asset_root/'finebio/prepared/LabCV_Correction_Training_Run',
+        'checkpoint':asset_root/'checkpoints/E5',
+        'hf_home':asset_root/'checkpoints/hf_cache',
+        'specialist_python':asset_root/'env_temporal/bin/python',
+        'specialist_runner':root.parent/'src/specialists/native',
+        'finebio_repo':asset_root/'finebio/FineBio',
+        'finebio_data':asset_root/'finebio/sample/FineBio_data',
+    }
+    for key, value in local.items():
+        if value.exists():defaults[key]=str(value)
     path=Path(os.environ.get('LABCV_CONFIG',str(root/'config.local.json'))).expanduser()
+    if os.environ.get('LABCV_CONFIG') and not path.is_file():raise FileNotFoundError(f'Explicit configuration does not exist: {path}')
     supplied=json.loads(path.read_text()) if path.is_file() else {}
     unknown=set(supplied)-set(defaults)
     if unknown:raise ValueError(f'Unknown config settings: {sorted(unknown)}')

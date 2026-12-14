@@ -46,7 +46,7 @@ def main():
     staged=available_cases(assets)
     for case,label in CASES.items():
         if case not in staged:
-            message='Example 4 is not staged. Supply the v5 archive using --assets /absolute/path/to/LabCV_demo_assets_private_v5.zip.'
+            message='Example 4 is not staged. Supply the v5 archive in assets/archives/ or using --assets.'
             print(message)
             rows.append(f'<li>{html.escape(label)} <small>{html.escape(message)}</small></li>')
             continue

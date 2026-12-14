@@ -2,7 +2,7 @@
 """Stage authorized data locally. No remote access, no publication."""
 from pathlib import Path
 import argparse,zipfile,shutil,os,tempfile
-from labcv_demo.replay import CASES,stage_inputs,load_example
+from labcv_demo.replay import available_cases,stage_inputs,load_example
 from labcv_demo.media import source_path,make_preview
 from labcv_demo.config import config
 
@@ -30,7 +30,7 @@ def stage_features(archive,data):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent);p.add_argument('--assets',type=Path);p.add_argument('--media-root',type=Path);p.add_argument('--features-zip',type=Path);p.add_argument('--finebio-data',type=Path);a=p.parse_args();root=a.root.resolve();cfg=config(root);assets=stage_inputs(root,a.assets)
     if a.features_zip:stage_features(a.features_zip,a.finebio_data or cfg['finebio_data'])
-    for i in CASES:
+    for i in available_cases(assets):
         path,m,x=load_example(assets,i);clip=path/'clip_preview.mp4';src=source_path(a.media_root or cfg['media_root'],m['recording'])
         if not clip.exists() and src:make_preview(src,clip,m)
         print(i, 'video ready' if clip.exists() else 'video missing (CPU timeline still works)', m['drive']['video'])
