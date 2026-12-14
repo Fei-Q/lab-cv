@@ -48,10 +48,10 @@ When prompted, upload the **one private data ZIP**. It is staged automatically. 
 | Case | Recording | Interval (original recording) | Demonstration |
 |---|---|---|---|
 | `P4_VALID_0003_01` | P32_06_01 | 26.5942–52.1845 s | Normal reconstruction |
-| `P4_VALID_0007_03` | P05_03_01 | 10.6126–40.0380 s | Controlled specialist corruption; missing-step recovery |
+| `P4_VALID_0007_03` | P05_03_01 | 10.6126–40.0380 s | Missing-step reconstruction under controlled input corruption; incomplete explicit reporting |
 | `P4_VALID_0024_01` (default) | P05_04_02 | 184.2294–208.2294 s | Timing corrections; correction/log inconsistency |
 
-The controlled case deliberately removes specialist hypotheses; it is not a naturally occurring model failure. The displayed video is a compressed preview, not an exact inference input. Reference labels are evaluation-only, and protocol expectations are not observations. Word-token F1 measures lexical overlap rather than semantic equivalence or independently verified correctness.
+The controlled case deliberately removes two specialist pipetting hypotheses; it is not a naturally occurring model failure. The archived E5 output reconstructs both omitted steps and matches all four annotated steps at temporal IoU ≥ 0.5, but reports zero explicit corrections. The shared HTML/notebook viewer distinguishes computed log differences from original correction records. This is a reconstruction success under the specified matching criterion and an explicit reporting limitation, not evidence of perfect timing or visual correctness. The displayed video is a compressed preview, not an exact inference input. Reference labels are evaluation-only, and protocol expectations are not observations. Word-token F1 measures lexical overlap rather than semantic equivalence or independently verified correctness.
 
 ## 3. Optional fresh GPU inference
 
@@ -89,4 +89,4 @@ GPU modes are implemented but have not been smoke-tested with the actual checkpo
 
 ## 5. Verification
 
-`python demo/launch.py --test` checks all three case identities and archived counts and recomputes six metrics for each model across 136 paired validation examples. This checks parsed-output annotation agreement, not model training or generation. See [TEST_STATUS.md](TEST_STATUS.md) for the v4 checks and limitations. The approved v3 viewer and model-scoring implementation have been retained. No new training or paid compute is part of this package.
+`python demo/launch.py --test` checks all three case identities and archived counts and recomputes six metrics for each model across 136 paired validation examples. This checks parsed-output annotation agreement, not model training or generation. See [TEST_STATUS.md](TEST_STATUS.md) for the v4 checks and limitations. The shared viewer includes the revised input/output labels and log-change comparison; the model-scoring implementation is unchanged. No new training or paid compute is part of this package.

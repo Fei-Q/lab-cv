@@ -10,9 +10,15 @@ def main():
         p,m,x=load_example(assets,case);b,e,r=replay(p);verify_case(b);verify_case(e)
         h=render_html(m,x,b,e,r,p/'clip_preview.mp4',correction_consistency=(e['correction_score'].get('consistency') or {}).get('consistent'))
         assert '<details class="execution-log"><summary>View complete execution log' in h
-        assert h.index('Compare procedural timelines') < h.index('View complete execution log') < h.index('Corrections proposed by the model') < h.index('How well do the predictions match the annotations?') < h.index('Inspect model inputs and output')
+        assert h.index('Compare procedural timelines') < h.index('View complete execution log') < h.index('Changes to specialist predictions') < h.index('How well do the predictions match the annotations?') < h.index('Inspect model inputs and output')
         assert case in h and 'Compare procedural timelines' in h and 'Model output · generated JSON' in h
         assert ('<video controls' in h)==(p/'clip_preview.mp4').exists()
+        assert 'Changes reflected in the execution log' in h and 'Explicit corrections reported by the model' in h
+        assert 'class="warn"' not in h
+        if case=='P4_VALID_0007_03':
+            assert '2 previously missed reference steps recovered.' in h
+            assert '4 of 4 annotated steps matched by the output, compared with 2 by the input' in h
+            assert '0 records</span>' in h
         print('PASS',case)
     all_scores=aggregate_archive(results_archive(root,assets))
     for label,name in [('B0','b0_full_metrics.json'),('E5','e5_full_metrics.json')]:
