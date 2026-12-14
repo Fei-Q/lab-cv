@@ -43,12 +43,20 @@ def main():
     # No models are executed in this branch. Export one static page per example.
     out=ROOT/'demo_viewers';out.mkdir(exist_ok=True)
     rows=[]
-    for case,label in available_cases(assets).items():
+    staged=available_cases(assets)
+    for case,label in CASES.items():
+        if case not in staged:
+            message='Example 4 is not staged. Supply the v5 archive using --assets /absolute/path/to/LabCV_demo_assets_private_v5.zip.'
+            print(message)
+            rows.append(f'<li>{html.escape(label)} <small>{html.escape(message)}</small></li>')
+            continue
         d,m,x=load_example(assets,case);b,e,r=replay(d);preview=d/'clip_preview.mp4';source=source_path(cfg['media_root'],m['recording'])
         if not preview.is_file() and source:make_preview(source,preview,m)
         target=out/f'{case}_replay.html';target.write_text(render_html(m,x,b,e,r,preview if preview.is_file() else None,mode='CPU replay',correction_consistency=(e.get('correction_score',{}).get('consistency') or {}).get('consistent')),encoding='utf-8')
         rows.append(f'<li><a href="{target.name}">{html.escape(label)}</a> <small>{"Video available" if preview.is_file() else "Timeline only; authorized source video required"}</small></li>')
     index=out/'index.html';index.write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>LabCV demonstration examples</title><style>body{font:18px system-ui;max-width:760px;margin:5rem auto;padding:1rem;color:#213047}li{margin:1.5rem 0}small{display:block;color:#59697b}</style><h1>LabCV demonstration examples</h1><p>Inspect genuine saved predictions from selected FineBio validation windows (three epoch-5 examples and, when staged, the epoch-3 demo example). No models were executed in this replay. Results are annotation agreement, not independently verified visual truth.</p><ol>'+''.join(rows)+'</ol><p>Private research data; distribute only with applicable permission.</p></html>',encoding='utf-8')
+    print(f'Generated {len(staged)} of {len(CASES)} example pages.')
     print('Open in browser:',index)
+    if 'P4_VALID_0010_02' in staged:print('Example 4:',out/'P4_VALID_0010_02_replay.html')
     if not a.no_open:webbrowser.open(index.resolve().as_uri())
 if __name__=='__main__':main()
