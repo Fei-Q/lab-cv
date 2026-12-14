@@ -68,7 +68,7 @@ For a fresh validation recording use the existing [demo/run_specialists.py](../.
   --recording P05_04_02 --out /path/to/new-output-directory
 ```
 
-The current demo still uses its identical bundled native source until Stage 5 path integration. For reproducing the historical training-split batch run, use the complete original ZIP and original environment/run provenance rather than the manifest-location adaptation, which changes the run fingerprint. For the final held-out experiment, use the frozen specialists_test_v1.tar cache ([authorized Drive](https://drive.google.com/file/d/15SRWcgJdQoCIvEBo7VL6qMsg5iGXbYaA/view)), verified by the original final-test runner. The distinct driver/receipts for generating that complete test cache have not been independently recovered; this source consolidation does not claim to regenerate it byte-for-byte. No new specialist training or raw-video I3D extraction.
+The integrated demo now defaults to this canonical native source; the byte-identical bundled copies have been removed. For reproducing the historical training-split batch run, use the complete original ZIP and original environment/run provenance rather than the manifest-location adaptation, which changes the run fingerprint. For the final held-out experiment, use the frozen specialists_test_v1.tar cache ([authorized Drive](https://drive.google.com/file/d/15SRWcgJdQoCIvEBo7VL6qMsg5iGXbYaA/view)), verified by the original final-test runner. The distinct driver/receipts for generating that complete test cache have not been independently recovered; this source consolidation does not claim to regenerate it byte-for-byte. No new specialist training or raw-video I3D extraction.
 
 ## CPU verification
 

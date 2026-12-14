@@ -6,7 +6,7 @@ The final held-out evaluation covers 105 natural windows from all 35 official te
 
 ## Run the demo
 
-Obtain the authorized private [LabCV_demo_assets_private_v5.zip](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view), place it inside demo/ or beside it without extracting, and use Python 3.10+:
+Obtain the authorized private [LabCV_demo_assets_private_v5.zip](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view), place it in assets/archives/ without extracting (legacy demo/ and repository-root paths also work), and use Python 3.10+:
 
 ```bash
 python3 demo/launch.py --view

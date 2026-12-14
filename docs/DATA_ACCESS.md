@@ -80,7 +80,7 @@ Stage 2B located the original initial-training backups: [Phase III report](https
 
 Original BASE=/mnt/disks/labcv layout: media/{train,valid,test}, source/, phase4/datasets/phase4-v1, phase4/runs/p4-v1, phase4/runs/p4-correction-v1, phase4/final-test-v1, env_qwen_v210_blackwell_cu128 and hf_cache. Original trainer default ~/LabCV_Correction_Training_Run; original specialist checkout and FineBio_data path configured separately. These are recorded original paths, not verified current host state. Backup remote historically columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4. Do not overwrite an original run or assume remote/VM is online.
 
-For CPU replay, download the [private standalone v5 ZIP](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view), stage it under assets/archives/ and run python3 assets/verify_assets.py --profile replay. Pass --assets with its absolute path (or place it beside/inside demo/) without extracting. v4 remains compatible but does not include Example 4. The selected cases are:
+For CPU replay, download the [private standalone v5 ZIP](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view), stage it under assets/archives/ and run python3 assets/verify_assets.py --profile replay. The launcher auto-discovers this canonical path; alternatively pass --assets with its absolute path (or place it beside/inside demo/) without extracting. v4 remains compatible but does not include Example 4. The selected cases are:
 
 | Case | Recording | Source interval (s) | Checkpoint |
 | --- | --- | --- | --- |

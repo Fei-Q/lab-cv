@@ -4,9 +4,9 @@ One notebook for CPU replay and optional fresh GPU inference, using the final E5
 
 ## Before GPU execution
 
-Run CPU replay using [README.md](README.md). The v4 source is plain repository files; the authorized v4 data ZIP is staged automatically. The original finalized trainer, source videos and checkpoints remain external. This guide preserves original model/runtime settings and hashes. Use the existing environment; do not install an incompatible CUDA stack on the training VM.
+Run CPU replay using [README.md](README.md). The source is plain repository files; the authorized v5 data ZIP is automatically discovered in assets/archives/ (legacy v4 and legacy paths remain supported). The original finalized trainer, source videos and checkpoints remain external. This guide preserves original model/runtime settings and hashes. Use the existing environment; do not install an incompatible CUDA stack on the training VM.
 
-Set overrides in `config.local.json` (copy `config.example.json` first). The notebook exposes just the example and execution mode by default. The launcher's `--current-env --mode vlm --check` prints missing prerequisites, then `--current-env --mode vlm --no-open` starts the notebook. The following detailed requirements apply to fresh inference only.
+Set overrides in `config.local.json` (copy `config.example.json` or `../assets/demo_config.example.json` first). The notebook exposes just the example and execution mode by default. The launcher's `--current-env --mode vlm --check` prints missing prerequisites, then `--current-env --mode vlm --no-open` starts the notebook. The following detailed requirements apply to fresh inference only.
 
 ## Modes
 
@@ -35,7 +35,7 @@ From the local machine, forward `8888` via your existing SSH connection (e.g. `s
 
 ### Fresh specialist + VLM mode
 
-Use the existing specialist environment. The original temporal runner source is now directly included under `third_party/specialist_runner/`, with its original data manifest staged from the v4 private asset archive. No specialist code archive is needed. Stage any available features (does not overwrite existing files):
+Use the existing specialist environment. The original temporal runner source is now directly included under [src/specialists/native](../src/specialists/native/), with its original data manifest staged from the private v5 (or legacy v4) asset archive. No specialist code archive is needed. Stage any available features (does not overwrite existing files):
 
 ```bash
 python prepare_assets.py --features-zip /path/to/LabCV_demo_features_partial_private.zip \
@@ -44,7 +44,7 @@ python prepare_assets.py --features-zip /path/to/LabCV_demo_features_partial_pri
 
 The partial features ZIP is separate (three arrays; both for example 3). Put official files in `FineBio_data/features/i3d_features_step_segmentation_fpv/<recording>.npy` and `FineBio_data/features/i3d_features_atomic_operation_detection_fpv/<recording>.npy`. Put `mstcn.model` and `actionformer.pth.tar` under `FineBio_data/ckpts/`. [MS-TCN++ weights](https://drive.google.com/file/d/168iE13repGBM1pt6faDb6KxkGkFJzeBQ/view) and [ActionFormer weights](https://drive.google.com/file/d/19Tzfb9EVP7MXZja-jcZlHs6dFtNzHQ0u/view) are private copies; the official FineBio README also links released checkpoints. Check the official distribution terms. The wrapper validates checkpoint SHA-256 and feature shapes, not official feature file hashes. The original temporal environment setup is described in the historical specialist package ([Drive](https://drive.google.com/file/d/1kdg8NiXAaEXNJOldOjexixYtu9GUyE36/view)); prefer the existing temporal environment to avoid extra work. The included temporal source does not install or compile native dependencies. `run_specialists.py` calls the original `load_mstcn`, `mstcn_one`, `load_af`, `af_one` directly for a selected validation recording rather than running the training-split CLI. It records true split metadata, uses no reference labels, and retains the original learned operation head and test settings. ActionFormer's internal annotation-free subset key remains `train` solely because the original loader uses that selector; this is not a training run.
 
-In `config.local.json`, configure `specialist_python`, `specialist_runner` (default included source), `specialist_manifest` (default staged v4 manifest), `finebio_repo` (pinned FineBio commit `cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3`) and `finebio_data` if the default paths differ. Select `specialists_vlm` with example 3. Run only after the original VLM inference smoke test succeeds. The fresh specialist evidence is normalized with the original vocabulary/crosswalk, grouped by the original `core.evidence` cap=96 algorithm, and supplied to the correction prompt; the exact historical prompt comparison applies to the archived inputs before replacement. New outputs are saved to a timestamped `demo_runs/` directory; archived results are never replaced. GPU smoke testing still needs to verify fresh specialist output parity, prompt/feature alignment, and VLM execution; there is no automatic fallback to replay if anything fails.
+In `config.local.json`, configure `specialist_python`, `specialist_runner` (default included source), `specialist_manifest` (default staged private asset manifest), `finebio_repo` (pinned FineBio commit `cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3`) and `finebio_data` if the default paths differ. Select `specialists_vlm` with example 3. Run only after the original VLM inference smoke test succeeds. The fresh specialist evidence is normalized with the original vocabulary/crosswalk, grouped by the original `core.evidence` cap=96 algorithm, and supplied to the correction prompt; the exact historical prompt comparison applies to the archived inputs before replacement. New outputs are saved to a timestamped `demo_runs/` directory; archived results are never replaced. GPU smoke testing still needs to verify fresh specialist output parity, prompt/feature alignment, and VLM execution; there is no automatic fallback to replay if anything fails.
 
 ## Validation and reproducibility
 
@@ -52,4 +52,4 @@ In `config.local.json`, configure `specialist_python`, `specialist_runner` (defa
 
 ## Access and release
 
-See [README.md](README.md). The v4 private data archive is separate from the source. Do not publish restricted assets or change access controls. Fresh inference remains GPU-untested; see [TEST_STATUS.md](TEST_STATUS.md).
+See [README.md](README.md). The v5 private data archive is separate from the source. Do not publish restricted assets or change access controls. Fresh inference remains GPU-untested; see [TEST_STATUS.md](TEST_STATUS.md).
