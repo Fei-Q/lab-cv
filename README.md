@@ -4,6 +4,10 @@ Research project for COMS 4991-10, Deep Learning for Computer Vision. Reconstruc
 
 **Current status (2026-12-12 ET):** Five correction-supervised epochs and final held-out window-level evaluation are complete. E5 achieves 86.09% step F1@.5, 75.22% object F1 and 75.95% description token F1 across 105 natural windows from all 35 official test recordings. Independently aligned MS-TCN++ step F1 is 88.01%; reliable procedural correction remains unresolved. See [held-out results](docs/evaluation/held_out_test_2026-12-12.md) and [completed training](docs/phases/correction_supervised/completed_epochs_1_5.md). Current priority is the working demo, reproducibility and course submission; no further training approved.
 
+## Interactive demonstration
+
+See [demo setup and usage](demo/README.md). For the local CPU viewer, obtain the authorized private data archive `LabCV_demo_assets_private_v4.zip`, place it inside `demo/` without extracting it, and run `python3 demo/launch.py --view` from the repository root. For Jupyter, run `python3 demo/launch.py`. This replays genuine archived validation predictions and recomputes metrics; no GPU is required. Fresh GPU inference and Colab are optional and not yet execution-verified. The data archive is not committed; access must comply with the dataset terms.
+
 ## Start here
 
 - [Final held-out test and specialist alignment results](docs/evaluation/held_out_test_2026-12-12.md)

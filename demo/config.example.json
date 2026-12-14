@@ -1,0 +1,10 @@
+{
+  "media_root": "/mnt/disks/labcv/media",
+  "trainer": "~/LabCV_Correction_Training_Run",
+  "checkpoint": "/mnt/disks/labcv/phase4/runs/p4-correction-v1/checkpoints/step-00644",
+  "hf_home": "/mnt/disks/labcv/hf_cache",
+  "hf_local_only": true,
+  "specialist_python": "~/labcv-work/env_temporal/bin/python",
+  "finebio_repo": "~/labcv-work/FineBio",
+  "finebio_data": "~/labcv-data/FineBio_data"
+}
