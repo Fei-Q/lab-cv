@@ -1,11 +1,11 @@
 """Shared, self-contained demonstration viewer for Jupyter and the browser."""
 import base64, html, json
 from pathlib import Path
-from .replay import compute, f1
+from .replay import compute, f1, match
 
 TITLES = {
     'P4_VALID_0003_01': ('Example 1 · Reconstructing laboratory procedures', 'Inspect how the trained model adds object information and detailed action descriptions to the initial computer vision predictions.'),
-    'P4_VALID_0007_03': ('Example 2 · Recovering missing procedural steps', 'Inspect whether the trained model recovers two pipetting events that were deliberately removed from the specialist predictions.'),
+    'P4_VALID_0007_03': ('Example 2 · Reconstructing missing procedural steps', 'Explore recovery of two pipetting steps deliberately removed from the specialist input in this controlled experiment. Compare the reconstructed sequence with the reference annotations.'),
     'P4_VALID_0024_01': ('Example 3 · Refining procedural boundaries', 'Inspect how the trained model revises the predicted timing of laboratory steps and describes the actions within each step.'),
 }
 CSS = '''
@@ -30,7 +30,7 @@ const timelines=document.getElementById('timelines');timelines.append(lane(sourc
 const ticks=document.getElementById('ticks');for(let i=0;i<=4;i++)ticks.append(node('span',(duration*i/4).toFixed(1)+' s'));
 slider.min=0;slider.max=duration;slider.step=.01;slider.oninput=()=>seek(a+Number(slider.value));if(v){v.addEventListener('timeupdate',()=>update(Math.max(a,Math.min(b,v.currentTime+d.preview_offset))));v.addEventListener('seeked',()=>update(Math.max(a,Math.min(b,v.currentTime+d.preview_offset))));}
 const body=document.getElementById('events');for(const e of d.prediction){const tr=node('tr');const td=node('td');const btn=node('button',range(e),'jump');btn.onclick=()=>select(e,'prediction');td.append(btn);tr.append(td,node('td',human(e.step)),node('td',e.objects?.map(human).join(', ')||'Not specified'),node('td',e.desc||'Not specified'),node('td',e.flag||'None reported'));body.append(tr)}
-const cs=document.getElementById('corrections');if(!d.corrections.length)cs.append(node('p','The model did not report any explicit corrections. Its reconstructed timeline may still differ from the initial predictions.','muted'));for(const c of d.corrections){const div=node('div',undefined,'correction');const names={insert:'Add a step',remove:'Remove a step',modify:'Revise a step',merge:'Combine steps',split:'Split a step'};div.append(node('h3',names[c.op]||c.op));const change=node('div',undefined,'change');for(const [k,label] of [['from','Initial prediction'],['to','Proposed revision']]){change.append(node('span',label),node('div',c[k].map(x=>`${human(x.step)} (${range(x)})`).join('; ')||'None'));}div.append(change);div.append(node('p','Evidence cited by the model: '+(c.evidence.join('; ')||'None provided'),'muted'));const ts=(c.to[0]||c.from[0])?.time;if(ts){const jump=node('button','Jump to this moment in the video','jump');jump.onclick=()=>seek(ts[0]);div.append(jump)}cs.append(div)}
+const cs=document.getElementById('corrections');for(const c of d.corrections){const div=node('div',undefined,'correction');const names={insert:'Add a step',remove:'Remove a step',modify:'Revise a step',merge:'Combine steps',split:'Split a step'};div.append(node('h3',names[c.op]||c.op));const change=node('div',undefined,'change');for(const [k,label] of [['from','Initial prediction'],['to','Proposed revision']]){change.append(node('span',label),node('div',c[k].map(x=>`${human(x.step)} (${range(x)})`).join('; ')||'None'));}div.append(change);div.append(node('p','Evidence cited by the model: '+(c.evidence.join('; ')||'None provided'),'muted'));const ts=(c.to[0]||c.from[0])?.time;if(ts){const jump=node('button','Jump to this moment in the video','jump');jump.onclick=()=>seek(ts[0]);div.append(jump)}cs.append(div)}
 update(a);
 '''
 
@@ -56,6 +56,36 @@ def _metrics(baseline,prediction,reference):
         cards.append(f'<article class="metric"><h3>{title}</h3><p class="def">{definition}</p>{"".join(measures)}<div class="axis"><span>0%</span><span>50%</span><span>100%</span></div></article>')
     return ''.join(cards)
 
+def _log_changes(baseline, prediction, reference, start):
+    """Display-only comparison; does not modify predictions or evaluation scores."""
+    p=[x for x in baseline if x.get('time') is not None]
+    q=[x for x in prediction if x.get('time') is not None]
+    r=[x for x in reference if x.get('time') is not None]
+    # For change inspection, align same-label occurrences with positive overlap.
+    # This differs intentionally from the stricter evaluation IoU threshold.
+    pairs=match(p,q,1e-12)
+    ip={i for i,j in pairs}; iq={j for i,j in pairs}
+    prior={j for i,j in match(p,r,.5)}
+    final=dict(match(q,r,.5))
+    def label(x):return html.escape(str(x['step']).replace('_',' '))
+    def times(x):return '–'.join(f'{max(0,t-start):.2f}' for t in x['time'])+' s'
+    rows=[]
+    added=[j for j in range(len(q)) if j not in iq]
+    recovered=[j for j in added if j in final and final[j] not in prior]
+    for j in added:
+        x=q[j]
+        note='Matches a reference step missed by the input' if j in recovered else 'No overlapping same-label input step'
+        rows.append(('Recovered step' if j in recovered else 'Unmatched output step',label(x),'—',times(x),note))
+    for i,x in enumerate(p):
+        if i not in ip:rows.append(('Unmatched input step',label(x),times(x),'—','No overlapping same-label output step'))
+    for i,j in pairs:
+        if max(abs(a-b) for a,b in zip(p[i]['time'],q[j]['time']))>=.05:
+            rows.append(('Timing revised',label(q[j]),times(p[i]),times(q[j]),''))
+    summary=f'{len(final)} of {len(r)} annotated steps matched by the output, compared with {len(prior)} by the input (IoU ≥ 0.5).'
+    if recovered:summary=f'{len(recovered)} previously missed reference step'+('s' if len(recovered)!=1 else '')+' recovered. '+summary
+    table='<div class="table-wrap"><table><thead><tr><th>Change</th><th>Step</th><th>Input time</th><th>Output time</th><th>Comparison</th></tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+v+'</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div>' if rows else '<p class="muted">No step additions, removals or timing changes of at least 0.05 s detected. Object and description changes are visible in the execution log.</p>'
+    return summary,table
+
 def render_html(meta, inputs, baseline, prediction, reference, video=None, *, mode='CPU replay', output_label='E5 output', correction_consistency=None):
     def esc(v):return html.escape(str(v))
     a,b=meta['interval_seconds']; offset=meta['source_frame_start_inclusive']*1001/30000
@@ -74,11 +104,15 @@ def render_html(meta, inputs, baseline, prediction, reference, video=None, *, mo
     if prediction.get('termination') not in (None,'eos'):diagnostics.append('Generation may be incomplete: '+str(prediction['termination'])+'.')
     if diagnostics:raw_note+=' '+' '.join(diagnostics)
     cards=_metrics(baseline['prediction'],prediction['prediction'],reference['steps'])
+    change_summary,change_table=_log_changes(baseline['prediction'],prediction['prediction'],reference['steps'],a)
+    n_corrections=len(payload['corrections'])
+    reporting_note=('The reconstructed log can contain changes even when the correction array is empty. Here, no explicit correction records were returned.' if not n_corrections else 'These are the original correction records generated by the model. Evidence statements have not been independently verified.')
+    if not n_corrections and prediction.get('schema_valid') is True:reporting_note+=' The response passed schema validation; this is a limitation of explicit reporting, not invalid JSON.'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabCV demonstration | {esc(meta['case_id'])}</title><style>{CSS}</style></head><body><main>
 <header><div class="eyebrow">LabCV · Laboratory video understanding · Demonstration</div><h1>{esc(title)}</h1><p class="intro">{esc(purpose)}</p><span class="tag">{esc(mode_text)}</span><span class="tag">Qwen3-VL-4B · fine-tuned through epoch 5</span><div class="meta"><div><span>Laboratory protocol</span><b>{esc(meta['protocol_name'])}</b></div><div><span>Original video · {esc(meta['recording'])}</span><b>{_stamp(a)}–{_stamp(b)}</b></div><div><span>Clip duration</span><b>{b-a:.2f} seconds</b></div></div></header>
 <div class="top"><section class="panel"><div class="heading"><h2>Watch the laboratory footage</h2><span class="num">01</span></div><p class="help">Play the clip, drag the slider, or select a step on a timeline below.</p>{vid}<input id="seek" class="seek" type="range" aria-label="Clip playback position"><div class="clock" id="clock"></div><div class="subclock" id="source-clock"></div></section><section class="panel"><div class="heading"><h2>Inspect a step</h2><span class="num">02</span></div><p class="help">Select any step to see its timing, objects and action description.</p><div id="detail"></div></section></div>
 <section class="panel"><div class="heading"><h2>Compare procedural timelines</h2><span class="num">03</span></div><p class="help">Compare the initial predictions from MS-TCN++ and ActionFormer with the execution log reconstructed by the trained vision-language model. Dataset annotations provide an evaluation reference, not model input.</p><label class="control"><input id="show-ref" type="checkbox" checked> Show reference annotations</label><div id="timelines"></div><div class="row"><span class="muted">Clip time</span><div id="ticks" class="ticks"></div></div><p class="muted">Each bar is one predicted or annotated procedural step. Click a bar to inspect that step and seek to its start. All displayed timeline times are measured from the start of the clip.</p><details class="execution-log"><summary>View complete execution log <span class="log-count">{len(prediction["prediction"])} steps</span></summary><p class="help">Review the full sequence reconstructed by the trained model. Select a time to jump to the corresponding footage. Object names, action descriptions and qualifications are model predictions.</p><div class="table-wrap"><table><thead><tr><th>Time in clip</th><th>Procedural step</th><th>Objects involved</th><th>Action description</th><th>Qualification</th></tr></thead><tbody id="events"></tbody></table></div></details></section>
-<section class="panel"><div class="heading"><h2>Corrections proposed by the model</h2><span class="num">04</span></div><p class="help">Inspect changes the model explicitly proposed to the initial predictions. Evidence descriptions are the model’s own statements and have not been independently verified.</p><div id="corrections"></div></section>
+<section class="panel"><div class="heading"><h2>Changes to specialist predictions</h2><span class="num">04</span></div><h3>Changes reflected in the execution log</h3><p>{esc(change_summary)}</p><p class="help">Computed by comparing the input and output logs, not generated correction records. Same-label occurrences with positive temporal overlap are aligned one-to-one; timing changes of at least 0.05 s are shown. Unmatched steps may reflect larger timing shifts rather than true insertions or removals.</p>{change_table}<details class="execution-log" {"open" if n_corrections else ""}><summary>Explicit corrections reported by the model <span class="log-count">{n_corrections} records</span></summary><p class="help">{esc(reporting_note)}</p><div id="corrections"></div></details></section>
 <section class="panel"><div class="heading"><h2>How well do the predictions match the annotations?</h2><span class="num">05</span></div><p class="help">Scores for this clip, recomputed from the displayed execution logs against FineBio’s annotation-derived reference. Higher is better. Both predictions are compared with the same reference.</p><div class="legend"><span><i class="swatch base"></i>Specialist predictions (Input)</span><span><i class="swatch trained"></i>Reconstructed execution log (Output)</span></div><div class="metric-grid">{cards}</div><details class="metric-notes" open><summary>How these scores are calculated</summary><p>F1 = 2 × matched items ÷ (predicted items + reference items). The exact counts used for each calculation are shown beneath the bars. For procedural steps, matching requires the same label and temporal intersection-over-union (intersection duration ÷ union duration) of at least 0.5. Each occurrence can match at most once.</p><p>Object and description scores use those matched step pairs: object names and lowercased word-token counts are compared within each pair. Unmatched steps contribute their predicted or reference items to the denominator. Matched pairs without reference objects or descriptions are excluded for that metric. These are annotation-agreement scores, not independent judgments of visual accuracy; token overlap does not measure semantic equivalence. This selected example is not representative of the full validation set.</p></details></section>
 <section class="panel"><div class="heading"><h2>Inspect model inputs and output</h2><span class="num">06</span></div><p class="help">Expand either panel to inspect the data supplied to the vision-language model and its generated response. JSON times retain original recording coordinates for reproducibility.</p><div class="json-grid"><details><summary>Model input · protocol and specialist predictions</summary><p class="muted">Structured text evidence supplied alongside the sampled video. The expected protocol describes intended steps, not confirmed observations. Reference annotations are excluded.</p><pre>{evidence}</pre></details><details><summary>Model output · generated JSON</summary><p class="muted">{esc(raw_note)}</p><pre>{esc(formatted)}</pre></details></div></section>
 <footer class="footer">Validation example {esc(meta['case_id'])} · FineBio first-person video · Model checkpoint step 644 (epoch 5). For aggregate results and reproducibility instructions, see the companion notebook. This demonstration uses access-controlled research data; redistribution requires applicable permission.</footer></main><script type="application/json" id="payload">{safe}</script><script>{JS}</script></body></html>'''
