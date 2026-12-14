@@ -6,7 +6,7 @@ from labcv_demo.media import source_path
 
 def main():
     root=Path(__file__).resolve().parent;assets=stage_inputs(root)
-    for case in CASES:
+    for case in available_cases(assets):
         p,m,x=load_example(assets,case);b,e,r=replay(p);verify_case(b);verify_case(e)
         h=render_html(m,x,b,e,r,p/'clip_preview.mp4',correction_consistency=(e['correction_score'].get('consistency') or {}).get('consistent'))
         assert '<details class="execution-log"><summary>View complete execution log' in h
@@ -19,6 +19,13 @@ def main():
             assert '2 previously missed reference steps recovered.' in h
             assert '4 of 4 annotated steps matched by the output, compared with 2 by the input' in h
             assert '0 records</span>' in h
+        if case==DEMO_CASE:
+            assert e['checkpoint_step']==396 and e['schema_valid']
+            assert e['correction_score']['by_operation']['insert']==[1,1,1]
+            assert e['correction_score']['consistency']['consistent']
+            assert '1 previously missed reference step recovered.' in h
+            assert '3 of 3 annotated steps matched by the output, compared with 2 by the input' in h
+            assert 'checkpoint step 396 (epoch 3)' in h
         print('PASS',case)
     all_scores=aggregate_archive(results_archive(root,assets))
     for label,name in [('B0','b0_full_metrics.json'),('E5','e5_full_metrics.json')]:

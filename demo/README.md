@@ -2,14 +2,14 @@
 
 Interactive demonstration of the laboratory-video execution reconstruction pipeline (Qwen3-VL-4B, final adapter checkpoint 644). The demo reuses the existing models, archived results and evaluation contract. No new model training or architectural changes are introduced here.
 
-**Start with CPU replay.** It requires one authorized data archive and no GPU, model weights, Drive mount or cloud service. It loads genuine saved predictions from three selected FineBio validation windows, recomputes annotation-agreement metrics and generates the approved interactive execution-log viewer. These examples are retrospectively selected, not representative samples. The later held-out evaluation is documented separately in the repository.
+**Start with CPU replay.** It requires one authorized data archive and no GPU, model weights, Drive mount or cloud service. It loads genuine saved predictions from selected FineBio validation windows, recomputes annotation-agreement metrics and generates the approved interactive execution-log viewer. These examples are retrospectively selected, not representative samples. The later held-out evaluation is documented separately in the repository.
 
 ## 1. Run the demo
 
 ### Local (recommended)
 
 1. Clone the repository, or open an existing checkout, containing this `demo/` directory. Python 3.10+ is required.
-2. Obtain the authorized `LabCV_demo_assets_private_v4.zip` and place it in the repository root (beside `demo/`) or inside `demo/`. **Do not unzip it or commit it.** The launcher stages it automatically.
+2. Obtain the authorized `LabCV_demo_assets_private_v5.zip` (v4 also works, but lacks the epoch-3 demo case) and place it in the repository root (beside `demo/`) or inside `demo/`. **Do not unzip it or commit it.** The launcher stages it automatically.
 3. From the repository root:
 
 ```bash
@@ -24,7 +24,7 @@ To open the interactive browser frontend instead, without starting Jupyter:
 python3 demo/launch.py --view
 ```
 
-This generates an index of three demonstration pages. Example 3 includes synchronized footage; Examples 1 and 2 work as timelines until their authorized recordings are staged. For a pre-exported private HTML file, open it directly in a browser. GitHub's source preview does not execute embedded JavaScript.
+This generates an index of the available demonstration pages. V5 adds Example 4 (Demo example; epoch 3), with video, and automatically stages that new case on existing v4 installations without overwriting previously extracted footage. Example 3 includes synchronized footage; Examples 1 and 2 work as timelines until their authorized recordings are staged. For a pre-exported private HTML file, open it directly in a browser. GitHub's source preview does not execute embedded JavaScript.
 
 Other commands:
 
@@ -50,6 +50,7 @@ When prompted, upload the **one private data ZIP**. It is staged automatically. 
 | `P4_VALID_0003_01` | P32_06_01 | 26.5942–52.1845 s | Normal reconstruction |
 | `P4_VALID_0007_03` | P05_03_01 | 10.6126–40.0380 s | Missing-step reconstruction under controlled input corruption; incomplete explicit reporting |
 | `P4_VALID_0024_01` (default) | P05_04_02 | 184.2294–208.2294 s | Timing corrections; correction/log inconsistency |
+| `P4_VALID_0010_02` (Demo example) | P09_05_01 | 199.5947–223.5947 s | Epoch 3, checkpoint 396: omitted lid closure recovered and explicitly reported; replay only |
 
 The controlled case deliberately removes two specialist pipetting hypotheses; it is not a naturally occurring model failure. The archived E5 output reconstructs both omitted steps and matches all four annotated steps at temporal IoU ≥ 0.5, but reports zero explicit corrections. The shared HTML/notebook viewer distinguishes computed log differences from original correction records. This is a reconstruction success under the specified matching criterion and an explicit reporting limitation, not evidence of perfect timing or visual correctness. The displayed video is a compressed preview, not an exact inference input. Reference labels are evaluation-only, and protocol expectations are not observations. Word-token F1 measures lexical overlap rather than semantic equivalence or independently verified correctness.
 
@@ -89,4 +90,6 @@ GPU modes are implemented but have not been smoke-tested with the actual checkpo
 
 ## 5. Verification
 
-`python demo/launch.py --test` checks all three case identities and archived counts and recomputes six metrics for each model across 136 paired validation examples. This checks parsed-output annotation agreement, not model training or generation. See [TEST_STATUS.md](TEST_STATUS.md) for the v4 checks and limitations. The shared viewer includes the revised input/output labels and log-change comparison; the model-scoring implementation is unchanged. No new training or paid compute is part of this package.
+`python demo/launch.py --test` checks all staged case identities and archived counts and recomputes six metrics for each model across 136 paired validation examples. This checks parsed-output annotation agreement, not model training or generation. See [TEST_STATUS.md](TEST_STATUS.md) for the v4 checks and limitations. The shared viewer includes the revised input/output labels and log-change comparison; the model-scoring implementation is unchanged. No new training or paid compute is part of this package.
+
+Example 4 uses the archived E3 response, not the final E5 adapter. All three reference steps match at temporal IoU ≥ 0.5; the one reported insertion matches the reference and the correction/log consistency check passes. Two expected timing modifications were not reported. The 136-case E5 aggregate archive and scoring are unchanged. No fresh E3 inference is configured.

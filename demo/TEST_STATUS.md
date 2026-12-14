@@ -7,3 +7,5 @@
 
 ## Subsequent interface revisions
 The shared viewer now separates computed log changes from explicit model correction records. Notebook wording and regression assertions have been synchronized; the updated notebook and browser rendering have not yet been rerun. The earlier CPU verification applies to the original v4 package. No new GPU results are claimed.
+
+V5 adds the archived epoch-3 lid closure example and video preview. The new case's archived insertion, step matches and consistency were checked against the original result. Fresh GPU execution remains unverified; the revised regression suite must be run locally.

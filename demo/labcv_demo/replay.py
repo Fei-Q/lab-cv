@@ -11,7 +11,13 @@ CASES = {
  'P4_VALID_0003_01': 'Detailed reconstruction (original)',
  'P4_VALID_0007_03': 'Missing-step recovery (artificial corruption)',
  'P4_VALID_0024_01': 'Timing corrections (original)',
+ 'P4_VALID_0010_02': 'Lid-closure recovery and explicit correction (Demo example; epoch 3)',
 }
+
+DEMO_CASE='P4_VALID_0010_02'
+
+def available_cases(assets):
+    return {case: label for case,label in CASES.items() if case!=DEMO_CASE or (Path(assets)/'examples'/case/'metadata.json').is_file()}
 
 def read(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 
@@ -23,12 +29,32 @@ def stage_inputs(root, archive=None):
     """
     import os, hashlib, tempfile, shutil
     root=Path(root).expanduser().resolve(); dest=root/'demo_assets'
-    if (dest/'asset_manifest.json').is_file(): return dest
+    if (dest/'asset_manifest.json').is_file():
+        # Existing installations may add only the new case from the v5 archive.
+        override=archive or os.environ.get('LABCV_ASSETS')
+        choices=[Path(override).expanduser()] if override else [root/'LabCV_demo_assets_private_v5.zip',root.parent/'LabCV_demo_assets_private_v5.zip']
+        src=next((x for x in choices if x.is_file()),None)
+        if src and DEMO_CASE not in available_cases(dest):
+            prefix=f'examples/{DEMO_CASE}/'; target=dest/'examples'/DEMO_CASE
+            if target.exists():raise FileExistsError(f'Incomplete demo case: {target}')
+            with tempfile.TemporaryDirectory(prefix='.labcv-stage-',dir=root) as tmp, zipfile.ZipFile(src) as z:
+                stage=Path(tmp); manifest=json.loads(z.read('integrity.json')) if 'integrity.json' in z.namelist() else {}
+                names=[n for n in z.namelist() if n.startswith(prefix) and not n.endswith('/')]
+                if names:
+                    if len(names)!=len(set(names)) or set(names)!={n for n in manifest if n.startswith(prefix)}:raise ValueError('Demo case inventory mismatch')
+                    for n in names:
+                        member=z.getinfo(n); p=stage/n
+                        if not p.resolve().is_relative_to(stage.resolve()) or (member.external_attr>>16)&0o170000==0o120000:raise ValueError('Unsafe demo case member')
+                        data=z.read(n)
+                        if hashlib.sha256(data).hexdigest()!=manifest[n]:raise ValueError(f'Demo case digest mismatch: {n}')
+                        p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                    p,_,_=load_example(stage,DEMO_CASE);replay(p);p.replace(target)
+        return dest
     if dest.exists(): raise FileExistsError(f'Incomplete asset directory: {dest}. Move it aside before staging.')
     override=archive or os.environ.get('LABCV_ASSETS')
-    choices=[Path(override).expanduser()] if override else [root/'LabCV_demo_assets_private_v4.zip',root.parent/'LabCV_demo_assets_private_v4.zip',root/'LabCV_demo_inputs_private.zip']
+    choices=[Path(override).expanduser()] if override else [root/'LabCV_demo_assets_private_v5.zip',root.parent/'LabCV_demo_assets_private_v5.zip',root/'LabCV_demo_assets_private_v4.zip',root.parent/'LabCV_demo_assets_private_v4.zip',root/'LabCV_demo_inputs_private.zip']
     src=next((x.resolve() for x in choices if x.is_file()),None)
-    if src is None: raise FileNotFoundError('Authorized asset archive missing. Place LabCV_demo_assets_private_v4.zip beside demo/ or set LABCV_ASSETS to its path. See README.md for data access.')
+    if src is None: raise FileNotFoundError('Authorized asset archive missing. Place LabCV_demo_assets_private_v5.zip (or v4) beside demo/ or set LABCV_ASSETS to its path. See README.md for data access.')
     root.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.labcv-stage-',dir=root) as tmp:
         stage=Path(tmp)/'assets';stage.mkdir()
@@ -50,7 +76,7 @@ def stage_inputs(root, archive=None):
                 with (stage/rel).open('rb') as f:
                     for block in iter(lambda:f.read(1<<20),b''): h.update(block)
                 if h.hexdigest()!=digest:raise ValueError(f'Asset digest mismatch: {rel}')
-        for case in CASES:
+        for case in available_cases(stage):
             example,_,_=load_example(stage,case);replay(example)
         stage.replace(dest)
     return dest
@@ -65,12 +91,13 @@ def results_archive(root, assets):
 def load_example(assets, case_id):
     if case_id not in CASES: raise ValueError(f'Unknown example: {case_id}')
     p=Path(assets)/'examples'/case_id
+    if not p.is_dir():raise FileNotFoundError(f'{case_id} requires the private v5 asset archive. Place it beside demo/ or use --assets.')
     m=read(p/'metadata.json'); x=read(p/'model_inputs/phase4_input.json')
     if x['example_id']!=case_id or m['case_id']!=case_id or x['interval']!=m['interval_seconds']: raise ValueError('Input identity mismatch')
     return p,m,x
 
 def replay(p):
-    p=Path(p); e=read(p/'evaluation_only/e5_case.json'); b=read(p/'evaluation_only/b0_case.json'); ref=read(p/'evaluation_only/reference.json')
+    p=Path(p); e=read(p/'evaluation_only'/('e3_case.json' if p.name==DEMO_CASE else 'e5_case.json')); b=read(p/'evaluation_only/b0_case.json'); ref=read(p/'evaluation_only/reference.json')
     if e['reference']!=ref or b['reference']['steps']!=ref['steps']: raise ValueError('Reference mismatch')
     return b,e,ref
 
