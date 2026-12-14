@@ -12,8 +12,7 @@
   },
   "missing_or_external": {
     "earlier_research": "Preserved in base branch, no attempt to reconstruct all historical GPU runs.",
-    "epoch2_3_original_continuation": "Exact continue_training.py (11812ac9c021f616d054a090b74744d8e59629febe73ee06f9904b842d018804) and run_monitor.py (7a0b5ffd3c1a3b983ce402737d55a52747c0a39f7e13930ea6ceb5abfe42fb1b) not in provided source packages. Common plan, launch and filtered_plan in E4/E5 match original continuation manifest.",
-    "finalized_training_inputs": "External LabCV_Correction_Training_Inputs.zip or complete LabCV_Correction_Training_Run.zip; existing source inventory and exact data hashes in training manifest; actual payload not verified.",
+    "finalized_training_inputs": "Supplied LabCV_Correction_Training_Run.zip; 30/30 data-file hashes match original executed manifest. Full data-bearing ZIP retained externally/private rather than committed. Source-only base already archived.",
     "specialist_results": "Original LabCV_Specialist_Results_20261212T085737807060Z.zip and LabCV_Specialist_Inputs.tar.gz not supplied; recorded results in existing held-out evaluation document.",
     "weights_and_media": "External E0/E3/E5 adapters and E1/E2/E4 checkpoints where needed; raw FineBio media/annotations, I3D features and specialist weights, test specialist predictions. Access-controlled."
   },
@@ -41,6 +40,10 @@
     "reproducibility/results/LabCV_Final_Results_Summaries.zip": {
       "bytes": 203351,
       "sha256": "082c165def58b78c457cd08554384f57c46bf7bfd47bae745146a0369f657b72"
+    },
+    "reproducibility/packages/LabCV_Correction_Continuation.zip": {
+      "bytes": 32372,
+      "sha256": "251cf396bbe166b66f327667f0a7428b55479200063eb6c87fc6af3809af13cd"
     }
   },
   "verification": {
@@ -53,6 +56,25 @@
     "python_compile": "pass (all uploaded Python source)",
     "specialist_unit_tests": "6/6 passed; no full data run",
     "training_updates": "644 ordered updates; 5137 cumulative presentations",
-    "zip_crc_and_provided_checksums": "pass"
+    "zip_crc_and_provided_checksums": "pass",
+    "epoch2_3_source": "5/5 execution-pinned files match original continuation manifest; 10/10 internal SHA256SUMS match",
+    "finalized_correction_inputs": "30/30 data hashes match actual original run; all 24 original code hashes and both reference hashes match; no training rerun"
+  },
+  "verified_external_training_packages": {
+    "LabCV_Correction_Training_Run.zip": {
+      "bytes": 2259238,
+      "sha256": "62fd59e8699c663cf252f176626fa9a460f860aa487053ae53fc5f6d51384b1b",
+      "verification": "30/30 data hashes, 24/24 original source hashes, 2/2 reference hashes match the executed E5 original manifest; original data-bearing ZIP kept external"
+    },
+    "LabCV_Correction_Speed_Patch.zip": {
+      "bytes": 13866,
+      "sha256": "a8681aab055bba08d74f893aa4460f5d6cc7078919b4ea52c57358e3f1cbeff2",
+      "verification": "exact match to previously archived source package hash; existing extracted source retained"
+    },
+    "LabCV_Correction_GPU_Patch.zip": {
+      "bytes": 26343,
+      "sha256": "2478050e2ad574dc6099f50217cacacfbcb47e789b2b287659d311e2ead56a1d",
+      "verification": "exact match to previously archived source package hash; existing extracted source retained"
+    }
   }
 }
