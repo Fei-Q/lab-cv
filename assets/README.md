@@ -4,14 +4,14 @@ Local layout and exact identity checks for the final submission. This is an **as
 
 ## Quick start: CPU replay
 
-Download [LabCV_demo_assets_private_v5.zip](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view) (14,403,653 bytes, private Columbia Drive). Place the original ZIP at assets/archives/LabCV_demo_assets_private_v5.zip; do not extract it for replay. From the repository root:
+Download [LabCV_demo_assets_private_v5_complete.zip](https://drive.google.com/file/d/1H6623LdMzJBToiySCGTNbmG-Ibel6dll/view?usp=drivesdk) (28,801,066 bytes, private Columbia Drive). Place the ZIP at assets/archives/LabCV_demo_assets_private_v5_complete.zip; do not extract it for replay. From the repository root:
 
 ```bash
 python3 assets/verify_assets.py --profile replay
-python3 demo/launch.py --assets assets/archives/LabCV_demo_assets_private_v5.zip --view
+python3 demo/launch.py --assets assets/archives/LabCV_demo_assets_private_v5_complete.zip --view
 ```
 
-If using a launcher from outside the repository root, pass an absolute archive path. The integrated launcher now discovers the archive in assets/archives/ automatically, with v5 preferred over v4 across supported locations. All four cases can be replayed; examples 3 and 4 include embedded preview clips and examples 1 and 2 require authorized original recordings for video playback. No GPU, model weights or full dataset required for CPU replay.
+If using a launcher from outside the repository root, pass an absolute archive path. The launcher discovers the complete archive automatically. All four examples include video clips; no GPU, model weights or full dataset is required for replay. The older v5 archive remains supported; to upgrade an existing extracted installation, see [demo instructions](../demo/README.md#upgrade-an-existing-local-demo).
 
 For training reproduction and validation rescoring, download the separate [private submission handoff](https://drive.google.com/file/d/1Sjj0U24UwxcHnnD6XvNSzoea3ycM4PpP/view) (19,612,599 bytes). This wrapper contains the three exact original archives: complete correction trainer, E5 raw results and v5 replay. Extract its archives/ directory into assets/; preserve the original nested archive bytes. Do not distribute the larger handoff to a demo-only reviewer. The original [E5 raw results](https://drive.google.com/file/d/1gw1bZI3MBQ7w6uEQUhjR5imVmzfrQp5t/view), [final held-out results](https://drive.google.com/file/d/1j8jLtikixJ98B9QzYrRiIzCs9AvV8rBM/view) and [specialist results](https://drive.google.com/file/d/1PIQNzXnoiVJf_kLOHfeOvxdYX5umCKcl/view) also have persistent Drive copies. The handoff and replay archive were uploaded under the existing private [final_demo folder](https://drive.google.com/drive/folders/1E8HJgy1A8m4rum34oaK75f8M2lpnBnuu); metadata readback matches their local SHA-256 and byte sizes.
 

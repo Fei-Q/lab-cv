@@ -11,3 +11,7 @@
 - Colab cloning/upload, fresh GPU inference, original specialist environment installation, and full raw-video-to-I3D extraction are not verified. No new GPU inference/training or remote compute was performed. The fourth example is E3 replay-only.
 
 Use python3 demo/launch.py --test for CPU scoring checks and python3 demo/launch.py --view for HTML export. See [asset setup](../assets/README.md) and [demo instructions](README.md).
+
+## December 16: Complete four-clip bundle
+
+The completed archive contains all four video previews, with 330/330 member hashes verified and all four frame counts matching their metadata (766, 881, 719, 720). Compared with the original two-clip v5 ZIP, only the two new clips, their metadata, asset manifest and integrity manifest differ. Saved predictions, protocol inputs, reference annotations and aggregate evaluation records are byte-identical. The new private Drive copy matches the uploaded file's SHA-256 and byte size. Launcher discovery and Colab upload filename acceptance were updated; full notebook, browser and GPU execution were not rerun for this packaging update. The historical test record above describes the previous two-clip bundle.

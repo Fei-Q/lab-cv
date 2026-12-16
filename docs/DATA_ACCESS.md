@@ -20,7 +20,7 @@ These links are recorded project locations, not fresh access or permission check
 
 | Workflow | Required external assets |
 | --- | --- |
-| CPU HTML/notebook replay | LabCV_demo_assets_private_v5.zip (single archive); no full weights, GPU or FineBio download |
+| CPU HTML/notebook replay | LabCV_demo_assets_private_v5_complete.zip (single archive); no full weights, GPU or FineBio download |
 | Fresh E5 VLM | Authorized replay inputs, original full source video, original finalized trainer/data, E5 adapter config and weights, pinned Qwen backbone/processor, compatible GPU runtime |
 | Fresh specialists + E5 VLM | Above plus pinned FineBio checkout, native specialist runtime, released MS-TCN++/ActionFormer weights and both I3D feature arrays for the recording |
 | Full E1–E5 reproduction | Complete original E0 run/source snapshot and adapter, full finalized correction training package, original train/validation recordings and receipts, ordered continuation/patch packages, matching environment |
@@ -69,6 +69,7 @@ The [archive provenance manifest](https://github.com/Fei-Q/lab-cv/blob/5be65f857
 | LabCV_Correction_Training_Run.zip | Full base source and exact finalized data; supplied package verified | 62fd59e8699c663cf252f176626fa9a460f860aa487053ae53fc5f6d51384b1b |
 | LabCV_Epoch5_Results.tar.gz | 644 updates, exact validation records and run metadata; supplied verified | f1d8efdd9c6ee0039a3f4a7b16f8259b3cba6df135cdced27924fd7e8e438b6d |
 | LabCV_Final_Test_Results.tar.gz | Frozen held-out manifest, raw outputs and per-model metrics; supplied verified | 9140a63d0739997440b441a5bb0f97451cf1583ad65f47dc5c573332b836a6c6 |
+| LabCV_demo_assets_private_v5_complete.zip | Four demo cases with all four previews, 272 paired E5/B0 validation records | 9a648ef1ba80354e10edf3528cd4d0adfea6e3f03fcc1d7390a059dc7f1e9c4c |
 | LabCV_demo_assets_private_v5.zip | Four demo cases, integrity manifest, previews for 3/4, 272 paired E5/B0 validation records; supplied archive | e6006016b4e69649e06ee701bac4442cb761e14945254a35c9a96c04f95b2d70 |
 | LabCV_demo_features_partial_private.zip | Three authorized I3D arrays; supplied archive | eb6e6399e90461ff72b8c2fd256cb14eb2a86b961e4a594276627af4ac4fbe3b |
 
@@ -80,7 +81,7 @@ Stage 2B located the original initial-training backups: [Phase III report](https
 
 Original BASE=/mnt/disks/labcv layout: media/{train,valid,test}, source/, phase4/datasets/phase4-v1, phase4/runs/p4-v1, phase4/runs/p4-correction-v1, phase4/final-test-v1, env_qwen_v210_blackwell_cu128 and hf_cache. Original trainer default ~/LabCV_Correction_Training_Run; original specialist checkout and FineBio_data path configured separately. These are recorded original paths, not verified current host state. Backup remote historically columbia:lab-cv/v2_outputs/labcv_v2.10_gpu_runs/phase4. Do not overwrite an original run or assume remote/VM is online.
 
-For CPU replay, download the [private standalone v5 ZIP](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view), stage it under assets/archives/ and run python3 assets/verify_assets.py --profile replay. The launcher auto-discovers this canonical path; alternatively pass --assets with its absolute path (or place it beside/inside demo/) without extracting. v4 remains compatible but does not include Example 4. The selected cases are:
+For CPU replay, download the [complete four-clip ZIP](https://drive.google.com/file/d/1H6623LdMzJBToiySCGTNbmG-Ibel6dll/view?usp=drivesdk), stage it under assets/archives/ and run python3 assets/verify_assets.py --profile replay. Place the file in assets/archives/ under its original complete filename. The launcher auto-discovers this canonical path; alternatively pass --assets with its absolute path (or place it beside/inside demo/) without extracting. v4 remains compatible but does not include Example 4. The selected cases are:
 
 | Case | Recording | Source interval (s) | Checkpoint |
 | --- | --- | --- | --- |
@@ -89,6 +90,6 @@ For CPU replay, download the [private standalone v5 ZIP](https://drive.google.co
 | P4_VALID_0024_01 | P05_04_02 | 184.2294–208.2294 | 644 |
 | P4_VALID_0010_02 (demo example) | P09_05_01 | 199.5947–223.5947 | 396 |
 
-Examples 3 and 4 have compressed previews in v5. Examples 1 and 2 need their authorized source recordings for playback; the timeline still works without video. [P32_06_01](https://drive.google.com/file/d/1C4_I5gQw070T8uR4RlrDmPLzP9x5qDqH/view), [P05_03_01](https://drive.google.com/file/d/1oXeH6G4CJnDLufy9zXVIbJ9iZ3xtia6o/view), [P05_04_02](https://drive.google.com/file/d/11euBoMvqhCeDCUtPXgk2_JWun6LWmDJQ/view), [P09_05_01](https://drive.google.com/file/d/1jzLWGU16lp6cbDl0aKKDc46F2_47EFXV/view). For exact fresh inference use full original recording, not preview. Use local config or the [demo staging instructions](../demo/README.md); no need for full data just to inspect the saved demo. Example 4 reconstructs the deliberately omitted lid-closure candidate and explicitly reports one correct insertion (two expected timing modifications not reported). All four are retrospectively selected validation examples, not a test estimate.
+The completed replay bundle contains compressed previews for all four examples. Full recordings are only needed for fresh inference. [P32_06_01](https://drive.google.com/file/d/1C4_I5gQw070T8uR4RlrDmPLzP9x5qDqH/view), [P05_03_01](https://drive.google.com/file/d/1oXeH6G4CJnDLufy9zXVIbJ9iZ3xtia6o/view), [P05_04_02](https://drive.google.com/file/d/11euBoMvqhCeDCUtPXgk2_JWun6LWmDJQ/view), [P09_05_01](https://drive.google.com/file/d/1jzLWGU16lp6cbDl0aKKDc46F2_47EFXV/view). For exact fresh inference use full original recording, not preview. Use local config or the [demo staging instructions](../demo/README.md); no need for full data just to inspect the saved demo. Example 4 reconstructs the deliberately omitted lid-closure candidate and explicitly reports one correct insertion (two expected timing modifications not reported). All four are retrospectively selected validation examples, not a test estimate.
 
 Verify archive hashes before extraction, compare per-file manifests, keep originals read-only, and keep local generated data, credentials, caches, model weights and HTML exports ignored by Git. Confirm TA access to the private repository and authorized asset bundle independently. The report is submitted separately.

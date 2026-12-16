@@ -27,12 +27,12 @@
   },
   "files": {
     "demo_v5": {
-      "path": "archives/LabCV_demo_assets_private_v5.zip",
-      "sha256": "e6006016b4e69649e06ee701bac4442cb761e14945254a35c9a96c04f95b2d70",
-      "bytes": 14403653,
-      "verification": "supplied_bytes_and_drive_checksum_match_recorded_sha256",
-      "notes": "Private owner-only standalone replay archive; four cases, previews for examples 3 and 4 only.",
-      "url": "https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view"
+      "path": "archives/LabCV_demo_assets_private_v5_complete.zip",
+      "sha256": "9a648ef1ba80354e10edf3528cd4d0adfea6e3f03fcc1d7390a059dc7f1e9c4c",
+      "bytes": 28801066,
+      "verification": "uploaded_bytes_and_drive_checksum_match; all 330 member hashes verified; four clip frame counts match; original predictions and evaluation records byte-identical",
+      "notes": "Private owner-only complete four-clip replay bundle. Original two-clip v5 retained as demo_v5_legacy.",
+      "url": "https://drive.google.com/file/d/1H6623LdMzJBToiySCGTNbmG-Ibel6dll/view?usp=drivesdk"
     },
     "demo_features": {
       "path": "archives/LabCV_demo_features_partial_private.zip",
@@ -238,6 +238,14 @@
       "verification": "supplied_bytes_and_drive_checksum_match_recorded_sha256",
       "url": "https://drive.google.com/file/d/1Sjj0U24UwxcHnnD6XvNSzoea3ycM4PpP/view",
       "notes": "New private wrapper; all three nested original archives byte-verified. Owner-only Drive permissions verified; extract into assets/, retaining archives/ directory. Do not give demo-only reviewers unnecessary raw training or validation material."
+    },
+    "demo_v5_legacy": {
+      "path": "archives/LabCV_demo_assets_private_v5.zip",
+      "sha256": "e6006016b4e69649e06ee701bac4442cb761e14945254a35c9a96c04f95b2d70",
+      "bytes": 14403653,
+      "verification": "supplied_bytes_and_drive_checksum_match_recorded_sha256",
+      "notes": "Private owner-only standalone replay archive; four cases, previews for examples 3 and 4 only.",
+      "url": "https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view"
     }
   },
   "folders": {

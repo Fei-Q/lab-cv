@@ -34,7 +34,7 @@ def find_archive(root, archive=None):
         if not p.is_file(): raise FileNotFoundError(f'Explicit asset archive does not exist: {p}')
         return p
     folders=(root.parent/'assets/archives',root,root.parent)
-    names=('LabCV_demo_assets_private_v5.zip','LabCV_demo_assets_private_v4.zip','LabCV_demo_inputs_private.zip')
+    names=('LabCV_demo_assets_private_v5_complete.zip','LabCV_demo_assets_private_v5.zip','LabCV_demo_assets_private_v4.zip','LabCV_demo_inputs_private.zip')
     return next((d/n for n in names for d in folders if (d/n).is_file()),None)
 
 
@@ -84,7 +84,7 @@ def stage_inputs(root, archive=None):
         _check_staged(dest,required)
         return dest
     if dest.exists(): raise FileExistsError(f'Incomplete asset directory: {dest}. Move it aside before staging.')
-    if src is None: raise FileNotFoundError('Authorized asset archive missing. Place LabCV_demo_assets_private_v5.zip in assets/archives/ or beside demo/, or set LABCV_ASSETS. See README.md.')
+    if src is None: raise FileNotFoundError('Authorized asset archive missing. Place LabCV_demo_assets_private_v5_complete.zip in assets/archives/ or beside demo/, or set LABCV_ASSETS. See README.md.')
     root.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.labcv-stage-',dir=root) as tmp:
         stage=Path(tmp)/'assets';stage.mkdir()

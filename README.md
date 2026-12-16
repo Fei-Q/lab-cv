@@ -6,41 +6,34 @@ Lab-CV reconstructs a chronological execution log from first-person laboratory v
 
 ## Run the demonstration
 
-### 1. Explore the saved results (CPU, recommended)
+### 1. Explore the results (CPU, recommended)
 
-Download the [demo data bundle (ZIP, 14.4 MB)](https://drive.google.com/file/d/1q5C8j1aijVxP41tWYQgIkGw_vNtMBaHm/view). It contains the inputs and saved outputs for four selected FineBio examples: protocol descriptions, specialist predictions, reconstructed execution logs, reference annotations and available short video clips. It also contains the 136 paired validation results used to recompute the aggregate metrics. No full recordings, model weights or source code are needed in this ZIP.
+Download the [four-example demo bundle (ZIP, 28.8 MB)](https://drive.google.com/file/d/1H6623LdMzJBToiySCGTNbmG-Ibel6dll/view?usp=drivesdk). It contains four short laboratory video clips, their protocol context, specialist predictions, reference annotations, saved VLM responses and paired validation results for metric recomputation. No full recordings or model weights are needed.
 
-Clone this repository, install Python 3.10+, and place the ZIP in `assets/archives/` without extracting it. From the repository root, choose one interface:
+1. Clone the repository and install Python 3.10+.
+2. Place `LabCV_demo_assets_private_v5_complete.zip` in `assets/archives/` without extracting it.
+3. From the repository root, choose one interface:
 
 ```bash
-python3 demo/launch.py --view   # Interactive browser viewer
+python3 demo/launch.py --view   # Interactive HTML viewer
 python3 demo/launch.py          # Jupyter notebook; Run All Cells
 ```
 
-Both interfaces run the same CPU replay workflow. They display the original saved model outputs and recompute evaluation metrics; neither runs model inference. The launcher installs dependencies and extracts the ZIP automatically.
-
-All four examples can be inspected. The supplied ZIP currently includes video clips for Examples 3 and 4; Examples 1 and 2 have complete input/output timelines and annotations but need their preview clips for synchronized playback. The project owner can prepare a four-clip bundle using the [packaging instructions](demo/README.md#prepare-a-complete-four-clip-bundle-project-owner). Reviewers receiving that bundle do not need to download the original recordings.
+Both interfaces load the same saved predictions, display the four video-aligned examples and recompute evaluation metrics on CPU. Neither executes the models. Dependencies and data staging are handled by the launcher.
 
 ### 2. Run fresh inference (GPU, optional)
 
-| Notebook mode | What runs | Required assets |
+| Mode | What runs | Additional requirements beyond the demo ZIP |
 | --- | --- | --- |
-| `replay` | Loads saved specialist and VLM outputs; recomputes metrics | Demo ZIP only; CPU |
-| `vlm` | Runs the trained E5 VLM using saved specialist predictions | Demo ZIP, original video, finalized inference inputs, Qwen3-VL backbone, E5 adapter, compatible CUDA environment |
-| `specialists_vlm` | Runs MS-TCN++ and ActionFormer, then the E5 VLM | All VLM assets plus specialist weights, precomputed I3D features, FineBio code and native specialist environment |
+| `replay` | Saved specialist and VLM outputs; metric recomputation | None |
+| `vlm` | Fresh E5 VLM inference with saved specialist predictions | Original video, finalized inference inputs, Qwen3-VL backbone, E5 adapter, compatible CUDA environment |
+| `specialists_vlm` | Fresh MS-TCN++ and ActionFormer inference, followed by E5 VLM inference | All VLM requirements plus specialist weights, precomputed I3D features, FineBio code and native specialist runtime |
 
-For fresh inference, follow the [GPU setup guide](demo/GPU_SETUP.md), configure the local asset paths and select the desired mode:
+See [GPU setup](demo/GPU_SETUP.md) to configure the required assets. Select the mode with `python demo/launch.py --current-env --mode vlm` or `--mode specialists_vlm`. Fresh specialist inference starts from precomputed features; raw-video I3D extraction is not included. Example 4 uses E3 and is replay-only. GPU and Colab execution remain unverified on a clean runtime.
 
-```bash
-python demo/launch.py --current-env --mode vlm
-python demo/launch.py --current-env --mode specialists_vlm
-```
+### Data access and reproduction
 
-Choose one command. The specialist mode starts from precomputed I3D features, not raw-video feature extraction. Example 4 uses the archived E3 checkpoint and is replay-only. Fresh GPU and Colab execution have not been independently smoke-tested. See [detailed demo instructions](demo/README.md) for case selection, prerequisites and optional Colab setup.
-
-### Data access and full reproduction
-
-FineBio videos and annotations require approved access. The demo bundle is therefore supplied separately to authorized reviewers; the dataset license does not automatically permit redistribution of short excerpts. For full training or evaluation, follow [FineBio's access instructions](https://github.com/aistairc/FineBio#download), stage the original data and checkpoints using our [asset guide](assets/README.md), and run the commands in [Reproducibility](docs/REPRODUCIBILITY.md). The full dataset is not needed for CPU replay.
+The four-example bundle is provided to authorized reviewers separately because FineBio restricts access to its videos and annotations. No full-dataset access is needed for replay. For full reproduction, see [FineBio access instructions](https://github.com/aistairc/FineBio#download), [asset setup](assets/README.md) and [reproduction commands](docs/REPRODUCIBILITY.md). See [demo instructions](demo/README.md) for Colab, example selection and upgrading an older local bundle.
 
 ## Approach
 
