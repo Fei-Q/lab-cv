@@ -20,3 +20,6 @@ LabCV_Epoch5_Results.tar.gz
 *.rgb
 *.html
 .labcv-stage-*/
+
+# Preserve local prior demo assets without tracking private records.
+/demo_assets_backup_*/
