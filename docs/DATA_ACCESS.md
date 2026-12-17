@@ -21,8 +21,8 @@ These links are recorded project locations, not fresh access or permission check
 | Workflow | Required external assets |
 | --- | --- |
 | CPU HTML/notebook replay | LabCV_demo_assets_private_v5_complete.zip (single archive); no full weights, GPU or FineBio download |
-| Fresh E5 VLM | Authorized replay inputs, original full source video, original finalized trainer/data, E5 adapter config and weights, pinned Qwen backbone/processor, compatible GPU runtime |
-| Fresh specialists + E5 VLM | Above plus pinned FineBio checkout, native specialist runtime, released MS-TCN++/ActionFormer weights and both I3D feature arrays for the recording |
+| Fresh VLM | Authorized replay inputs, original full source video, original finalized trainer/data, selected E3/E5 or compatible custom adapter config and weights, pinned Qwen backbone/processor, compatible GPU runtime |
+| Fresh specialists + VLM | Above plus pinned FineBio checkout, native specialist runtime, released MS-TCN++/ActionFormer weights and both I3D feature arrays for the recording |
 | Full E1–E5 reproduction | Complete original E0 run/source snapshot and adapter, full finalized correction training package, original train/validation recordings and receipts, ordered continuation/patch packages, matching environment |
 | Final test | Original finalized trainer/reference, 35 authorized test videos/annotations, official split/metadata, cached test specialist archive and M0/E0/E3/E5 model assets |
 | Independent specialist analysis | Original metadata/train split, vocab, test annotations, cached test specialist archive and frozen test input files; no VLM weights |

@@ -62,7 +62,7 @@ The controlled case deliberately removes two specialist pipetting hypotheses; it
 | `vlm` | saved | fresh | no extraction |
 | `specialists_vlm` | fresh | fresh | precomputed |
 
-On the original GPU VM, use the compatible existing environment and the existing asset paths (defaults in `labcv_demo/config.py`). If paths differ, copy `config.example.json` or `../assets/demo_config.example.json` to `config.local.json` and edit only the paths that differ. No model weights, source recordings, native CUDA extensions or finalized training-input files are automatically downloaded. First check prerequisites, then run the notebook in the explicit mode:
+On the original GPU VM, use the compatible existing environment and the existing asset paths (defaults in `labcv_demo/config.py`). If paths differ, copy `config.example.json` or `../assets/demo_config.example.json` to `config.local.json` and edit only the paths that differ. No model weights, source recordings, native CUDA extensions or finalized training-input files are automatically downloaded. For portable setup, use `--data-root /path/to/LabCV` (the same root as the training notebook). Auto checkpoint selection uses E3 for Example 4 and E5 for other cases. To use a new adapter, add `--checkpoint custom --adapter /path/to/adapter`. See [GPU setup](GPU_SETUP.md#configurable-paths-and-checkpoint-selection). First check prerequisites, then run the notebook in the explicit mode:
 
 ```bash
 python demo/launch.py --current-env --mode vlm --check
@@ -103,4 +103,4 @@ The original two-clip archive remains available for provenance. The owner-side `
 
 `python demo/launch.py --test` checks all staged case identities and archived counts and recomputes six metrics for each model across 136 paired validation examples. This checks parsed-output annotation agreement, not model training or generation. See [TEST_STATUS.md](TEST_STATUS.md) for the current four-case regression and limitations. The shared viewer includes the revised input/output labels and log-change comparison; the model-scoring implementation is unchanged. No new training or paid compute is part of this package.
 
-Example 4 uses the archived E3 response, not the final E5 adapter. All three reference steps match at temporal IoU ≥ 0.5; the one reported insertion matches the reference and the correction/log consistency check passes. Two expected timing modifications were not reported. The 136-case E5 aggregate archive and scoring are unchanged. No fresh E3 inference is configured.
+Example 4 uses the archived E3 response, not the final E5 adapter. All three reference steps match at temporal IoU ≥ 0.5; the one reported insertion matches the reference and the correction/log consistency check passes. Two expected timing modifications were not reported. The 136-case E5 aggregate archive and scoring are unchanged. Fresh E3 inference is now configured for this example; GPU execution remains unverified.

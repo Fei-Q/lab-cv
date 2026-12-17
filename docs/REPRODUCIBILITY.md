@@ -151,3 +151,5 @@ CPU checks rerun using the exact original local source packages: 22 base trainer
 ## Optional additional fine-tuning
 
 The portable [training notebook and CLI](../src/training/README.md) are a separate new-run workflow with configurable paths, verified original prepared inputs, checkpoint selection (E0/E3/E5/custom), a fresh optimizer and configurable update limit. They do not replace the original hash-pinned continuation chain or reproduce its optimizer trajectory. The CPU notebook path and original-data integration tests passed; GPU training and full original media identity remain unverified.
+
+The inference notebook and CLI now use the same configurable data-root convention as the portable training notebook. E3/E5 or compatible custom adapters may be selected for fresh inference; historical outputs and results are kept separate. See [shared GPU setup](../demo/GPU_SETUP.md). The portable trainer supports warm-starting new runs, not exact optimizer-state resumption; the historical runners retain that capability with their complete checkpoint states. GPU execution has not been independently verified.
