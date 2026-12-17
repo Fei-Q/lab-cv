@@ -33,7 +33,8 @@ def find_archive(root, archive=None):
         p=Path(override).expanduser().resolve()
         if not p.is_file(): raise FileNotFoundError(f'Explicit asset archive does not exist: {p}')
         return p
-    folders=(root.parent/'assets/archives',root,root.parent)
+    asset_root=Path(os.environ.get('LABCV_DATA_ROOT',str(root.parent/'assets'))).expanduser().resolve()
+    folders=(asset_root/'archives',root,root.parent)
     names=('LabCV_demo_assets_private_v5_complete.zip','LabCV_demo_assets_private_v5.zip','LabCV_demo_assets_private_v4.zip','LabCV_demo_inputs_private.zip')
     return next((d/n for n in names for d in folders if (d/n).is_file()),None)
 

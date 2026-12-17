@@ -5,7 +5,7 @@ from pathlib import Path
 DEFAULT_EXAMPLE='P4_VALID_0024_01'
 DEFAULT_MODE='replay'
 
-def config(root):
+def config(root, example=None):
     root=Path(root).resolve();home=Path.home();vm=Path('/mnt/disks/labcv')
     defaults={
         'media_root':str(vm/'media'),
@@ -18,11 +18,18 @@ def config(root):
         'finebio_data':str(home/'labcv-data/FineBio_data'),
         'specialist_manifest':str(root/'demo_assets/specialist/input_manifest.json'),
     }
-    asset_root=root.parent/'assets'
+    example=example or os.environ.get('LABCV_EXAMPLE',DEFAULT_EXAMPLE)
+    asset_root=Path(os.environ.get('LABCV_DATA_ROOT',str(root.parent/'assets'))).expanduser().resolve()
+    selected=os.environ.get('LABCV_CHECKPOINT','auto')
+    if selected=='auto':selected='E3' if example=='P4_VALID_0010_02' else 'E5'
+    if selected not in ('E3','E5','custom'):raise ValueError('Select auto, E3, E5 or custom')
+    if selected=='E3':defaults['checkpoint']=str(vm/'phase4/runs/p4-correction-v1/checkpoints/step-00396')
+    elif selected=='custom':defaults['checkpoint']=str(asset_root/'checkpoints/custom')
+    defaults['checkpoint_name']=selected
     local={
-        'media_root':asset_root/'finebio/sample/media',
+        'media_root':asset_root/'finebio/media' if (asset_root/'finebio/media').exists() or os.environ.get('LABCV_DATA_ROOT') else asset_root/'finebio/sample/media',
         'trainer':asset_root/'finebio/prepared/LabCV_Correction_Training_Run',
-        'checkpoint':asset_root/'checkpoints/E5',
+        'checkpoint':asset_root/'checkpoints'/selected,
         'hf_home':asset_root/'checkpoints/hf_cache',
         'specialist_python':asset_root/'env_temporal/bin/python',
         'specialist_runner':root.parent/'src/specialists/native',
@@ -30,23 +37,28 @@ def config(root):
         'finebio_data':asset_root/'finebio/sample/FineBio_data',
     }
     for key, value in local.items():
-        if value.exists():defaults[key]=str(value)
+        if value.exists() or os.environ.get('LABCV_DATA_ROOT'):defaults[key]=str(value)
     path=Path(os.environ.get('LABCV_CONFIG',str(root/'config.local.json'))).expanduser()
     if os.environ.get('LABCV_CONFIG') and not path.is_file():raise FileNotFoundError(f'Explicit configuration does not exist: {path}')
     supplied=json.loads(path.read_text()) if path.is_file() else {}
     unknown=set(supplied)-set(defaults)
     if unknown:raise ValueError(f'Unknown config settings: {sorted(unknown)}')
     defaults.update(supplied)
+    if defaults['checkpoint_name'] not in ('E3','E5','custom'):raise ValueError('Invalid checkpoint_name')
+    if os.environ.get('LABCV_ADAPTER'):defaults['checkpoint']=os.environ['LABCV_ADAPTER']
     if type(defaults['hf_local_only']) is not bool:raise ValueError('hf_local_only must be a JSON Boolean')
     for key in defaults:
-        if key=='hf_local_only':continue
+        if key in ('hf_local_only','checkpoint_name'):continue
         p=Path(defaults[key]).expanduser();defaults[key]=p if p.is_absolute() else (root/p).resolve()
+    if (defaults['checkpoint']/'adapter_config.json').is_file():
+        defaults['checkpoint']=defaults['checkpoint'].parent if defaults['checkpoint'].name=='adapter' else defaults['checkpoint']
     return defaults
 
 def gpu_paths(cfg, recording, mode):
     """Report prerequisites before importing model runtimes or starting inference."""
     from .media import source_path
     import shutil
+    adapter=adapter_dir(cfg['checkpoint'])
     needed={
         'Original recording':source_path(cfg['media_root'],recording),
         'Trainer':cfg['trainer']/'modeling.py',
@@ -54,8 +66,8 @@ def gpu_paths(cfg, recording, mode):
         'Final video plans':cfg['trainer']/'data/valid/video_plans.jsonl',
         'Edit manifests':cfg['trainer']/'data/edit_manifests.jsonl',
         'Recording inventory':cfg['trainer']/'data/recording_inventory.json',
-        'Adapter config':cfg['checkpoint']/'adapter/adapter_config.json',
-        'Adapter weights':cfg['checkpoint']/'adapter/adapter_model.safetensors',
+        'Adapter config':adapter/'adapter_config.json',
+        'Adapter weights':adapter/'adapter_model.safetensors',
         'ffmpeg':shutil.which('ffmpeg'),'ffprobe':shutil.which('ffprobe'),
     }
     if mode=='specialists_vlm':
@@ -65,3 +77,8 @@ def gpu_paths(cfg, recording, mode):
 
 def missing_paths(paths):
     return {k:str(v or 'not found') for k,v in paths.items() if not v or not Path(v).is_file()}
+
+
+def adapter_dir(path):
+    path=Path(path)
+    return path/'adapter' if (path/'adapter').is_dir() or not (path/'adapter_config.json').is_file() else path

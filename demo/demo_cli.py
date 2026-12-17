@@ -13,7 +13,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--action',choices=['notebook','view','check','test'],required=True);p.add_argument('--no-open',action='store_true');a=p.parse_args()
     cfg=config(ROOT);assets=stage_inputs(ROOT);example=os.environ.get('LABCV_EXAMPLE','P4_VALID_0024_01');mode=os.environ.get('LABCV_MODE','replay')
     _,meta,_=load_example(assets,example)
-    if meta.get('replay_only') and mode!='replay':raise SystemExit('The epoch-3 demo example is replay-only; GPU mode uses the epoch-5 checkpoint.')
+    if mode=='specialists_vlm' and meta['condition']!='original':raise SystemExit('Fresh specialists require original evidence; use vlm for controlled omissions.')
     features=os.environ.get('LABCV_FEATURES')
     if features:
         from prepare_assets import stage_features

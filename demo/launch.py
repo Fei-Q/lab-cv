@@ -14,6 +14,9 @@ def main():
     p.add_argument('--assets',type=Path,help='Authorized v5 or v4 data archive (otherwise auto-detect in assets/archives/ or legacy locations)')
     p.add_argument('--example',default='P4_VALID_0024_01',choices=['P4_VALID_0024_01','P4_VALID_0003_01','P4_VALID_0007_03','P4_VALID_0010_02'])
     p.add_argument('--mode',default='replay',choices=['replay','vlm','specialists_vlm'])
+    p.add_argument('--data-root',type=Path,help='External asset root; default repository assets/')
+    p.add_argument('--checkpoint',choices=['auto','E3','E5','custom'],default='auto')
+    p.add_argument('--adapter',type=Path,help='Override checkpoint or adapter directory')
     p.add_argument('--config',type=Path,help='Optional local GPU/asset-path configuration')
     p.add_argument('--features',type=Path,help='Optional authorized I3D feature ZIP; stage to configured FineBio_data')
     p.add_argument('--current-env',action='store_true',help='Use current Python instead of creating CPU venv (required for GPU)')
@@ -27,6 +30,9 @@ def main():
     env=os.environ.copy()
     for key,val in [('LABCV_ASSETS',a.assets),('LABCV_CONFIG',a.config)]:
         if val:env[key]=str(val.expanduser().resolve())
+    if a.data_root:env['LABCV_DATA_ROOT']=str(a.data_root.expanduser().resolve())
+    if a.adapter:env['LABCV_ADAPTER']=str(a.adapter.expanduser().resolve())
+    env['LABCV_CHECKPOINT']=a.checkpoint
     if a.features:env['LABCV_FEATURES']=str(a.features.expanduser().resolve())
     env.update(LABCV_EXAMPLE=a.example,LABCV_MODE=a.mode)
     if a.current_env:py=Path(sys.executable)

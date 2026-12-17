@@ -1,9 +1,10 @@
-"""Inference-only adapter around the original, hash-pinned E5 trainer.
+"""Inference-only adapter around the original, hash-pinned correction trainer.
 No training, optimizer state, or reference target is used during generation.
 """
 from pathlib import Path
 import hashlib, sys, json, tempfile, time, importlib, copy
 from .replay import read
+from .config import adapter_dir
 
 MANIFEST=Path(__file__).with_name('training_manifest.json')
 
@@ -48,16 +49,30 @@ class ExactFrames:
             folder=Path(tmp);receipt=decode(self.source,self.info,indices,plan['width'],plan['height'],folder,sha(self.source));lookup={k:i for i,k in enumerate(receipt['indices'])};rgb=np.memmap(folder/'frames.rgb',dtype=np.uint8,mode='r',shape=(len(lookup),plan['height'],plan['width'],3));out=np.asarray(rgb[[lookup[i] for i in indices]]).copy();del rgb
         return out
 
-def run_vlm(*,assets,meta,inputs,source,trainer,checkpoint,local_only=True,fresh_evidence=None):
-    """Fresh E5 generation. Exact mode requires original finalized input files.
+def adapter_identity(checkpoint, checkpoint_name):
+    folder=adapter_dir(Path(checkpoint).expanduser().resolve())
+    pin=read(Path(__file__).resolve().parents[2]/'src/training/finetune_manifest.json')
+    names=('adapter_config.json','adapter_model.safetensors')
+    hashes={n:sha(folder/n) for n in names}
+    if checkpoint_name in ('E3','E5'):
+        if hashes!=pin['adapters'][checkpoint_name]:raise ValueError(f'{checkpoint_name} adapter hash mismatch')
+    elif checkpoint_name=='custom':
+        cfg=read(folder/'adapter_config.json'); c=pin['config']
+        if any(cfg.get(k)!=c[v] for k,v in [('r','rank'),('lora_alpha','alpha'),('lora_dropout','lora_dropout')]):raise ValueError('Custom adapter architecture differs from original LoRA configuration')
+    else:raise ValueError('Unknown checkpoint')
+    return folder,hashes
+
+
+def run_vlm(*,assets,meta,inputs,source,trainer,checkpoint,checkpoint_name=None,local_only=True,fresh_evidence=None):
+    """Fresh generation from E3, E5 or a compatible custom adapter. Exact mode requires original finalized input files.
     Fresh specialist evidence is a different experiment; never claimed as exact replay.
     """
     root,m=trainer_modules(trainer);data=root/'data';cp=Path(checkpoint).expanduser().resolve();source=Path(source).expanduser().resolve()
     for n in ('data/valid/prompts.jsonl','data/valid/video_plans.jsonl','data/edit_manifests.jsonl','data/recording_inventory.json'):
         check(root/n,m['data_hashes'][n])
-    em=read(Path(assets)/'e5_evaluation_manifest.json')
-    for n in ('adapter/adapter_model.safetensors','adapter/adapter_config.json'):
-        check(cp/n,em['checkpoint_hashes'][n])
+    checkpoint_name=checkpoint_name or ('E3' if meta.get('epoch')==3 else 'E5')
+    adapter,hashes=adapter_identity(cp,checkpoint_name)
+    step={'E3':396,'E5':644,'custom':None}[checkpoint_name]
     case=meta['case_id'];vid=meta['recording'];p=one(data/'valid/video_plans.jsonl','example_id',case);edit=one(data/'edit_manifests.jsonl','media_id',p['media_id']);inv=read(data/'recording_inventory.json')[vid]
     from native_train import plans_for,encode
     from modeling import load_model,to_cuda,seed_all
@@ -82,20 +97,20 @@ def run_vlm(*,assets,meta,inputs,source,trainer,checkpoint,local_only=True,fresh
     source_digest=sha(source)
     for key in ('video_sha256','source_sha256'):
         if inv.get(key) and source_digest!=inv[key]:raise ValueError('Source video hash mismatch')
-    seed_all(46);model,proc,audit=load_model(m['revision'],m['config']['attention'],local_only,False,str(cp/'adapter'),m['config'])
+    seed_all(42 if checkpoint_name=='E3' else 46);model,proc,audit=load_model(m['revision'],m['config']['attention'],local_only,False,str(adapter),m['config'])
     if audit['trainable_parameters']!=0:raise ValueError('Adapter must be frozen')
     cap=1408;torch.cuda.reset_peak_memory_stats();t=time.monotonic()
     with torch.inference_mode():
         batch,stats=encode(proc,prompt,plans,ExactFrames(source,info),vid,None,65536,cap)
         n=batch['input_ids'].shape[1]
         if fresh_evidence is None:
-            cached=read(Path(assets)/'examples'/case/'evaluation_only/e5_case.json')
+            cached=read(Path(assets)/'examples'/case/'evaluation_only'/('e3_case.json' if meta.get('epoch')==3 else 'e5_case.json'))
             if n!=cached['input_tokens'] or stats['visual_tokens']!=cached['visual_tokens']:raise ValueError('Archived input/visual token count mismatch')
         batch=to_cuda(batch);torch.cuda.synchronize();prep=time.monotonic()-t;t=time.monotonic();eos=proc.tokenizer.convert_tokens_to_ids('<|im_end|>')
         y=model.generate(**batch,do_sample=False,num_beams=1,max_new_tokens=cap,use_cache=True,eos_token_id=eos,pad_token_id=proc.tokenizer.pad_token_id);torch.cuda.synchronize();elapsed=time.monotonic()-t
         tail=y[0,n:].tolist();ended=bool(tail and tail[-1]==eos);term='eos' if ended else 'generation_limit' if len(tail)>=cap else 'interrupted';raw=proc.tokenizer.decode(tail[:-1] if ended else tail,skip_special_tokens=False,clean_up_tokenization_spaces=False)
     steps,corr,sv,cv,full=parse(raw,meta['interval_seconds']);peak=torch.cuda.max_memory_allocated();del model,batch,y;torch.cuda.empty_cache()
-    pred=dict(example_id=case,checkpoint_step=644,interval=meta['interval_seconds'],raw_response=raw,generated_token_ids=tail,termination=term,generated_tokens=len(tail),input_tokens=n,visual_tokens=stats['visual_tokens'],generation_s=elapsed,prepare_s=prep,peak_allocated_bytes=peak,prediction=steps,predicted_corrections=corr,step_schema_valid=sv,correction_schema_valid=cv,schema_valid=full,source_sha256=source_digest,adapter_sha256=em['checkpoint_hashes']['adapter/adapter_model.safetensors'],environment=audit['environment'],input_mode='verified finalized prompt' if fresh_evidence is None else 'fresh specialist evidence from precomputed features')
+    pred=dict(example_id=case,checkpoint_step=step,checkpoint_name=checkpoint_name,interval=meta['interval_seconds'],raw_response=raw,generated_token_ids=tail,termination=term,generated_tokens=len(tail),input_tokens=n,visual_tokens=stats['visual_tokens'],generation_s=elapsed,prepare_s=prep,peak_allocated_bytes=peak,prediction=steps,predicted_corrections=corr,step_schema_valid=sv,correction_schema_valid=cv,schema_valid=full,source_sha256=source_digest,adapter_sha256=hashes['adapter_model.safetensors'],adapter_hashes=hashes,environment=audit['environment'],input_mode='verified finalized prompt' if fresh_evidence is None else 'fresh specialist evidence from precomputed features')
     return {'prediction':baseline({'input':x})},pred,x
 
 def build_fresh_evidence(trainer,inputs,ms_json,af_json):
