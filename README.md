@@ -35,6 +35,12 @@ See [GPU setup](demo/GPU_SETUP.md) to configure the required assets. Select the 
 
 The four-example bundle is provided to authorized reviewers separately because FineBio restricts access to its videos and annotations. No full-dataset access is needed for replay. For full reproduction, see [FineBio access instructions](https://github.com/aistairc/FineBio#download), [asset setup](assets/README.md) and [reproduction commands](docs/REPRODUCIBILITY.md). See [demo instructions](demo/README.md) for Colab, example selection and upgrading an older local bundle.
 
+## Additional training (GPU, optional)
+
+Use [LabCV_training.ipynb](src/training/LabCV_training.ipynb) or the [configurable fine-tuning runner](src/training/README.md) to initialize E0, E3 or E5 and train additional updates on the original finalized training split. Set a single data root and optionally override individual asset paths. CPU planning verifies source/input hashes and lists missing files without loading a model. GPU execution is explicit; each new run uses a fresh optimizer and saves its own checkpoints. The demo-only ZIP is not a training dataset.
+
+The original E1–E5 training and exact checkpoint-resumption code remain in [correction_supervised/](src/training/correction_supervised/README.md). For original-experiment reproduction follow [Reproducibility](docs/REPRODUCIBILITY.md). The new fine-tuning notebook's CPU path is tested; GPU training and Colab are not yet execution-verified.
+
 ## Approach
 
 ```text

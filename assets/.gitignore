@@ -14,3 +14,6 @@
 *.safetensors
 *.model
 **/__pycache__/
+
+# New independent warm-start training runs and private logs
+/runs/
