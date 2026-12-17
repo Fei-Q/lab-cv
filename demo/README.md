@@ -50,7 +50,7 @@ When prompted, upload the **one private data ZIP**. It is staged automatically. 
 | `P4_VALID_0003_01` | P32_06_01 | 26.5942–52.1845 s | Normal reconstruction |
 | `P4_VALID_0007_03` | P05_03_01 | 10.6126–40.0380 s | Missing-step reconstruction under controlled input corruption; incomplete explicit reporting |
 | `P4_VALID_0024_01` (default) | P05_04_02 | 184.2294–208.2294 s | Timing corrections; correction/log inconsistency |
-| `P4_VALID_0010_02` (Demo example) | P09_05_01 | 199.5947–223.5947 s | Epoch 3, checkpoint 396: omitted lid closure recovered and explicitly reported; replay only |
+| `P4_VALID_0010_02` (Demo example) | P09_05_01 | 199.5947–223.5947 s | Epoch 3, checkpoint 396: omitted lid closure recovered and explicitly reported; replay by default |
 
 The controlled case deliberately removes two specialist pipetting hypotheses; it is not a naturally occurring model failure. The archived E5 output reconstructs both omitted steps and matches all four annotated steps at temporal IoU ≥ 0.5, but reports zero explicit corrections. The shared HTML/notebook viewer distinguishes computed log differences from original correction records. This is a reconstruction success under the specified matching criterion and an explicit reporting limitation, not evidence of perfect timing or visual correctness. The displayed video is a compressed preview, not an exact inference input. Reference labels are evaluation-only, and protocol expectations are not observations. Word-token F1 measures lexical overlap rather than semantic equivalence or independently verified correctness.
 

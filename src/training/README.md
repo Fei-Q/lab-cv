@@ -25,7 +25,7 @@ DATA_ROOT/                       # defaults to the repository's assets/
   runs/<new-run>/
 ```
 
-Only the selected adapter is needed. Original recordings can also be in a flat folder or the official `videos_fpv_<split>/` layout. Override any path with `--trainer`, `--trainer-zip`, `--media-root`, `--adapter` and `--hf-home`; relative overrides are resolved from `--data-root`. The pinned backbone is loaded from the specified cache unless `--allow-model-download` is passed explicitly. This runner verifies the supplied original trainer's code, input and reference hashes against the recorded manifest. Media frame counts and CFR timing are checked before training; source file digests are recorded and compared to inventory hashes when available. Without original pinned media receipts, identity of all recordings to the historical run cannot be established by frame count alone.
+Only the selected adapter is needed. Set `LABCV_DATA_ROOT` to share the same root with the inference notebook. Original recordings can also be in a flat folder or the official `videos_fpv_<split>/` layout. Override any path with `--trainer`, `--trainer-zip`, `--media-root`, `--adapter` and `--hf-home`; relative overrides are resolved from `--data-root`. The pinned backbone is loaded from the specified cache unless `--allow-model-download` is passed explicitly. This runner verifies the supplied original trainer's code, input and reference hashes against the recorded manifest. Media frame counts and CFR timing are checked before training; source file digests are recorded and compared to inventory hashes when available. Without original pinned media receipts, identity of all recordings to the historical run cannot be established by frame count alone.
 
 ## 2. Run a small training experiment
 
@@ -35,7 +35,7 @@ Open the [training notebook](LabCV_training.ipynb) from a repository checkout:
 python -m notebook src/training/LabCV_training.ipynb
 ```
 
-In Colab, open the notebook from the repository, ensure the checkout is available, select a GPU runtime and set `DATA_ROOT` to your authorized mounted data directory. Colab execution has not been tested. The notebook uses the same Python environment as the kernel and never installs a CUDA stack or starts training automatically. Run the CPU preflight first, stage the listed missing files, then explicitly set `RUN_TRAINING=True`.
+In Colab, open the notebook from the repository, ensure the checkout is available, select a GPU runtime and set `DATA_ROOT` to your authorized mounted data directory. See the [shared CUDA/Colab environment guide](../../demo/GPU_SETUP.md#colab-or-another-cuda-environment) for pinned dependencies and runtime constraints. Colab execution has not been tested. The notebook uses the same Python environment as the kernel and never installs a CUDA stack or starts training automatically. Run the CPU preflight first, stage the listed missing files, then explicitly set `RUN_TRAINING=True`.
 
 Alternatively, from the repository root:
 
@@ -55,7 +55,7 @@ For one full filtered epoch, use `--epochs 1 --max-updates 124 --accumulation 8`
 
 ## 3. Outputs and limitations
 
-Each new run writes `plan.json`, `media_receipts.json`, `model_audit.json`, `updates.jsonl`, validation loss before/after training, adapter and processor checkpoints with hashes, and `completed.json`. The default validation is teacher-forced masked token cross-entropy, not generation-based execution-log accuracy; use the [research evaluation implementation](../evaluation/README.md) for report metrics. No test-set examples are used for model selection. Start another warm-start run using `--checkpoint custom --adapter /path/to/new-run/step-00001/adapter`. Exact optimizer-state resume of the new runner is not implemented in this pass; use historical runners and full verified checkpoint state to resume the original run. New adapters are saved independently of the historical checkpoints.
+Each new run writes `plan.json`, `media_receipts.json`, `model_audit.json`, `updates.jsonl`, validation loss before/after training, adapter and processor checkpoints with hashes, and `completed.json`. The default validation is teacher-forced masked token cross-entropy, not generation-based execution-log accuracy; use the [research evaluation implementation](../evaluation/README.md) for report metrics. No test-set examples are used for model selection. Start another warm-start run using `--checkpoint custom --adapter /path/to/new-run/step-00001/adapter`. Exact optimizer-state resume of the new runner is not implemented; use historical runners and full verified checkpoint state to resume the original run. New adapters are saved independently of the historical checkpoints.
 
 ## CPU verification (December 16, 2026)
 

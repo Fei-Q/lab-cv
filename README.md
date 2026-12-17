@@ -26,10 +26,10 @@ Both interfaces load the same saved predictions, display the four video-aligned 
 | Mode | What runs | Additional requirements beyond the demo ZIP |
 | --- | --- | --- |
 | `replay` | Saved specialist and VLM outputs; metric recomputation | None |
-| `vlm` | Fresh E5 VLM inference with saved specialist predictions | Original video, finalized inference inputs, Qwen3-VL backbone, E5 adapter, compatible CUDA environment |
-| `specialists_vlm` | Fresh MS-TCN++ and ActionFormer inference, followed by E5 VLM inference | All VLM requirements plus specialist weights, precomputed I3D features, FineBio code and native specialist runtime |
+| `vlm` | Fresh VLM inference with saved specialist predictions | Original video, finalized inference inputs, Qwen3-VL backbone, selected E3/E5 or compatible custom adapter, compatible CUDA environment |
+| `specialists_vlm` | Fresh MS-TCN++ and ActionFormer inference, followed by VLM inference | All VLM requirements plus specialist weights, precomputed I3D features, FineBio code and native specialist runtime |
 
-See [GPU setup](demo/GPU_SETUP.md) to configure the required assets. Select the mode with `python demo/launch.py --current-env --mode vlm` or `--mode specialists_vlm`. Fresh specialist inference starts from precomputed features; raw-video I3D extraction is not included. Example 4 uses E3 and is replay-only. GPU and Colab execution remain unverified on a clean runtime.
+See [GPU setup](demo/GPU_SETUP.md) to configure the required assets and optional external `--data-root`. Select the mode with `python demo/launch.py --current-env --mode vlm` or `--mode specialists_vlm`. Fresh specialist inference starts from precomputed features; raw-video I3D extraction is not included. Auto checkpoint selection uses E3 for Example 4 and E5 for the others; both support fresh VLM inference. Controlled omissions use saved specialist predictions. GPU and Colab execution remain unverified on a clean runtime.
 
 ### Data access and reproduction
 

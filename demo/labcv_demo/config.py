@@ -27,7 +27,7 @@ def config(root, example=None):
     elif selected=='custom':defaults['checkpoint']=str(asset_root/'checkpoints/custom')
     defaults['checkpoint_name']=selected
     local={
-        'media_root':asset_root/'finebio/media' if (asset_root/'finebio/media').exists() or os.environ.get('LABCV_DATA_ROOT') else asset_root/'finebio/sample/media',
+        'media_root':asset_root/'finebio/sample/media' if not (asset_root/'finebio/media').exists() and (asset_root/'finebio/sample/media').exists() else asset_root/'finebio/media',
         'trainer':asset_root/'finebio/prepared/LabCV_Correction_Training_Run',
         'checkpoint':asset_root/'checkpoints'/selected,
         'hf_home':asset_root/'checkpoints/hf_cache',
@@ -44,14 +44,13 @@ def config(root, example=None):
     unknown=set(supplied)-set(defaults)
     if unknown:raise ValueError(f'Unknown config settings: {sorted(unknown)}')
     defaults.update(supplied)
+    if os.environ.get('LABCV_CHECKPOINT') not in (None,'auto'):defaults['checkpoint_name']=selected
     if defaults['checkpoint_name'] not in ('E3','E5','custom'):raise ValueError('Invalid checkpoint_name')
     if os.environ.get('LABCV_ADAPTER'):defaults['checkpoint']=os.environ['LABCV_ADAPTER']
     if type(defaults['hf_local_only']) is not bool:raise ValueError('hf_local_only must be a JSON Boolean')
     for key in defaults:
         if key in ('hf_local_only','checkpoint_name'):continue
         p=Path(defaults[key]).expanduser();defaults[key]=p if p.is_absolute() else (root/p).resolve()
-    if (defaults['checkpoint']/'adapter_config.json').is_file():
-        defaults['checkpoint']=defaults['checkpoint'].parent if defaults['checkpoint'].name=='adapter' else defaults['checkpoint']
     return defaults
 
 def gpu_paths(cfg, recording, mode):
