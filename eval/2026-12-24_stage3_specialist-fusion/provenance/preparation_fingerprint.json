@@ -1,0 +1,7 @@
+{
+  "config.json": "a26b92f14fd7f40ee3c1b49352b6aebc9c5bf9d9d2a4f0870335a60bea76fd84",
+  "INPUT_SHA256.json": "b79ce717dfacfd0a0364b2325c325aed3a00774eeeff3ac037cfdbf71d078ac3",
+  "data.py": "761e717d6db0b69862902cc97dd3651b55686d615a0443cdd259ccda787b8a99",
+  "analyze_specialists.py": "d7c9e4ed070b26d48533ba0412fdfebd184f280754eecebf157290d34a7f96c1",
+  "prepare_fusion.py": "d0385a52d3adac39db77102c3a8b4412c89d3e2616a1e6b9ff6a843d681639ec"
+}

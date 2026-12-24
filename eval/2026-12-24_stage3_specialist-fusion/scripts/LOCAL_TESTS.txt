@@ -1,0 +1,17 @@
+test_audit_selection (test_stage3.Tests.test_audit_selection) ... ok
+test_coverage_and_reference (test_stage3.Tests.test_coverage_and_reference) ... ok
+test_half_open_and_ranking (test_stage3.Tests.test_half_open_and_ranking) ... ok
+test_no_tuple_recombination (test_stage3.Tests.test_no_tuple_recombination) ... ok
+test_parse (test_stage3.Tests.test_parse) ... ok
+test_plan_frozen_and_no_labels_in_atomic_video_prompt (test_stage3.Tests.test_plan_frozen_and_no_labels_in_atomic_video_prompt) ... ok
+test_report_synthetic (test_stage3.Tests.test_report_synthetic) ... ok
+test_resume_and_fingerprint (test_stage3.Tests.test_resume_and_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.889s
+
+OK
+Plan: Counter({('atomic', 'video'): 60, ('atomic', 'evidence'): 60, ('atomic', 'fusion'): 60, ('atomic', 'cross'): 46, ('step', 'af'): 30, ('step', 'video_af'): 30, ('step', 'af_ms'): 30, ('step', 'video_af_ms'): 30}) per model; 24 donor pairs
+Plan: Counter({('atomic', 'video'): 60, ('atomic', 'evidence'): 60, ('atomic', 'fusion'): 60, ('atomic', 'cross'): 46, ('step', 'af'): 30, ('step', 'video_af'): 30, ('step', 'af_ms'): 30, ('step', 'video_af_ms'): 30}) per model; 24 donor pairs
+Plan: Counter({('atomic', 'video'): 60, ('atomic', 'evidence'): 60, ('atomic', 'fusion'): 60, ('atomic', 'cross'): 46, ('step', 'af'): 30, ('step', 'video_af'): 30, ('step', 'af_ms'): 30, ('step', 'video_af_ms'): 30}) per model; 24 donor pairs
+Report rows 346 of 346 per model; saved /tmp/tmpduwrrtcy/report

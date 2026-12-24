@@ -1,0 +1,60 @@
+{
+  "private_archives": {
+    "LabCV_Stage3_Specialist_Fusion_VM.zip": {
+      "sha256": "695f823c8920d5a2c1be89fa8320c2e59c3316a1a0becab20f0227dd0cbfa9ab",
+      "bytes": 8276458
+    },
+    "LabCV_Stage3_Results_20261224-185519.zip": {
+      "sha256": "cc99cc0363fa78050824288d975eb232e803edfb781c6118e59d94d26c4411a9",
+      "bytes": 388271
+    }
+  },
+  "database_counts": {
+    "preflight": [
+      {
+        "model": "labcv_e5",
+        "status": "ok",
+        "n": 8
+      },
+      {
+        "model": "labcv_m0",
+        "status": "ok",
+        "n": 8
+      }
+    ],
+    "full": [
+      {
+        "model": "labcv_e5",
+        "status": "ok",
+        "n": 346
+      },
+      {
+        "model": "labcv_m0",
+        "status": "ok",
+        "n": 346
+      }
+    ]
+  },
+  "inference_fingerprint": {
+    "INPUT_SHA256.json": "b79ce717dfacfd0a0364b2325c325aed3a00774eeeff3ac037cfdbf71d078ac3",
+    "config.json": "a26b92f14fd7f40ee3c1b49352b6aebc9c5bf9d9d2a4f0870335a60bea76fd84",
+    "data.py": "761e717d6db0b69862902cc97dd3651b55686d615a0443cdd259ccda787b8a99",
+    "prepare_fusion.py": "d0385a52d3adac39db77102c3a8b4412c89d3e2616a1e6b9ff6a843d681639ec",
+    "run/plan/evidence.json": "8eef6e85258c6c261d4a8d4cdc2bd48858ec15cb9325cf7a95563be794fca7b8",
+    "run/plan/jobs.json": "6753d7dbd7cacd76a0969bfdd535f281526d0b63d4f37e263ed3d43053ab4140",
+    "run/plan/manifest.json": "dd90427b77a4b38292bf28b942114bc49c6e65f534ca2711efe489c1ffc8b5fd",
+    "run/plan/pairs.json": "5cc7ead639158a6dbca0e1b2809e6068fb719a2eaa140b95978f8460ec39b7ad",
+    "run/plan/references.json": "53dc44d4488cec45f05ba99b8fabc4423b2476258586347261789cfe325003a4",
+    "run_fusion.py": "0cd28f2fcea2ca57539f45a97668b6830627c92f0a405cd53f7e853760be4d80",
+    "score.py": "0cc5a1b6e9b80e83fab1a7e8e008f510bedf8a2111268cec4c6e8815f3df0e57",
+    "vendor/stage1/backends.py": "0bac9a4384054e83893af9269880cb9f9ec0b02d7ccc88ad4c19fe1c49553ad5",
+    "vendor/stage1/common.py": "c1c808e30d395f9cb0f68bff77f732460b9a21cb84e0ae588a0f5e5aa9791166",
+    "vendor/stage1/config.json": "aca69eae97a3c4b2a382fdbc128b416cc2a4efa83fa9373863d1720f1dbf22a5"
+  },
+  "report_replay": {
+    "all_nine_csv_json_files_byte_identical": true
+  },
+  "private_export_manifest_verified": true,
+  "cpu_tests_passed": 8,
+  "code_and_plan_fingerprint_verified": true
+}

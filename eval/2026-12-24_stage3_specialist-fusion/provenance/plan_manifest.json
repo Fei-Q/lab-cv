@@ -1,0 +1,12 @@
+{
+  "schema": "labcv.stage3.plan.v1",
+  "files": {
+    "jobs.json": "6753d7dbd7cacd76a0969bfdd535f281526d0b63d4f37e263ed3d43053ab4140",
+    "references.json": "53dc44d4488cec45f05ba99b8fabc4423b2476258586347261789cfe325003a4",
+    "pairs.json": "5cc7ead639158a6dbca0e1b2809e6068fb719a2eaa140b95978f8460ec39b7ad",
+    "evidence.json": "8eef6e85258c6c261d4a8d4cdc2bd48858ec15cb9325cf7a95563be794fca7b8"
+  },
+  "config": "a26b92f14fd7f40ee3c1b49352b6aebc9c5bf9d9d2a4f0870335a60bea76fd84",
+  "input_manifest": "b79ce717dfacfd0a0364b2325c325aed3a00774eeeff3ac037cfdbf71d078ac3",
+  "planner": "d0385a52d3adac39db77102c3a8b4412c89d3e2616a1e6b9ff6a843d681639ec"
+}

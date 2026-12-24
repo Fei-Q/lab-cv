@@ -1,0 +1,18 @@
+{
+  "schema": "labcv.stage3.v1",
+  "models": ["labcv_m0", "labcv_e5"],
+  "candidate_floor": 0.2,
+  "atomic_top_k": 5,
+  "sequence_cap": 24,
+  "sequence_bins": 8,
+  "cpu_thresholds": [0.0, 0.2],
+  "cpu_top_k": [1, 3, 5, 10],
+  "seed": 42,
+  "atomic_cap": 128,
+  "step_cap": 32,
+  "qwen_policy": {"fps": 4, "min_frames": 4, "max_frames": 64, "min_pixels": 50176, "max_pixels": 200704},
+  "attention": "sdpa",
+  "stage1_root": "/mnt/disks/labcv/lsv-stage1-v2",
+  "stage2_media": "/mnt/disks/labcv/lsv-stage2-v1/panel/media",
+  "stage2_run": "/mnt/disks/labcv/lsv-stage2-v1/run"
+}

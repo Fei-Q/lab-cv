@@ -88,3 +88,4 @@ def verify_stage2():
             print(m,'verb+object',vo,'/60; +hand',voh,'/60; +affected object',full,'/28')
 if __name__=='__main__':
     verify_manifest();verify_stage1();verify_stage2()
+    subprocess.run([sys.executable,str(HERE/'2026-12-24_stage3_specialist-fusion'/'verify.py')],check=True)
