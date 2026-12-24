@@ -1,0 +1,16 @@
+# Observed core package versions and packages from the successful installation transcript.
+# Full transitive freeze was not exported; compare generated freeze/runtime to recorded provenance.
+transformers==4.57.3
+peft==0.18.0
+accelerate==1.11.0
+qwen-vl-utils[decord]==0.0.14
+pyarrow==19.0.1
+numpy==1.26.4
+huggingface-hub==0.34.4
+tokenizers==0.22.2
+decord==0.6.0
+av==17.1.0
+safetensors==0.8.0
+psutil==7.2.2
+PyYAML==6.0.5
+tqdm==4.70.2

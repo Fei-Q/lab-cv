@@ -1,0 +1,16 @@
+{
+  "schema": "labcv.stage2.v1",
+  "seed": 42,
+  "split": "validation",
+  "files": {
+    "jobs.json": "c1e679f87e474dfdd4f1006137bb1d52cd9e5cb8c79974c010e5dae18e77609e",
+    "references.json": "ee8d053dd114023a9832f08c0cd7c85425bceadebf7e164b34cb2cf7efc32cf3",
+    "clips.json": "7af66fd4b0f5b450cfdc5294c0ffbf15e54821c21e8428a4d54af81692d81629",
+    "coverage.json": "e9b87a85ba0f29e494c72a9b07a5584b4557f17eec95447c753e38ebd2d29f83",
+    "sources.json": "697cee4374e78a21e5dd2f57b2090889914d78c332888e0c249b253783a8c639",
+    "review_template.csv": "2ea7e435f0a3b67cb38faad614c96f6422f8c1a7e6f402db0a15a291b53a76a3"
+  },
+  "prepare_sha256": "10e04d14dd64b71efaf90c00b73dd0993a1bdd5b8bfe559e19bd21592dfe425a",
+  "vocab_sha256": "b15f2a6584796c4738e50f078b21841999f89df4df1fab72de4fd5147ec1ac83",
+  "protocol_sha256": "10485c827be6fa623b653c7a5778c094161409b29c152db3c1fc3f660bbc9c84"
+}

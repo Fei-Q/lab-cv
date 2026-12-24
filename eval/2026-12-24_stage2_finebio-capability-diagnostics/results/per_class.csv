@@ -1,0 +1,1026 @@
+model,task,condition,label,correct,expected,recall
+cambrian7,affected_object,native,50ml_tube,0,1,0.0
+cambrian7,affected_object,native,50ml_tube_rack,0,1,0.0
+cambrian7,affected_object,native,8_channel_tip,0,2,0.0
+cambrian7,affected_object,native,8_tube_stripes,0,4,0.0
+cambrian7,affected_object,native,8_tube_stripes_rack,0,1,0.0
+cambrian7,affected_object,native,blue_tip,1,3,0.3333333333333333
+cambrian7,affected_object,native,cell_culture_plate,0,1,0.0
+cambrian7,affected_object,native,centrifuge,2,2,1.0
+cambrian7,affected_object,native,micro_tube,1,3,0.3333333333333333
+cambrian7,affected_object,native,micro_tube_rack,1,3,0.3333333333333333
+cambrian7,affected_object,native,pcr_machine,0,1,0.0
+cambrian7,affected_object,native,red_tip,1,2,0.5
+cambrian7,affected_object,native,tube_without_lid,0,2,0.0
+cambrian7,affected_object,native,yellow_tip,0,2,0.0
+cambrian7,affected_object,swap,8_channel_tip,1,2,0.5
+cambrian7,affected_object,swap,blue_tip,1,2,0.5
+cambrian7,affected_object,swap,micro_tube,0,1,0.0
+cambrian7,affected_object,swap,red_tip,0,1,0.0
+cambrian7,affected_object,swap,tube_without_lid,0,1,0.0
+cambrian7,affected_object,text,50ml_tube,1,1,1.0
+cambrian7,affected_object,text,50ml_tube_rack,0,1,0.0
+cambrian7,affected_object,text,8_tube_stripes,0,2,0.0
+cambrian7,affected_object,text,centrifuge,0,2,0.0
+cambrian7,affected_object,text,pcr_machine,0,1,0.0
+cambrian7,boundary,native,0 to 4 seconds,0,6,0.0
+cambrian7,boundary,native,4 to 8 seconds,3,18,0.16666666666666666
+cambrian7,boundary,text,0 to 4 seconds,3,6,0.5
+cambrian7,boundary,text,4 to 8 seconds,8,18,0.4444444444444444
+cambrian7,hand_side,native,left,0,24,0.0
+cambrian7,hand_side,native,right,36,36,1.0
+cambrian7,hand_side,swap,left,0,11,0.0
+cambrian7,hand_side,swap,right,13,13,1.0
+cambrian7,hand_side,text,left,13,13,1.0
+cambrian7,hand_side,text,right,0,11,0.0
+cambrian7,manipulated_object,native,50ml_tube,0,2,0.0
+cambrian7,manipulated_object,native,50ml_tube_rack,0,1,0.0
+cambrian7,manipulated_object,native,8_channel_pipette,4,6,0.6666666666666666
+cambrian7,manipulated_object,native,8_channel_tip_rack,1,1,1.0
+cambrian7,manipulated_object,native,8_tube_stripes,0,1,0.0
+cambrian7,manipulated_object,native,8_tube_stripes_lid,0,1,0.0
+cambrian7,manipulated_object,native,blue_pipette,4,7,0.5714285714285714
+cambrian7,manipulated_object,native,blue_tip_rack,1,2,0.5
+cambrian7,manipulated_object,native,cell_culture_plate,2,4,0.5
+cambrian7,manipulated_object,native,cell_culture_plate_lid,0,2,0.0
+cambrian7,manipulated_object,native,centrifuge,3,3,1.0
+cambrian7,manipulated_object,native,micro_tube,2,3,0.6666666666666666
+cambrian7,manipulated_object,native,pen,2,2,1.0
+cambrian7,manipulated_object,native,red_pipette,0,6,0.0
+cambrian7,manipulated_object,native,red_tip_rack,1,1,1.0
+cambrian7,manipulated_object,native,spin_column,0,3,0.0
+cambrian7,manipulated_object,native,tube_with_spin_column,1,2,0.5
+cambrian7,manipulated_object,native,tube_without_lid,0,2,0.0
+cambrian7,manipulated_object,native,yellow_pipette,5,8,0.625
+cambrian7,manipulated_object,native,yellow_tip_rack,0,3,0.0
+cambrian7,manipulated_object,swap,50ml_tube,0,1,0.0
+cambrian7,manipulated_object,swap,8_channel_pipette,1,1,1.0
+cambrian7,manipulated_object,swap,8_tube_stripes_lid,1,2,0.5
+cambrian7,manipulated_object,swap,blue_pipette,4,5,0.8
+cambrian7,manipulated_object,swap,cell_culture_plate,1,1,1.0
+cambrian7,manipulated_object,swap,cell_culture_plate_lid,0,1,0.0
+cambrian7,manipulated_object,swap,centrifuge,1,1,1.0
+cambrian7,manipulated_object,swap,micro_tube,1,3,0.3333333333333333
+cambrian7,manipulated_object,swap,pen,1,1,1.0
+cambrian7,manipulated_object,swap,red_pipette,0,2,0.0
+cambrian7,manipulated_object,swap,red_tip_rack,0,1,0.0
+cambrian7,manipulated_object,swap,tube_with_spin_column,0,1,0.0
+cambrian7,manipulated_object,swap,tube_without_lid,1,2,0.5
+cambrian7,manipulated_object,swap,yellow_pipette,0,2,0.0
+cambrian7,manipulated_object,text,50ml_tube,0,2,0.0
+cambrian7,manipulated_object,text,8_channel_pipette,2,2,1.0
+cambrian7,manipulated_object,text,8_tube_stripes,0,1,0.0
+cambrian7,manipulated_object,text,blue_tip_rack,0,1,0.0
+cambrian7,manipulated_object,text,cell_culture_plate,0,2,0.0
+cambrian7,manipulated_object,text,centrifuge,0,2,0.0
+cambrian7,manipulated_object,text,micro_tube,0,2,0.0
+cambrian7,manipulated_object,text,pen,0,1,0.0
+cambrian7,manipulated_object,text,red_pipette,0,2,0.0
+cambrian7,manipulated_object,text,red_tip_rack,0,1,0.0
+cambrian7,manipulated_object,text,tube_with_spin_column,1,1,1.0
+cambrian7,manipulated_object,text,tube_without_lid,0,1,0.0
+cambrian7,manipulated_object,text,yellow_pipette,2,3,0.6666666666666666
+cambrian7,manipulated_object,text,yellow_tip_rack,0,3,0.0
+cambrian7,order,native,close blue tip rack,3,3,1.0
+cambrian7,order,native,close centrifuge,0,2,0.0
+cambrian7,order,native,close micro tube,0,1,0.0
+cambrian7,order,native,close yellow tip rack,0,1,0.0
+cambrian7,order,native,detach blue pipette (affected object: cell culture plate),1,1,1.0
+cambrian7,order,native,detach yellow pipette (affected object: cell culture plate),1,1,1.0
+cambrian7,order,native,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+cambrian7,order,native,insert blue pipette (affected object: blue tip),1,1,1.0
+cambrian7,order,native,insert yellow pipette (affected object: micro tube),1,1,1.0
+cambrian7,order,native,open micro tube,1,1,1.0
+cambrian7,order,native,open tube with spin column,0,1,0.0
+cambrian7,order,native,open yellow tip rack,1,1,1.0
+cambrian7,order,native,press blue pipette,1,1,1.0
+cambrian7,order,native,press yellow pipette,0,1,0.0
+cambrian7,order,native,put 8 channel pipette,1,1,1.0
+cambrian7,order,native,put 8 tube stripes lid,1,1,1.0
+cambrian7,order,native,put micro tube (affected object: centrifuge),2,2,1.0
+cambrian7,order,native,put yellow pipette,1,1,1.0
+cambrian7,order,native,take 8 channel pipette,1,1,1.0
+cambrian7,order,native,take cell culture plate,1,1,1.0
+cambrian7,order,native,take micro tube (affected object: magnetic rack),0,1,0.0
+cambrian7,order,native,take micro tube (affected object: micro tube rack),2,3,0.6666666666666666
+cambrian7,order,native,take yellow pipette,2,2,1.0
+cambrian7,order,text,close blue tip rack,1,3,0.3333333333333333
+cambrian7,order,text,close centrifuge,0,2,0.0
+cambrian7,order,text,close micro tube,0,1,0.0
+cambrian7,order,text,close yellow tip rack,0,1,0.0
+cambrian7,order,text,detach blue pipette (affected object: cell culture plate),0,1,0.0
+cambrian7,order,text,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+cambrian7,order,text,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+cambrian7,order,text,insert blue pipette (affected object: blue tip),0,1,0.0
+cambrian7,order,text,insert yellow pipette (affected object: micro tube),0,1,0.0
+cambrian7,order,text,open micro tube,0,1,0.0
+cambrian7,order,text,open tube with spin column,1,1,1.0
+cambrian7,order,text,open yellow tip rack,0,1,0.0
+cambrian7,order,text,press blue pipette,1,1,1.0
+cambrian7,order,text,press yellow pipette,0,1,0.0
+cambrian7,order,text,put 8 channel pipette,0,1,0.0
+cambrian7,order,text,put 8 tube stripes lid,0,1,0.0
+cambrian7,order,text,put micro tube (affected object: centrifuge),0,2,0.0
+cambrian7,order,text,put yellow pipette,0,1,0.0
+cambrian7,order,text,take 8 channel pipette,1,1,1.0
+cambrian7,order,text,take cell culture plate,1,1,1.0
+cambrian7,order,text,take micro tube (affected object: magnetic rack),0,1,0.0
+cambrian7,order,text,take micro tube (affected object: micro tube rack),2,3,0.6666666666666666
+cambrian7,order,text,take yellow pipette,2,2,1.0
+cambrian7,step,native,add_70pct_ethanol,0,1,0.0
+cambrian7,step,native,add_cell_lystate,0,1,0.0
+cambrian7,step,native,add_pbs,0,1,0.0
+cambrian7,step,native,add_sterile_water,0,1,0.0
+cambrian7,step,native,aspirate_pbs,0,1,0.0
+cambrian7,step,native,aspirate_supernatant,1,3,0.3333333333333333
+cambrian7,step,native,pipetting,2,2,1.0
+cambrian7,step,native,remove_culture_medium,0,2,0.0
+cambrian7,step,native,shake_plate,0,2,0.0
+cambrian7,step,native,spindown,4,4,1.0
+cambrian7,step,native,transfer_cell_lystate_to_tube,3,4,0.75
+cambrian7,step,native,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+cambrian7,step,native,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+cambrian7,step,native,transfer_sample_tube_to_spin_column_tube,1,1,1.0
+cambrian7,step,native,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+cambrian7,step,native,vortex,0,1,0.0
+cambrian7,step,oracle_actions,add_70pct_ethanol,0,1,0.0
+cambrian7,step,oracle_actions,add_cell_lystate,0,1,0.0
+cambrian7,step,oracle_actions,add_pbs,0,1,0.0
+cambrian7,step,oracle_actions,add_sterile_water,1,1,1.0
+cambrian7,step,oracle_actions,aspirate_pbs,0,1,0.0
+cambrian7,step,oracle_actions,aspirate_supernatant,0,3,0.0
+cambrian7,step,oracle_actions,pipetting,2,2,1.0
+cambrian7,step,oracle_actions,remove_culture_medium,0,2,0.0
+cambrian7,step,oracle_actions,shake_plate,1,2,0.5
+cambrian7,step,oracle_actions,spindown,3,4,0.75
+cambrian7,step,oracle_actions,transfer_cell_lystate_to_tube,2,4,0.5
+cambrian7,step,oracle_actions,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+cambrian7,step,oracle_actions,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+cambrian7,step,oracle_actions,transfer_sample_tube_to_spin_column_tube,1,1,1.0
+cambrian7,step,oracle_actions,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+cambrian7,step,oracle_actions,vortex,0,1,0.0
+cambrian7,step,text,add_70pct_ethanol,0,1,0.0
+cambrian7,step,text,add_cell_lystate,0,1,0.0
+cambrian7,step,text,add_pbs,0,1,0.0
+cambrian7,step,text,add_sterile_water,0,1,0.0
+cambrian7,step,text,aspirate_pbs,0,1,0.0
+cambrian7,step,text,aspirate_supernatant,0,3,0.0
+cambrian7,step,text,pipetting,0,2,0.0
+cambrian7,step,text,remove_culture_medium,0,2,0.0
+cambrian7,step,text,shake_plate,0,2,0.0
+cambrian7,step,text,spindown,2,4,0.5
+cambrian7,step,text,transfer_cell_lystate_to_tube,2,4,0.5
+cambrian7,step,text,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+cambrian7,step,text,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+cambrian7,step,text,transfer_sample_tube_to_spin_column_tube,1,1,1.0
+cambrian7,step,text,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+cambrian7,step,text,vortex,0,1,0.0
+cambrian7,verb,native,close,0,6,0.0
+cambrian7,verb,native,detach,1,6,0.16666666666666666
+cambrian7,verb,native,eject,0,6,0.0
+cambrian7,verb,native,insert,5,6,0.8333333333333334
+cambrian7,verb,native,open,1,7,0.14285714285714285
+cambrian7,verb,native,press,0,6,0.0
+cambrian7,verb,native,put,5,7,0.7142857142857143
+cambrian7,verb,native,release,0,6,0.0
+cambrian7,verb,native,shake,0,4,0.0
+cambrian7,verb,native,take,1,6,0.16666666666666666
+cambrian7,verb,swap,close,0,4,0.0
+cambrian7,verb,swap,detach,0,4,0.0
+cambrian7,verb,swap,eject,0,3,0.0
+cambrian7,verb,swap,insert,1,1,1.0
+cambrian7,verb,swap,open,1,1,1.0
+cambrian7,verb,swap,press,0,1,0.0
+cambrian7,verb,swap,put,0,1,0.0
+cambrian7,verb,swap,release,0,4,0.0
+cambrian7,verb,swap,shake,0,2,0.0
+cambrian7,verb,swap,take,1,3,0.3333333333333333
+cambrian7,verb,text,close,0,4,0.0
+cambrian7,verb,text,detach,0,1,0.0
+cambrian7,verb,text,insert,0,1,0.0
+cambrian7,verb,text,open,3,5,0.6
+cambrian7,verb,text,press,2,2,1.0
+cambrian7,verb,text,put,3,4,0.75
+cambrian7,verb,text,release,0,3,0.0
+cambrian7,verb,text,shake,1,2,0.5
+cambrian7,verb,text,take,1,2,0.5
+labcv_e5,affected_object,native,50ml_tube,0,1,0.0
+labcv_e5,affected_object,native,50ml_tube_rack,0,1,0.0
+labcv_e5,affected_object,native,8_channel_tip,0,2,0.0
+labcv_e5,affected_object,native,8_tube_stripes,2,4,0.5
+labcv_e5,affected_object,native,8_tube_stripes_rack,0,1,0.0
+labcv_e5,affected_object,native,blue_tip,2,3,0.6666666666666666
+labcv_e5,affected_object,native,cell_culture_plate,1,1,1.0
+labcv_e5,affected_object,native,centrifuge,2,2,1.0
+labcv_e5,affected_object,native,micro_tube,1,3,0.3333333333333333
+labcv_e5,affected_object,native,micro_tube_rack,3,3,1.0
+labcv_e5,affected_object,native,pcr_machine,0,1,0.0
+labcv_e5,affected_object,native,red_tip,1,2,0.5
+labcv_e5,affected_object,native,tube_without_lid,0,2,0.0
+labcv_e5,affected_object,native,yellow_tip,0,2,0.0
+labcv_e5,affected_object,swap,8_channel_tip,1,2,0.5
+labcv_e5,affected_object,swap,blue_tip,1,2,0.5
+labcv_e5,affected_object,swap,micro_tube,1,1,1.0
+labcv_e5,affected_object,swap,red_tip,0,1,0.0
+labcv_e5,affected_object,swap,tube_without_lid,0,1,0.0
+labcv_e5,affected_object,text,50ml_tube,0,1,0.0
+labcv_e5,affected_object,text,50ml_tube_rack,0,1,0.0
+labcv_e5,affected_object,text,8_tube_stripes,0,2,0.0
+labcv_e5,affected_object,text,centrifuge,0,2,0.0
+labcv_e5,affected_object,text,pcr_machine,0,1,0.0
+labcv_e5,boundary,native,0 to 4 seconds,3,6,0.5
+labcv_e5,boundary,native,4 to 8 seconds,14,18,0.7777777777777778
+labcv_e5,boundary,text,0 to 4 seconds,0,6,0.0
+labcv_e5,boundary,text,4 to 8 seconds,3,18,0.16666666666666666
+labcv_e5,hand_side,native,left,22,24,0.9166666666666666
+labcv_e5,hand_side,native,right,7,36,0.19444444444444445
+labcv_e5,hand_side,swap,left,9,11,0.8181818181818182
+labcv_e5,hand_side,swap,right,0,13,0.0
+labcv_e5,hand_side,text,left,9,13,0.6923076923076923
+labcv_e5,hand_side,text,right,8,11,0.7272727272727273
+labcv_e5,manipulated_object,native,50ml_tube,0,2,0.0
+labcv_e5,manipulated_object,native,50ml_tube_rack,0,1,0.0
+labcv_e5,manipulated_object,native,8_channel_pipette,4,6,0.6666666666666666
+labcv_e5,manipulated_object,native,8_channel_tip_rack,0,1,0.0
+labcv_e5,manipulated_object,native,8_tube_stripes,1,1,1.0
+labcv_e5,manipulated_object,native,8_tube_stripes_lid,0,1,0.0
+labcv_e5,manipulated_object,native,blue_pipette,2,7,0.2857142857142857
+labcv_e5,manipulated_object,native,blue_tip_rack,2,2,1.0
+labcv_e5,manipulated_object,native,cell_culture_plate,3,4,0.75
+labcv_e5,manipulated_object,native,cell_culture_plate_lid,2,2,1.0
+labcv_e5,manipulated_object,native,centrifuge,3,3,1.0
+labcv_e5,manipulated_object,native,micro_tube,2,3,0.6666666666666666
+labcv_e5,manipulated_object,native,pen,2,2,1.0
+labcv_e5,manipulated_object,native,red_pipette,1,6,0.16666666666666666
+labcv_e5,manipulated_object,native,red_tip_rack,0,1,0.0
+labcv_e5,manipulated_object,native,spin_column,1,3,0.3333333333333333
+labcv_e5,manipulated_object,native,tube_with_spin_column,1,2,0.5
+labcv_e5,manipulated_object,native,tube_without_lid,0,2,0.0
+labcv_e5,manipulated_object,native,yellow_pipette,1,8,0.125
+labcv_e5,manipulated_object,native,yellow_tip_rack,2,3,0.6666666666666666
+labcv_e5,manipulated_object,swap,50ml_tube,0,1,0.0
+labcv_e5,manipulated_object,swap,8_channel_pipette,1,1,1.0
+labcv_e5,manipulated_object,swap,8_tube_stripes_lid,0,2,0.0
+labcv_e5,manipulated_object,swap,blue_pipette,1,5,0.2
+labcv_e5,manipulated_object,swap,cell_culture_plate,1,1,1.0
+labcv_e5,manipulated_object,swap,cell_culture_plate_lid,1,1,1.0
+labcv_e5,manipulated_object,swap,centrifuge,1,1,1.0
+labcv_e5,manipulated_object,swap,micro_tube,2,3,0.6666666666666666
+labcv_e5,manipulated_object,swap,pen,1,1,1.0
+labcv_e5,manipulated_object,swap,red_pipette,1,2,0.5
+labcv_e5,manipulated_object,swap,red_tip_rack,0,1,0.0
+labcv_e5,manipulated_object,swap,tube_with_spin_column,0,1,0.0
+labcv_e5,manipulated_object,swap,tube_without_lid,1,2,0.5
+labcv_e5,manipulated_object,swap,yellow_pipette,0,2,0.0
+labcv_e5,manipulated_object,text,50ml_tube,0,2,0.0
+labcv_e5,manipulated_object,text,8_channel_pipette,2,2,1.0
+labcv_e5,manipulated_object,text,8_tube_stripes,0,1,0.0
+labcv_e5,manipulated_object,text,blue_tip_rack,0,1,0.0
+labcv_e5,manipulated_object,text,cell_culture_plate,0,2,0.0
+labcv_e5,manipulated_object,text,centrifuge,0,2,0.0
+labcv_e5,manipulated_object,text,micro_tube,0,2,0.0
+labcv_e5,manipulated_object,text,pen,0,1,0.0
+labcv_e5,manipulated_object,text,red_pipette,0,2,0.0
+labcv_e5,manipulated_object,text,red_tip_rack,0,1,0.0
+labcv_e5,manipulated_object,text,tube_with_spin_column,1,1,1.0
+labcv_e5,manipulated_object,text,tube_without_lid,0,1,0.0
+labcv_e5,manipulated_object,text,yellow_pipette,2,3,0.6666666666666666
+labcv_e5,manipulated_object,text,yellow_tip_rack,0,3,0.0
+labcv_e5,order,native,close blue tip rack,3,3,1.0
+labcv_e5,order,native,close centrifuge,0,2,0.0
+labcv_e5,order,native,close micro tube,0,1,0.0
+labcv_e5,order,native,close yellow tip rack,0,1,0.0
+labcv_e5,order,native,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labcv_e5,order,native,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+labcv_e5,order,native,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+labcv_e5,order,native,insert blue pipette (affected object: blue tip),1,1,1.0
+labcv_e5,order,native,insert yellow pipette (affected object: micro tube),1,1,1.0
+labcv_e5,order,native,open micro tube,1,1,1.0
+labcv_e5,order,native,open tube with spin column,1,1,1.0
+labcv_e5,order,native,open yellow tip rack,1,1,1.0
+labcv_e5,order,native,press blue pipette,0,1,0.0
+labcv_e5,order,native,press yellow pipette,1,1,1.0
+labcv_e5,order,native,put 8 channel pipette,1,1,1.0
+labcv_e5,order,native,put 8 tube stripes lid,1,1,1.0
+labcv_e5,order,native,put micro tube (affected object: centrifuge),0,2,0.0
+labcv_e5,order,native,put yellow pipette,1,1,1.0
+labcv_e5,order,native,take 8 channel pipette,0,1,0.0
+labcv_e5,order,native,take cell culture plate,0,1,0.0
+labcv_e5,order,native,take micro tube (affected object: magnetic rack),1,1,1.0
+labcv_e5,order,native,take micro tube (affected object: micro tube rack),3,3,1.0
+labcv_e5,order,native,take yellow pipette,2,2,1.0
+labcv_e5,order,text,close blue tip rack,1,3,0.3333333333333333
+labcv_e5,order,text,close centrifuge,1,2,0.5
+labcv_e5,order,text,close micro tube,0,1,0.0
+labcv_e5,order,text,close yellow tip rack,0,1,0.0
+labcv_e5,order,text,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labcv_e5,order,text,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+labcv_e5,order,text,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+labcv_e5,order,text,insert blue pipette (affected object: blue tip),0,1,0.0
+labcv_e5,order,text,insert yellow pipette (affected object: micro tube),0,1,0.0
+labcv_e5,order,text,open micro tube,1,1,1.0
+labcv_e5,order,text,open tube with spin column,0,1,0.0
+labcv_e5,order,text,open yellow tip rack,1,1,1.0
+labcv_e5,order,text,press blue pipette,1,1,1.0
+labcv_e5,order,text,press yellow pipette,1,1,1.0
+labcv_e5,order,text,put 8 channel pipette,1,1,1.0
+labcv_e5,order,text,put 8 tube stripes lid,0,1,0.0
+labcv_e5,order,text,put micro tube (affected object: centrifuge),1,2,0.5
+labcv_e5,order,text,put yellow pipette,1,1,1.0
+labcv_e5,order,text,take 8 channel pipette,0,1,0.0
+labcv_e5,order,text,take cell culture plate,0,1,0.0
+labcv_e5,order,text,take micro tube (affected object: magnetic rack),1,1,1.0
+labcv_e5,order,text,take micro tube (affected object: micro tube rack),3,3,1.0
+labcv_e5,order,text,take yellow pipette,1,2,0.5
+labcv_e5,step,native,add_70pct_ethanol,1,1,1.0
+labcv_e5,step,native,add_cell_lystate,1,1,1.0
+labcv_e5,step,native,add_pbs,1,1,1.0
+labcv_e5,step,native,add_sterile_water,0,1,0.0
+labcv_e5,step,native,aspirate_pbs,0,1,0.0
+labcv_e5,step,native,aspirate_supernatant,2,3,0.6666666666666666
+labcv_e5,step,native,pipetting,2,2,1.0
+labcv_e5,step,native,remove_culture_medium,0,2,0.0
+labcv_e5,step,native,shake_plate,0,2,0.0
+labcv_e5,step,native,spindown,4,4,1.0
+labcv_e5,step,native,transfer_cell_lystate_to_tube,0,4,0.0
+labcv_e5,step,native,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_e5,step,native,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labcv_e5,step,native,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_e5,step,native,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+labcv_e5,step,native,vortex,0,1,0.0
+labcv_e5,step,oracle_actions,add_70pct_ethanol,0,1,0.0
+labcv_e5,step,oracle_actions,add_cell_lystate,0,1,0.0
+labcv_e5,step,oracle_actions,add_pbs,0,1,0.0
+labcv_e5,step,oracle_actions,add_sterile_water,0,1,0.0
+labcv_e5,step,oracle_actions,aspirate_pbs,0,1,0.0
+labcv_e5,step,oracle_actions,aspirate_supernatant,1,3,0.3333333333333333
+labcv_e5,step,oracle_actions,pipetting,2,2,1.0
+labcv_e5,step,oracle_actions,remove_culture_medium,1,2,0.5
+labcv_e5,step,oracle_actions,shake_plate,2,2,1.0
+labcv_e5,step,oracle_actions,spindown,4,4,1.0
+labcv_e5,step,oracle_actions,transfer_cell_lystate_to_tube,1,4,0.25
+labcv_e5,step,oracle_actions,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_e5,step,oracle_actions,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labcv_e5,step,oracle_actions,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_e5,step,oracle_actions,transfer_template_dna_to_8_tube_stripes,1,2,0.5
+labcv_e5,step,oracle_actions,vortex,0,1,0.0
+labcv_e5,step,text,add_70pct_ethanol,0,1,0.0
+labcv_e5,step,text,add_cell_lystate,0,1,0.0
+labcv_e5,step,text,add_pbs,0,1,0.0
+labcv_e5,step,text,add_sterile_water,0,1,0.0
+labcv_e5,step,text,aspirate_pbs,0,1,0.0
+labcv_e5,step,text,aspirate_supernatant,0,3,0.0
+labcv_e5,step,text,pipetting,2,2,1.0
+labcv_e5,step,text,remove_culture_medium,0,2,0.0
+labcv_e5,step,text,shake_plate,0,2,0.0
+labcv_e5,step,text,spindown,2,4,0.5
+labcv_e5,step,text,transfer_cell_lystate_to_tube,0,4,0.0
+labcv_e5,step,text,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_e5,step,text,transfer_sample_to_8_tube_stripes,2,3,0.6666666666666666
+labcv_e5,step,text,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_e5,step,text,transfer_template_dna_to_8_tube_stripes,1,2,0.5
+labcv_e5,step,text,vortex,0,1,0.0
+labcv_e5,verb,native,close,0,6,0.0
+labcv_e5,verb,native,detach,4,6,0.6666666666666666
+labcv_e5,verb,native,eject,2,6,0.3333333333333333
+labcv_e5,verb,native,insert,3,6,0.5
+labcv_e5,verb,native,open,5,7,0.7142857142857143
+labcv_e5,verb,native,press,1,6,0.16666666666666666
+labcv_e5,verb,native,put,2,7,0.2857142857142857
+labcv_e5,verb,native,release,2,6,0.3333333333333333
+labcv_e5,verb,native,shake,0,4,0.0
+labcv_e5,verb,native,take,2,6,0.3333333333333333
+labcv_e5,verb,swap,close,1,4,0.25
+labcv_e5,verb,swap,detach,0,4,0.0
+labcv_e5,verb,swap,eject,0,3,0.0
+labcv_e5,verb,swap,insert,1,1,1.0
+labcv_e5,verb,swap,open,1,1,1.0
+labcv_e5,verb,swap,press,1,1,1.0
+labcv_e5,verb,swap,put,0,1,0.0
+labcv_e5,verb,swap,release,2,4,0.5
+labcv_e5,verb,swap,shake,0,2,0.0
+labcv_e5,verb,swap,take,0,3,0.0
+labcv_e5,verb,text,close,0,4,0.0
+labcv_e5,verb,text,detach,0,1,0.0
+labcv_e5,verb,text,insert,1,1,1.0
+labcv_e5,verb,text,open,1,5,0.2
+labcv_e5,verb,text,press,0,2,0.0
+labcv_e5,verb,text,put,1,4,0.25
+labcv_e5,verb,text,release,1,3,0.3333333333333333
+labcv_e5,verb,text,shake,0,2,0.0
+labcv_e5,verb,text,take,0,2,0.0
+labcv_m0,affected_object,native,50ml_tube,0,1,0.0
+labcv_m0,affected_object,native,50ml_tube_rack,0,1,0.0
+labcv_m0,affected_object,native,8_channel_tip,0,2,0.0
+labcv_m0,affected_object,native,8_tube_stripes,0,4,0.0
+labcv_m0,affected_object,native,8_tube_stripes_rack,0,1,0.0
+labcv_m0,affected_object,native,blue_tip,1,3,0.3333333333333333
+labcv_m0,affected_object,native,cell_culture_plate,1,1,1.0
+labcv_m0,affected_object,native,centrifuge,2,2,1.0
+labcv_m0,affected_object,native,micro_tube,1,3,0.3333333333333333
+labcv_m0,affected_object,native,micro_tube_rack,3,3,1.0
+labcv_m0,affected_object,native,pcr_machine,0,1,0.0
+labcv_m0,affected_object,native,red_tip,1,2,0.5
+labcv_m0,affected_object,native,tube_without_lid,1,2,0.5
+labcv_m0,affected_object,native,yellow_tip,0,2,0.0
+labcv_m0,affected_object,swap,8_channel_tip,1,2,0.5
+labcv_m0,affected_object,swap,blue_tip,1,2,0.5
+labcv_m0,affected_object,swap,micro_tube,1,1,1.0
+labcv_m0,affected_object,swap,red_tip,0,1,0.0
+labcv_m0,affected_object,swap,tube_without_lid,0,1,0.0
+labcv_m0,affected_object,text,50ml_tube,0,1,0.0
+labcv_m0,affected_object,text,50ml_tube_rack,0,1,0.0
+labcv_m0,affected_object,text,8_tube_stripes,0,2,0.0
+labcv_m0,affected_object,text,centrifuge,0,2,0.0
+labcv_m0,affected_object,text,pcr_machine,0,1,0.0
+labcv_m0,boundary,native,0 to 4 seconds,3,6,0.5
+labcv_m0,boundary,native,4 to 8 seconds,12,18,0.6666666666666666
+labcv_m0,boundary,text,0 to 4 seconds,0,6,0.0
+labcv_m0,boundary,text,4 to 8 seconds,0,18,0.0
+labcv_m0,hand_side,native,left,21,24,0.875
+labcv_m0,hand_side,native,right,7,36,0.19444444444444445
+labcv_m0,hand_side,swap,left,9,11,0.8181818181818182
+labcv_m0,hand_side,swap,right,0,13,0.0
+labcv_m0,hand_side,text,left,9,13,0.6923076923076923
+labcv_m0,hand_side,text,right,8,11,0.7272727272727273
+labcv_m0,manipulated_object,native,50ml_tube,0,2,0.0
+labcv_m0,manipulated_object,native,50ml_tube_rack,0,1,0.0
+labcv_m0,manipulated_object,native,8_channel_pipette,5,6,0.8333333333333334
+labcv_m0,manipulated_object,native,8_channel_tip_rack,0,1,0.0
+labcv_m0,manipulated_object,native,8_tube_stripes,1,1,1.0
+labcv_m0,manipulated_object,native,8_tube_stripes_lid,0,1,0.0
+labcv_m0,manipulated_object,native,blue_pipette,2,7,0.2857142857142857
+labcv_m0,manipulated_object,native,blue_tip_rack,2,2,1.0
+labcv_m0,manipulated_object,native,cell_culture_plate,3,4,0.75
+labcv_m0,manipulated_object,native,cell_culture_plate_lid,2,2,1.0
+labcv_m0,manipulated_object,native,centrifuge,3,3,1.0
+labcv_m0,manipulated_object,native,micro_tube,3,3,1.0
+labcv_m0,manipulated_object,native,pen,2,2,1.0
+labcv_m0,manipulated_object,native,red_pipette,1,6,0.16666666666666666
+labcv_m0,manipulated_object,native,red_tip_rack,1,1,1.0
+labcv_m0,manipulated_object,native,spin_column,0,3,0.0
+labcv_m0,manipulated_object,native,tube_with_spin_column,1,2,0.5
+labcv_m0,manipulated_object,native,tube_without_lid,0,2,0.0
+labcv_m0,manipulated_object,native,yellow_pipette,1,8,0.125
+labcv_m0,manipulated_object,native,yellow_tip_rack,2,3,0.6666666666666666
+labcv_m0,manipulated_object,swap,50ml_tube,0,1,0.0
+labcv_m0,manipulated_object,swap,8_channel_pipette,1,1,1.0
+labcv_m0,manipulated_object,swap,8_tube_stripes_lid,0,2,0.0
+labcv_m0,manipulated_object,swap,blue_pipette,1,5,0.2
+labcv_m0,manipulated_object,swap,cell_culture_plate,1,1,1.0
+labcv_m0,manipulated_object,swap,cell_culture_plate_lid,1,1,1.0
+labcv_m0,manipulated_object,swap,centrifuge,1,1,1.0
+labcv_m0,manipulated_object,swap,micro_tube,2,3,0.6666666666666666
+labcv_m0,manipulated_object,swap,pen,1,1,1.0
+labcv_m0,manipulated_object,swap,red_pipette,0,2,0.0
+labcv_m0,manipulated_object,swap,red_tip_rack,0,1,0.0
+labcv_m0,manipulated_object,swap,tube_with_spin_column,1,1,1.0
+labcv_m0,manipulated_object,swap,tube_without_lid,1,2,0.5
+labcv_m0,manipulated_object,swap,yellow_pipette,0,2,0.0
+labcv_m0,manipulated_object,text,50ml_tube,0,2,0.0
+labcv_m0,manipulated_object,text,8_channel_pipette,2,2,1.0
+labcv_m0,manipulated_object,text,8_tube_stripes,0,1,0.0
+labcv_m0,manipulated_object,text,blue_tip_rack,0,1,0.0
+labcv_m0,manipulated_object,text,cell_culture_plate,0,2,0.0
+labcv_m0,manipulated_object,text,centrifuge,0,2,0.0
+labcv_m0,manipulated_object,text,micro_tube,0,2,0.0
+labcv_m0,manipulated_object,text,pen,0,1,0.0
+labcv_m0,manipulated_object,text,red_pipette,0,2,0.0
+labcv_m0,manipulated_object,text,red_tip_rack,0,1,0.0
+labcv_m0,manipulated_object,text,tube_with_spin_column,1,1,1.0
+labcv_m0,manipulated_object,text,tube_without_lid,0,1,0.0
+labcv_m0,manipulated_object,text,yellow_pipette,2,3,0.6666666666666666
+labcv_m0,manipulated_object,text,yellow_tip_rack,0,3,0.0
+labcv_m0,order,native,close blue tip rack,3,3,1.0
+labcv_m0,order,native,close centrifuge,0,2,0.0
+labcv_m0,order,native,close micro tube,0,1,0.0
+labcv_m0,order,native,close yellow tip rack,0,1,0.0
+labcv_m0,order,native,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labcv_m0,order,native,detach yellow pipette (affected object: cell culture plate),1,1,1.0
+labcv_m0,order,native,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+labcv_m0,order,native,insert blue pipette (affected object: blue tip),1,1,1.0
+labcv_m0,order,native,insert yellow pipette (affected object: micro tube),1,1,1.0
+labcv_m0,order,native,open micro tube,1,1,1.0
+labcv_m0,order,native,open tube with spin column,0,1,0.0
+labcv_m0,order,native,open yellow tip rack,1,1,1.0
+labcv_m0,order,native,press blue pipette,0,1,0.0
+labcv_m0,order,native,press yellow pipette,0,1,0.0
+labcv_m0,order,native,put 8 channel pipette,1,1,1.0
+labcv_m0,order,native,put 8 tube stripes lid,1,1,1.0
+labcv_m0,order,native,put micro tube (affected object: centrifuge),2,2,1.0
+labcv_m0,order,native,put yellow pipette,0,1,0.0
+labcv_m0,order,native,take 8 channel pipette,0,1,0.0
+labcv_m0,order,native,take cell culture plate,0,1,0.0
+labcv_m0,order,native,take micro tube (affected object: magnetic rack),1,1,1.0
+labcv_m0,order,native,take micro tube (affected object: micro tube rack),3,3,1.0
+labcv_m0,order,native,take yellow pipette,2,2,1.0
+labcv_m0,order,text,close blue tip rack,1,3,0.3333333333333333
+labcv_m0,order,text,close centrifuge,1,2,0.5
+labcv_m0,order,text,close micro tube,1,1,1.0
+labcv_m0,order,text,close yellow tip rack,0,1,0.0
+labcv_m0,order,text,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labcv_m0,order,text,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+labcv_m0,order,text,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+labcv_m0,order,text,insert blue pipette (affected object: blue tip),0,1,0.0
+labcv_m0,order,text,insert yellow pipette (affected object: micro tube),0,1,0.0
+labcv_m0,order,text,open micro tube,1,1,1.0
+labcv_m0,order,text,open tube with spin column,0,1,0.0
+labcv_m0,order,text,open yellow tip rack,1,1,1.0
+labcv_m0,order,text,press blue pipette,1,1,1.0
+labcv_m0,order,text,press yellow pipette,1,1,1.0
+labcv_m0,order,text,put 8 channel pipette,1,1,1.0
+labcv_m0,order,text,put 8 tube stripes lid,0,1,0.0
+labcv_m0,order,text,put micro tube (affected object: centrifuge),1,2,0.5
+labcv_m0,order,text,put yellow pipette,1,1,1.0
+labcv_m0,order,text,take 8 channel pipette,0,1,0.0
+labcv_m0,order,text,take cell culture plate,1,1,1.0
+labcv_m0,order,text,take micro tube (affected object: magnetic rack),1,1,1.0
+labcv_m0,order,text,take micro tube (affected object: micro tube rack),3,3,1.0
+labcv_m0,order,text,take yellow pipette,0,2,0.0
+labcv_m0,step,native,add_70pct_ethanol,1,1,1.0
+labcv_m0,step,native,add_cell_lystate,1,1,1.0
+labcv_m0,step,native,add_pbs,1,1,1.0
+labcv_m0,step,native,add_sterile_water,0,1,0.0
+labcv_m0,step,native,aspirate_pbs,1,1,1.0
+labcv_m0,step,native,aspirate_supernatant,1,3,0.3333333333333333
+labcv_m0,step,native,pipetting,2,2,1.0
+labcv_m0,step,native,remove_culture_medium,0,2,0.0
+labcv_m0,step,native,shake_plate,0,2,0.0
+labcv_m0,step,native,spindown,4,4,1.0
+labcv_m0,step,native,transfer_cell_lystate_to_tube,0,4,0.0
+labcv_m0,step,native,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_m0,step,native,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labcv_m0,step,native,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_m0,step,native,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+labcv_m0,step,native,vortex,0,1,0.0
+labcv_m0,step,oracle_actions,add_70pct_ethanol,0,1,0.0
+labcv_m0,step,oracle_actions,add_cell_lystate,0,1,0.0
+labcv_m0,step,oracle_actions,add_pbs,0,1,0.0
+labcv_m0,step,oracle_actions,add_sterile_water,0,1,0.0
+labcv_m0,step,oracle_actions,aspirate_pbs,0,1,0.0
+labcv_m0,step,oracle_actions,aspirate_supernatant,0,3,0.0
+labcv_m0,step,oracle_actions,pipetting,2,2,1.0
+labcv_m0,step,oracle_actions,remove_culture_medium,0,2,0.0
+labcv_m0,step,oracle_actions,shake_plate,2,2,1.0
+labcv_m0,step,oracle_actions,spindown,3,4,0.75
+labcv_m0,step,oracle_actions,transfer_cell_lystate_to_tube,3,4,0.75
+labcv_m0,step,oracle_actions,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_m0,step,oracle_actions,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labcv_m0,step,oracle_actions,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_m0,step,oracle_actions,transfer_template_dna_to_8_tube_stripes,1,2,0.5
+labcv_m0,step,oracle_actions,vortex,0,1,0.0
+labcv_m0,step,text,add_70pct_ethanol,0,1,0.0
+labcv_m0,step,text,add_cell_lystate,0,1,0.0
+labcv_m0,step,text,add_pbs,0,1,0.0
+labcv_m0,step,text,add_sterile_water,0,1,0.0
+labcv_m0,step,text,aspirate_pbs,0,1,0.0
+labcv_m0,step,text,aspirate_supernatant,0,3,0.0
+labcv_m0,step,text,pipetting,1,2,0.5
+labcv_m0,step,text,remove_culture_medium,0,2,0.0
+labcv_m0,step,text,shake_plate,0,2,0.0
+labcv_m0,step,text,spindown,1,4,0.25
+labcv_m0,step,text,transfer_cell_lystate_to_tube,1,4,0.25
+labcv_m0,step,text,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labcv_m0,step,text,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labcv_m0,step,text,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labcv_m0,step,text,transfer_template_dna_to_8_tube_stripes,1,2,0.5
+labcv_m0,step,text,vortex,0,1,0.0
+labcv_m0,verb,native,close,0,6,0.0
+labcv_m0,verb,native,detach,4,6,0.6666666666666666
+labcv_m0,verb,native,eject,0,6,0.0
+labcv_m0,verb,native,insert,4,6,0.6666666666666666
+labcv_m0,verb,native,open,4,7,0.5714285714285714
+labcv_m0,verb,native,press,0,6,0.0
+labcv_m0,verb,native,put,3,7,0.42857142857142855
+labcv_m0,verb,native,release,0,6,0.0
+labcv_m0,verb,native,shake,0,4,0.0
+labcv_m0,verb,native,take,1,6,0.16666666666666666
+labcv_m0,verb,swap,close,1,4,0.25
+labcv_m0,verb,swap,detach,0,4,0.0
+labcv_m0,verb,swap,eject,0,3,0.0
+labcv_m0,verb,swap,insert,1,1,1.0
+labcv_m0,verb,swap,open,1,1,1.0
+labcv_m0,verb,swap,press,1,1,1.0
+labcv_m0,verb,swap,put,0,1,0.0
+labcv_m0,verb,swap,release,1,4,0.25
+labcv_m0,verb,swap,shake,0,2,0.0
+labcv_m0,verb,swap,take,1,3,0.3333333333333333
+labcv_m0,verb,text,close,0,4,0.0
+labcv_m0,verb,text,detach,0,1,0.0
+labcv_m0,verb,text,insert,0,1,0.0
+labcv_m0,verb,text,open,0,5,0.0
+labcv_m0,verb,text,press,0,2,0.0
+labcv_m0,verb,text,put,0,4,0.0
+labcv_m0,verb,text,release,0,3,0.0
+labcv_m0,verb,text,shake,0,2,0.0
+labcv_m0,verb,text,take,0,2,0.0
+labos7,affected_object,native,50ml_tube,0,1,0.0
+labos7,affected_object,native,50ml_tube_rack,0,1,0.0
+labos7,affected_object,native,8_channel_tip,1,2,0.5
+labos7,affected_object,native,8_tube_stripes,4,4,1.0
+labos7,affected_object,native,8_tube_stripes_rack,0,1,0.0
+labos7,affected_object,native,blue_tip,3,3,1.0
+labos7,affected_object,native,cell_culture_plate,1,1,1.0
+labos7,affected_object,native,centrifuge,2,2,1.0
+labos7,affected_object,native,micro_tube,3,3,1.0
+labos7,affected_object,native,micro_tube_rack,2,3,0.6666666666666666
+labos7,affected_object,native,pcr_machine,0,1,0.0
+labos7,affected_object,native,red_tip,1,2,0.5
+labos7,affected_object,native,tube_without_lid,0,2,0.0
+labos7,affected_object,native,yellow_tip,0,2,0.0
+labos7,affected_object,swap,8_channel_tip,0,2,0.0
+labos7,affected_object,swap,blue_tip,2,2,1.0
+labos7,affected_object,swap,micro_tube,1,1,1.0
+labos7,affected_object,swap,red_tip,0,1,0.0
+labos7,affected_object,swap,tube_without_lid,0,1,0.0
+labos7,affected_object,text,50ml_tube,0,1,0.0
+labos7,affected_object,text,50ml_tube_rack,0,1,0.0
+labos7,affected_object,text,8_tube_stripes,2,2,1.0
+labos7,affected_object,text,centrifuge,0,2,0.0
+labos7,affected_object,text,pcr_machine,0,1,0.0
+labos7,boundary,native,0 to 4 seconds,1,6,0.16666666666666666
+labos7,boundary,native,4 to 8 seconds,3,18,0.16666666666666666
+labos7,boundary,text,0 to 4 seconds,0,6,0.0
+labos7,boundary,text,4 to 8 seconds,5,18,0.2777777777777778
+labos7,hand_side,native,left,19,24,0.7916666666666666
+labos7,hand_side,native,right,10,36,0.2777777777777778
+labos7,hand_side,swap,left,9,11,0.8181818181818182
+labos7,hand_side,swap,right,4,13,0.3076923076923077
+labos7,hand_side,text,left,0,13,0.0
+labos7,hand_side,text,right,0,11,0.0
+labos7,manipulated_object,native,50ml_tube,0,2,0.0
+labos7,manipulated_object,native,50ml_tube_rack,0,1,0.0
+labos7,manipulated_object,native,8_channel_pipette,6,6,1.0
+labos7,manipulated_object,native,8_channel_tip_rack,1,1,1.0
+labos7,manipulated_object,native,8_tube_stripes,1,1,1.0
+labos7,manipulated_object,native,8_tube_stripes_lid,0,1,0.0
+labos7,manipulated_object,native,blue_pipette,5,7,0.7142857142857143
+labos7,manipulated_object,native,blue_tip_rack,0,2,0.0
+labos7,manipulated_object,native,cell_culture_plate,4,4,1.0
+labos7,manipulated_object,native,cell_culture_plate_lid,2,2,1.0
+labos7,manipulated_object,native,centrifuge,3,3,1.0
+labos7,manipulated_object,native,micro_tube,3,3,1.0
+labos7,manipulated_object,native,pen,2,2,1.0
+labos7,manipulated_object,native,red_pipette,1,6,0.16666666666666666
+labos7,manipulated_object,native,red_tip_rack,0,1,0.0
+labos7,manipulated_object,native,spin_column,0,3,0.0
+labos7,manipulated_object,native,tube_with_spin_column,2,2,1.0
+labos7,manipulated_object,native,tube_without_lid,0,2,0.0
+labos7,manipulated_object,native,yellow_pipette,2,8,0.25
+labos7,manipulated_object,native,yellow_tip_rack,0,3,0.0
+labos7,manipulated_object,swap,50ml_tube,0,1,0.0
+labos7,manipulated_object,swap,8_channel_pipette,1,1,1.0
+labos7,manipulated_object,swap,8_tube_stripes_lid,0,2,0.0
+labos7,manipulated_object,swap,blue_pipette,2,5,0.4
+labos7,manipulated_object,swap,cell_culture_plate,1,1,1.0
+labos7,manipulated_object,swap,cell_culture_plate_lid,1,1,1.0
+labos7,manipulated_object,swap,centrifuge,1,1,1.0
+labos7,manipulated_object,swap,micro_tube,3,3,1.0
+labos7,manipulated_object,swap,pen,1,1,1.0
+labos7,manipulated_object,swap,red_pipette,1,2,0.5
+labos7,manipulated_object,swap,red_tip_rack,0,1,0.0
+labos7,manipulated_object,swap,tube_with_spin_column,1,1,1.0
+labos7,manipulated_object,swap,tube_without_lid,1,2,0.5
+labos7,manipulated_object,swap,yellow_pipette,0,2,0.0
+labos7,manipulated_object,text,50ml_tube,0,2,0.0
+labos7,manipulated_object,text,8_channel_pipette,0,2,0.0
+labos7,manipulated_object,text,8_tube_stripes,0,1,0.0
+labos7,manipulated_object,text,blue_tip_rack,0,1,0.0
+labos7,manipulated_object,text,cell_culture_plate,0,2,0.0
+labos7,manipulated_object,text,centrifuge,0,2,0.0
+labos7,manipulated_object,text,micro_tube,1,2,0.5
+labos7,manipulated_object,text,pen,0,1,0.0
+labos7,manipulated_object,text,red_pipette,1,2,0.5
+labos7,manipulated_object,text,red_tip_rack,0,1,0.0
+labos7,manipulated_object,text,tube_with_spin_column,1,1,1.0
+labos7,manipulated_object,text,tube_without_lid,0,1,0.0
+labos7,manipulated_object,text,yellow_pipette,1,3,0.3333333333333333
+labos7,manipulated_object,text,yellow_tip_rack,0,3,0.0
+labos7,order,native,close blue tip rack,1,3,0.3333333333333333
+labos7,order,native,close centrifuge,1,2,0.5
+labos7,order,native,close micro tube,1,1,1.0
+labos7,order,native,close yellow tip rack,0,1,0.0
+labos7,order,native,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labos7,order,native,detach yellow pipette (affected object: cell culture plate),1,1,1.0
+labos7,order,native,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+labos7,order,native,insert blue pipette (affected object: blue tip),0,1,0.0
+labos7,order,native,insert yellow pipette (affected object: micro tube),1,1,1.0
+labos7,order,native,open micro tube,1,1,1.0
+labos7,order,native,open tube with spin column,1,1,1.0
+labos7,order,native,open yellow tip rack,1,1,1.0
+labos7,order,native,press blue pipette,1,1,1.0
+labos7,order,native,press yellow pipette,1,1,1.0
+labos7,order,native,put 8 channel pipette,0,1,0.0
+labos7,order,native,put 8 tube stripes lid,0,1,0.0
+labos7,order,native,put micro tube (affected object: centrifuge),1,2,0.5
+labos7,order,native,put yellow pipette,1,1,1.0
+labos7,order,native,take 8 channel pipette,1,1,1.0
+labos7,order,native,take cell culture plate,1,1,1.0
+labos7,order,native,take micro tube (affected object: magnetic rack),0,1,0.0
+labos7,order,native,take micro tube (affected object: micro tube rack),3,3,1.0
+labos7,order,native,take yellow pipette,1,2,0.5
+labos7,order,text,close blue tip rack,1,3,0.3333333333333333
+labos7,order,text,close centrifuge,0,2,0.0
+labos7,order,text,close micro tube,0,1,0.0
+labos7,order,text,close yellow tip rack,0,1,0.0
+labos7,order,text,detach blue pipette (affected object: cell culture plate),1,1,1.0
+labos7,order,text,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+labos7,order,text,insert 8 channel pipette (affected object: 8 channel tip),0,1,0.0
+labos7,order,text,insert blue pipette (affected object: blue tip),0,1,0.0
+labos7,order,text,insert yellow pipette (affected object: micro tube),0,1,0.0
+labos7,order,text,open micro tube,1,1,1.0
+labos7,order,text,open tube with spin column,1,1,1.0
+labos7,order,text,open yellow tip rack,1,1,1.0
+labos7,order,text,press blue pipette,0,1,0.0
+labos7,order,text,press yellow pipette,1,1,1.0
+labos7,order,text,put 8 channel pipette,0,1,0.0
+labos7,order,text,put 8 tube stripes lid,0,1,0.0
+labos7,order,text,put micro tube (affected object: centrifuge),0,2,0.0
+labos7,order,text,put yellow pipette,0,1,0.0
+labos7,order,text,take 8 channel pipette,1,1,1.0
+labos7,order,text,take cell culture plate,0,1,0.0
+labos7,order,text,take micro tube (affected object: magnetic rack),0,1,0.0
+labos7,order,text,take micro tube (affected object: micro tube rack),2,3,0.6666666666666666
+labos7,order,text,take yellow pipette,2,2,1.0
+labos7,step,native,add_70pct_ethanol,1,1,1.0
+labos7,step,native,add_cell_lystate,0,1,0.0
+labos7,step,native,add_pbs,0,1,0.0
+labos7,step,native,add_sterile_water,0,1,0.0
+labos7,step,native,aspirate_pbs,0,1,0.0
+labos7,step,native,aspirate_supernatant,0,3,0.0
+labos7,step,native,pipetting,1,2,0.5
+labos7,step,native,remove_culture_medium,2,2,1.0
+labos7,step,native,shake_plate,0,2,0.0
+labos7,step,native,spindown,3,4,0.75
+labos7,step,native,transfer_cell_lystate_to_tube,0,4,0.0
+labos7,step,native,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labos7,step,native,transfer_sample_to_8_tube_stripes,2,3,0.6666666666666666
+labos7,step,native,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labos7,step,native,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+labos7,step,native,vortex,1,1,1.0
+labos7,step,oracle_actions,add_70pct_ethanol,0,1,0.0
+labos7,step,oracle_actions,add_cell_lystate,1,1,1.0
+labos7,step,oracle_actions,add_pbs,0,1,0.0
+labos7,step,oracle_actions,add_sterile_water,0,1,0.0
+labos7,step,oracle_actions,aspirate_pbs,0,1,0.0
+labos7,step,oracle_actions,aspirate_supernatant,1,3,0.3333333333333333
+labos7,step,oracle_actions,pipetting,2,2,1.0
+labos7,step,oracle_actions,remove_culture_medium,0,2,0.0
+labos7,step,oracle_actions,shake_plate,2,2,1.0
+labos7,step,oracle_actions,spindown,1,4,0.25
+labos7,step,oracle_actions,transfer_cell_lystate_to_tube,1,4,0.25
+labos7,step,oracle_actions,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labos7,step,oracle_actions,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labos7,step,oracle_actions,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labos7,step,oracle_actions,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+labos7,step,oracle_actions,vortex,1,1,1.0
+labos7,step,text,add_70pct_ethanol,0,1,0.0
+labos7,step,text,add_cell_lystate,0,1,0.0
+labos7,step,text,add_pbs,0,1,0.0
+labos7,step,text,add_sterile_water,0,1,0.0
+labos7,step,text,aspirate_pbs,0,1,0.0
+labos7,step,text,aspirate_supernatant,0,3,0.0
+labos7,step,text,pipetting,1,2,0.5
+labos7,step,text,remove_culture_medium,0,2,0.0
+labos7,step,text,shake_plate,1,2,0.5
+labos7,step,text,spindown,1,4,0.25
+labos7,step,text,transfer_cell_lystate_to_tube,3,4,0.75
+labos7,step,text,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+labos7,step,text,transfer_sample_to_8_tube_stripes,1,3,0.3333333333333333
+labos7,step,text,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+labos7,step,text,transfer_template_dna_to_8_tube_stripes,2,2,1.0
+labos7,step,text,vortex,0,1,0.0
+labos7,verb,native,close,0,6,0.0
+labos7,verb,native,detach,0,6,0.0
+labos7,verb,native,eject,0,6,0.0
+labos7,verb,native,insert,3,6,0.5
+labos7,verb,native,open,0,7,0.0
+labos7,verb,native,press,0,6,0.0
+labos7,verb,native,put,2,7,0.2857142857142857
+labos7,verb,native,release,6,6,1.0
+labos7,verb,native,shake,1,4,0.25
+labos7,verb,native,take,2,6,0.3333333333333333
+labos7,verb,swap,close,0,4,0.0
+labos7,verb,swap,detach,0,4,0.0
+labos7,verb,swap,eject,1,3,0.3333333333333333
+labos7,verb,swap,insert,0,1,0.0
+labos7,verb,swap,open,0,1,0.0
+labos7,verb,swap,press,1,1,1.0
+labos7,verb,swap,put,0,1,0.0
+labos7,verb,swap,release,2,4,0.5
+labos7,verb,swap,shake,0,2,0.0
+labos7,verb,swap,take,1,3,0.3333333333333333
+labos7,verb,text,close,0,4,0.0
+labos7,verb,text,detach,0,1,0.0
+labos7,verb,text,insert,1,1,1.0
+labos7,verb,text,open,0,5,0.0
+labos7,verb,text,press,0,2,0.0
+labos7,verb,text,put,0,4,0.0
+labos7,verb,text,release,0,3,0.0
+labos7,verb,text,shake,0,2,0.0
+labos7,verb,text,take,0,2,0.0
+qwen7,affected_object,native,50ml_tube,0,1,0.0
+qwen7,affected_object,native,50ml_tube_rack,0,1,0.0
+qwen7,affected_object,native,8_channel_tip,1,2,0.5
+qwen7,affected_object,native,8_tube_stripes,1,4,0.25
+qwen7,affected_object,native,8_tube_stripes_rack,0,1,0.0
+qwen7,affected_object,native,blue_tip,1,3,0.3333333333333333
+qwen7,affected_object,native,cell_culture_plate,1,1,1.0
+qwen7,affected_object,native,centrifuge,2,2,1.0
+qwen7,affected_object,native,micro_tube,1,3,0.3333333333333333
+qwen7,affected_object,native,micro_tube_rack,2,3,0.6666666666666666
+qwen7,affected_object,native,pcr_machine,0,1,0.0
+qwen7,affected_object,native,red_tip,0,2,0.0
+qwen7,affected_object,native,tube_without_lid,0,2,0.0
+qwen7,affected_object,native,yellow_tip,0,2,0.0
+qwen7,affected_object,swap,8_channel_tip,0,2,0.0
+qwen7,affected_object,swap,blue_tip,1,2,0.5
+qwen7,affected_object,swap,micro_tube,1,1,1.0
+qwen7,affected_object,swap,red_tip,0,1,0.0
+qwen7,affected_object,swap,tube_without_lid,0,1,0.0
+qwen7,affected_object,text,50ml_tube,0,1,0.0
+qwen7,affected_object,text,50ml_tube_rack,0,1,0.0
+qwen7,affected_object,text,8_tube_stripes,0,2,0.0
+qwen7,affected_object,text,centrifuge,0,2,0.0
+qwen7,affected_object,text,pcr_machine,0,1,0.0
+qwen7,boundary,native,0 to 4 seconds,2,6,0.3333333333333333
+qwen7,boundary,native,4 to 8 seconds,6,18,0.3333333333333333
+qwen7,boundary,text,0 to 4 seconds,0,6,0.0
+qwen7,boundary,text,4 to 8 seconds,0,18,0.0
+qwen7,hand_side,native,left,18,24,0.75
+qwen7,hand_side,native,right,24,36,0.6666666666666666
+qwen7,hand_side,swap,left,6,11,0.5454545454545454
+qwen7,hand_side,swap,right,6,13,0.46153846153846156
+qwen7,hand_side,text,left,0,13,0.0
+qwen7,hand_side,text,right,0,11,0.0
+qwen7,manipulated_object,native,50ml_tube,0,2,0.0
+qwen7,manipulated_object,native,50ml_tube_rack,0,1,0.0
+qwen7,manipulated_object,native,8_channel_pipette,4,6,0.6666666666666666
+qwen7,manipulated_object,native,8_channel_tip_rack,1,1,1.0
+qwen7,manipulated_object,native,8_tube_stripes,0,1,0.0
+qwen7,manipulated_object,native,8_tube_stripes_lid,0,1,0.0
+qwen7,manipulated_object,native,blue_pipette,4,7,0.5714285714285714
+qwen7,manipulated_object,native,blue_tip_rack,1,2,0.5
+qwen7,manipulated_object,native,cell_culture_plate,4,4,1.0
+qwen7,manipulated_object,native,cell_culture_plate_lid,2,2,1.0
+qwen7,manipulated_object,native,centrifuge,3,3,1.0
+qwen7,manipulated_object,native,micro_tube,2,3,0.6666666666666666
+qwen7,manipulated_object,native,pen,2,2,1.0
+qwen7,manipulated_object,native,red_pipette,0,6,0.0
+qwen7,manipulated_object,native,red_tip_rack,1,1,1.0
+qwen7,manipulated_object,native,spin_column,0,3,0.0
+qwen7,manipulated_object,native,tube_with_spin_column,2,2,1.0
+qwen7,manipulated_object,native,tube_without_lid,0,2,0.0
+qwen7,manipulated_object,native,yellow_pipette,2,8,0.25
+qwen7,manipulated_object,native,yellow_tip_rack,2,3,0.6666666666666666
+qwen7,manipulated_object,swap,50ml_tube,0,1,0.0
+qwen7,manipulated_object,swap,8_channel_pipette,1,1,1.0
+qwen7,manipulated_object,swap,8_tube_stripes_lid,0,2,0.0
+qwen7,manipulated_object,swap,blue_pipette,3,5,0.6
+qwen7,manipulated_object,swap,cell_culture_plate,1,1,1.0
+qwen7,manipulated_object,swap,cell_culture_plate_lid,1,1,1.0
+qwen7,manipulated_object,swap,centrifuge,1,1,1.0
+qwen7,manipulated_object,swap,micro_tube,2,3,0.6666666666666666
+qwen7,manipulated_object,swap,pen,1,1,1.0
+qwen7,manipulated_object,swap,red_pipette,1,2,0.5
+qwen7,manipulated_object,swap,red_tip_rack,1,1,1.0
+qwen7,manipulated_object,swap,tube_with_spin_column,1,1,1.0
+qwen7,manipulated_object,swap,tube_without_lid,1,2,0.5
+qwen7,manipulated_object,swap,yellow_pipette,0,2,0.0
+qwen7,manipulated_object,text,50ml_tube,0,2,0.0
+qwen7,manipulated_object,text,8_channel_pipette,0,2,0.0
+qwen7,manipulated_object,text,8_tube_stripes,0,1,0.0
+qwen7,manipulated_object,text,blue_tip_rack,0,1,0.0
+qwen7,manipulated_object,text,cell_culture_plate,0,2,0.0
+qwen7,manipulated_object,text,centrifuge,0,2,0.0
+qwen7,manipulated_object,text,micro_tube,0,2,0.0
+qwen7,manipulated_object,text,pen,0,1,0.0
+qwen7,manipulated_object,text,red_pipette,0,2,0.0
+qwen7,manipulated_object,text,red_tip_rack,0,1,0.0
+qwen7,manipulated_object,text,tube_with_spin_column,0,1,0.0
+qwen7,manipulated_object,text,tube_without_lid,0,1,0.0
+qwen7,manipulated_object,text,yellow_pipette,0,3,0.0
+qwen7,manipulated_object,text,yellow_tip_rack,0,3,0.0
+qwen7,order,native,close blue tip rack,3,3,1.0
+qwen7,order,native,close centrifuge,0,2,0.0
+qwen7,order,native,close micro tube,0,1,0.0
+qwen7,order,native,close yellow tip rack,1,1,1.0
+qwen7,order,native,detach blue pipette (affected object: cell culture plate),1,1,1.0
+qwen7,order,native,detach yellow pipette (affected object: cell culture plate),1,1,1.0
+qwen7,order,native,insert 8 channel pipette (affected object: 8 channel tip),1,1,1.0
+qwen7,order,native,insert blue pipette (affected object: blue tip),0,1,0.0
+qwen7,order,native,insert yellow pipette (affected object: micro tube),1,1,1.0
+qwen7,order,native,open micro tube,1,1,1.0
+qwen7,order,native,open tube with spin column,0,1,0.0
+qwen7,order,native,open yellow tip rack,1,1,1.0
+qwen7,order,native,press blue pipette,0,1,0.0
+qwen7,order,native,press yellow pipette,0,1,0.0
+qwen7,order,native,put 8 channel pipette,1,1,1.0
+qwen7,order,native,put 8 tube stripes lid,0,1,0.0
+qwen7,order,native,put micro tube (affected object: centrifuge),1,2,0.5
+qwen7,order,native,put yellow pipette,1,1,1.0
+qwen7,order,native,take 8 channel pipette,1,1,1.0
+qwen7,order,native,take cell culture plate,1,1,1.0
+qwen7,order,native,take micro tube (affected object: magnetic rack),0,1,0.0
+qwen7,order,native,take micro tube (affected object: micro tube rack),3,3,1.0
+qwen7,order,native,take yellow pipette,2,2,1.0
+qwen7,order,text,close blue tip rack,0,3,0.0
+qwen7,order,text,close centrifuge,0,2,0.0
+qwen7,order,text,close micro tube,0,1,0.0
+qwen7,order,text,close yellow tip rack,0,1,0.0
+qwen7,order,text,detach blue pipette (affected object: cell culture plate),0,1,0.0
+qwen7,order,text,detach yellow pipette (affected object: cell culture plate),0,1,0.0
+qwen7,order,text,insert 8 channel pipette (affected object: 8 channel tip),0,1,0.0
+qwen7,order,text,insert blue pipette (affected object: blue tip),0,1,0.0
+qwen7,order,text,insert yellow pipette (affected object: micro tube),0,1,0.0
+qwen7,order,text,open micro tube,0,1,0.0
+qwen7,order,text,open tube with spin column,0,1,0.0
+qwen7,order,text,open yellow tip rack,0,1,0.0
+qwen7,order,text,press blue pipette,0,1,0.0
+qwen7,order,text,press yellow pipette,0,1,0.0
+qwen7,order,text,put 8 channel pipette,0,1,0.0
+qwen7,order,text,put 8 tube stripes lid,0,1,0.0
+qwen7,order,text,put micro tube (affected object: centrifuge),0,2,0.0
+qwen7,order,text,put yellow pipette,0,1,0.0
+qwen7,order,text,take 8 channel pipette,0,1,0.0
+qwen7,order,text,take cell culture plate,0,1,0.0
+qwen7,order,text,take micro tube (affected object: magnetic rack),0,1,0.0
+qwen7,order,text,take micro tube (affected object: micro tube rack),0,3,0.0
+qwen7,order,text,take yellow pipette,0,2,0.0
+qwen7,step,native,add_70pct_ethanol,0,1,0.0
+qwen7,step,native,add_cell_lystate,0,1,0.0
+qwen7,step,native,add_pbs,0,1,0.0
+qwen7,step,native,add_sterile_water,0,1,0.0
+qwen7,step,native,aspirate_pbs,0,1,0.0
+qwen7,step,native,aspirate_supernatant,2,3,0.6666666666666666
+qwen7,step,native,pipetting,2,2,1.0
+qwen7,step,native,remove_culture_medium,0,2,0.0
+qwen7,step,native,shake_plate,0,2,0.0
+qwen7,step,native,spindown,4,4,1.0
+qwen7,step,native,transfer_cell_lystate_to_tube,1,4,0.25
+qwen7,step,native,transfer_pcrmix_to_8_tube_stripes,1,1,1.0
+qwen7,step,native,transfer_sample_to_8_tube_stripes,2,3,0.6666666666666666
+qwen7,step,native,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+qwen7,step,native,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+qwen7,step,native,vortex,0,1,0.0
+qwen7,step,oracle_actions,add_70pct_ethanol,0,1,0.0
+qwen7,step,oracle_actions,add_cell_lystate,0,1,0.0
+qwen7,step,oracle_actions,add_pbs,0,1,0.0
+qwen7,step,oracle_actions,add_sterile_water,0,1,0.0
+qwen7,step,oracle_actions,aspirate_pbs,0,1,0.0
+qwen7,step,oracle_actions,aspirate_supernatant,0,3,0.0
+qwen7,step,oracle_actions,pipetting,2,2,1.0
+qwen7,step,oracle_actions,remove_culture_medium,0,2,0.0
+qwen7,step,oracle_actions,shake_plate,2,2,1.0
+qwen7,step,oracle_actions,spindown,2,4,0.5
+qwen7,step,oracle_actions,transfer_cell_lystate_to_tube,0,4,0.0
+qwen7,step,oracle_actions,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+qwen7,step,oracle_actions,transfer_sample_to_8_tube_stripes,0,3,0.0
+qwen7,step,oracle_actions,transfer_sample_tube_to_spin_column_tube,1,1,1.0
+qwen7,step,oracle_actions,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+qwen7,step,oracle_actions,vortex,0,1,0.0
+qwen7,step,text,add_70pct_ethanol,0,1,0.0
+qwen7,step,text,add_cell_lystate,0,1,0.0
+qwen7,step,text,add_pbs,0,1,0.0
+qwen7,step,text,add_sterile_water,0,1,0.0
+qwen7,step,text,aspirate_pbs,0,1,0.0
+qwen7,step,text,aspirate_supernatant,0,3,0.0
+qwen7,step,text,pipetting,0,2,0.0
+qwen7,step,text,remove_culture_medium,0,2,0.0
+qwen7,step,text,shake_plate,0,2,0.0
+qwen7,step,text,spindown,0,4,0.0
+qwen7,step,text,transfer_cell_lystate_to_tube,0,4,0.0
+qwen7,step,text,transfer_pcrmix_to_8_tube_stripes,0,1,0.0
+qwen7,step,text,transfer_sample_to_8_tube_stripes,0,3,0.0
+qwen7,step,text,transfer_sample_tube_to_spin_column_tube,0,1,0.0
+qwen7,step,text,transfer_template_dna_to_8_tube_stripes,0,2,0.0
+qwen7,step,text,vortex,0,1,0.0
+qwen7,verb,native,close,1,6,0.16666666666666666
+qwen7,verb,native,detach,1,6,0.16666666666666666
+qwen7,verb,native,eject,0,6,0.0
+qwen7,verb,native,insert,5,6,0.8333333333333334
+qwen7,verb,native,open,0,7,0.0
+qwen7,verb,native,press,0,6,0.0
+qwen7,verb,native,put,1,7,0.14285714285714285
+qwen7,verb,native,release,0,6,0.0
+qwen7,verb,native,shake,0,4,0.0
+qwen7,verb,native,take,2,6,0.3333333333333333
+qwen7,verb,swap,close,0,4,0.0
+qwen7,verb,swap,detach,0,4,0.0
+qwen7,verb,swap,eject,0,3,0.0
+qwen7,verb,swap,insert,0,1,0.0
+qwen7,verb,swap,open,1,1,1.0
+qwen7,verb,swap,press,0,1,0.0
+qwen7,verb,swap,put,0,1,0.0
+qwen7,verb,swap,release,1,4,0.25
+qwen7,verb,swap,shake,0,2,0.0
+qwen7,verb,swap,take,2,3,0.6666666666666666
+qwen7,verb,text,close,0,4,0.0
+qwen7,verb,text,detach,0,1,0.0
+qwen7,verb,text,insert,0,1,0.0
+qwen7,verb,text,open,0,5,0.0
+qwen7,verb,text,press,0,2,0.0
+qwen7,verb,text,put,0,4,0.0
+qwen7,verb,text,release,0,3,0.0
+qwen7,verb,text,shake,0,2,0.0
+qwen7,verb,text,take,0,2,0.0

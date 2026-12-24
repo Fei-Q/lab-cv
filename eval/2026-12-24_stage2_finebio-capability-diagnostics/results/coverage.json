@@ -1,0 +1,268 @@
+{
+  "recordings": {
+    "P05_01_01": {
+      "event_eligible": 45,
+      "sequence_eligible": 357,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_01_02": {
+      "event_eligible": 14,
+      "sequence_eligible": 453,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_02_01": {
+      "event_eligible": 23,
+      "sequence_eligible": 477,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_02_02": {
+      "event_eligible": 25,
+      "sequence_eligible": 530,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_03_01": {
+      "event_eligible": 55,
+      "sequence_eligible": 408,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_03_02": {
+      "event_eligible": 34,
+      "sequence_eligible": 484,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_04_01": {
+      "event_eligible": 49,
+      "sequence_eligible": 317,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_04_02": {
+      "event_eligible": 38,
+      "sequence_eligible": 461,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_05_01": {
+      "event_eligible": 27,
+      "sequence_eligible": 47,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P05_05_02": {
+      "event_eligible": 33,
+      "sequence_eligible": 73,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P09_01_01": {
+      "event_eligible": 41,
+      "sequence_eligible": 365,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P09_02_01": {
+      "event_eligible": 44,
+      "sequence_eligible": 365,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P09_03_01": {
+      "event_eligible": 45,
+      "sequence_eligible": 409,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P09_04_01": {
+      "event_eligible": 53,
+      "sequence_eligible": 458,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P09_05_01": {
+      "event_eligible": 32,
+      "sequence_eligible": 128,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P15_01_01": {
+      "event_eligible": 50,
+      "sequence_eligible": 318,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P15_02_01": {
+      "event_eligible": 57,
+      "sequence_eligible": 484,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P15_03_01": {
+      "event_eligible": 59,
+      "sequence_eligible": 560,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P15_04_01": {
+      "event_eligible": 62,
+      "sequence_eligible": 666,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P15_05_01": {
+      "event_eligible": 60,
+      "sequence_eligible": 217,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P24_01_01": {
+      "event_eligible": 46,
+      "sequence_eligible": 259,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P24_02_01": {
+      "event_eligible": 52,
+      "sequence_eligible": 298,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P24_05_01": {
+      "event_eligible": 73,
+      "sequence_eligible": 173,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P24_06_01": {
+      "event_eligible": 97,
+      "sequence_eligible": 582,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P24_07_01": {
+      "event_eligible": 90,
+      "sequence_eligible": 723,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P32_01_01": {
+      "event_eligible": 47,
+      "sequence_eligible": 284,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P32_02_01": {
+      "event_eligible": 51,
+      "sequence_eligible": 409,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P32_05_01": {
+      "event_eligible": 62,
+      "sequence_eligible": 117,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P32_06_01": {
+      "event_eligible": 78,
+      "sequence_eligible": 585,
+      "event_selected": 2,
+      "sequence_selected": 1
+    },
+    "P32_07_01": {
+      "event_eligible": 76,
+      "sequence_eligible": 698,
+      "event_selected": 2,
+      "sequence_selected": 1
+    }
+  },
+  "event_clips": 60,
+  "sequence_clips": 30,
+  "object_clips": 0,
+  "view_recordings": {},
+  "jobs": {
+    "verb/native": 60,
+    "manipulated_object/native": 60,
+    "hand_side/native": 60,
+    "verb/text": 24,
+    "verb/swap": 24,
+    "manipulated_object/text": 24,
+    "manipulated_object/swap": 24,
+    "affected_object/native": 28,
+    "affected_object/text": 7,
+    "affected_object/swap": 7,
+    "hand_side/text": 24,
+    "hand_side/swap": 24,
+    "order/native": 30,
+    "order/text": 30,
+    "boundary/native": 24,
+    "boundary/text": 24,
+    "step/native": 30,
+    "step/text": 30,
+    "step/oracle_actions": 30,
+    "describe/native": 12
+  },
+  "protocols": {
+    "protocol_01": 18,
+    "protocol_02": 18,
+    "protocol_03": 12,
+    "protocol_04": 12,
+    "protocol_05": 18,
+    "protocol_06": 6,
+    "protocol_07": 6
+  },
+  "selected_event_fields": {
+    "verb/release": 6,
+    "manipulated_object/yellow_pipette": 8,
+    "affected_object/none": 32,
+    "hand_side/right": 36,
+    "verb/take": 6,
+    "manipulated_object/50ml_tube_rack": 1,
+    "hand_side/left": 24,
+    "verb/put": 7,
+    "manipulated_object/micro_tube": 3,
+    "affected_object/centrifuge": 2,
+    "verb/press": 6,
+    "manipulated_object/blue_pipette": 7,
+    "verb/open": 7,
+    "manipulated_object/blue_tip_rack": 2,
+    "verb/eject": 6,
+    "affected_object/yellow_tip": 2,
+    "verb/close": 6,
+    "verb/insert": 6,
+    "affected_object/blue_tip": 3,
+    "manipulated_object/centrifuge": 3,
+    "manipulated_object/red_pipette": 6,
+    "affected_object/red_tip": 2,
+    "affected_object/micro_tube_rack": 3,
+    "affected_object/micro_tube": 3,
+    "manipulated_object/8_channel_pipette": 6,
+    "affected_object/8_channel_tip": 2,
+    "manipulated_object/8_channel_tip_rack": 1,
+    "manipulated_object/8_tube_stripes": 1,
+    "affected_object/pcr_machine": 1,
+    "verb/shake": 4,
+    "manipulated_object/cell_culture_plate": 4,
+    "manipulated_object/50ml_tube": 2,
+    "manipulated_object/cell_culture_plate_lid": 2,
+    "manipulated_object/yellow_tip_rack": 3,
+    "manipulated_object/8_tube_stripes_lid": 1,
+    "affected_object/8_tube_stripes_rack": 1,
+    "affected_object/8_tube_stripes": 4,
+    "affected_object/50ml_tube_rack": 1,
+    "verb/detach": 6,
+    "manipulated_object/pen": 2,
+    "manipulated_object/tube_with_spin_column": 2,
+    "manipulated_object/tube_without_lid": 2,
+    "affected_object/50ml_tube": 1,
+    "manipulated_object/spin_column": 3,
+    "affected_object/cell_culture_plate": 1,
+    "manipulated_object/red_tip_rack": 1,
+    "affected_object/tube_without_lid": 2
+  }
+}

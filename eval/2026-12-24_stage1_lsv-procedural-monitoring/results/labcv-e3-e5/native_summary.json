@@ -1,0 +1,1325 @@
+{
+  "labcv_e3/monitoring_step": {
+    "expected": 255,
+    "recorded": 255,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 154,
+    "correct": 40,
+    "all_case_accuracy": 0.1568627450980392,
+    "complete": true,
+    "official_metrics": {
+      "task": "monitoring_step",
+      "display_name": "Protocol Monitoring Step Prediction",
+      "rows": 255,
+      "scored": 255,
+      "errors": 0,
+      "parse_errors": 154,
+      "parse_success_rate": 0.396078431372549,
+      "candidate_match_rows": 0,
+      "candidate_match_accuracy": null,
+      "step_identification_rows": 255,
+      "step_identification_accuracy": 0.1568627450980392,
+      "observed_step_id_accuracy": 0.1568627450980392,
+      "step_parse_success_rate": 0.396078431372549,
+      "step_balanced_accuracy": 0.1449210255329436,
+      "step_macro_f1": 0.17932022601001313,
+      "step_macro_precision": 0.31450181882707834,
+      "step_macro_recall": 0.1449210255329436,
+      "step_precision_by_id": {
+        "1": 0.7142857142857143,
+        "10": 0.0,
+        "12": 1.0,
+        "14": 1.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.41025641025641024,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.2857142857142857,
+        "33": 0.0,
+        "4": 0.35294117647058826,
+        "5": 0.5,
+        "6": 0.8333333333333334,
+        "7": 0.25,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_recall_by_id": {
+        "1": 0.08333333333333333,
+        "10": 0.0,
+        "12": 0.3333333333333333,
+        "14": 1.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.34782608695652173,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.08695652173913043,
+        "33": 0.0,
+        "4": 0.1935483870967742,
+        "5": 0.047619047619047616,
+        "6": 0.29411764705882354,
+        "7": 0.07692307692307693,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_f1_by_id": {
+        "1": 0.14925373134328357,
+        "10": 0.0,
+        "12": 0.5,
+        "14": 1.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.3764705882352941,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.13333333333333333,
+        "33": 0.0,
+        "4": 0.25,
+        "5": 0.08695652173913042,
+        "6": 0.4347826086956522,
+        "7": 0.11764705882352941,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_confusion": {
+        "3->UNPARSED": 30,
+        "1->4": 3,
+        "7->UNPARSED": 10,
+        "6->UNPARSED": 10,
+        "21->2": 1,
+        "1->UNPARSED": 34,
+        "1->2": 13,
+        "4->UNPARSED": 20,
+        "5->UNPARSED": 14,
+        "12->18": 1,
+        "1->3": 5,
+        "2->2": 16,
+        "12->12": 1,
+        "3->2": 6,
+        "2->3": 3,
+        "2->UNPARSED": 24,
+        "10->UNPARSED": 2,
+        "4->2": 1,
+        "5->5": 1,
+        "3->3": 4,
+        "8->UNPARSED": 2,
+        "33->UNPARSED": 1,
+        "4->4": 6,
+        "6->6": 5,
+        "9->UNPARSED": 3,
+        "5->22": 1,
+        "4->21": 2,
+        "5->3": 1,
+        "5->4": 3,
+        "9->19": 1,
+        "3->1": 1,
+        "9->7": 1,
+        "14->14": 1,
+        "3->4": 4,
+        "1->1": 5,
+        "7->2": 2,
+        "4->22": 1,
+        "8->7": 1,
+        "2->1": 1,
+        "6->15": 1,
+        "7->7": 1,
+        "6->5": 1,
+        "12->UNPARSED": 1,
+        "4->3": 1,
+        "2->6": 1,
+        "15->UNPARSED": 1,
+        "22->21": 1,
+        "18->UNPARSED": 1,
+        "10->7": 1,
+        "22->UNPARSED": 1,
+        "2->4": 1,
+        "5->21": 1,
+        "3->21": 1
+      },
+      "task_counts": {
+        "step_identification": 255
+      },
+      "target_counts": {
+        "3": 46,
+        "1": 60,
+        "7": 13,
+        "6": 17,
+        "21": 1,
+        "4": 31,
+        "5": 21,
+        "12": 3,
+        "2": 46,
+        "10": 3,
+        "8": 3,
+        "33": 1,
+        "9": 5,
+        "14": 1,
+        "15": 1,
+        "22": 2,
+        "18": 1
+      },
+      "pred_counts": {
+        "UNPARSED": 154,
+        "4": 17,
+        "2": 39,
+        "18": 1,
+        "3": 14,
+        "12": 1,
+        "5": 2,
+        "6": 6,
+        "22": 2,
+        "21": 5,
+        "19": 1,
+        "1": 7,
+        "7": 4,
+        "14": 1,
+        "15": 1
+      },
+      "step_identification_accuracy_sem": 0.02203732982472077,
+      "step_balanced_accuracy_sem": 0.037217449349274616,
+      "step_macro_f1_sem": 0.043287291832541326,
+      "step_macro_precision_sem": 0.06053920741078699,
+      "step_macro_recall_sem": 0.03775356321097413
+    },
+    "strata": {
+      "view_role": {
+        "fpv": {
+          "expected": 74,
+          "recorded": 74,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 36,
+          "correct": 13,
+          "all_case_accuracy": 0.17567567567567569
+        },
+        "multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 56,
+          "correct": 10,
+          "all_case_accuracy": 0.11363636363636363
+        },
+        "tpv": {
+          "expected": 93,
+          "recorded": 93,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 62,
+          "correct": 17,
+          "all_case_accuracy": 0.1827956989247312
+        }
+      },
+      "subset": {
+        "DJI": {
+          "expected": 93,
+          "recorded": 93,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 62,
+          "correct": 17,
+          "all_case_accuracy": 0.1827956989247312
+        },
+        "Multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 56,
+          "correct": 10,
+          "all_case_accuracy": 0.11363636363636363
+        },
+        "XMglass": {
+          "expected": 74,
+          "recorded": 74,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 36,
+          "correct": 13,
+          "all_case_accuracy": 0.17567567567567569
+        }
+      }
+    },
+    "compute": {
+      "gpu_seconds_successful": 3388.124801934966,
+      "peak_allocated_gib": 9.975021839141846,
+      "cap_hits": 50
+    }
+  },
+  "labcv_e3/monitor_next_step": {
+    "expected": 512,
+    "recorded": 512,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 76,
+    "correct": 166,
+    "all_case_accuracy": 0.32421875,
+    "complete": true,
+    "official_metrics": {
+      "task": "monitor_next_step",
+      "display_name": "Protocol Monitoring Advance Prediction",
+      "rows": 512,
+      "scored": 512,
+      "errors": 0,
+      "parse_errors": 76,
+      "parse_success_rate": 0.8515625,
+      "current_step_accuracy": 0.32421875,
+      "current_step_accuracy_parsed_only": 0.3824884792626728,
+      "advance_step_accuracy": 0.46484375,
+      "advance_step_balanced_accuracy": 0.46484375,
+      "advance_step_macro_f1": 0.5,
+      "advance_step_macro_precision": 0.5477391304347826,
+      "advance_step_macro_recall": 0.46484375,
+      "advance_step_precision": {
+        "False": 0.552,
+        "True": 0.5434782608695652
+      },
+      "advance_step_recall": {
+        "False": 0.5390625,
+        "True": 0.390625
+      },
+      "advance_step_f1": {
+        "False": 0.5454545454545454,
+        "True": 0.45454545454545453
+      },
+      "advance_step_confusion": {
+        "False->False": 138,
+        "True->False": 112,
+        "False->UNPARSED": 34,
+        "False->True": 84,
+        "True->True": 100,
+        "True->UNPARSED": 44
+      },
+      "skipped_step_accuracy": 0.42578125,
+      "skipped_step_balanced_accuracy": 0.42578125,
+      "skipped_step_macro_f1": 0.315028901734104,
+      "skipped_step_macro_precision": 0.25,
+      "skipped_step_macro_recall": 0.42578125,
+      "skipped_step_confusion": {
+        "False->False": 218,
+        "False->UNPARSED": 38,
+        "True->False": 218,
+        "True->UNPARSED": 38
+      },
+      "skipped_step_ref_accuracy": 0.0,
+      "task_counts": {
+        "monitor_next_step_delta": 512
+      },
+      "history_variant_counts": {
+        "clean": 256,
+        "skipped_last_step": 256
+      },
+      "window_kind_counts": {
+        "same_step": 256,
+        "boundary_crossing": 256
+      },
+      "advance_step_accuracy_sem": 0.02096383224475309,
+      "advance_step_balanced_accuracy_sem": 0.020342089730735567,
+      "advance_step_macro_f1_sem": 0.021775477933324495,
+      "advance_step_macro_precision_sem": 0.024941684241501748,
+      "advance_step_macro_recall_sem": 0.02117648250655153,
+      "skipped_step_accuracy_sem": 0.021059550312738273,
+      "skipped_step_balanced_accuracy_sem": 0.01111771766516397,
+      "skipped_step_macro_f1_sem": 0.010621266565668912
+    },
+    "strata": {
+      "view_role": {
+        "fpv": {
+          "expected": 158,
+          "recorded": 158,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 27,
+          "correct": 41,
+          "all_case_accuracy": 0.25949367088607594
+        },
+        "multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 7,
+          "correct": 37,
+          "all_case_accuracy": 0.42045454545454547
+        },
+        "tpv": {
+          "expected": 266,
+          "recorded": 266,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 42,
+          "correct": 88,
+          "all_case_accuracy": 0.3308270676691729
+        }
+      },
+      "subset": {
+        "DJI": {
+          "expected": 266,
+          "recorded": 266,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 42,
+          "correct": 88,
+          "all_case_accuracy": 0.3308270676691729
+        },
+        "Multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 7,
+          "correct": 37,
+          "all_case_accuracy": 0.42045454545454547
+        },
+        "XMglass": {
+          "expected": 158,
+          "recorded": 158,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 27,
+          "correct": 41,
+          "all_case_accuracy": 0.25949367088607594
+        }
+      },
+      "history_variant": {
+        "clean": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 38,
+          "correct": 108,
+          "all_case_accuracy": 0.421875
+        },
+        "skipped_last_step": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 38,
+          "correct": 58,
+          "all_case_accuracy": 0.2265625
+        }
+      },
+      "target_advances_step": {
+        "False": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 33,
+          "correct": 138,
+          "all_case_accuracy": 0.5390625
+        },
+        "True": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 43,
+          "correct": 28,
+          "all_case_accuracy": 0.109375
+        }
+      }
+    },
+    "compute": {
+      "gpu_seconds_successful": 5815.275216673028,
+      "peak_allocated_gib": 9.17154312133789,
+      "cap_hits": 72
+    }
+  },
+  "labcv_e3/pmd": {
+    "expected": 246,
+    "recorded": 246,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 0,
+    "correct": 222,
+    "all_case_accuracy": 0.9024390243902439,
+    "complete": true,
+    "official_metrics": {
+      "task": "pmd",
+      "display_name": "Error Detection",
+      "rows": 246,
+      "scored": 246,
+      "errors": 0,
+      "parse_errors": 0,
+      "parse_success_rate": 1.0,
+      "binary_accuracy": 0.9024390243902439,
+      "binary_balanced_accuracy": 0.4805194805194805,
+      "binary_macro_f1": 0.4743589743589744,
+      "binary_macro_precision": 0.46835443037974683,
+      "binary_macro_recall": 0.4805194805194805,
+      "binary_precision": {
+        "CORRECT": 0.0,
+        "ERROR": 0.9367088607594937
+      },
+      "binary_recall": {
+        "CORRECT": 0.0,
+        "ERROR": 0.961038961038961
+      },
+      "binary_f1": {
+        "CORRECT": 0.0,
+        "ERROR": 0.9487179487179488
+      },
+      "binary_confusion": {
+        "CORRECT->ERROR": 15,
+        "ERROR->ERROR": 222,
+        "ERROR->CORRECT": 9
+      },
+      "option_accuracy": 0.17886178861788618,
+      "option_balanced_accuracy": 0.16658249158249158,
+      "option_macro_f1": 0.05883708426146402,
+      "option_confusion": {
+        "CORRECT->ERROR_SURFACE": 15,
+        "ERROR_RELEASE->ERROR_RELEASE": 1,
+        "ERROR_RELEASE->ERROR_SURFACE": 40,
+        "ERROR_RELEASE->ERROR_REUSE": 2,
+        "ERROR_RELEASE->CORRECT": 2,
+        "ERROR_REUSE->ERROR_SURFACE": 83,
+        "ERROR_REUSE->ERROR_RELEASE": 1,
+        "ERROR_SURFACE->ERROR_SURFACE": 43,
+        "ERROR_SURFACE->CORRECT": 1,
+        "ERROR_INSTALL->ERROR_SURFACE": 52,
+        "ERROR_INSTALL->CORRECT": 6
+      },
+      "error_type_accuracy": 0.19047619047619047,
+      "error_type_balanced_accuracy": 0.1998989898989899,
+      "error_type_macro_f1": 0.0741594932597044,
+      "error_type_macro_precision": 0.13944954128440368,
+      "error_type_macro_recall": 0.1998989898989899,
+      "error_type_precision": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.5,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.19724770642201836
+      },
+      "error_type_recall": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.022222222222222223,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.9772727272727273
+      },
+      "error_type_f1": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.0425531914893617,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.3282442748091603
+      },
+      "error_type_confusion": {
+        "ERROR_RELEASE->ERROR_RELEASE": 1,
+        "ERROR_RELEASE->ERROR_SURFACE": 40,
+        "ERROR_RELEASE->ERROR_REUSE": 2,
+        "ERROR_RELEASE->UNPARSED": 2,
+        "ERROR_REUSE->ERROR_SURFACE": 83,
+        "ERROR_REUSE->ERROR_RELEASE": 1,
+        "ERROR_SURFACE->ERROR_SURFACE": 43,
+        "ERROR_SURFACE->UNPARSED": 1,
+        "ERROR_INSTALL->ERROR_SURFACE": 52,
+        "ERROR_INSTALL->UNPARSED": 6
+      },
+      "target_counts": {
+        "CORRECT": 15,
+        "ERROR_RELEASE": 45,
+        "ERROR_REUSE": 84,
+        "ERROR_SURFACE": 44,
+        "ERROR_INSTALL": 58
+      },
+      "pred_counts": {
+        "ERROR_SURFACE": 233,
+        "ERROR_RELEASE": 2,
+        "ERROR_REUSE": 2,
+        "CORRECT": 9
+      },
+      "binary_accuracy_sem": 0.018566728365324282,
+      "binary_balanced_accuracy_sem": 0.006366270997110272,
+      "binary_macro_f1_sem": 0.005194128606709677,
+      "binary_macro_precision_sem": 0.0076110340689379725,
+      "binary_macro_recall_sem": 0.006579637294843721,
+      "error_type_accuracy_sem": 0.025559501074917917,
+      "error_type_balanced_accuracy_sem": 0.006468060876212847,
+      "error_type_macro_f1_sem": 0.011101758413170378,
+      "error_type_macro_precision_sem": 0.07662122551261401,
+      "error_type_macro_recall_sem": 0.007180094094126609
+    },
+    "strata": {
+      "target_binary": {
+        "CORRECT": {
+          "expected": 15,
+          "recorded": 15,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 0,
+          "all_case_accuracy": 0.0
+        },
+        "ERROR": {
+          "expected": 231,
+          "recorded": 231,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 222,
+          "all_case_accuracy": 0.961038961038961
+        }
+      },
+      "mistake_type": {
+        "early_release": {
+          "expected": 45,
+          "recorded": 45,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 43,
+          "all_case_accuracy": 0.9555555555555556
+        },
+        "none": {
+          "expected": 15,
+          "recorded": 15,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 0,
+          "all_case_accuracy": 0.0
+        },
+        "reuse_same_media": {
+          "expected": 27,
+          "recorded": 27,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 27,
+          "all_case_accuracy": 1.0
+        },
+        "reuse_same_tip": {
+          "expected": 4,
+          "recorded": 4,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 4,
+          "all_case_accuracy": 1.0
+        },
+        "reuse_tip": {
+          "expected": 53,
+          "recorded": 53,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 53,
+          "all_case_accuracy": 1.0
+        },
+        "surface_contamination": {
+          "expected": 44,
+          "recorded": 44,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 43,
+          "all_case_accuracy": 0.9772727272727273
+        },
+        "wrong_tip_for_pipette": {
+          "expected": 58,
+          "recorded": 58,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 52,
+          "all_case_accuracy": 0.896551724137931
+        }
+      },
+      "needs_review": {
+        "False": {
+          "expected": 240,
+          "recorded": 240,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 216,
+          "all_case_accuracy": 0.9
+        },
+        "True": {
+          "expected": 6,
+          "recorded": 6,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 6,
+          "all_case_accuracy": 1.0
+        }
+      }
+    },
+    "all_case_binary_balanced_accuracy": 0.4805194805194805,
+    "compute": {
+      "gpu_seconds_successful": 852.3956565350163,
+      "peak_allocated_gib": 23.689173221588135,
+      "cap_hits": 0
+    }
+  },
+  "labcv_e5/monitoring_step": {
+    "expected": 255,
+    "recorded": 255,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 150,
+    "correct": 37,
+    "all_case_accuracy": 0.1450980392156863,
+    "complete": true,
+    "official_metrics": {
+      "task": "monitoring_step",
+      "display_name": "Protocol Monitoring Step Prediction",
+      "rows": 255,
+      "scored": 255,
+      "errors": 0,
+      "parse_errors": 150,
+      "parse_success_rate": 0.4117647058823529,
+      "candidate_match_rows": 0,
+      "candidate_match_accuracy": null,
+      "step_identification_rows": 255,
+      "step_identification_accuracy": 0.1450980392156863,
+      "observed_step_id_accuracy": 0.1450980392156863,
+      "step_parse_success_rate": 0.4117647058823529,
+      "step_balanced_accuracy": 0.07643921155498049,
+      "step_macro_f1": 0.10599223273440703,
+      "step_macro_precision": 0.22437343358395992,
+      "step_macro_recall": 0.07643921155498049,
+      "step_precision_by_id": {
+        "1": 0.875,
+        "10": 0.0,
+        "12": 1.0,
+        "14": 0.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.45,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.14285714285714285,
+        "33": 0.0,
+        "4": 0.2631578947368421,
+        "5": 0.0,
+        "6": 0.75,
+        "7": 0.3333333333333333,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_recall_by_id": {
+        "1": 0.11666666666666667,
+        "10": 0.0,
+        "12": 0.3333333333333333,
+        "14": 0.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.391304347826087,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.043478260869565216,
+        "33": 0.0,
+        "4": 0.16129032258064516,
+        "5": 0.0,
+        "6": 0.17647058823529413,
+        "7": 0.07692307692307693,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_f1_by_id": {
+        "1": 0.20588235294117646,
+        "10": 0.0,
+        "12": 0.5,
+        "14": 0.0,
+        "15": 0.0,
+        "18": 0.0,
+        "2": 0.4186046511627907,
+        "21": 0.0,
+        "22": 0.0,
+        "3": 0.06666666666666667,
+        "33": 0.0,
+        "4": 0.19999999999999998,
+        "5": 0.0,
+        "6": 0.2857142857142857,
+        "7": 0.125,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "step_confusion": {
+        "3->UNPARSED": 32,
+        "1->4": 3,
+        "7->UNPARSED": 12,
+        "6->UNPARSED": 11,
+        "21->2": 1,
+        "1->UNPARSED": 30,
+        "1->2": 14,
+        "1->1": 7,
+        "4->UNPARSED": 21,
+        "5->UNPARSED": 11,
+        "12->19": 1,
+        "1->3": 5,
+        "2->2": 18,
+        "3->4": 4,
+        "12->12": 1,
+        "3->2": 7,
+        "5->21": 2,
+        "2->3": 3,
+        "2->UNPARSED": 20,
+        "10->UNPARSED": 2,
+        "5->6": 1,
+        "5->23": 1,
+        "5->3": 2,
+        "4->4": 5,
+        "8->UNPARSED": 3,
+        "33->UNPARSED": 1,
+        "6->6": 3,
+        "9->UNPARSED": 3,
+        "5->22": 1,
+        "4->22": 1,
+        "5->4": 3,
+        "3->3": 2,
+        "2->4": 4,
+        "9->19": 1,
+        "4->21": 2,
+        "9->7": 1,
+        "14->17": 1,
+        "6->5": 3,
+        "2->1": 1,
+        "7->7": 1,
+        "12->UNPARSED": 1,
+        "1->5": 1,
+        "4->3": 2,
+        "15->UNPARSED": 1,
+        "22->21": 1,
+        "18->UNPARSED": 1,
+        "10->7": 1,
+        "22->UNPARSED": 1,
+        "3->21": 1
+      },
+      "task_counts": {
+        "step_identification": 255
+      },
+      "target_counts": {
+        "3": 46,
+        "1": 60,
+        "7": 13,
+        "6": 17,
+        "21": 1,
+        "4": 31,
+        "5": 21,
+        "12": 3,
+        "2": 46,
+        "10": 3,
+        "8": 3,
+        "33": 1,
+        "9": 5,
+        "14": 1,
+        "15": 1,
+        "22": 2,
+        "18": 1
+      },
+      "pred_counts": {
+        "UNPARSED": 150,
+        "4": 19,
+        "2": 40,
+        "1": 8,
+        "19": 2,
+        "3": 14,
+        "12": 1,
+        "21": 6,
+        "6": 4,
+        "23": 1,
+        "22": 2,
+        "7": 3,
+        "17": 1,
+        "5": 4
+      },
+      "step_identification_accuracy_sem": 0.022375134403620038,
+      "step_balanced_accuracy_sem": 0.02244382843087286,
+      "step_macro_f1_sem": 0.030128869987787403,
+      "step_macro_precision_sem": 0.04724325875921862,
+      "step_macro_recall_sem": 0.02438531437874279
+    },
+    "strata": {
+      "view_role": {
+        "fpv": {
+          "expected": 74,
+          "recorded": 74,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 37,
+          "correct": 12,
+          "all_case_accuracy": 0.16216216216216217
+        },
+        "multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 52,
+          "correct": 14,
+          "all_case_accuracy": 0.1590909090909091
+        },
+        "tpv": {
+          "expected": 93,
+          "recorded": 93,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 61,
+          "correct": 11,
+          "all_case_accuracy": 0.11827956989247312
+        }
+      },
+      "subset": {
+        "DJI": {
+          "expected": 93,
+          "recorded": 93,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 61,
+          "correct": 11,
+          "all_case_accuracy": 0.11827956989247312
+        },
+        "Multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 52,
+          "correct": 14,
+          "all_case_accuracy": 0.1590909090909091
+        },
+        "XMglass": {
+          "expected": 74,
+          "recorded": 74,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 37,
+          "correct": 12,
+          "all_case_accuracy": 0.16216216216216217
+        }
+      }
+    },
+    "compute": {
+      "gpu_seconds_successful": 3370.067470794973,
+      "peak_allocated_gib": 9.975189685821533,
+      "cap_hits": 49
+    }
+  },
+  "labcv_e5/monitor_next_step": {
+    "expected": 512,
+    "recorded": 512,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 63,
+    "correct": 174,
+    "all_case_accuracy": 0.33984375,
+    "complete": true,
+    "official_metrics": {
+      "task": "monitor_next_step",
+      "display_name": "Protocol Monitoring Advance Prediction",
+      "rows": 512,
+      "scored": 512,
+      "errors": 0,
+      "parse_errors": 63,
+      "parse_success_rate": 0.876953125,
+      "current_step_accuracy": 0.33984375,
+      "current_step_accuracy_parsed_only": 0.38839285714285715,
+      "advance_step_accuracy": 0.490234375,
+      "advance_step_balanced_accuracy": 0.490234375,
+      "advance_step_macro_f1": 0.5209321159397573,
+      "advance_step_macro_precision": 0.5600643112827877,
+      "advance_step_macro_recall": 0.490234375,
+      "advance_step_precision": {
+        "False": 0.5617529880478087,
+        "True": 0.5583756345177665
+      },
+      "advance_step_recall": {
+        "False": 0.55078125,
+        "True": 0.4296875
+      },
+      "advance_step_f1": {
+        "False": 0.5562130177514792,
+        "True": 0.4856512141280353
+      },
+      "advance_step_confusion": {
+        "False->False": 141,
+        "True->False": 110,
+        "False->UNPARSED": 28,
+        "False->True": 87,
+        "True->True": 110,
+        "True->UNPARSED": 36
+      },
+      "skipped_step_accuracy": 0.439453125,
+      "skipped_step_balanced_accuracy": 0.439453125,
+      "skipped_step_macro_f1": 0.3191489361702127,
+      "skipped_step_macro_precision": 0.2505567928730512,
+      "skipped_step_macro_recall": 0.439453125,
+      "skipped_step_confusion": {
+        "False->False": 225,
+        "False->UNPARSED": 31,
+        "True->UNPARSED": 32,
+        "True->False": 224
+      },
+      "skipped_step_ref_accuracy": 0.0,
+      "task_counts": {
+        "monitor_next_step_delta": 512
+      },
+      "history_variant_counts": {
+        "clean": 256,
+        "skipped_last_step": 256
+      },
+      "window_kind_counts": {
+        "same_step": 256,
+        "boundary_crossing": 256
+      },
+      "advance_step_accuracy_sem": 0.022735692273130704,
+      "advance_step_balanced_accuracy_sem": 0.02075846693333214,
+      "advance_step_macro_f1_sem": 0.02093883455463882,
+      "advance_step_macro_precision_sem": 0.023530524711019678,
+      "advance_step_macro_recall_sem": 0.021592782640097185,
+      "skipped_step_accuracy_sem": 0.021834123461187512,
+      "skipped_step_balanced_accuracy_sem": 0.008801968622561796,
+      "skipped_step_macro_f1_sem": 0.010221473349547629
+    },
+    "strata": {
+      "view_role": {
+        "fpv": {
+          "expected": 158,
+          "recorded": 158,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 26,
+          "correct": 40,
+          "all_case_accuracy": 0.25316455696202533
+        },
+        "multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 2,
+          "correct": 40,
+          "all_case_accuracy": 0.45454545454545453
+        },
+        "tpv": {
+          "expected": 266,
+          "recorded": 266,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 35,
+          "correct": 94,
+          "all_case_accuracy": 0.3533834586466165
+        }
+      },
+      "subset": {
+        "DJI": {
+          "expected": 266,
+          "recorded": 266,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 35,
+          "correct": 94,
+          "all_case_accuracy": 0.3533834586466165
+        },
+        "Multiview": {
+          "expected": 88,
+          "recorded": 88,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 2,
+          "correct": 40,
+          "all_case_accuracy": 0.45454545454545453
+        },
+        "XMglass": {
+          "expected": 158,
+          "recorded": 158,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 26,
+          "correct": 40,
+          "all_case_accuracy": 0.25316455696202533
+        }
+      },
+      "history_variant": {
+        "clean": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 31,
+          "correct": 112,
+          "all_case_accuracy": 0.4375
+        },
+        "skipped_last_step": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 32,
+          "correct": 62,
+          "all_case_accuracy": 0.2421875
+        }
+      },
+      "target_advances_step": {
+        "False": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 27,
+          "correct": 141,
+          "all_case_accuracy": 0.55078125
+        },
+        "True": {
+          "expected": 256,
+          "recorded": 256,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 36,
+          "correct": 33,
+          "all_case_accuracy": 0.12890625
+        }
+      }
+    },
+    "compute": {
+      "gpu_seconds_successful": 5383.036039641054,
+      "peak_allocated_gib": 9.175426483154297,
+      "cap_hits": 62
+    }
+  },
+  "labcv_e5/pmd": {
+    "expected": 246,
+    "recorded": 246,
+    "runtime_errors": 0,
+    "missing": 0,
+    "unparsed": 0,
+    "correct": 217,
+    "all_case_accuracy": 0.8821138211382114,
+    "complete": true,
+    "official_metrics": {
+      "task": "pmd",
+      "display_name": "Error Detection",
+      "rows": 246,
+      "scored": 246,
+      "errors": 0,
+      "parse_errors": 0,
+      "parse_success_rate": 1.0,
+      "binary_accuracy": 0.8821138211382114,
+      "binary_balanced_accuracy": 0.4696969696969697,
+      "binary_macro_f1": 0.468682505399568,
+      "binary_macro_precision": 0.4676724137931034,
+      "binary_macro_recall": 0.4696969696969697,
+      "binary_precision": {
+        "CORRECT": 0.0,
+        "ERROR": 0.9353448275862069
+      },
+      "binary_recall": {
+        "CORRECT": 0.0,
+        "ERROR": 0.9393939393939394
+      },
+      "binary_f1": {
+        "CORRECT": 0.0,
+        "ERROR": 0.937365010799136
+      },
+      "binary_confusion": {
+        "CORRECT->ERROR": 15,
+        "ERROR->ERROR": 217,
+        "ERROR->CORRECT": 14
+      },
+      "option_accuracy": 0.17479674796747968,
+      "option_balanced_accuracy": 0.1627946127946128,
+      "option_macro_f1": 0.0585627868168544,
+      "option_confusion": {
+        "CORRECT->ERROR_SURFACE": 15,
+        "ERROR_RELEASE->ERROR_RELEASE": 1,
+        "ERROR_RELEASE->ERROR_SURFACE": 41,
+        "ERROR_RELEASE->ERROR_REUSE": 1,
+        "ERROR_RELEASE->CORRECT": 2,
+        "ERROR_REUSE->ERROR_SURFACE": 83,
+        "ERROR_REUSE->ERROR_RELEASE": 1,
+        "ERROR_SURFACE->ERROR_SURFACE": 42,
+        "ERROR_SURFACE->CORRECT": 2,
+        "ERROR_INSTALL->ERROR_SURFACE": 47,
+        "ERROR_INSTALL->CORRECT": 10,
+        "ERROR_INSTALL->ERROR_REUSE": 1
+      },
+      "error_type_accuracy": 0.18614718614718614,
+      "error_type_balanced_accuracy": 0.19535353535353536,
+      "error_type_macro_f1": 0.07388028810331981,
+      "error_type_macro_precision": 0.13943661971830984,
+      "error_type_macro_recall": 0.19535353535353536,
+      "error_type_precision": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.5,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.19718309859154928
+      },
+      "error_type_recall": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.022222222222222223,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.9545454545454546
+      },
+      "error_type_f1": {
+        "ERROR_INSTALL": 0.0,
+        "ERROR_OTHER": 0.0,
+        "ERROR_RELEASE": 0.0425531914893617,
+        "ERROR_REUSE": 0.0,
+        "ERROR_SURFACE": 0.32684824902723736
+      },
+      "error_type_confusion": {
+        "ERROR_RELEASE->ERROR_RELEASE": 1,
+        "ERROR_RELEASE->ERROR_SURFACE": 41,
+        "ERROR_RELEASE->ERROR_REUSE": 1,
+        "ERROR_RELEASE->UNPARSED": 2,
+        "ERROR_REUSE->ERROR_SURFACE": 83,
+        "ERROR_REUSE->ERROR_RELEASE": 1,
+        "ERROR_SURFACE->ERROR_SURFACE": 42,
+        "ERROR_SURFACE->UNPARSED": 2,
+        "ERROR_INSTALL->ERROR_SURFACE": 47,
+        "ERROR_INSTALL->UNPARSED": 10,
+        "ERROR_INSTALL->ERROR_REUSE": 1
+      },
+      "target_counts": {
+        "CORRECT": 15,
+        "ERROR_RELEASE": 45,
+        "ERROR_REUSE": 84,
+        "ERROR_SURFACE": 44,
+        "ERROR_INSTALL": 58
+      },
+      "pred_counts": {
+        "ERROR_SURFACE": 228,
+        "ERROR_RELEASE": 2,
+        "ERROR_REUSE": 2,
+        "CORRECT": 14
+      },
+      "binary_accuracy_sem": 0.021110341116591255,
+      "binary_balanced_accuracy_sem": 0.007782419735752597,
+      "binary_macro_f1_sem": 0.0060694981784161165,
+      "binary_macro_precision_sem": 0.007852607656597899,
+      "binary_macro_recall_sem": 0.008254087914388638,
+      "error_type_accuracy_sem": 0.02486078204039592,
+      "error_type_balanced_accuracy_sem": 0.007409702635536788,
+      "error_type_macro_f1_sem": 0.011189631899330154,
+      "error_type_macro_precision_sem": 0.0765754855928523,
+      "error_type_macro_recall_sem": 0.0077297733307690525
+    },
+    "strata": {
+      "target_binary": {
+        "CORRECT": {
+          "expected": 15,
+          "recorded": 15,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 0,
+          "all_case_accuracy": 0.0
+        },
+        "ERROR": {
+          "expected": 231,
+          "recorded": 231,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 217,
+          "all_case_accuracy": 0.9393939393939394
+        }
+      },
+      "mistake_type": {
+        "early_release": {
+          "expected": 45,
+          "recorded": 45,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 43,
+          "all_case_accuracy": 0.9555555555555556
+        },
+        "none": {
+          "expected": 15,
+          "recorded": 15,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 0,
+          "all_case_accuracy": 0.0
+        },
+        "reuse_same_media": {
+          "expected": 27,
+          "recorded": 27,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 27,
+          "all_case_accuracy": 1.0
+        },
+        "reuse_same_tip": {
+          "expected": 4,
+          "recorded": 4,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 4,
+          "all_case_accuracy": 1.0
+        },
+        "reuse_tip": {
+          "expected": 53,
+          "recorded": 53,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 53,
+          "all_case_accuracy": 1.0
+        },
+        "surface_contamination": {
+          "expected": 44,
+          "recorded": 44,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 42,
+          "all_case_accuracy": 0.9545454545454546
+        },
+        "wrong_tip_for_pipette": {
+          "expected": 58,
+          "recorded": 58,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 48,
+          "all_case_accuracy": 0.8275862068965517
+        }
+      },
+      "needs_review": {
+        "False": {
+          "expected": 240,
+          "recorded": 240,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 211,
+          "all_case_accuracy": 0.8791666666666667
+        },
+        "True": {
+          "expected": 6,
+          "recorded": 6,
+          "runtime_errors": 0,
+          "missing": 0,
+          "unparsed": 0,
+          "correct": 6,
+          "all_case_accuracy": 1.0
+        }
+      }
+    },
+    "all_case_binary_balanced_accuracy": 0.4696969696969697,
+    "compute": {
+      "gpu_seconds_successful": 865.1608793689884,
+      "peak_allocated_gib": 23.692598342895508,
+      "cap_hits": 0
+    }
+  }
+}

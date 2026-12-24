@@ -1,0 +1,8 @@
+test_choices (test_stage2.Checks.test_choices) ... ok
+test_media_panel_and_reporting (test_stage2.Checks.test_media_panel_and_reporting) ... {
+test_parser (test_stage2.Checks.test_parser) ... ok
+test_select (test_stage2.Checks.test_select) ... ok
+Ran 4 tests in 4.388s
+OK
+
+Synthetic fixtures only. GPU inference and actual FineBio input availability are untested.

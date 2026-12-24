@@ -1,0 +1,10 @@
+..../tmp/tmplibxh4vw/runs/test/native_summary.csv
+/tmp/tmplibxh4vw/runs/test/native_summary.json
+/tmp/tmplibxh4vw/runs/test/control_summary.json
+.
+----------------------------------------------------------------------
+Ran 5 tests in 2.143s
+
+OK
+
+Expanded config: 8 models; merge test and missing-adapter refusal passed. Python/shell syntax checks passed. No GPU tests.

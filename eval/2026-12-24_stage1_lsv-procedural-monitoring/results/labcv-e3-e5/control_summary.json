@@ -1,0 +1,86 @@
+{
+  "labcv_e3/monitoring_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 10,
+      "original_target_correct": 4,
+      "both_parseable": 15,
+      "prediction_changed": 10,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 10,
+      "original_target_correct": 6,
+      "both_parseable": 12,
+      "prediction_changed": 5,
+      "runtime_errors": 0,
+      "donor_target_correct": 7
+    }
+  },
+  "labcv_e3/monitor_next_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 22,
+      "original_target_correct": 21,
+      "both_parseable": 40,
+      "prediction_changed": 5,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 22,
+      "original_target_correct": 21,
+      "both_parseable": 43,
+      "prediction_changed": 3,
+      "runtime_errors": 0,
+      "donor_target_correct": 22
+    }
+  },
+  "labcv_e5/monitoring_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 9,
+      "original_target_correct": 5,
+      "both_parseable": 17,
+      "prediction_changed": 10,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 9,
+      "original_target_correct": 4,
+      "both_parseable": 12,
+      "prediction_changed": 5,
+      "runtime_errors": 0,
+      "donor_target_correct": 8
+    }
+  },
+  "labcv_e5/monitor_next_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 21,
+      "original_target_correct": 21,
+      "both_parseable": 38,
+      "prediction_changed": 7,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 21,
+      "original_target_correct": 23,
+      "both_parseable": 44,
+      "prediction_changed": 3,
+      "runtime_errors": 0,
+      "donor_target_correct": 23
+    }
+  }
+}

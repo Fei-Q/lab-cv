@@ -1,0 +1,685 @@
+{
+  "tasks": {
+    "monitoring_step": {
+      "cases": 255,
+      "unique_videos": 152,
+      "duration_s_min": 1.5,
+      "duration_s_max": 45.0,
+      "by_subset": {
+        "DJI": 93,
+        "XMglass": 74,
+        "Multiview": 88
+      },
+      "by_view": {
+        "tpv": 93,
+        "fpv": 74,
+        "multiview": 88
+      },
+      "protocols": 40,
+      "controls": 50,
+      "control_unique_source_clips": 50,
+      "control_pairs": [
+        {
+          "source": "monstep_0173",
+          "donor": "monstep_0125",
+          "source_target": "18",
+          "donor_target": "6"
+        },
+        {
+          "source": "monstep_0008",
+          "donor": "monstep_0243",
+          "source_target": "1",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0031",
+          "donor": "monstep_0194",
+          "source_target": "5",
+          "donor_target": "9"
+        },
+        {
+          "source": "monstep_0069",
+          "donor": "monstep_0143",
+          "source_target": "3",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0200",
+          "donor": "monstep_0142",
+          "source_target": "4",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0077",
+          "donor": "monstep_0097",
+          "source_target": "2",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0063",
+          "donor": "monstep_0249",
+          "source_target": "7",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0242",
+          "donor": "monstep_0026",
+          "source_target": "1",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0038",
+          "donor": "monstep_0199",
+          "source_target": "4",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0029",
+          "donor": "monstep_0033",
+          "source_target": "7",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0010",
+          "donor": "monstep_0064",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0183",
+          "donor": "monstep_0110",
+          "source_target": "2",
+          "donor_target": "6"
+        },
+        {
+          "source": "monstep_0009",
+          "donor": "monstep_0008",
+          "source_target": "4",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0160",
+          "donor": "monstep_0076",
+          "source_target": "1",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0252",
+          "donor": "monstep_0104",
+          "source_target": "10",
+          "donor_target": "7"
+        },
+        {
+          "source": "monstep_0148",
+          "donor": "monstep_0244",
+          "source_target": "7",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0138",
+          "donor": "monstep_0159",
+          "source_target": "1",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0060",
+          "donor": "monstep_0072",
+          "source_target": "5",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0025",
+          "donor": "monstep_0082",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0163",
+          "donor": "monstep_0238",
+          "source_target": "3",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0065",
+          "donor": "monstep_0217",
+          "source_target": "6",
+          "donor_target": "2.2"
+        },
+        {
+          "source": "monstep_0253",
+          "donor": "monstep_0096",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0193",
+          "donor": "monstep_0036",
+          "source_target": "1",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0152",
+          "donor": "monstep_0232",
+          "source_target": "6",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0061",
+          "donor": "monstep_0113",
+          "source_target": "4",
+          "donor_target": "6"
+        },
+        {
+          "source": "monstep_0189",
+          "donor": "monstep_0010",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0054",
+          "donor": "monstep_0207",
+          "source_target": "5",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0078",
+          "donor": "monstep_0071",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0176",
+          "donor": "monstep_0130",
+          "source_target": "1",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0003",
+          "donor": "monstep_0108",
+          "source_target": "7",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0115",
+          "donor": "monstep_0009",
+          "source_target": "1",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0239",
+          "donor": "monstep_0204",
+          "source_target": "2",
+          "donor_target": "5"
+        },
+        {
+          "source": "monstep_0188",
+          "donor": "monstep_0035",
+          "source_target": "6",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0123",
+          "donor": "monstep_0114",
+          "source_target": "2",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0094",
+          "donor": "monstep_0211",
+          "source_target": "2",
+          "donor_target": "5"
+        },
+        {
+          "source": "monstep_0206",
+          "donor": "monstep_0061",
+          "source_target": "6",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0218",
+          "donor": "monstep_0080",
+          "source_target": "1",
+          "donor_target": "6"
+        },
+        {
+          "source": "monstep_0093",
+          "donor": "monstep_0146",
+          "source_target": "14",
+          "donor_target": "6"
+        },
+        {
+          "source": "monstep_0205",
+          "donor": "monstep_0156",
+          "source_target": "2",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0042",
+          "donor": "monstep_0174",
+          "source_target": "3",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0043",
+          "donor": "monstep_0109",
+          "source_target": "2",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0027",
+          "donor": "monstep_0099",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0234",
+          "donor": "monstep_0009",
+          "source_target": "1",
+          "donor_target": "4"
+        },
+        {
+          "source": "monstep_0246",
+          "donor": "monstep_0006",
+          "source_target": "3",
+          "donor_target": "1"
+        },
+        {
+          "source": "monstep_0053",
+          "donor": "monstep_0067",
+          "source_target": "9",
+          "donor_target": "8"
+        },
+        {
+          "source": "monstep_0023",
+          "donor": "monstep_0145",
+          "source_target": "1",
+          "donor_target": "7"
+        },
+        {
+          "source": "monstep_0236",
+          "donor": "monstep_0043",
+          "source_target": "1",
+          "donor_target": "2"
+        },
+        {
+          "source": "monstep_0020",
+          "donor": "monstep_0167",
+          "source_target": "1.2",
+          "donor_target": "1.5"
+        },
+        {
+          "source": "monstep_0105",
+          "donor": "monstep_0036",
+          "source_target": "1",
+          "donor_target": "3"
+        },
+        {
+          "source": "monstep_0197",
+          "donor": "monstep_0030",
+          "source_target": "7",
+          "donor_target": "10"
+        }
+      ]
+    },
+    "monitor_next_step": {
+      "cases": 512,
+      "unique_videos": 120,
+      "duration_s_min": 2.0,
+      "duration_s_max": 18.0,
+      "by_subset": {
+        "DJI": 266,
+        "Multiview": 88,
+        "XMglass": 158
+      },
+      "by_view": {
+        "tpv": 266,
+        "multiview": 88,
+        "fpv": 158
+      },
+      "protocols": 37,
+      "controls": 50,
+      "control_unique_source_clips": 50,
+      "control_pairs": [
+        {
+          "source": "monnext_clean_0256",
+          "donor": "monnext_clean_0093",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0058",
+          "donor": "monnext_clean_0142",
+          "source_target": "8",
+          "donor_target": "7"
+        },
+        {
+          "source": "monnext_clean_0007",
+          "donor": "monnext_clean_0005",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0022",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0032",
+          "donor": "monnext_clean_0062",
+          "source_target": "5",
+          "donor_target": "6"
+        },
+        {
+          "source": "monnext_clean_0054",
+          "donor": "monnext_clean_0021",
+          "source_target": "5",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0252",
+          "donor": "monnext_clean_0124",
+          "source_target": "5",
+          "donor_target": "6"
+        },
+        {
+          "source": "monnext_clean_0025",
+          "donor": "monnext_clean_0082",
+          "source_target": "5",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0150",
+          "donor": "monnext_clean_0045",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0055",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0163",
+          "donor": "monnext_clean_0091",
+          "source_target": "3",
+          "donor_target": "1"
+        },
+        {
+          "source": "monnext_clean_0181",
+          "donor": "monnext_clean_0082",
+          "source_target": "5",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0158",
+          "donor": "monnext_clean_0132",
+          "source_target": "6",
+          "donor_target": "7"
+        },
+        {
+          "source": "monnext_clean_0227",
+          "donor": "monnext_clean_0044",
+          "source_target": "7",
+          "donor_target": "6"
+        },
+        {
+          "source": "monnext_clean_0118",
+          "donor": "monnext_clean_0098",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0066",
+          "donor": "monnext_clean_0082",
+          "source_target": "5",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0168",
+          "donor": "monnext_clean_0217",
+          "source_target": "4",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0130",
+          "donor": "monnext_clean_0011",
+          "source_target": "5",
+          "donor_target": "1"
+        },
+        {
+          "source": "monnext_clean_0098",
+          "donor": "monnext_clean_0019",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0143",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0253",
+          "donor": "monnext_clean_0052",
+          "source_target": "4",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0245",
+          "donor": "monnext_clean_0103",
+          "source_target": "6",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0099",
+          "donor": "monnext_clean_0052",
+          "source_target": "4",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0140",
+          "donor": "monnext_clean_0188",
+          "source_target": "6",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0050",
+          "donor": "monnext_clean_0005",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0223",
+          "donor": "monnext_clean_0098",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0040",
+          "donor": "monnext_clean_0091",
+          "source_target": "3",
+          "donor_target": "1"
+        },
+        {
+          "source": "monnext_clean_0008",
+          "donor": "monnext_clean_0100",
+          "source_target": "4",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0001",
+          "donor": "monnext_clean_0076",
+          "source_target": "5",
+          "donor_target": "6"
+        },
+        {
+          "source": "monnext_clean_0060",
+          "donor": "monnext_clean_0045",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0080",
+          "donor": "monnext_clean_0049",
+          "source_target": "6",
+          "donor_target": "7"
+        },
+        {
+          "source": "monnext_clean_0121",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0082",
+          "donor": "monnext_clean_0066",
+          "source_target": "4",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0107",
+          "donor": "monnext_clean_0166",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0166",
+          "donor": "monnext_clean_0067",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0246",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0021",
+          "donor": "monnext_clean_0054",
+          "source_target": "4",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0225",
+          "donor": "monnext_clean_0036",
+          "source_target": "1",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0083",
+          "donor": "monnext_clean_0145",
+          "source_target": "8",
+          "donor_target": "9"
+        },
+        {
+          "source": "monnext_clean_0131",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0075",
+          "donor": "monnext_clean_0210",
+          "source_target": "6",
+          "donor_target": "7"
+        },
+        {
+          "source": "monnext_clean_0030",
+          "donor": "monnext_clean_0147",
+          "source_target": "3",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0045",
+          "donor": "monnext_clean_0150",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0046",
+          "donor": "monnext_clean_0210",
+          "source_target": "6",
+          "donor_target": "7"
+        },
+        {
+          "source": "monnext_clean_0191",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0111",
+          "donor": "monnext_clean_0042",
+          "source_target": "2",
+          "donor_target": "3"
+        },
+        {
+          "source": "monnext_clean_0248",
+          "donor": "monnext_clean_0028",
+          "source_target": "6",
+          "donor_target": "5"
+        },
+        {
+          "source": "monnext_clean_0149",
+          "donor": "monnext_clean_0050",
+          "source_target": "3",
+          "donor_target": "2"
+        },
+        {
+          "source": "monnext_clean_0182",
+          "donor": "monnext_clean_0220",
+          "source_target": "1",
+          "donor_target": "4"
+        },
+        {
+          "source": "monnext_clean_0210",
+          "donor": "monnext_clean_0075",
+          "source_target": "7",
+          "donor_target": "6"
+        }
+      ],
+      "history": {
+        "clean": 256,
+        "skipped_last_step": 256
+      },
+      "advance": {
+        "False": 256,
+        "True": 256
+      }
+    },
+    "pmd": {
+      "cases": 246,
+      "unique_videos": 246,
+      "duration_s_min": 0.885,
+      "duration_s_max": 84.295,
+      "by_subset": {
+        "PMD": 246
+      },
+      "by_view": {
+        "unspecified": 246
+      },
+      "protocols": 0,
+      "labels": {
+        "CORRECT": 15,
+        "ERROR": 231
+      },
+      "types": {
+        "none": 15,
+        "early_release": 45,
+        "reuse_tip": 53,
+        "reuse_same_media": 27,
+        "reuse_same_tip": 4,
+        "surface_contamination": 44,
+        "wrong_tip_for_pipette": 58
+      },
+      "needs_review": 6
+    }
+  },
+  "errors": [],
+  "media_checked": true,
+  "probe": false,
+  "unique_media": 424
+}

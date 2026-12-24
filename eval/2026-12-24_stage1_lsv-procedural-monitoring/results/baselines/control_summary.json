@@ -1,0 +1,128 @@
+{
+  "qwen7/monitoring_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 26,
+      "original_target_correct": 13,
+      "both_parseable": 38,
+      "prediction_changed": 23,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 26,
+      "original_target_correct": 8,
+      "both_parseable": 38,
+      "prediction_changed": 29,
+      "runtime_errors": 0,
+      "donor_target_correct": 18
+    }
+  },
+  "qwen7/monitor_next_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 15,
+      "original_target_correct": 15,
+      "both_parseable": 50,
+      "prediction_changed": 21,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 15,
+      "original_target_correct": 12,
+      "both_parseable": 50,
+      "prediction_changed": 14,
+      "runtime_errors": 0,
+      "donor_target_correct": 12
+    }
+  },
+  "labos7/monitoring_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 27,
+      "original_target_correct": 25,
+      "both_parseable": 46,
+      "prediction_changed": 19,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 27,
+      "original_target_correct": 22,
+      "both_parseable": 46,
+      "prediction_changed": 14,
+      "runtime_errors": 0,
+      "donor_target_correct": 7
+    }
+  },
+  "labos7/monitor_next_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 26,
+      "original_target_correct": 22,
+      "both_parseable": 50,
+      "prediction_changed": 24,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 26,
+      "original_target_correct": 28,
+      "both_parseable": 50,
+      "prediction_changed": 16,
+      "runtime_errors": 0,
+      "donor_target_correct": 19
+    }
+  },
+  "cambrian7/monitoring_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 16,
+      "original_target_correct": 13,
+      "both_parseable": 41,
+      "prediction_changed": 26,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 16,
+      "original_target_correct": 13,
+      "both_parseable": 35,
+      "prediction_changed": 25,
+      "runtime_errors": 0,
+      "donor_target_correct": 13
+    }
+  },
+  "cambrian7/monitor_next_step": {
+    "text": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 14,
+      "original_target_correct": 19,
+      "both_parseable": 46,
+      "prediction_changed": 10,
+      "runtime_errors": 0
+    },
+    "swap": {
+      "panel_expected": 50,
+      "matched_recorded": 50,
+      "native_correct": 14,
+      "original_target_correct": 20,
+      "both_parseable": 47,
+      "prediction_changed": 8,
+      "runtime_errors": 0,
+      "donor_target_correct": 12
+    }
+  }
+}
