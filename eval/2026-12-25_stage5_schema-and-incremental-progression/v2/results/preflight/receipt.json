@@ -1,0 +1,7 @@
+{
+  "phase": "preflight",
+  "plan_sha": "147832bca72b515a65f05891e582f9b5d1cf46978149f847850916d969f2e6af",
+  "recorded": 60,
+  "expected_per_model": 30,
+  "note": "Annotation agreement, not independently judged visual truth. Strict score excludes invalid/unfinished entire responses; recovered score includes valid rows even from wrong serialization. Partial runs must not be compared as complete."
+}

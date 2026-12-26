@@ -1,0 +1,11 @@
+{
+  "inputs/PROVENANCE.md": "6ff14d0465fb3bf97134ef547e1d2c3d8510f686cff95b2ff7ee56c3680f8286",
+  "inputs/baselines-complete.zip": "4f50b371790a4c741e1ee631fd950cde868277f5a3a17a8c0b1520b5c6a71bec",
+  "inputs/labcv-e3-e5-complete.zip": "4c80676c7b142481152ad228cf24c9d9c4d825d6ca4af7a1f23419012d50fa3f",
+  "inputs/panel_manifest.json": "a6a5ad24f0821a67782564afaf83bccb5f69411c7264bf0bef4d17004b49d1df",
+  "inputs/sources.json": "697cee4374e78a21e5dd2f57b2090889914d78c332888e0c249b253783a8c639",
+  "inputs/stage2_predictions.jsonl": "663d4ba161d2d57b6a9747a880dbc1ef93140fe4fc9878c0126907b5daa6549d",
+  "vendor/stage1/backends.py": "0bac9a4384054e83893af9269880cb9f9ec0b02d7ccc88ad4c19fe1c49553ad5",
+  "vendor/stage1/common.py": "c1c808e30d395f9cb0f68bff77f732460b9a21cb84e0ae588a0f5e5aa9791166",
+  "vendor/stage1/config.json": "aca69eae97a3c4b2a382fdbc128b416cc2a4efa83fa9373863d1720f1dbf22a5"
+}

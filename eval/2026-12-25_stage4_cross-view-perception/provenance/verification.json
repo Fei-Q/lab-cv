@@ -1,0 +1,15 @@
+{
+  "full": {
+    "labcv_m0": 450,
+    "labcv_e5": 450
+  },
+  "preflight": {
+    "labcv_m0": 20,
+    "labcv_e5": 20
+  },
+  "sqlite_integrity": "ok both",
+  "cpu_tests_passed": 5,
+  "report_replay": "all seven original reports byte identical",
+  "source": "exported source matches initial VM ZIP and all ten plan code hashes",
+  "private_skips": "per-recording inputs, mapping, manifests, per-case predictions, databases, logs, stills and participant aggregates retained privately"
+}

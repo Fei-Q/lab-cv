@@ -1,0 +1,14 @@
+test_exact_decode (test_v2.Tests.test_exact_decode) ... ok
+test_formats (test_v2.Tests.test_formats) ... ok
+test_history (test_v2.Tests.test_history) ... ok
+test_inputs (test_v2.Tests.test_inputs) ... ok
+test_native_prompt (test_v2.Tests.test_native_prompt) ... ok
+test_null_time (test_v2.Tests.test_null_time) ... ok
+test_plan (test_v2.Tests.test_plan) ... ok
+test_prepare_synthetic (test_v2.Tests.test_prepare_synthetic) ... ok
+test_report_mock (test_v2.Tests.test_report_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.573s
+
+OK

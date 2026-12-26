@@ -1,0 +1,41 @@
+model,condition,label,total,reference_count,prediction_count,correct_with_this_reference,majority_reference_baseline
+cambrian7,native,0 to 4 seconds,24,6,0,0,0.75
+cambrian7,native,12 to 16 seconds,24,0,2,0,0.75
+cambrian7,native,4 to 8 seconds,24,18,3,3,0.75
+cambrian7,native,8 to 12 seconds,24,0,3,0,0.75
+cambrian7,native,None,24,0,16,0,0.75
+cambrian7,text,0 to 4 seconds,24,6,8,3,0.75
+cambrian7,text,12 to 16 seconds,24,0,5,0,0.75
+cambrian7,text,4 to 8 seconds,24,18,10,8,0.75
+cambrian7,text,8 to 12 seconds,24,0,1,0,0.75
+labcv_e5,native,0 to 4 seconds,24,6,3,3,0.75
+labcv_e5,native,12 to 16 seconds,24,0,2,0,0.75
+labcv_e5,native,4 to 8 seconds,24,18,17,14,0.75
+labcv_e5,native,8 to 12 seconds,24,0,2,0,0.75
+labcv_e5,text,0 to 4 seconds,24,6,0,0,0.75
+labcv_e5,text,12 to 16 seconds,24,0,5,0,0.75
+labcv_e5,text,4 to 8 seconds,24,18,5,3,0.75
+labcv_e5,text,8 to 12 seconds,24,0,14,0,0.75
+labcv_m0,native,0 to 4 seconds,24,6,3,3,0.75
+labcv_m0,native,4 to 8 seconds,24,18,15,12,0.75
+labcv_m0,native,8 to 12 seconds,24,0,6,0,0.75
+labcv_m0,text,0 to 4 seconds,24,6,0,0,0.75
+labcv_m0,text,4 to 8 seconds,24,18,1,0,0.75
+labcv_m0,text,8 to 12 seconds,24,0,8,0,0.75
+labcv_m0,text,None,24,0,15,0,0.75
+labos7,native,0 to 4 seconds,24,6,2,1,0.75
+labos7,native,12 to 16 seconds,24,0,7,0,0.75
+labos7,native,4 to 8 seconds,24,18,4,3,0.75
+labos7,native,8 to 12 seconds,24,0,11,0,0.75
+labos7,text,0 to 4 seconds,24,6,0,0,0.75
+labos7,text,12 to 16 seconds,24,0,5,0,0.75
+labos7,text,4 to 8 seconds,24,18,7,5,0.75
+labos7,text,8 to 12 seconds,24,0,10,0,0.75
+labos7,text,None,24,0,2,0,0.75
+qwen7,native,0 to 4 seconds,24,6,7,2,0.75
+qwen7,native,12 to 16 seconds,24,0,3,0,0.75
+qwen7,native,4 to 8 seconds,24,18,10,6,0.75
+qwen7,native,8 to 12 seconds,24,0,4,0,0.75
+qwen7,text,0 to 4 seconds,24,6,0,0,0.75
+qwen7,text,4 to 8 seconds,24,18,0,0,0.75
+qwen7,text,None,24,0,24,0,0.75

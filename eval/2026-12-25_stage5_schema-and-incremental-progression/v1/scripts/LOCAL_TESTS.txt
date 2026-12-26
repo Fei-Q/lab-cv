@@ -1,0 +1,14 @@
+test_frozen_inputs (test_stage5.PlanTests.test_frozen_inputs) ... ok
+test_selection_and_jobs (test_stage5.PlanTests.test_selection_and_jobs) ... ok
+test_synthetic_prepare_report (test_stage5.PlanTests.test_synthetic_prepare_report) ... ok
+test_conservative_alias (test_stage5.SchemaTest.test_conservative_alias) ... ok
+test_history (test_stage5.SchemaTest.test_history) ... ok
+test_history_budget (test_stage5.SchemaTest.test_history_budget) ... ok
+test_invalid (test_stage5.SchemaTest.test_invalid) ... ok
+test_query (test_stage5.SchemaTest.test_query) ... ok
+test_strict (test_stage5.SchemaTest.test_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 13.733s
+
+OK

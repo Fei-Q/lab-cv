@@ -1,0 +1,25 @@
+{
+  "sha256": "147832bca72b515a65f05891e582f9b5d1cf46978149f847850916d969f2e6af",
+  "schema": "labcv.stage5.v2",
+  "model_count": 2,
+  "jobs_per_model": 128,
+  "code_sha": {
+    "INPUT_SHA256.json": "b95a52f100cfc8d272dce42856173652d999befdefd96e7a8f8ab34dd96585b5",
+    "config.json": "415ea1c385064f0b7609297d66bf1675332e7cd88be82e93f0441800671e8ea2",
+    "export.py": "3e458a5921baf8b7b9ea75eae55026ff4e5c5e4e0afa88e56e4b6a5fe7ac5bad",
+    "monitor.py": "1bac4b43d62b8eb1438cfd22f0551da18f77d98d9cda2bc538d4af273554b575",
+    "prepare.py": "c0e7a589e0010d1321201b6fe95ecabbcba91d500e94489cd76169465beadd0f",
+    "report.py": "72bca731f900ccb4768c24547e049f2948c216980e2d950fee3cfb1a264837bb",
+    "run.py": "e87ddfdf05a224b811b9ce481e1c5825ef42527acd33fa76c80504f9bfd80cf7",
+    "schema.py": "99f93d99e49d5719a28337ccd08dadd0a03bd32535b943011f42cc992c00705b",
+    "util.py": "72552b47e5420bac5819b868fa618412cd0dad465b3561af228bdbe6f7eabd2f"
+  },
+  "input_fingerprints": {
+    "files": {
+      "model_inputs.json": "506a99a82cf49a17755d89e7092a8f4aaa3d9a4208c45f409497bba78a26a7af",
+      "references_evaluator_only.json": "63137430e534928f4e64387c586effb553e7d3eca16c9c2ed52db1eef9196186",
+      "media_manifest.json": "a759786ff7ac93e19a6fbfcb4a0342c81a7f1c20d7c3fea321614d7872f51603",
+      "source_manifest.json": "70416a4780b4787c97ad28dc2a5c373dfacc9caa44e22a0e759d739514e7e33a"
+    }
+  }
+}

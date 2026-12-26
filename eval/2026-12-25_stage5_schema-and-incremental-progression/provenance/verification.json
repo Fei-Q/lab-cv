@@ -1,0 +1,26 @@
+{
+  "v1": {
+    "cpu_tests_passed": 9,
+    "cpu_records": 8945,
+    "stage1": 6065,
+    "stage2": 2880,
+    "replay": "all result files byte identical except receipt local paths",
+    "gpu_preflight": "user terminal transcript only; no full V1 export available"
+  },
+  "v2": {
+    "full": {
+      "labcv_m0": 128,
+      "labcv_e5": 128
+    },
+    "preflight_subset": {
+      "labcv_m0": 30,
+      "labcv_e5": 30
+    },
+    "sqlite_integrity": "ok",
+    "export_hashes_verified": 59,
+    "cpu_tests_passed": 9,
+    "replay": "all eight non-cases files per phase byte identical; cases.json differs only in 13 full and 7 preflight last-bit matched_iou_sum floats within 1e-12 tolerance",
+    "source": "result snapshot matches original VM package for shared files; tests supplied from original VM ZIP"
+  },
+  "private_skips": "full plans, media manifests, inputs, reference labels, caches, case rows, raw predictions, logs, review key, databases retained privately"
+}

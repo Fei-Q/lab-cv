@@ -1,0 +1,23 @@
+{
+  "stage1_paths": [
+    "/workspace/scratch/c95cfb332ba5/stage5_package/inputs/baselines-complete.zip",
+    "/workspace/scratch/c95cfb332ba5/stage5_package/inputs/labcv-e3-e5-complete.zip"
+  ],
+  "stage1_sha256": {
+    "/workspace/scratch/c95cfb332ba5/stage5_package/inputs/baselines-complete.zip": "4f50b371790a4c741e1ee631fd950cde868277f5a3a17a8c0b1520b5c6a71bec",
+    "/workspace/scratch/c95cfb332ba5/stage5_package/inputs/labcv-e3-e5-complete.zip": "4c80676c7b142481152ad228cf24c9d9c4d825d6ca4af7a1f23419012d50fa3f"
+  },
+  "stage1_records": 6065,
+  "stage2_records": 2880,
+  "stage2_sha256": "663d4ba161d2d57b6a9747a880dbc1ef93140fe4fc9878c0126907b5daa6549d",
+  "models": [
+    "cambrian7",
+    "labcv_e3",
+    "labcv_e5",
+    "labcv_m0",
+    "labos7",
+    "qwen7"
+  ],
+  "stage1_note": "Parsed official Stage1 exports only; no inferred missing values.",
+  "timing_note": "Archived generation includes visual encoding/prefill/decoding; not isolated decode. Batch-level component times excluded for batch >1. Cross-model comparisons descriptive."
+}

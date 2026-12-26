@@ -1,0 +1,13 @@
+test_extract_crc_and_no_overwrite (test_stage4.Tests.test_extract_crc_and_no_overwrite) ... valid: 1 entries, 0.00 GiB uncompressed
+0.00/0.00 GiB nested/a.mp4
+ok
+test_inputs (test_stage4.Tests.test_inputs) ... ok
+test_plan_budget_report (test_stage4.Tests.test_plan_budget_report) ... ok
+test_real_video_transform (test_stage4.Tests.test_real_video_transform) ... ok
+test_zip_traversal (test_stage4.Tests.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.844s
+
+OK
+Verified extraction: /tmp/tmp_153o1jf/valid archive retained

@@ -1,0 +1,19 @@
+{
+  "inputs/panel_manifest.json": "a6a5ad24f0821a67782564afaf83bccb5f69411c7264bf0bef4d17004b49d1df",
+  "inputs/sources.json": "697cee4374e78a21e5dd2f57b2090889914d78c332888e0c249b253783a8c639",
+  "inputs/specialists.json": "9b7cd633a1155e6b732f81c5b32e0ad901072b70d4651c8eea0dce21de20cd7e",
+  "vendor/native/build_evidence.py": "afdcf61e9c31c4840ee5e8e037d797b1efaee63f0704cc10650bee02a412efd4",
+  "vendor/native/core.py": "07c3c0934f1ab699f20f333ab5560abb26fede9917aea722829fc7e29b236a93",
+  "vendor/native/correction_eval.py": "bae100aade2e36df0b67090c2116bcbc99c1bb379df8379b4266168f32606718",
+  "vendor/native/evaluate.py": "928b5dfd73acc9caf8b0df441a5b0c5557686b05a527d650690ff5cd0b5cfb4d",
+  "vendor/native/execution_data.py": "0edfdb7a84ef84a8f1a1e8ea753bac1d3fb1ff5408884b71889f7b0709a3e7b0",
+  "vendor/native/prepare_corrections.py": "946124da9ab8130f8a8e319ef057b04bd76b3c4f6b9c8ad1fb2d4299bbed85e0",
+  "vendor/native/prompts.py": "0e3fb3861b9244adad7691115ab5c0e2f478941240f971a55cb8d4d7dd143681",
+  "vendor/native/reference/finebio_vocabulary_v1.json": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+  "vendor/native/reference/protocols.json": "5b7b219f11fd57d8e7d7422f49a77ece412a5dfd86474c90d65ee1d29ded85a9",
+  "vendor/native/sample_frames.py": "3b8a77ec1efb6c2ab6e5b1eee9a4e46f861188a2e29be4945a6ac6982a2af332",
+  "vendor/native/visual_media.py": "09f46485d9889ae4cba8690a76b68f6134f74b3e7f5bcf6ded5d03dd2b528e5c",
+  "vendor/stage1/backends.py": "0bac9a4384054e83893af9269880cb9f9ec0b02d7ccc88ad4c19fe1c49553ad5",
+  "vendor/stage1/common.py": "c1c808e30d395f9cb0f68bff77f732460b9a21cb84e0ae588a0f5e5aa9791166",
+  "vendor/stage1/config.json": "aca69eae97a3c4b2a382fdbc128b416cc2a4efa83fa9373863d1720f1dbf22a5"
+}
