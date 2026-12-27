@@ -1,0 +1,125 @@
+{
+  "train": {
+    "examples": 800,
+    "tasks": {
+      "integrated": 800
+    },
+    "views": {
+      "T2": 200,
+      "T5": 200,
+      "T1": 200,
+      "FPV": 200
+    },
+    "protocols": {
+      "01": 147,
+      "02": 154,
+      "04": 100,
+      "05": 155,
+      "03": 90,
+      "07": 79,
+      "06": 75
+    },
+    "durations": {
+      "24.0": 435,
+      "12.0": 287,
+      "6.0": 78
+    },
+    "status": {
+      "weak_annotation_unverified": 790,
+      "coarse_visual_review": 10
+    },
+    "task_by_view": {
+      "T2|integrated": 200,
+      "T5|integrated": 200,
+      "T1|integrated": 200,
+      "FPV|integrated": 200
+    }
+  },
+  "valid": {
+    "examples": 120,
+    "tasks": {
+      "integrated": 120
+    },
+    "views": {
+      "T1": 30,
+      "FPV": 30,
+      "T5": 30,
+      "T2": 30
+    },
+    "protocols": {
+      "02": 25,
+      "04": 17,
+      "01": 25,
+      "07": 8,
+      "03": 12,
+      "05": 23,
+      "06": 10
+    },
+    "durations": {
+      "24.0": 64,
+      "12.0": 43,
+      "6.0": 13
+    },
+    "status": {
+      "weak_annotation_unverified": 110,
+      "coarse_visual_review": 10
+    },
+    "task_by_view": {
+      "T1|integrated": 30,
+      "FPV|integrated": 30,
+      "T5|integrated": 30,
+      "T2|integrated": 30
+    }
+  },
+  "focus_valid": {
+    "examples": 60,
+    "tasks": {
+      "object": 15,
+      "temporal": 15,
+      "action": 15,
+      "interaction": 15
+    },
+    "views": {
+      "FPV": 15,
+      "T5": 15,
+      "T1": 15,
+      "T2": 15
+    },
+    "protocols": {
+      "02": 12,
+      "07": 6,
+      "03": 7,
+      "06": 8,
+      "01": 10,
+      "04": 10,
+      "05": 7
+    },
+    "durations": {
+      "24.0": 23,
+      "6.0": 11,
+      "12.0": 26
+    },
+    "status": {
+      "weak_annotation_unverified": 51,
+      "coarse_visual_review": 9
+    },
+    "task_by_view": {
+      "FPV|object": 4,
+      "T5|temporal": 4,
+      "FPV|temporal": 3,
+      "T1|action": 4,
+      "T1|interaction": 4,
+      "FPV|action": 4,
+      "T2|object": 4,
+      "T5|action": 4,
+      "T5|object": 4,
+      "T2|action": 3,
+      "FPV|interaction": 4,
+      "T2|temporal": 4,
+      "T2|interaction": 4,
+      "T1|object": 3,
+      "T5|interaction": 3,
+      "T1|temporal": 4
+    }
+  }
+}

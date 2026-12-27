@@ -1,0 +1,64 @@
+{
+  "schema": "stage6a-v2",
+  "config": {
+    "version": "stage6a-v2",
+    "root": "/mnt/disks/labcv",
+    "run": "/mnt/disks/labcv/lsv-stage6a-v1",
+    "metadata_sha256": "6e580bcf06639883ef7a68cb522d3ba98607fe9621995bea008f2efd7fb23098",
+    "train_split_sha256": "8847e9ec553374b4331cdbaa7f897e1fbbd27f187209b71a85f71071ae1aa70c",
+    "base": "/mnt/disks/labcv/hf_cache/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/b5de4d4fe33c25175f7c795d8926a4915d264377",
+    "e5": "/mnt/disks/labcv/lsv-stage1-v2/models/labcv_e5",
+    "seed": 42,
+    "train_windows": 600,
+    "valid_windows": 90,
+    "review_train_windows": 48,
+    "review_valid_windows": 36,
+    "durations": [
+      6,
+      12,
+      24
+    ],
+    "tpv_fraction": 0.75,
+    "camera_ids": [
+      "T1",
+      "T2",
+      "T5"
+    ],
+    "fps": 4,
+    "long_edge": 640,
+    "max_context": 32768,
+    "max_new_tokens": 768,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "decoder_lr": 0.0001,
+    "vision_lr": 5e-05,
+    "grad_accum": 8,
+    "epochs": 2,
+    "save_every": 25,
+    "warmup_fraction": 0.05,
+    "attention": "sdpa",
+    "versions": {
+      "transformers": "4.57.3",
+      "peft": "0.18.0",
+      "qwen-vl-utils": "0.0.14"
+    }
+  },
+  "prompt": "Watch the video and report meaningful laboratory events that are visually supported. Use concise action descriptions with the relevant objects and relationships. Do not assume a protocol was followed or infer liquid transfer, quantities, identities or outcomes without evidence. Distinguish preparation, use and putting equipment down. Preserve repeated and overlapping events. Use clip-relative seconds, sorted by start time. For events crossing a clip boundary report only the visible interval. Return only a JSON array of records [[start,end],\"event description\"], with no markdown. Example syntax: [[[0.8,1.6],\"Pick up pipette\"]]. Return [] if no meaningful event can be identified.",
+  "files": {
+    "train_weak_empty_exclusions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "train.jsonl": "bece2efdab92e0789d2636d1711f0c7be77adbd72936740d22b80b94e4486dd2",
+    "valid_weak_empty_exclusions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "valid.jsonl": "4d761e2944cb1ea816c076a0a6ca9290506f0f1511c076f034a221c646ee2b9b",
+    "review_decisions.json": "09ef146f0f4b5e5313e5d6793c142cebf9e116fdf418cc2ee5db072a1a09d179",
+    "audit.json": "9edae3df04317da851eb3ebf53cfbbb0dd21bfde8f15a5fe5b6f632fef7e365d",
+    "review_cases.jsonl": "9a15bed51efb72b8af0847c3b4fa2770a66df00724266210169c0b5ad7059121",
+    "train_selected.jsonl": "4fb4a64e47f4afe68ccf99742754c6fbe046d0b7522c27476255090c213cdaa4",
+    "valid_selected.jsonl": "d444537b600b58f0ef3029ee55636ca3b28025212e8641de3cc20fad45fd8336"
+  },
+  "code_hash": "e6c9d391dfe8aa8815cff2e7a1afc9e7cf4a6a8ef12298b6e033a717976dea99",
+  "weak_label_accepted": true,
+  "coarse_review_accepted": true,
+  "label_conversion": "v2-conservative-tpv",
+  "exclusions": "No synthetic counterfactuals, no SOP, no specialist, no history, no test footage. Identity TPV timing provisional."
+}

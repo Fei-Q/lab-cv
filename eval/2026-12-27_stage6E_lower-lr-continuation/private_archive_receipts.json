@@ -1,0 +1,77 @@
+[
+  {
+    "archive": "LabCV_Stage6E_VM.zip",
+    "sha256": "878ce9babaf8e3432eab1db84865d5633b3865e65d0fd8960b5643ae658e4857",
+    "bytes": 52869,
+    "members": {
+      "stage6e_package/LOCAL_TESTS.txt": {
+        "sha256": "73426eee23bbb75a1b2a8c5d9eca85052f2e68688234b0c7eaaa678d37b8ee17",
+        "bytes": 603
+      },
+      "stage6e_package/README.md": {
+        "sha256": "41240a4e0b734ff70eccb976bbf63e5a02bb2f3a7b2719bb90a013299a74ac3d",
+        "bytes": 4734
+      },
+      "stage6e_package/audit.py": {
+        "sha256": "f98547113274c6e912d31d51f7cebd2edb70d06e4a6b170a42ea7c94bc8e0d8c",
+        "bytes": 12407
+      },
+      "stage6e_package/build.py": {
+        "sha256": "639085d40704263e76acaefc5b7c75af1bf5b488cd92c8466dfe5e86ec842c0b",
+        "bytes": 5880
+      },
+      "stage6e_package/common.py": {
+        "sha256": "76f0316fed2a1ee1380c149f16f180b34af1b237722ea5c68b71f9aeb39d5b8e",
+        "bytes": 4218
+      },
+      "stage6e_package/compare.py": {
+        "sha256": "e91f30aa027c5c31f6859d072f53127d92496c7324d2ae550f685190bb6d0738",
+        "bytes": 7225
+      },
+      "stage6e_package/config.json": {
+        "sha256": "ef7190a5bb6f12e1dce339085b3923c62010261efb5abbefcb9a4b03d8c004c3",
+        "bytes": 1887
+      },
+      "stage6e_package/focus.py": {
+        "sha256": "c8b1affa8ccf0670448289838621cc4cd9331fe7d7e6b0f74309bdc1df56d038",
+        "bytes": 5346
+      },
+      "stage6e_package/gpu.py": {
+        "sha256": "8ff3fe7a773748240bdc0fee82b2483bd7af7e404acaf33ae1da163c747f15b4",
+        "bytes": 20862
+      },
+      "stage6e_package/label_cleanup.py": {
+        "sha256": "79988ca0a060b32e1b75f81fb1dace016ee359c4cc4497ad83ea1e1f8ec9f75b",
+        "bytes": 2310
+      },
+      "stage6e_package/monitor.py": {
+        "sha256": "9c03d79cd603e85b9cae51c624390aee23393c6e070ca2e885a6fbac5c91833c",
+        "bytes": 5878
+      },
+      "stage6e_package/prepare.py": {
+        "sha256": "11f619f8c66cfb4ec50296bc8a216a2977af057e069dae4dec4a7190f084a8f2",
+        "bytes": 12086
+      },
+      "stage6e_package/reference/finebio_vocabulary_v1.json": {
+        "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+        "bytes": 81856
+      },
+      "stage6e_package/report.py": {
+        "sha256": "d1501ad1061166a4d91409e04d2619960d1ac5201ceb5edf1750c57811728598",
+        "bytes": 5938
+      },
+      "stage6e_package/run_queue.py": {
+        "sha256": "1fbd9703543342d1a466f1bd3aeb606c820c6d1447e3229ab9f27082ea71d533",
+        "bytes": 5635
+      },
+      "stage6e_package/stage6e.sh": {
+        "sha256": "f64de301e054e9a210ef72b9cdbdae74dafaf0f58861fa475a8806eda42db273",
+        "bytes": 445
+      },
+      "stage6e_package/tests/test_stage6e.py": {
+        "sha256": "aa9eaeb8fc64b50650abb6d79697769a7f026c94e49ca5d3fc4ae2f8566c7921",
+        "bytes": 4452
+      }
+    }
+  }
+]

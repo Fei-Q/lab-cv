@@ -1,0 +1,58 @@
+{
+  "version": "stage6d-v1",
+  "root": "/mnt/disks/labcv",
+  "run": "/mnt/disks/labcv/lsv-stage6d-v1",
+  "metadata_sha256": "6e580bcf06639883ef7a68cb522d3ba98607fe9621995bea008f2efd7fb23098",
+  "train_split_sha256": "8847e9ec553374b4331cdbaa7f897e1fbbd27f187209b71a85f71071ae1aa70c",
+  "base": "/mnt/disks/labcv/hf_cache/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/b5de4d4fe33c25175f7c795d8926a4915d264377",
+  "e5": "/mnt/disks/labcv/lsv-stage1-v2/models/labcv_e5",
+  "seed": 44,
+  "train_windows": 1800,
+  "valid_windows": 90,
+  "review_train_windows": 48,
+  "review_valid_windows": 36,
+  "durations": [
+    6,
+    12,
+    24
+  ],
+  "tpv_fraction": 0.75,
+  "camera_ids": [
+    "T1",
+    "T2",
+    "T5"
+  ],
+  "fps": 4,
+  "long_edge": 640,
+  "max_context": 32768,
+  "max_new_tokens": 768,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "decoder_lr": 2e-05,
+  "vision_lr": 1e-05,
+  "grad_accum": 8,
+  "epochs": 1,
+  "save_every": 50,
+  "warmup_fraction": 0.05,
+  "attention": "sdpa",
+  "versions": {
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "qwen-vl-utils": "0.0.14"
+  },
+  "focus_train": 1200,
+  "focus_valid": 60,
+  "focus_max_new_tokens": 128,
+  "loss_normalization": "per_example_mean",
+  "minimum_temporal_coverage": 0.85,
+  "coverage_target": 0.92,
+  "checkpoint_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "expected_parent6a_plan": "3f272bdeaa1d1e8f26ec96e3787811f8217ccea554f52698bc5b4bb19d9864d7",
+  "expected_parent6bc_plan": "614c08722f2ed59500c189c613bd4c799877667c9df64df37ed40069a48a86bb"
+}

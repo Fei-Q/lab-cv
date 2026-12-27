@@ -1,0 +1,38 @@
+{
+  "examples": 800,
+  "unique_windows": 600,
+  "camera_clips": 800,
+  "trials": 161,
+  "participants": 22,
+  "tasks": {
+    "integrated": 800
+  },
+  "views": {
+    "T2": 200,
+    "T5": 200,
+    "T1": 200,
+    "FPV": 200
+  },
+  "durations": {
+    "24.0": 435,
+    "12.0": 287,
+    "6.0": 78
+  },
+  "label_status": {
+    "weak_annotation_unverified": 790,
+    "coarse_visual_review": 10
+  },
+  "temporal_seconds": 10722.0,
+  "temporal_coverage": 0.28909944736617516,
+  "camera_seconds": 14352.0,
+  "protocol_coverage": {
+    "01": 0.44215897002644855,
+    "02": 0.41245998536637796,
+    "04": 0.16632013818158184,
+    "05": 0.2791123747745734,
+    "03": 0.21395969830592299,
+    "07": 0.20220365408649923,
+    "06": 0.24364316552431645
+  },
+  "source_tuple_count": 185
+}

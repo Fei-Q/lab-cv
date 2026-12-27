@@ -1,0 +1,8 @@
+CPU unit tests: 7/7 passed.
+Full-size simulation using actual Stage 6A archive inventory and 800 real existing camera-clip manifest rows, synthetic annotations for NEW windows:
+- 1200 new windows
+- simulated unique temporal coverage 97.17135%
+- 2400 integrated clips, 600 each of FPV, T1, T2, T5
+- 1200 unique focused assignments with exact task/view quotas
+- Actual expanded FineBio labels not available locally; VM build checks real counts, source receipts, coverage and eligibility.
+GPU not exercised locally.

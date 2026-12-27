@@ -1,0 +1,13 @@
+test_answer (test_stage6b.Stage6B.test_answer) ... ok
+test_eval_complete (test_stage6b.Stage6B.test_eval_complete) ... ok
+test_metrics (test_stage6b.Stage6B.test_metrics) ... ok
+test_queue_paths (test_stage6b.Stage6B.test_queue_paths) ... ok
+test_quota (test_stage6b.Stage6B.test_quota) ... ok
+test_visibility_and_overlap (test_stage6b.Stage6B.test_visibility_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.064s
+
+OK
+
+Actual Stage6A selected manifests + synthetic parent checkpoint + synthetic evaluation predictions: deterministic build/rebuild, quotas, matched clip IDs, full report and ZIP export passed. Synthetic metrics are not experimental results.

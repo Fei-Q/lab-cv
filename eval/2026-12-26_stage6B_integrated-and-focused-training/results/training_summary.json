@@ -1,0 +1,51 @@
+{
+  "notice": "Exact text/temporal scores against weak or coarse references are diagnostic, not semantic gold. Invalid outputs count as incorrect. No test data.",
+  "training": {
+    "A": {
+      "updates": 100,
+      "seconds": 7129.498879693987,
+      "supervised_tokens": 278484,
+      "tasks": {
+        "integrated": {
+          "examples": 800,
+          "tokens": 278484,
+          "loss_sum": 121125.10509872437
+        }
+      },
+      "peak_gib": 22.05078125
+    },
+    "C": {
+      "updates": 100,
+      "seconds": 7065.143319872066,
+      "supervised_tokens": 152074,
+      "tasks": {
+        "temporal": {
+          "examples": 100,
+          "tokens": 1409,
+          "loss_sum": 1509.847912788391
+        },
+        "integrated": {
+          "examples": 400,
+          "tokens": 147553,
+          "loss_sum": 63397.5842628479
+        },
+        "action": {
+          "examples": 100,
+          "tokens": 1066,
+          "loss_sum": 446.336335003376
+        },
+        "interaction": {
+          "examples": 100,
+          "tokens": 1381,
+          "loss_sum": 460.142938375473
+        },
+        "object": {
+          "examples": 100,
+          "tokens": 665,
+          "loss_sum": 289.9489296898246
+        }
+      },
+      "peak_gib": 22.447265625
+    }
+  }
+}

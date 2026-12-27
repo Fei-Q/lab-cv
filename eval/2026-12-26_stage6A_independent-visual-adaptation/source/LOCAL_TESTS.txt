@@ -1,0 +1,67 @@
+test_coarse_review_explicit (test_stage6a.Stage6.test_coarse_review_explicit) ... ok
+test_conservative (test_stage6a.Stage6.test_conservative) ... ok
+test_conversion (test_stage6a.Stage6.test_conversion) ... ok
+test_inventory (test_stage6a.Stage6.test_inventory) ... ok
+test_label_cleanup (test_stage6a.Stage6.test_label_cleanup) ... ok
+test_matching (test_stage6a.Stage6.test_matching) ... ok
+test_media (test_stage6a.Stage6.test_media) ... ok
+test_read (test_stage6a.Stage6.test_read) ... ok
+test_sampling (test_stage6a.Stage6.test_sampling) ... ok
+test_schema (test_stage6a.Stage6.test_schema) ... ok
+test_select_finalize_integration (test_stage6a.Stage6.test_select_finalize_integration) ... ok
+test_source_plan (test_stage6a.Stage6.test_source_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.067s
+
+OK
+{
+  "train": {
+    "examples": 28,
+    "windows": 21,
+    "trials": 7,
+    "views": {
+      "T1": 21,
+      "FPV": 7
+    },
+    "protocols": {
+      "07": 4,
+      "02": 4,
+      "05": 4,
+      "04": 4,
+      "06": 4,
+      "03": 5,
+      "01": 3
+    },
+    "status": {
+      "weak_annotation_unverified": 28
+    },
+    "mean_events": 1.0
+  },
+  "valid": {
+    "examples": 28,
+    "windows": 21,
+    "trials": 7,
+    "views": {
+      "T1": 21,
+      "FPV": 7
+    },
+    "protocols": {
+      "07": 5,
+      "01": 4,
+      "04": 4,
+      "05": 3,
+      "06": 4,
+      "02": 5,
+      "03": 3
+    },
+    "status": {
+      "weak_annotation_unverified": 28
+    },
+    "mean_events": 1.0
+  }
+}
+Review: 84 camera clips across 42 underlying windows. No negatives enter unreviewed training.
+train {'examples': 42, 'windows': 21, 'trials': 7, 'views': {'T1': 21, 'FPV': 21}, 'protocols': {'07': 6, '02': 6, '05': 6, '04': 6, '06': 6, '03': 6, '01': 6}, 'status': {'visually_reviewed': 42}, 'mean_events': 1.0}
+valid {'examples': 42, 'windows': 21, 'trials': 7, 'views': {'T1': 21, 'FPV': 21}, 'protocols': {'07': 6, '01': 6, '04': 6, '05': 6, '06': 6, '02': 6, '03': 6}, 'status': {'visually_reviewed': 42}, 'mean_events': 1.0}
+PLAN SHA256: d5d85e4d65e2b124e43645dc157a09c7c1fc158ee1abf9348029d6396ec34928
