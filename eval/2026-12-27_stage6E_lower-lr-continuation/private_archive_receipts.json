@@ -73,5 +73,240 @@
         "bytes": 4452
       }
     }
+  },
+  {
+    "archive": "LabCV_Stage6E_Results.zip",
+    "sha256": "3e7f51b076bdefaa6d37279e4a8dd520b938e36283c8dbf6ffca48e37074152c",
+    "bytes": 4256167,
+    "members": {
+      "6E/audit.json": {
+        "sha256": "9edae3df04317da851eb3ebf53cfbbb0dd21bfde8f15a5fe5b6f632fef7e365d",
+        "bytes": 349321
+      },
+      "6E/baseline_6A_focused.jsonl": {
+        "sha256": "4d4d63eb70bb4c94b24dc6bf0562b5308cb954e544fc00936edd4ffd30787e54",
+        "bytes": 27177
+      },
+      "6E/baseline_6A_integrated.jsonl": {
+        "sha256": "8f46a1bbe73341eb90b06e22a9c641950ab77722286a0d228c2b6d73d18d068a",
+        "bytes": 292300
+      },
+      "6E/baseline_6BA_focused.jsonl": {
+        "sha256": "e4e9da5518900cb941a25807fbfd6cc969f6f3279ff5f579956535ec06de7b2a",
+        "bytes": 27309
+      },
+      "6E/baseline_6BA_integrated.jsonl": {
+        "sha256": "ad9d051e8a3d28fa1a281576dfef04a5e6e40349efe803c1c91c337b6aa87778",
+        "bytes": 291927
+      },
+      "6E/baseline_6BC_focused.jsonl": {
+        "sha256": "95d3d5e87a43acc9df23baaaaf07c9c995736e78021f3ed3170e052c47a92f6c",
+        "bytes": 25157
+      },
+      "6E/baseline_6BC_integrated.jsonl": {
+        "sha256": "9d82fd6b19e3fdbd2e8cd1e9a43586b894f896cca4635a11d08bb387e8e748c3",
+        "bytes": 295801
+      },
+      "6E/baseline_6D450_focused.jsonl": {
+        "sha256": "58ee940a875f855aa161cdb2eafbd5445f474e353a6fcb7e2faba1f2cc1f13ba",
+        "bytes": 25108
+      },
+      "6E/baseline_6D450_integrated.jsonl": {
+        "sha256": "ac8d59f3bffbaa8445655bda020384b1ca17c13c4b5f72dc3d62a8f377116fd2",
+        "bytes": 280166
+      },
+      "6E/continuation_summary.json": {
+        "sha256": "ebea1eb8f5c29250cd2f612d5c6bf22d8152abc5829b830bbc0dc822b76606c6",
+        "bytes": 294
+      },
+      "6E/eval/checkpoint-step-000225-video.jsonl": {
+        "sha256": "3ae2921fb7a29c55c0f34d9a5a001f704d3776de4206a76ff027e4f6edc5585c",
+        "bytes": 278385
+      },
+      "6E/eval/checkpoint-step-000450-video.jsonl": {
+        "sha256": "e34d41464a8ccee2117ab0b60cb7bebb0f1a6e50f569b81bb24a60be393d7b86",
+        "bytes": 278605
+      },
+      "6E/eval_focus/checkpoint-step-000225-video.jsonl": {
+        "sha256": "76521ebbf3a1d0e62cbc53d9d00a5862bc1f1fda5b9d5cda9fb1cdb45ade69e6",
+        "bytes": 24955
+      },
+      "6E/eval_focus/checkpoint-step-000450-video.jsonl": {
+        "sha256": "f3742cf79b2b6d0551db6cf3363c1455514d763567026e90ef443776709aebe3",
+        "bytes": 25005
+      },
+      "6E/eval_progress.json": {
+        "sha256": "d5ec5ecf046186c51a2b8136a4bde75bf0ce4ece7e4949cc3156c9cd84365f10",
+        "bytes": 143
+      },
+      "6E/logs/00.log": {
+        "sha256": "7909e126c1e0f1a2e24dc04079c4621680c22028a90facc0b225131e0dc13816",
+        "bytes": 1906
+      },
+      "6E/logs/01.log": {
+        "sha256": "909e69fb72c5c21e4fbcc7a57e526a166c89678e90860782bf72559f554be7e8",
+        "bytes": 293591
+      },
+      "6E/logs/02.log": {
+        "sha256": "ecc7718cc119be950a542c82cb62167356159ac5409bcbf568bc1ab169dc1dd9",
+        "bytes": 7135
+      },
+      "6E/logs/03.log": {
+        "sha256": "acf8643804b507ec12cf36051c657dab503797d18197947dad84d28fe272fd6b",
+        "bytes": 4426
+      },
+      "6E/logs/04.log": {
+        "sha256": "26aa3e67ca5659031121f303f6b76e5c135ba5999f5240a16f14a14eac58b0a1",
+        "bytes": 7127
+      },
+      "6E/logs/05.log": {
+        "sha256": "566d01c8a9715f605e229ede6e84056b29efe4be5f7988d314d50549d121b7e3",
+        "bytes": 4424
+      },
+      "6E/logs/06.log": {
+        "sha256": "b07ae7444fe7b10459804f846ffef182f87953ff05dce5834cdce00b795ef16e",
+        "bytes": 1118
+      },
+      "6E/negative_candidates.jsonl": {
+        "sha256": "d5714fa1ec488fb7c15c5496a1ce512d7bc1e805bb036ab81d0881924138ddb9",
+        "bytes": 4277
+      },
+      "6E/new_windows.jsonl": {
+        "sha256": "55748db405e56f6e187c7eabc3ca0fd45252c48b57d15285574b23f4d58487c4",
+        "bytes": 6097354
+      },
+      "6E/parent6d_plan.json": {
+        "sha256": "6298eb7eaca73506cd96599e8c5d7b4f0e63c4d69724edf279695d1068fdf152",
+        "bytes": 4511
+      },
+      "6E/plan.json": {
+        "sha256": "6361b6ab84e1b6117061f409ba5f35b31549012d83f621736b8b77b2f976432d",
+        "bytes": 5149
+      },
+      "6E/preflight.json": {
+        "sha256": "7d85f8824bcc91ee513778a3391e0f8ab669bd14b0260ee3e8c3078f74d8b42e",
+        "bytes": 83971
+      },
+      "6E/progress.json": {
+        "sha256": "b181fe8f7c7f1c6f8855801498aa76b7b7fdbfb4eee6ffb320d231723932f9eb",
+        "bytes": 91
+      },
+      "6E/queue.log": {
+        "sha256": "f428ab8fca596dc04ce39530c5ecc748b876bb27752c471521b30b4efd789b16",
+        "bytes": 234
+      },
+      "6E/queue_status.json": {
+        "sha256": "137a835ca54d91f994773130b548baf79e7806a5d5d5e148e67109af36347695",
+        "bytes": 1692
+      },
+      "6E/report/blind_review.json": {
+        "sha256": "8ae316b34f4e8ab5e9b6f4fe5ea38aa57c53bb5792883720dd85b9ce26f46b8e",
+        "bytes": 4314877
+      },
+      "6E/report/model_key_PRIVATE.json": {
+        "sha256": "6888af42d6a1acf5e92b6f0abbca9c95c88daa57fad3199a341200fe220cc26c",
+        "bytes": 64263
+      },
+      "6E/report/summary.json": {
+        "sha256": "69feb468d212cd837aba5ce7de56b2d31d9c97aacbabfe0becee0536ac961a48",
+        "bytes": 221443
+      },
+      "6E/report/summary.md": {
+        "sha256": "efce1ada75b3d20b0d78af8015f04d14bb537069feaa767149f900156204bcc9",
+        "bytes": 1007
+      },
+      "6E/selection_summary.json": {
+        "sha256": "9a03b418976732945d20a99d24b7d33e0a27979cdaa01a593d8a63eae8c9bb36",
+        "bytes": 3291
+      },
+      "6E/train.jsonl": {
+        "sha256": "9cfefa91800381fd3ccc3f8dcbe6832f45a91fc2291e4c4b7d48eb2219c7daa4",
+        "bytes": 25606277
+      },
+      "6E/train_log.jsonl": {
+        "sha256": "e2932358ed9e9d1fc049c1dffd5b9d14cb2a9a59b42ceae7b0cec93f00aeab37",
+        "bytes": 270722
+      },
+      "6E/training_info.json": {
+        "sha256": "394ff5855b28fb65ff2ada000cfc988f2fc60f3a4284a24d1e4d6369364d2e19",
+        "bytes": 79989
+      },
+      "6E/valid.jsonl": {
+        "sha256": "4d761e2944cb1ea816c076a0a6ca9290506f0f1511c076f034a221c646ee2b9b",
+        "bytes": 676992
+      },
+      "6E/valid_focus.jsonl": {
+        "sha256": "a166cb6020fcf44d0e78b9814191094f17eb75de1b39746c60102acb71da9560",
+        "bytes": 333599
+      },
+      "package/LOCAL_TESTS.txt": {
+        "sha256": "73426eee23bbb75a1b2a8c5d9eca85052f2e68688234b0c7eaaa678d37b8ee17",
+        "bytes": 603
+      },
+      "package/README.md": {
+        "sha256": "41240a4e0b734ff70eccb976bbf63e5a02bb2f3a7b2719bb90a013299a74ac3d",
+        "bytes": 4734
+      },
+      "package/audit.py": {
+        "sha256": "f98547113274c6e912d31d51f7cebd2edb70d06e4a6b170a42ea7c94bc8e0d8c",
+        "bytes": 12407
+      },
+      "package/build.py": {
+        "sha256": "639085d40704263e76acaefc5b7c75af1bf5b488cd92c8466dfe5e86ec842c0b",
+        "bytes": 5880
+      },
+      "package/common.py": {
+        "sha256": "76f0316fed2a1ee1380c149f16f180b34af1b237722ea5c68b71f9aeb39d5b8e",
+        "bytes": 4218
+      },
+      "package/compare.py": {
+        "sha256": "e91f30aa027c5c31f6859d072f53127d92496c7324d2ae550f685190bb6d0738",
+        "bytes": 7225
+      },
+      "package/config.json": {
+        "sha256": "ef7190a5bb6f12e1dce339085b3923c62010261efb5abbefcb9a4b03d8c004c3",
+        "bytes": 1887
+      },
+      "package/focus.py": {
+        "sha256": "c8b1affa8ccf0670448289838621cc4cd9331fe7d7e6b0f74309bdc1df56d038",
+        "bytes": 5346
+      },
+      "package/gpu.py": {
+        "sha256": "8ff3fe7a773748240bdc0fee82b2483bd7af7e404acaf33ae1da163c747f15b4",
+        "bytes": 20862
+      },
+      "package/label_cleanup.py": {
+        "sha256": "79988ca0a060b32e1b75f81fb1dace016ee359c4cc4497ad83ea1e1f8ec9f75b",
+        "bytes": 2310
+      },
+      "package/monitor.py": {
+        "sha256": "9c03d79cd603e85b9cae51c624390aee23393c6e070ca2e885a6fbac5c91833c",
+        "bytes": 5878
+      },
+      "package/prepare.py": {
+        "sha256": "11f619f8c66cfb4ec50296bc8a216a2977af057e069dae4dec4a7190f084a8f2",
+        "bytes": 12086
+      },
+      "package/reference/finebio_vocabulary_v1.json": {
+        "sha256": "3ecafb4167847ad2ca1cb6ac6edfa0526fa0adcac7dcb4e28845c02066ecf2db",
+        "bytes": 81856
+      },
+      "package/report.py": {
+        "sha256": "d1501ad1061166a4d91409e04d2619960d1ac5201ceb5edf1750c57811728598",
+        "bytes": 5938
+      },
+      "package/run_queue.py": {
+        "sha256": "1fbd9703543342d1a466f1bd3aeb606c820c6d1447e3229ab9f27082ea71d533",
+        "bytes": 5635
+      },
+      "package/stage6e.sh": {
+        "sha256": "f64de301e054e9a210ef72b9cdbdae74dafaf0f58861fa475a8806eda42db273",
+        "bytes": 445
+      },
+      "package/tests/test_stage6e.py": {
+        "sha256": "aa9eaeb8fc64b50650abb6d79697769a7f026c94e49ca5d3fc4ae2f8566c7921",
+        "bytes": 4452
+      }
+    }
   }
 ]

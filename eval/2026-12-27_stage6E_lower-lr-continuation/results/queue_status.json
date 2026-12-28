@@ -1,0 +1,75 @@
+{
+  "status": "complete",
+  "stages": [
+    {
+      "name": "Preflight",
+      "kind": "preflight",
+      "total": 1
+    },
+    {
+      "name": "Training",
+      "kind": "train",
+      "total": 450
+    },
+    {
+      "name": "50% integrated",
+      "kind": "eval",
+      "total": 120,
+      "step": 225,
+      "panel": "integrated",
+      "output": "/mnt/disks/labcv/lsv-stage6e-v1/eval/checkpoint-step-000225-video.jsonl"
+    },
+    {
+      "name": "50% focused",
+      "kind": "eval",
+      "total": 60,
+      "step": 225,
+      "panel": "focused",
+      "output": "/mnt/disks/labcv/lsv-stage6e-v1/eval_focus/checkpoint-step-000225-video.jsonl"
+    },
+    {
+      "name": "100% integrated",
+      "kind": "eval",
+      "total": 120,
+      "step": 450,
+      "panel": "integrated",
+      "output": "/mnt/disks/labcv/lsv-stage6e-v1/eval/checkpoint-step-000450-video.jsonl"
+    },
+    {
+      "name": "100% focused",
+      "kind": "eval",
+      "total": 60,
+      "step": 450,
+      "panel": "focused",
+      "output": "/mnt/disks/labcv/lsv-stage6e-v1/eval_focus/checkpoint-step-000450-video.jsonl"
+    },
+    {
+      "name": "Report/export",
+      "kind": "report",
+      "total": 1
+    }
+  ],
+  "completed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "active": null,
+  "updated": 1798421222.7616496,
+  "started": 1798379452.762752,
+  "plan": "6361b6ab84e1b6117061f409ba5f35b31549012d83f621736b8b77b2f976432d",
+  "queue_process": {
+    "pid": 1700,
+    "start_ticks": "19347",
+    "state": "R"
+  },
+  "worker_process": null,
+  "active_started": 1798421219.9188442,
+  "log_path": "/mnt/disks/labcv/lsv-stage6e-v1/logs/06.log",
+  "exit_code": 0,
+  "finished": 1798421222.761649
+}

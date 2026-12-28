@@ -1,0 +1,8 @@
+{
+  "notice": "Weak reference agreement, not semantic correctness. Exposure groups are exact normalized reference phrases, not novel visual concepts. Same 6D dataset and objective: continuation at lower LR with new optimizer/shuffle; no independent causal comparison. No test data.",
+  "updates": 450,
+  "planned": 450,
+  "seconds": 37085.00939714903,
+  "supervised_tokens": 957397,
+  "peak_reserved_gib": 22.400390625
+}

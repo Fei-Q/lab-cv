@@ -1,0 +1,96 @@
+{
+  "schema": "stage6e-v1",
+  "config": {
+    "version": "stage6e-v1",
+    "root": "/mnt/disks/labcv",
+    "run": "/mnt/disks/labcv/lsv-stage6e-v1",
+    "metadata_sha256": "6e580bcf06639883ef7a68cb522d3ba98607fe9621995bea008f2efd7fb23098",
+    "train_split_sha256": "8847e9ec553374b4331cdbaa7f897e1fbbd27f187209b71a85f71071ae1aa70c",
+    "base": "/mnt/disks/labcv/hf_cache/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/b5de4d4fe33c25175f7c795d8926a4915d264377",
+    "e5": "/mnt/disks/labcv/lsv-stage1-v2/models/labcv_e5",
+    "seed": 45,
+    "train_windows": 1800,
+    "valid_windows": 90,
+    "review_train_windows": 48,
+    "review_valid_windows": 36,
+    "durations": [
+      6,
+      12,
+      24
+    ],
+    "tpv_fraction": 0.75,
+    "camera_ids": [
+      "T1",
+      "T2",
+      "T5"
+    ],
+    "fps": 4,
+    "long_edge": 640,
+    "max_context": 32768,
+    "max_new_tokens": 768,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "decoder_lr": 1e-05,
+    "vision_lr": 5e-06,
+    "grad_accum": 8,
+    "epochs": 1,
+    "save_every": 50,
+    "warmup_fraction": 0.05,
+    "attention": "sdpa",
+    "versions": {
+      "transformers": "4.57.3",
+      "peft": "0.18.0",
+      "qwen-vl-utils": "0.0.14"
+    },
+    "focus_train": 1200,
+    "focus_valid": 60,
+    "focus_max_new_tokens": 128,
+    "loss_normalization": "per_example_mean",
+    "minimum_temporal_coverage": 0.85,
+    "coverage_target": 0.92,
+    "checkpoint_fractions": [
+      0.5,
+      1.0
+    ],
+    "expected_parent6a_plan": "3f272bdeaa1d1e8f26ec96e3787811f8217ccea554f52698bc5b4bb19d9864d7",
+    "expected_parent6bc_plan": "614c08722f2ed59500c189c613bd4c799877667c9df64df37ed40069a48a86bb",
+    "expected_parent6d_plan": "6298eb7eaca73506cd96599e8c5d7b4f0e63c4d69724edf279695d1068fdf152",
+    "expected_parent6d_eval": {
+      "eval/checkpoint-step-000450-video.jsonl": "ac8d59f3bffbaa8445655bda020384b1ca17c13c4b5f72dc3d62a8f377116fd2",
+      "eval_focus/checkpoint-step-000450-video.jsonl": "58ee940a875f855aa161cdb2eafbd5445f474e353a6fcb7e2faba1f2cc1f13ba"
+    }
+  },
+  "prompt": "Watch the video and report meaningful laboratory events that are visually supported. Use concise action descriptions with the relevant objects and relationships. Do not assume a protocol was followed or infer liquid transfer, quantities, identities or outcomes without evidence. Distinguish preparation, use and putting equipment down. Preserve repeated and overlapping events. Use clip-relative seconds, sorted by start time. For events crossing a clip boundary report only the visible interval. Return only a JSON array of records [[start,end],\"event description\"], with no markdown. Example syntax: [[[0.8,1.6],\"Pick up pipette\"]]. Return [] if no meaningful event can be identified.",
+  "files": {
+    "train.jsonl": "9cfefa91800381fd3ccc3f8dcbe6832f45a91fc2291e4c4b7d48eb2219c7daa4",
+    "valid.jsonl": "4d761e2944cb1ea816c076a0a6ca9290506f0f1511c076f034a221c646ee2b9b",
+    "valid_focus.jsonl": "a166cb6020fcf44d0e78b9814191094f17eb75de1b39746c60102acb71da9560",
+    "new_windows.jsonl": "55748db405e56f6e187c7eabc3ca0fd45252c48b57d15285574b23f4d58487c4",
+    "negative_candidates.jsonl": "d5714fa1ec488fb7c15c5496a1ce512d7bc1e805bb036ab81d0881924138ddb9",
+    "baseline_6A_integrated.jsonl": "8f46a1bbe73341eb90b06e22a9c641950ab77722286a0d228c2b6d73d18d068a",
+    "baseline_6A_focused.jsonl": "4d4d63eb70bb4c94b24dc6bf0562b5308cb954e544fc00936edd4ffd30787e54",
+    "baseline_6BA_integrated.jsonl": "ad9d051e8a3d28fa1a281576dfef04a5e6e40349efe803c1c91c337b6aa87778",
+    "baseline_6BA_focused.jsonl": "e4e9da5518900cb941a25807fbfd6cc969f6f3279ff5f579956535ec06de7b2a",
+    "baseline_6BC_integrated.jsonl": "9d82fd6b19e3fdbd2e8cd1e9a43586b894f896cca4635a11d08bb387e8e748c3",
+    "baseline_6BC_focused.jsonl": "95d3d5e87a43acc9df23baaaaf07c9c995736e78021f3ed3170e052c47a92f6c",
+    "audit.json": "9edae3df04317da851eb3ebf53cfbbb0dd21bfde8f15a5fe5b6f632fef7e365d",
+    "selection_summary.json": "9a03b418976732945d20a99d24b7d33e0a27979cdaa01a593d8a63eae8c9bb36",
+    "baseline_6D450_integrated.jsonl": "ac8d59f3bffbaa8445655bda020384b1ca17c13c4b5f72dc3d62a8f377116fd2",
+    "baseline_6D450_focused.jsonl": "58ee940a875f855aa161cdb2eafbd5445f474e353a6fcb7e2faba1f2cc1f13ba",
+    "parent6d_plan.json": "6298eb7eaca73506cd96599e8c5d7b4f0e63c4d69724edf279695d1068fdf152",
+    "continuation_summary.json": "ebea1eb8f5c29250cd2f612d5c6bf22d8152abc5829b830bbc0dc822b76606c6"
+  },
+  "initial_adapter": {
+    "path": "/mnt/disks/labcv/lsv-stage6d-v1/checkpoints/step-000450/adapter",
+    "hashes": {
+      "adapter_config.json": "70931a3f102078a75f30c6002603d91808751288391cac421ab8ba2d9762cd71",
+      "adapter_model.safetensors": "63a1be3bd1fa6720b755911ff8207074137d410a53a13304611cc594fa3b98c8"
+    },
+    "step": 450,
+    "parent_plan_sha": "6298eb7eaca73506cd96599e8c5d7b4f0e63c4d69724edf279695d1068fdf152",
+    "parent_run": "/mnt/disks/labcv/lsv-stage6d-v1"
+  },
+  "code_hash": "94eff15dcae1feb4503e4ebf2178c5cb6e82541b8485c78cdf2e29aed97c88cf",
+  "design": "One epoch; identical 6D dataset and loss; half peak LR; new AdamW and new epoch shuffle; same validation; no test data."
+}

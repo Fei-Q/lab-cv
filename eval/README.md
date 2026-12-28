@@ -29,14 +29,16 @@ Stages 1 and 2 evaluate VLMs **without specialists**. Stage 3 compares video-onl
 - [Current system direction and training proposals](2026-12-25_next-system-direction/): TPV-default mixed-view perceptual adaptation, integrated event extraction, discovery/inspection roles, persistent history, efficient specialist alternatives, focused next experiments and research links. Proposals do not authorize new training.
 - Stages 4 and 5 preserve exact source snapshots, tests, public aggregate tables, exact private archive/member hashes and CPU verification notes. Restricted recordings, stills, per-case outputs, annotation-derived inputs, and review keys remain in authorized private storage, following Stage 3 policy. V1 full GPU evaluation unavailable; V2 complete. See experiment READMEs for reproduction and scope.
 
-## December 26–27 update: Stage 6 perceptual training
+## December 26–28 update: Stage 6 perceptual training
 
 | Experiment | Focus | Status |
 |---|---|---|
 | [Stage 6A](2026-12-26_stage6A_independent-visual-adaptation/) | Mixed-view independent integrated event extraction | Complete, 200 updates |
 | [Stage 6B](2026-12-26_stage6B_integrated-and-focused-training/) | Integrated-only versus integrated + focused continuation | Complete, 100 updates per branch |
 | [Stage 6D](2026-12-27_stage6D_expanded-task-balanced-training/) | Expanded data coverage and example-balanced loss | Complete, 450 updates, 720 new checkpoint evaluations |
-| [Stage 6E](2026-12-27_stage6E_lower-lr-continuation/) | Lower-LR continuation on same data | Prepared, no GPU results |
+| [Stage 6E](2026-12-27_stage6E_lower-lr-continuation/) | Lower-LR continuation on same data | Complete, 450 updates, 360 new checkpoint evaluations |
 | [Stage 6 research decisions](2026-12-25_next-system-direction/STAGE6_DECISIONS_2026-12-27.md) | Schema, training, adaptive inspection, persistent history and deferred specialists | Updated |
 
 Stage 6 uses official training and validation splits; no test outcomes. Public aggregates and source snapshots are provided with exact private archive/member fingerprints, excluding case-level predictions, derived annotations, visual review keys and video. The Stage 6D original and runtime sources are distinct because of an explicitly recorded monitoring/evaluation integrity incident. See per-stage READMEs. Run `python3 eval/verify_stage6.py` for public checksums and source identity.
+
+Stage 6E finished Dec 28 UTC. All 17 exported runtime source files match the previously archived prepared source exactly. The final checkpoint improves focused temporal mean IoU (0.206 to 0.356) and integrated F1 at tIoU .7 (7.99% to 9.78%), but reduces focused exact text agreement (28/45 to 23/45) and integrated validity (95.0% to 90.8%) relative to 6D-450. Retain both checkpoints for task-specific diagnostics; no blanket superiority or evidence that multitask training necessarily fails. No further training is authorized by this archive.

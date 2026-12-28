@@ -5,7 +5,10 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 def check(ok, detail):
     if not ok:
         raise SystemExit("FAILED: " + str(detail))
-def source_hash(d):
+def source_hash(d, schema):
+    if schema == "stage6e-v1":
+        names = ['audit.py','build.py','common.py','compare.py','config.json','focus.py','gpu.py','label_cleanup.py','prepare.py','report.py','run_queue.py','reference/finebio_vocabulary_v1.json']
+        return sha(json.dumps({name:sha((d/name).read_bytes()) for name in names}, ensure_ascii=False, separators=(",",":")).encode())
     paths = sorted([*d.glob("*.py"), d/"config.json", d/"reference/finebio_vocabulary_v1.json"])
     return sha(json.dumps({p.name:sha(p.read_bytes()) for p in paths}, ensure_ascii=False, separators=(",",":")).encode())
 p = argparse.ArgumentParser(__doc__)
@@ -16,8 +19,8 @@ for line in (root/"STAGE6_SHA256SUMS.txt").read_text().splitlines():
     check(sha((root/name).read_bytes()) == digest, name)
 for d in sorted(root.glob("*_stage6*")):
     for plan in (d/"results").rglob("plan.json"):
-        expected=json.loads(plan.read_text())["code_hash"]
-        check(source_hash(d/"source")==expected, plan)
+        record=json.loads(plan.read_text())
+        check(source_hash(d/"source", record.get("schema"))==record["code_hash"], plan)
     if a.private_dir:
         for rec in json.loads((d/"private_archive_receipts.json").read_text()):
             f=a.private_dir/rec["archive"]

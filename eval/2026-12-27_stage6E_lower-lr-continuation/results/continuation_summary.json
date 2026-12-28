@@ -1,0 +1,16 @@
+{
+  "parent": "6D-450",
+  "examples": 3600,
+  "epochs": 1,
+  "updates": 450,
+  "same_data": true,
+  "decoder_lr": 1e-05,
+  "vision_lr": 5e-06,
+  "optimizer": "fresh AdamW",
+  "shuffle_seed": 45,
+  "validation": {
+    "integrated": 120,
+    "focused": 60
+  },
+  "coverage": 0.9681043696208576
+}

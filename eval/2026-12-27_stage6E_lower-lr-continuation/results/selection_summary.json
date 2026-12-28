@@ -1,0 +1,144 @@
+{
+  "before": {
+    "examples": 800,
+    "unique_windows": 600,
+    "camera_clips": 800,
+    "trials": 161,
+    "participants": 22,
+    "tasks": {
+      "integrated": 800
+    },
+    "views": {
+      "T2": 200,
+      "T5": 200,
+      "T1": 200,
+      "FPV": 200
+    },
+    "durations": {
+      "24.0": 435,
+      "12.0": 287,
+      "6.0": 78
+    },
+    "label_status": {
+      "weak_annotation_unverified": 790,
+      "coarse_visual_review": 10
+    },
+    "temporal_seconds": 10722.0,
+    "temporal_coverage": 0.28909944736617516,
+    "camera_seconds": 14352.0,
+    "protocol_coverage": {
+      "01": 0.44215897002644855,
+      "02": 0.41245998536637796,
+      "04": 0.16632013818158184,
+      "05": 0.2791123747745734,
+      "03": 0.21395969830592299,
+      "07": 0.20220365408649923,
+      "06": 0.24364316552431645
+    },
+    "source_tuple_count": 185
+  },
+  "after": {
+    "examples": 3600,
+    "unique_windows": 1800,
+    "camera_clips": 2400,
+    "trials": 161,
+    "participants": 22,
+    "tasks": {
+      "integrated": 2400,
+      "interaction": 300,
+      "action": 300,
+      "object": 300,
+      "temporal": 300
+    },
+    "views": {
+      "T2": 900,
+      "T5": 900,
+      "T1": 900,
+      "FPV": 900
+    },
+    "durations": {
+      "24.0": 2380,
+      "12.0": 635,
+      "6.0": 156,
+      "24": 399,
+      "12": 30
+    },
+    "label_status": {
+      "weak_annotation_unverified": 3585,
+      "coarse_visual_review": 15
+    },
+    "temporal_seconds": 35904.652,
+    "temporal_coverage": 0.9681043696208576,
+    "camera_seconds": 50867.81000000003,
+    "protocol_coverage": {
+      "01": 0.9680474085039372,
+      "02": 0.970232545168894,
+      "04": 0.954336363583006,
+      "05": 0.9730525809099018,
+      "03": 0.964541449501548,
+      "07": 0.9761543372945045,
+      "06": 0.9679676824534968
+    },
+    "source_tuple_count": 228
+  },
+  "integrated": {
+    "examples": 2400,
+    "unique_windows": 1800,
+    "camera_clips": 2400,
+    "trials": 161,
+    "participants": 22,
+    "tasks": {
+      "integrated": 2400
+    },
+    "views": {
+      "T2": 600,
+      "T5": 600,
+      "T1": 600,
+      "FPV": 600
+    },
+    "durations": {
+      "24.0": 1696,
+      "12.0": 323,
+      "6.0": 80,
+      "24": 286,
+      "12": 15
+    },
+    "label_status": {
+      "weak_annotation_unverified": 2390,
+      "coarse_visual_review": 10
+    },
+    "temporal_seconds": 35904.652,
+    "temporal_coverage": 0.9681043696208576,
+    "camera_seconds": 50867.81000000003,
+    "protocol_coverage": {
+      "01": 0.9680474085039372,
+      "02": 0.970232545168894,
+      "04": 0.954336363583006,
+      "05": 0.9730525809099018,
+      "03": 0.964541449501548,
+      "07": 0.9761543372945045,
+      "06": 0.9679676824534968
+    },
+    "source_tuple_count": 228
+  },
+  "unreviewed_negative_candidates": 21,
+  "negative_policy": "No unverified negatives in training; candidate windows exported for future review.",
+  "focus_by_view": {
+    "T5|interaction": 75,
+    "T1|action": 75,
+    "T2|object": 75,
+    "T5|temporal": 75,
+    "FPV|action": 75,
+    "T2|interaction": 75,
+    "T1|object": 75,
+    "T1|interaction": 75,
+    "T5|object": 75,
+    "T2|temporal": 75,
+    "FPV|temporal": 75,
+    "FPV|interaction": 75,
+    "T1|temporal": 75,
+    "T5|action": 75,
+    "T2|action": 75,
+    "FPV|object": 75
+  }
+}
