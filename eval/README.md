@@ -48,6 +48,11 @@ Stage 6E finished Dec 28 UTC. All 17 exported runtime source files match the pre
 - [Current progress and direction](2026-12-29_phase4-current-progress.md), including Stage 6A audit context and Stage 6 follow-up.
 - [Phase 4 research plan and literature](2026-12-28_phase4-research-plan.md)
 - [D1: atomic DualDETR](2026-12-29_phase4_D1_atomic-dualdetr/) (completed, 37.18% validation joint mAP)
-- [D2A: compositional DualDETR](2026-12-29_phase4_D2A_compositional-dualdetr/) (implemented, CPU-tested; GPU pending)
+- [D2A: compositional DualDETR](2026-12-29_phase4_D2A_compositional-dualdetr/) (completed scratch and warm GPU runs; see December 30 results)
 
 No official test evaluation or TPV feature extraction completed in Phase 4. Retain raw data, weights and case-level predictions in authorized private storage.
+
+## December 30 update: D2A outcomes and open-vocabulary direction
+
+- [D2A results and scratch diagnostic](2026-12-30_phase4_D2A_results-and-diagnostics/RESULTS.md): both runs complete, scratch collapse (best 0.00461% joint mAP), warm 40.52% versus D1 37.18%. Aggregate metrics and CPU reproduction script included. No causal attribution of the gain or confirmed collapse root cause.
+- Prospective class-agnostic event proposals, TPV feature pilot, open-vocabulary object discovery and dynamic event-to-object association are documented in the results discussion. No new training or test evaluation authorized.

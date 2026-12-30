@@ -23,3 +23,7 @@ This branch extends the completed Phase 3 archive without changing the original 
 4. Retain Qwen and existing procedural specialists for later execution reconstruction and targeted visual verification. Assess event-to-step integration, uncertainty and actual visual evidence separately. Do not add an association decoder, end-to-end VLM modifications, spatial grounding, or costly feature extraction merely for novelty. No new experiment is authorized by this documentation.
 
 Research objective: reliable, time-ordered, evidence-grounded descriptions of what actually occurred. Closed-vocabulary FineBio metrics are intermediate diagnostics, not the full task specification. Prioritize accuracy, failure modes, latency and memory under realistic TPV conditions.
+
+## December 30 superseding update
+
+Both D2A GPU runs completed. Scratch collapsed; warm achieved 40.52% validation joint mAP (D1 37.18%). See [results, diagnosis and updated prospective research options](2026-12-30_phase4_D2A_results-and-diagnostics/RESULTS.md). Earlier pending-status statements and proposed next steps are historical. Retain D1/warm; consider brief diagnosis, class-agnostic/verb proposal alternatives, TPV feature and open-vocabulary object pilot, then grounded association if supported. No additional runs authorized.
