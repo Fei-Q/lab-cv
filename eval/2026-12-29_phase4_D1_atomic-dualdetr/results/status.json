@@ -1,0 +1,15 @@
+{
+  "completed": 22170,
+  "epoch": 30,
+  "epochs": 30,
+  "last_progress_epoch": 1798563091.5366843,
+  "last_progress_utc": "2026-12-29T16:51:31.536685+00:00",
+  "log": "/mnt/disks/labcv/phase4-atomic/ready-v2/d1/runs/d1/worker.log",
+  "mean_update_s": 0.0753206566927833,
+  "phase": "completed",
+  "phase_done": 1,
+  "phase_total": 1,
+  "pid": 2204,
+  "status": "completed",
+  "total": 22170
+}

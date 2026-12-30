@@ -1,0 +1,7 @@
+{
+  "best_metric": 0.3487418570293226,
+  "best_reference": "/mnt/disks/labcv/phase4-atomic/ready-v2/d1/runs/d1/best.pt",
+  "epoch": 19,
+  "mean_training_loss": 3.4890189448293394,
+  "validation_average_joint_mAP": null
+}

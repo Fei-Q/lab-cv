@@ -42,3 +42,12 @@ Stages 1 and 2 evaluate VLMs **without specialists**. Stage 3 compares video-onl
 Stage 6 uses official training and validation splits; no test outcomes. Public aggregates and source snapshots are provided with exact private archive/member fingerprints, excluding case-level predictions, derived annotations, visual review keys and video. The Stage 6D original and runtime sources are distinct because of an explicitly recorded monitoring/evaluation integrity incident. See per-stage READMEs. Run `python3 eval/verify_stage6.py` for public checksums and source identity.
 
 Stage 6E finished Dec 28 UTC. All 17 exported runtime source files match the previously archived prepared source exactly. The final checkpoint improves focused temporal mean IoU (0.206 to 0.356) and integrated F1 at tIoU .7 (7.99% to 9.78%), but reduces focused exact text agreement (28/45 to 23/45) and integrated validity (95.0% to 90.8%) relative to 6D-450. Retain both checkpoints for task-specific diagnostics; no blanket superiority or evidence that multitask training necessarily fails. No further training is authorized by this archive.
+
+## December 29 update: Phase 4 temporal detection
+
+- [Current progress and direction](2026-12-29_phase4-current-progress.md), including Stage 6A audit context and Stage 6 follow-up.
+- [Phase 4 research plan and literature](2026-12-28_phase4-research-plan.md)
+- [D1: atomic DualDETR](2026-12-29_phase4_D1_atomic-dualdetr/) (completed, 37.18% validation joint mAP)
+- [D2A: compositional DualDETR](2026-12-29_phase4_D2A_compositional-dualdetr/) (implemented, CPU-tested; GPU pending)
+
+No official test evaluation or TPV feature extraction completed in Phase 4. Retain raw data, weights and case-level predictions in authorized private storage.

@@ -1,0 +1,7 @@
+{
+  "best_metric": -1.0,
+  "best_reference": null,
+  "epoch": 4,
+  "mean_training_loss": 4.893328468596338,
+  "validation_average_joint_mAP": null
+}

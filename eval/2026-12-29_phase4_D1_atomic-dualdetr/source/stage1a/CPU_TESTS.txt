@@ -1,0 +1,66 @@
+test_audit_and_plan_integrity (test_cpu.TestCPU.test_audit_and_plan_integrity) ... [audit 1/2] P01_01_01 train T=75 events=2
+[audit 2/2] P02_01_01 validation T=75 events=2
+ok
+test_feature_orientation_finite_timebase (test_cpu.TestCPU.test_feature_orientation_finite_timebase) ... ok
+test_overlap_density (test_cpu.TestCPU.test_overlap_density) ... ok
+test_scoring_dedup_joint_and_wrong_order (test_cpu.TestCPU.test_scoring_dedup_joint_and_wrong_order) ... ok
+test_tuple_optional_target_and_consistency (test_cpu.TestCPU.test_tuple_optional_target_and_consistency) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+{
+  "created_at": "2026-12-29T05:46:46.703855+00:00",
+  "official_split_counts": {
+    "train": 1,
+    "validation": 1,
+    "test": 1
+  },
+  "audited": {
+    "train": {
+      "audited_recordings": 1,
+      "events_raw": 2,
+      "events_exact_deduplicated": 1,
+      "maximum_events_per_recording": 1,
+      "max_feature_length": 75,
+      "total_feature_bytes": 614528
+    },
+    "validation": {
+      "audited_recordings": 1,
+      "events_raw": 2,
+      "events_exact_deduplicated": 1,
+      "maximum_events_per_recording": 1,
+      "max_feature_length": 75,
+      "total_feature_bytes": 614528
+    }
+  },
+  "native_split_names": {
+    "train": [
+      "train"
+    ],
+    "validation": [
+      "val"
+    ],
+    "test": [
+      "test"
+    ]
+  },
+  "annotation_duration_warnings": [],
+  "errors": [],
+  "checkpoint_verified": false,
+  "train_event_density": {
+    "max_concurrent": 1,
+    "maximum_events_intersecting_window_s": {
+      "16": 1,
+      "32": 1,
+      "64": 1,
+      "128": 1
+    },
+    "note": "Exact joint-event duplicate removal; exploratory capacity diagnostic, not a selected window/query setting."
+  },
+  "status": "ready"
+}
+
+PLAN_SHA256=72ff01944b2625549d0fd0421428d3d8f3188f970c1903f568acee9d46a832e0
+Prepared input manifests only. No training or inference performed.

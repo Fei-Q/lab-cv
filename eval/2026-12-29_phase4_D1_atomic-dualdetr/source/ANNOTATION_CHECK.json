@@ -1,0 +1,23 @@
+{
+  "source_commit": "cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3",
+  "annotation_sha256": "9d16f1aac8f532db159976f5c3b58620517cbe405efceaca3ec6f329678499c3",
+  "split_counts": {
+    "test": 35,
+    "train": 161,
+    "validation": 30
+  },
+  "train_val_annotation_rows_validated": 43399,
+  "end_after_recording_count": 1,
+  "maximum_overrun_s": 0.18533333333334667,
+  "estimated_window_audit_using_metadata_feature_lengths_NOT_ACTUAL_FEATURES": {
+    "windows": 1477,
+    "max_windows_per_video": 17,
+    "max_targets_per_window": 95,
+    "empty_windows": 0,
+    "clipped_target_occurrences": 2249,
+    "whole_event_count": 35839,
+    "events_not_fully_contained_in_any_train_window": 1,
+    "capacity_overflows": []
+  },
+  "scope": "Official annotation validation only. Test membership count only; no test labels inspected. No I3D files present."
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "labcv.phase4.d1.paper.v1",
+  "model": {"input_dim": 2048, "hidden_dim": 256, "num_classes": 244, "encoder_layers": 6, "decoder_layers": 5, "heads": 4, "points": 4, "num_queries": 150, "ffn_factor": 4, "dropout": 0.1, "initial_duration": 0.12},
+  "data": {"window_features": 256, "train_stride_ratio": 0.75, "eval_stride_ratio": 0.25, "batch_size": 2},
+  "loss": {"match_cls": 6.0, "match_iou": 2.0, "match_l1": 5.0, "cls": 2.0, "iou": 2.0, "l1": 5.0, "focal_alpha": 0.25, "focal_gamma": 2.0, "branch_l1": 1.0, "aux": 1.0, "encoder": 1.0},
+  "train": {"epochs": 30, "learning_rate": 0.0002, "weight_decay": 0.05, "lr_drop_last_epochs": 3, "grad_clip": 1.0, "ema_decay": 0.999, "seed": 42, "eval_every": 5},
+  "inference": {"score_floor": 0.001, "max_predictions_per_recording": 2000, "prediction_policy": "top1_per_query_center_ownership"}
+}

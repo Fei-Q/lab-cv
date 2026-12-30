@@ -1,0 +1,32 @@
+{
+  "plan_sha256": "8b55ffa89a9fa1b68c379cd87088a71c4d2e57afc6249dd561cb180cc14fa027",
+  "best_checkpoint": {
+    "epoch": 30,
+    "plan_sha256": "8b55ffa89a9fa1b68c379cd87088a71c4d2e57afc6249dd561cb180cc14fa027",
+    "sha256": "5f0ac9b4bb4a91b8b158938784c138ec3f3a61d5aa50be7768d46e1f71fe3c7e"
+  },
+  "plan": {
+    "artifact_hashes": {
+      "resolved_config.json": "9ac6652454889400844ec6f94bbb3f3d10b75b42d88d438bc4579ae9e45ae1be",
+      "train_windows.json": "c36ebe4db0131157e488965f55daf1052b6d0163ee48b35290b395a6ce44a814",
+      "validation_windows.json": "8c97f9d7bbe417b9810fdb6646aea7a753148bb17e7897779c08f0cf82451962",
+      "window_audit.json": "092899665e68611cdae073b31a6c63a3d42a5703e73f7829c5b402344d1b9439"
+    },
+    "created_at": "2026-12-29T16:20:49.916087+00:00",
+    "experiment": "D1-paper-based-DualDETR-244-class",
+    "initialization": "random temporal detector on existing pretrained I3D; no official checkpoint",
+    "paper": "https://arxiv.org/html/2404.00653v1",
+    "schema": "labcv.phase4.d1.paper.v1",
+    "source_hashes": {
+      "common.py": "0160830db0a2c27c0b0cec45ccc3d6151d452f0dacadbc14b469f658302b9887",
+      "data.py": "9c9369570986ef64cb0891fb9593867d6b42aa008a7c81f56fa55ea810c7e3fd",
+      "losses.py": "0b57707330f0a183aaa037031d6e6e776a795df2a00740ba90b43142fb35c1e2",
+      "metrics.py": "5fa31db512acb207780e941f4e9f0833b57b4121721a51728bd7964aaf343518",
+      "model.py": "3c43d9718ae89e97946d558c5f4551d7f64a252a1b6561ee174677ef95c20475",
+      "runner.py": "539eab01294d1da671b800e52f9e6da4e589dd28b6301a8256ef78caecddc187"
+    },
+    "stage1": "/mnt/disks/labcv/phase4-atomic/ready-v2/stage1a",
+    "stage1_plan_sha256": "0f5630a891c366ae89cce54fb9d3cc13895426211870c82f38925c94108b7ce4",
+    "training_scope": "161 official FPV train; 30 official validation; no test"
+  }
+}

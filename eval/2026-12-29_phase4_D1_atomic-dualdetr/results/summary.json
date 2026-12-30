@@ -1,0 +1,8 @@
+{
+  "best_checkpoint": "/mnt/disks/labcv/phase4-atomic/ready-v2/d1/runs/d1/best.pt",
+  "best_validation_average_joint_mAP": 0.3717766607826328,
+  "optimizer_updates": 22170,
+  "peak_cuda_allocated_bytes": 276094976,
+  "peak_cuda_reserved_bytes": 295698432,
+  "status": "completed"
+}

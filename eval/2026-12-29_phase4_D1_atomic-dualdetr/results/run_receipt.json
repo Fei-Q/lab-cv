@@ -1,0 +1,14 @@
+{
+  "model": "paper-based D1, not official release",
+  "optimizer_updates_per_epoch": 739,
+  "plan_sha256": "8b55ffa89a9fa1b68c379cd87088a71c4d2e57afc6249dd561cb180cc14fa027",
+  "resume": null,
+  "runtime": {
+    "cuda": "12.8",
+    "device": "cuda:0",
+    "name": "NVIDIA RTX Pro 6000 Blackwell DC-2-48Q MIG 2g.48gb",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "torch": "2.8.0+cu128"
+  },
+  "started_utc": "2026-12-29T16:20:55.164635+00:00"
+}

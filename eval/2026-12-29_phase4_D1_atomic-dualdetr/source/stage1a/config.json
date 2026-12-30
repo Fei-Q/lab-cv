@@ -1,0 +1,38 @@
+{
+  "schema": "labcv.phase4.stage1.v1",
+  "finebio_commit": "cb8d16ef13c7c9901418c13bcbaa50a3bdf3a2c3",
+  "finebio_repo": "https://github.com/aistairc/FineBio",
+  "dual_detr_repo": "https://github.com/MCG-NJU/DualDETR",
+  "feature_dim": 2048,
+  "feature_stride_frames": 4,
+  "feature_width_frames": 16,
+  "max_feature_length_error": 2,
+  "partitions": {
+    "train": 161,
+    "validation": 30,
+    "test": 35
+  },
+  "classes": {
+    "verb": 10,
+    "manipulated": 35,
+    "affected": 36,
+    "atomic_operation": 244
+  },
+  "actionformer_checkpoint_sha256": "20498a7a50ca028439c8320af73d60525097e38d5ea1e3555b4df3a1ed397fb4",
+  "actionformer_checkpoint_bytes": 540945256,
+  "actionformer_pivot": null,
+  "tiou_thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "seed": 42,
+  "monitor_stale_seconds": {
+    "initializing": 600,
+    "inference": 300,
+    "scoring": 600
+  },
+  "annotation_end_rounding_tolerance_s": 0.25
+}
